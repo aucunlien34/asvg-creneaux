@@ -1,4 +1,4 @@
-name: Synchro volley34
+name: Synchro volley34 + FFVB
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['data/config.json', 'data/gymnases-verif.json', 'js/core.js', 'scripts/sync.mjs']
+    paths: ['data/config.json', 'data/gymnases-verif.json', 'js/core.js', 'scripts/**', 'package.json']
 
 permissions:
   contents: write
@@ -23,7 +23,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - name: Interroger volley34.fr
+      - name: Installer les dépendances
+        run: npm ci --no-audit --no-fund
+      - name: Interroger volley34.fr et ffvbbeach.org
         run: node scripts/sync.mjs
       - name: Publier les changements
         run: |
@@ -31,6 +33,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data ics
           if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
-          git commit -m "Synchro volley34 $(date -u +%Y-%m-%d)"
+          git commit -m "Synchro volley34 + FFVB $(date -u +%Y-%m-%d)"
           git pull --rebase origin main
           git push

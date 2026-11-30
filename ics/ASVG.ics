@@ -25,6 +25,111 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:RFB007@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20260919T170000
+DTEND;TZID=Europe/Paris:20260919T190000
+SUMMARY:🚗 EXT Régionale 2 Féminine vs ENTENTE CASTRIES VOLLEY BALL 2 (
+ FFVB)
+LOCATION:GYMNASE BERTAUD (CASTRIES)\, ROUTE DE SOMMIERES\, 34160 CASTRIES
+GEO:43.6800581;3.9881606
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
+ e · Occitanie Est\nENTENTE CASTRIES VOLLEY BALL 2 reçoit ASVG/Régionale
+  2 Féminine\nLieu : GYMNASE BERTAUD (CASTRIES)\nAdresse : ROUTE DE SOMMIE
+ RES\, 34160 CASTRIES\nGoogle Maps : https://www.google.com/maps/search/?ap
+ i=1&query=43.6800581\,3.9881606\nWaze : https://waze.com/ul?ll=43.6800581\
+ ,3.9881606&navigate=yes\nCode match : RFB007
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Régionale 2 Féminine vs ENTENTE CASTRIES VOLLEY BALL
+  2 (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFB013@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261003T190000
+DTEND;TZID=Europe/Paris:20261003T210000
+SUMMARY:🏠 DOM Régionale 2 Féminine vs MONTPELLIER CASTELNAU VOLLEY-BAL
+ L 1 (FFVB)
+LOCATION:HALLES DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Régionale 2 Féminine ·
+  Occitanie Est\nASVG/Régionale 2 Féminine reçoit MONTPELLIER CASTELNAU 
+ VOLLEY-BALL 1\nLieu : HALLES DES SPORTS (Gigean)\nAdresse : Avenue de Béz
+ iers\, 34770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api
+ =1&query=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.7
+ 08543&navigate=yes\nCode match : RFB013
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Régionale 2 Féminine vs MONTPELLIER CASTELNAU VOLLEY
+ -BALL 1 (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:CFCA003@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261010T160000
+DTEND;TZID=Europe/Paris:20261010T180000
+SUMMARY:🚗 EXT Juniors Cadettes vs LE CRES (FFVB)
+LOCATION:GYMNASE JEAN MOULIN (LE CRES)\, 34920 LE CRES
+GEO:43.648161;3.942075
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Juniors/Cadettes · H
+ érault\nLE CRES reçoit ASVG/Juniors Cadettes\nLieu : GYMNASE JEAN MOULIN
+  (LE CRES)\nAdresse : 34920 LE CRES\nGoogle Maps : https://www.google.com/
+ maps/search/?api=1&query=43.648161\,3.942075\nWaze : https://waze.com/ul?l
+ l=43.648161\,3.942075&navigate=yes\nCode match : CFCA003
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Juniors Cadettes vs LE CRES (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:MFBA001@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261011T103000
+DTEND;TZID=Europe/Paris:20261011T123000
+SUMMARY:🏠 DOM Minimes Féminines vs MEZE (FFVB)
+LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Minimes féminines · Hé
+ rault\nASVG/Minimes Féminines reçoit MEZE\nLieu : HALLE DES SPORTS (Gige
+ an)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : https://ww
+ w.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : https://
+ waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode match : MFBA001
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Minimes Féminines vs MEZE (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFB024@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261011T110000
+DTEND;TZID=Europe/Paris:20261011T130000
+SUMMARY:🚗 EXT Régionale 2 Féminine vs ASLJCROIX ARGENT MONTPELLIER 3 (
+ FFVB)
+LOCATION:GYMNASE ALAIN COLAS (MONTPELLIER)\, 222 RUE DE L'ARNEL\, 34070 MON
+ TPELLIER
+GEO:43.590153;3.868275
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
+ e · Occitanie Est\nASLJCROIX ARGENT MONTPELLIER 3 reçoit ASVG/Régionale
+  2 Féminine\nLieu : GYMNASE ALAIN COLAS (MONTPELLIER)\nAdresse : 222 RUE 
+ DE L'ARNEL\, 34070 MONTPELLIER\nGoogle Maps : https://www.google.com/maps/
+ search/?api=1&query=43.590153\,3.868275\nWaze : https://waze.com/ul?ll=43.
+ 590153\,3.868275&navigate=yes\nCode match : RFB024
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Régionale 2 Féminine vs ASLJCROIX ARGENT MONTPELLIER
+  3 (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-M000508@asvg-creneaux
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261103T194500
@@ -33,13 +138,13 @@ SUMMARY:🚗 EXT WASHS vs as3mt/Eagle4
 LOCATION:Gymnase Jean RAMEL (Figuerolles)\, rue José-Maria De Hérédia\, 
  34070 Montpellier
 GEO:43.605578;3.856689
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Masculin · Niveau
-  1\nas3mt/Eagle4 reçoit ASVG/WASHS\nLieu : Gymnase Jean RAMEL (Figuerolle
- s)\nAdresse : rue José-Maria De Hérédia\, 34070 Montpellier\nGoogle Map
- s : https://www.google.com/maps/search/?api=1&query=43.605578\,3.856689\nW
- aze : https://waze.com/ul?ll=43.605578\,3.856689&navigate=yes\nFeuille de 
- match : https://www.volley34.fr/data/FDM/FDM_2027-M000508.pdf\nCode match 
- : 2027-M000508
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
+ iveau 1\nas3mt/Eagle4 reçoit ASVG/WASHS\nLieu : Gymnase Jean RAMEL (Figue
+ rolles)\nAdresse : rue José-Maria De Hérédia\, 34070 Montpellier\nGoogl
+ e Maps : https://www.google.com/maps/search/?api=1&query=43.605578\,3.8566
+ 89\nWaze : https://waze.com/ul?ll=43.605578\,3.856689&navigate=yes\nFeuill
+ e de match : https://www.volley34.fr/data/FDM/FDM_2027-M000508.pdf\nCode m
+ atch : 2027-M000508
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000508.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -56,13 +161,13 @@ SUMMARY:🏠 DOM Vachatak vs SMDT/Les Bras Cassés
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 2 · P
- oule 2\nASVG/Vachatak reçoit SMDT/Les Bras Cassés\nLieu : Halle des Spor
- ts Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\n
- Google Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3
- .708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nF
- euille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000184.pdf\nC
- ode match : 2027-M000184
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 2
+  · Poule 2\nASVG/Vachatak reçoit SMDT/Les Bras Cassés\nLieu : Halle des
+  Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gig
+ ean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.4941
+ 41\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=y
+ es\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000184.p
+ df\nCode match : 2027-M000184
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000184.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -79,17 +184,77 @@ SUMMARY:🏠 DERBY NEW TEAM ONTHE BLOCK vs Club Dorothée
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
- oule 1\nASVG/NEW TEAM ONTHE BLOCK reçoit ASVG/Club Dorothée\nLieu : Hall
- e des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 3477
- 0 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43
- .494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navig
- ate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000
- 407.pdf\nCode match : 2027-M000407
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 4
+  · Poule 1\nASVG/NEW TEAM ONTHE BLOCK reçoit ASVG/Club Dorothée\nLieu :
+  Halle des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\,
+  34770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&que
+ ry=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&
+ navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027
+ -M000407.pdf\nCode match : 2027-M000407
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000407.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🏠 DERBY NEW TEAM ONTHE BLOCK vs Club Dorothée
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:MFBA006@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261107T133000
+DTEND;TZID=Europe/Paris:20261107T153000
+SUMMARY:🚗 EXT Minimes Féminines vs NARBONNE (FFVB)
+LOCATION:PALAIS DU TRAVAIL (NARBONNE)\, 1 BOULEVARD FREDERIC MISTRAL\, 1110
+ 0 NARBONNE
+GEO:43.190164;3.0055
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Minimes féminines ·
+  Hérault\nNARBONNE reçoit ASVG/Minimes Féminines\nLieu : PALAIS DU TRAV
+ AIL (NARBONNE)\nAdresse : 1 BOULEVARD FREDERIC MISTRAL\, 11100 NARBONNE\nG
+ oogle Maps : https://www.google.com/maps/search/?api=1&query=43.190164\,3.
+ 0055\nWaze : https://waze.com/ul?ll=43.190164\,3.0055&navigate=yes\nCode m
+ atch : MFBA006
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Minimes Féminines vs NARBONNE (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFB032@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261107T190000
+DTEND;TZID=Europe/Paris:20261107T210000
+SUMMARY:🏠 DOM Régionale 2 Féminine vs VOLLEY BALL GENERAC (FFVB)
+LOCATION:HALLES DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Régionale 2 Féminine ·
+  Occitanie Est\nASVG/Régionale 2 Féminine reçoit VOLLEY BALL GENERAC\nL
+ ieu : HALLES DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gig
+ ean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.4941
+ 41\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=y
+ es\nCode match : RFB032
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Régionale 2 Féminine vs VOLLEY BALL GENERAC (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:CFCA005@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261108T103000
+DTEND;TZID=Europe/Paris:20261108T123000
+SUMMARY:🚗 EXT Juniors Cadettes vs SETE VBC junior (FFVB)
+LOCATION:GYMNASE FERRARI (SETE)\, 2 RUE BAUDIN\, 34200 SETE
+GEO:43.409352;3.699162
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Juniors/Cadettes · H
+ érault\nSETE VBC junior reçoit ASVG/Juniors Cadettes\nLieu : GYMNASE FER
+ RARI (SETE)\nAdresse : 2 RUE BAUDIN\, 34200 SETE\nGoogle Maps : https://ww
+ w.google.com/maps/search/?api=1&query=43.409352\,3.699162\nWaze : https://
+ waze.com/ul?ll=43.409352\,3.699162&navigate=yes\nCode match : CFCA005
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Juniors Cadettes vs SETE VBC junior (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -102,17 +267,88 @@ SUMMARY:🚗 EXT Vachatak vs ASV2M/Sock Touch
 LOCATION:Halle des sports (Villeneuve lès Maguelone)\, Allée du Collège\
  , 34750 Villeneuve lès Maguelone
 GEO:43.534621;3.852532
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 2 
- · Poule 2\nASV2M/Sock Touch reçoit ASVG/Vachatak\nLieu : Halle des sport
- s (Villeneuve lès Maguelone)\nAdresse : Allée du Collège\, 34750 Villen
- euve lès Maguelone\nGoogle Maps : https://www.google.com/maps/search/?api
- =1&query=43.534621\,3.852532\nWaze : https://waze.com/ul?ll=43.534621\,3.8
- 52532&navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FD
- M_2027-M000189.pdf\nCode match : 2027-M000189
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 2 · Poule 2\nASV2M/Sock Touch reçoit ASVG/Vachatak\nLieu : Halle des 
+ sports (Villeneuve lès Maguelone)\nAdresse : Allée du Collège\, 34750 V
+ illeneuve lès Maguelone\nGoogle Maps : https://www.google.com/maps/search
+ /?api=1&query=43.534621\,3.852532\nWaze : https://waze.com/ul?ll=43.534621
+ \,3.852532&navigate=yes\nFeuille de match : https://www.volley34.fr/data/F
+ DM/FDM_2027-M000189.pdf\nCode match : 2027-M000189
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000189.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Vachatak vs ASV2M/Sock Touch
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:PF1A001-PF-1@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261114T140000
+DTEND;TZID=Europe/Paris:20261114T160000
+SUMMARY:🚗 EXT Poussines/Mixtes 1 vs Plateau à MAUGUIO : Poussines/Mixte
+ s 2\, ARAGO SETE mixte\, MAUGUIO\, BEZIERS MARAUSSAN\, ARAGO SETE 1 (FFVB)
+LOCATION:GYMNASE ETANG DE L'OR (MAUGUIO)\, RUE ALEXANDRE DUMAS\, 34130 MAUG
+ UIO
+GEO:43.611268;4.008909
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Poussin(e)s · platea
+ ux Hérault\nPlateau à MAUGUIO : Poussines/Mixtes 2\, ARAGO SETE mixte\, 
+ MAUGUIO\, BEZIERS MARAUSSAN\, ARAGO SETE 1\nLieu : GYMNASE ETANG DE L'OR (
+ MAUGUIO)\nAdresse : RUE ALEXANDRE DUMAS\, 34130 MAUGUIO\nGoogle Maps : htt
+ ps://www.google.com/maps/search/?api=1&query=43.611268\,4.008909\nWaze : h
+ ttps://waze.com/ul?ll=43.611268\,4.008909&navigate=yes\nCode match : PF1A0
+ 01-PF-1
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Poussines/Mixtes 1 vs Plateau à MAUGUIO : Poussines/M
+ ixtes 2\, ARAGO SETE mixte\, MAUGUIO\, BEZIERS MARAUSSAN\, ARAGO SETE 1 (F
+ FVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:PF1A001-PF-2@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261114T140000
+DTEND;TZID=Europe/Paris:20261114T160000
+SUMMARY:🚗 EXT Poussines/Mixtes 2 vs Plateau à MAUGUIO : Poussines/Mixte
+ s 1\, BEZIERS MARAUSSAN\, ARAGO SETE mixte\, ARAGO SETE 1\, MAUGUIO (FFVB)
+LOCATION:GYMNASE ETANG DE L'OR (MAUGUIO)\, RUE ALEXANDRE DUMAS\, 34130 MAUG
+ UIO
+GEO:43.611268;4.008909
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Poussin(e)s · platea
+ ux Hérault\nPlateau à MAUGUIO : Poussines/Mixtes 1\, BEZIERS MARAUSSAN\,
+  ARAGO SETE mixte\, ARAGO SETE 1\, MAUGUIO\nLieu : GYMNASE ETANG DE L'OR (
+ MAUGUIO)\nAdresse : RUE ALEXANDRE DUMAS\, 34130 MAUGUIO\nGoogle Maps : htt
+ ps://www.google.com/maps/search/?api=1&query=43.611268\,4.008909\nWaze : h
+ ttps://waze.com/ul?ll=43.611268\,4.008909&navigate=yes\nCode match : PF1A0
+ 01-PF-2
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Poussines/Mixtes 2 vs Plateau à MAUGUIO : Poussines/M
+ ixtes 1\, BEZIERS MARAUSSAN\, ARAGO SETE mixte\, ARAGO SETE 1\, MAUGUIO (F
+ FVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:CFCA008@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261114T180000
+DTEND;TZID=Europe/Paris:20261114T200000
+SUMMARY:🚗 EXT Juniors Cadettes vs MONTPELLIER CASTELNAU VB 1 (FFVB)
+LOCATION:SALLE MARIE AMELIE LE FUR (CASTELNAU LE LEZ)\, 515 AV. DE LA MONNA
+ IE\, 34170 CASTELNAU LE LEZ
+GEO:43.645527;3.91535
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Juniors/Cadettes · H
+ érault\nMONTPELLIER CASTELNAU VB 1 reçoit ASVG/Juniors Cadettes\nLieu : 
+ SALLE MARIE AMELIE LE FUR (CASTELNAU LE LEZ)\nAdresse : 515 AV. DE LA MONN
+ AIE\, 34170 CASTELNAU LE LEZ\nGoogle Maps : https://www.google.com/maps/se
+ arch/?api=1&query=43.645527\,3.91535\nWaze : https://waze.com/ul?ll=43.645
+ 527\,3.91535&navigate=yes\nCode match : CFCA008
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Juniors Cadettes vs MONTPELLIER CASTELNAU VB 1 (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -126,14 +362,14 @@ LOCATION:Halle des Sports - Les Champs Noirs (St Mathieu de T.)\, Complexe
  sportif des Champs Noirs\, Chemin de la Ville\, 34270 St Mathieu de Trévi
  ers
 GEO:43.762333;3.860752
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Masculin · Niveau
-  1\nSMDT/Les Saint’Tré reçoit ASVG/WASHS\nLieu : Halle des Sports - Le
- s Champs Noirs (St Mathieu de T.)\nAdresse : Complexe sportif des Champs N
- oirs\, Chemin de la Ville\, 34270 St Mathieu de Tréviers\nGoogle Maps : h
- ttps://www.google.com/maps/search/?api=1&query=43.762333\,3.860752\nWaze :
-  https://waze.com/ul?ll=43.762333\,3.860752&navigate=yes\nFeuille de match
-  : https://www.volley34.fr/data/FDM/FDM_2027-M000514.pdf\nCode match : 202
- 7-M000514
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
+ iveau 1\nSMDT/Les Saint’Tré reçoit ASVG/WASHS\nLieu : Halle des Sports
+  - Les Champs Noirs (St Mathieu de T.)\nAdresse : Complexe sportif des Cha
+ mps Noirs\, Chemin de la Ville\, 34270 St Mathieu de Tréviers\nGoogle Map
+ s : https://www.google.com/maps/search/?api=1&query=43.762333\,3.860752\nW
+ aze : https://waze.com/ul?ll=43.762333\,3.860752&navigate=yes\nFeuille de 
+ match : https://www.volley34.fr/data/FDM/FDM_2027-M000514.pdf\nCode match 
+ : 2027-M000514
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000514.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -150,13 +386,13 @@ SUMMARY:🏠 DOM Vachatak vs VCV/Récep' à l'Ouest
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 2 · P
- oule 2\nASVG/Vachatak reçoit VCV/Récep' à l'Ouest\nLieu : Halle des Spo
- rts Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\
- nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,
- 3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\n
- Feuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000194.pdf\n
- Code match : 2027-M000194
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 2
+  · Poule 2\nASVG/Vachatak reçoit VCV/Récep' à l'Ouest\nLieu : Halle de
+ s Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gi
+ gean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.494
+ 141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=
+ yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000194.
+ pdf\nCode match : 2027-M000194
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000194.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -173,17 +409,56 @@ SUMMARY:🚗 EXT Club Dorothée vs ASV2M/Money Time
 LOCATION:Halle des sports (Villeneuve lès Maguelone)\, Allée du Collège\
  , 34750 Villeneuve lès Maguelone
 GEO:43.534621;3.852532
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
- · Poule 1\nASV2M/Money Time reçoit ASVG/Club Dorothée\nLieu : Halle des
-  sports (Villeneuve lès Maguelone)\nAdresse : Allée du Collège\, 34750 
- Villeneuve lès Maguelone\nGoogle Maps : https://www.google.com/maps/searc
- h/?api=1&query=43.534621\,3.852532\nWaze : https://waze.com/ul?ll=43.53462
- 1\,3.852532&navigate=yes\nFeuille de match : https://www.volley34.fr/data/
- FDM/FDM_2027-M000415.pdf\nCode match : 2027-M000415
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 4 · Poule 1\nASV2M/Money Time reçoit ASVG/Club Dorothée\nLieu : Hall
+ e des sports (Villeneuve lès Maguelone)\nAdresse : Allée du Collège\, 3
+ 4750 Villeneuve lès Maguelone\nGoogle Maps : https://www.google.com/maps/
+ search/?api=1&query=43.534621\,3.852532\nWaze : https://waze.com/ul?ll=43.
+ 534621\,3.852532&navigate=yes\nFeuille de match : https://www.volley34.fr/
+ data/FDM/FDM_2027-M000415.pdf\nCode match : 2027-M000415
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000415.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Club Dorothée vs ASV2M/Money Time
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:MFBA008@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261121T140000
+DTEND;TZID=Europe/Paris:20261121T160000
+SUMMARY:🏠 DOM Minimes Féminines vs GIGNAC 1 (FFVB)
+LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Minimes féminines · Hé
+ rault\nASVG/Minimes Féminines reçoit GIGNAC 1\nLieu : HALLE DES SPORTS (
+ Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : https:
+ //www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : http
+ s://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode match : MFBA008
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Minimes Féminines vs GIGNAC 1 (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFB041@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261122T110000
+DTEND;TZID=Europe/Paris:20261122T130000
+SUMMARY:🚗 EXT Régionale 2 Féminine vs NIMES VOLLEY-BALL 2 (FFVB)
+LOCATION:GYMNASE GASTON LESSUT (NIMES)\, 102 RUE MASCARD\, 30900 NIMES
+GEO:43.815696;4.330324
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
+ e · Occitanie Est\nNIMES VOLLEY-BALL 2 reçoit ASVG/Régionale 2 Féminin
+ e\nLieu : GYMNASE GASTON LESSUT (NIMES)\nAdresse : 102 RUE MASCARD\, 30900
+  NIMES\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.8
+ 15696\,4.330324\nWaze : https://waze.com/ul?ll=43.815696\,4.330324&navigat
+ e=yes\nCode match : RFB041
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Régionale 2 Féminine vs NIMES VOLLEY-BALL 2 (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -195,12 +470,13 @@ DTEND;TZID=Europe/Paris:20261123T220000
 SUMMARY:🚗 EXT WASHS vs OLAP/La Cucaracha
 LOCATION:Halle des Sports (Pignan)\, Avenue de l'Europe\, 34570 Pignan
 GEO:43.580366;3.761414
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Masculin · Niveau
-  1\nOLAP/La Cucaracha reçoit ASVG/WASHS\nLieu : Halle des Sports (Pignan)
- \nAdresse : Avenue de l'Europe\, 34570 Pignan\nGoogle Maps : https://www.g
- oogle.com/maps/search/?api=1&query=43.580366\,3.761414\nWaze : https://waz
- e.com/ul?ll=43.580366\,3.761414&navigate=yes\nFeuille de match : https://w
- ww.volley34.fr/data/FDM/FDM_2027-M000517.pdf\nCode match : 2027-M000517
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
+ iveau 1\nOLAP/La Cucaracha reçoit ASVG/WASHS\nLieu : Halle des Sports (Pi
+ gnan)\nAdresse : Avenue de l'Europe\, 34570 Pignan\nGoogle Maps : https://
+ www.google.com/maps/search/?api=1&query=43.580366\,3.761414\nWaze : https:
+ //waze.com/ul?ll=43.580366\,3.761414&navigate=yes\nFeuille de match : http
+ s://www.volley34.fr/data/FDM/FDM_2027-M000517.pdf\nCode match : 2027-M0005
+ 17
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000517.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -217,13 +493,13 @@ SUMMARY:🏠 DOM NEW TEAM ONTHE BLOCK vs VCV/Jack'Ass
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
- oule 1\nASVG/NEW TEAM ONTHE BLOCK reçoit VCV/Jack'Ass\nLieu : Halle des S
- ports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigea
- n\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141
- \,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes
- \nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000422.pdf
- \nCode match : 2027-M000422
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 4
+  · Poule 1\nASVG/NEW TEAM ONTHE BLOCK reçoit VCV/Jack'Ass\nLieu : Halle 
+ des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 
+ Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.4
+ 94141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigat
+ e=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M00042
+ 2.pdf\nCode match : 2027-M000422
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000422.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -240,13 +516,13 @@ SUMMARY:🏠 DOM Club Dorothée vs CLAPIERS/What’s the FOX
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
- oule 1\nASVG/Club Dorothée reçoit CLAPIERS/What’s the FOX\nLieu : Hall
- e des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 3477
- 0 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43
- .494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navig
- ate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000
- 419.pdf\nCode match : 2027-M000419
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 4
+  · Poule 1\nASVG/Club Dorothée reçoit CLAPIERS/What’s the FOX\nLieu :
+  Halle des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\,
+  34770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&que
+ ry=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&
+ navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027
+ -M000419.pdf\nCode match : 2027-M000419
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000419.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -263,17 +539,75 @@ SUMMARY:🚗 EXT Vachatak vs VCCV/Kiss Cool
 LOCATION:Halle des Sports (Quissac)\, 150 avenue du Maréchal Juin\, 30260 
  Quissac
 GEO:43.913026;3.994319
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 2 
- · Poule 2\nVCCV/Kiss Cool reçoit ASVG/Vachatak\nLieu : Halle des Sports 
- (Quissac)\nAdresse : 150 avenue du Maréchal Juin\, 30260 Quissac\nGoogle 
- Maps : https://www.google.com/maps/search/?api=1&query=43.913026\,3.994319
- \nWaze : https://waze.com/ul?ll=43.913026\,3.994319&navigate=yes\nFeuille 
- de match : https://www.volley34.fr/data/FDM/FDM_2027-M000198.pdf\nCode mat
- ch : 2027-M000198
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 2 · Poule 2\nVCCV/Kiss Cool reçoit ASVG/Vachatak\nLieu : Halle des Sp
+ orts (Quissac)\nAdresse : 150 avenue du Maréchal Juin\, 30260 Quissac\nGo
+ ogle Maps : https://www.google.com/maps/search/?api=1&query=43.913026\,3.9
+ 94319\nWaze : https://waze.com/ul?ll=43.913026\,3.994319&navigate=yes\nFeu
+ ille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000198.pdf\nCod
+ e match : 2027-M000198
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000198.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Vachatak vs VCCV/Kiss Cool
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:MFBA011@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261128T110000
+DTEND;TZID=Europe/Paris:20261128T130000
+SUMMARY:🚗 EXT Minimes Féminines vs CLERMONT (FFVB)
+LOCATION:GYMNASE N°2 (CLERMONT L'HERAULT)\, 34800 CLERMONT L'HERAULT
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Minimes féminines ·
+  Hérault\nCLERMONT reçoit ASVG/Minimes Féminines\nLieu : GYMNASE N°2 (
+ CLERMONT L'HERAULT)\nAdresse : 34800 CLERMONT L'HERAULT\nGoogle Maps : htt
+ ps://www.google.com/maps/search/?api=1&query=GYMNASE%20N%C2%B02%2C%2034800
+ %20CLERMONT%20L'HERAULT\nWaze : https://waze.com/ul?q=GYMNASE%20N%C2%B02%2
+ C%2034800%20CLERMONT%20L'HERAULT&navigate=yes\nCode match : MFBA011
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Minimes Féminines vs CLERMONT (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:CFCA012@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261128T160000
+DTEND;TZID=Europe/Paris:20261128T180000
+SUMMARY:🏠 DOM Juniors Cadettes vs GIGNAC (FFVB)
+LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Juniors/Cadettes · Héra
+ ult\nASVG/Juniors Cadettes reçoit GIGNAC\nLieu : HALLE DES SPORTS (Gigean
+ )\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : https://www.
+ google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : https://wa
+ ze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode match : CFCA012
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Juniors Cadettes vs GIGNAC (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFB051@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261128T190000
+DTEND;TZID=Europe/Paris:20261128T210000
+SUMMARY:🏠 DOM Régionale 2 Féminine vs AGDE VOLLEY BALL 2 (FFVB)
+LOCATION:HALLES DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Régionale 2 Féminine ·
+  Occitanie Est\nASVG/Régionale 2 Féminine reçoit AGDE VOLLEY BALL 2\nLi
+ eu : HALLES DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gige
+ an\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.49414
+ 1\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=ye
+ s\nCode match : RFB051
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Régionale 2 Féminine vs AGDE VOLLEY BALL 2 (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -286,13 +620,13 @@ SUMMARY:🏠 DOM Vachatak vs AVGM/Barbies Barbues
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 2 · P
- oule 2\nASVG/Vachatak reçoit AVGM/Barbies Barbues\nLieu : Halle des Sport
- s Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nG
- oogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.
- 708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFe
- uille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000201.pdf\nCo
- de match : 2027-M000201
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 2
+  · Poule 2\nASVG/Vachatak reçoit AVGM/Barbies Barbues\nLieu : Halle des 
+ Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gige
+ an\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.49414
+ 1\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=ye
+ s\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000201.pd
+ f\nCode match : 2027-M000201
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000201.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -309,13 +643,13 @@ SUMMARY:🏠 DOM WASHS vs CASTRIES/Turlute tutu
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Masculin · Niveau 1\n
- ASVG/WASHS reçoit CASTRIES/Turlute tutu\nLieu : Halle des Sports Patrice 
- CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps
-  : https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWa
- ze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de m
- atch : https://www.volley34.fr/data/FDM/FDM_2027-M000522.pdf\nCode match :
-  2027-M000522
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Masculin · Nivea
+ u 1\nASVG/WASHS reçoit CASTRIES/Turlute tutu\nLieu : Halle des Sports Pat
+ rice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle
+  Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.70854
+ 3\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille
+  de match : https://www.volley34.fr/data/FDM/FDM_2027-M000522.pdf\nCode ma
+ tch : 2027-M000522
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000522.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -332,17 +666,124 @@ SUMMARY:🚗 EXT NEW TEAM ONTHE BLOCK vs VCCV/Les nouveaux
 LOCATION:Halle des Sports (Quissac)\, 150 avenue du Maréchal Juin\, 30260 
  Quissac
 GEO:43.913026;3.994319
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
- · Poule 1\nVCCV/Les nouveaux reçoit ASVG/NEW TEAM ONTHE BLOCK\nLieu : Ha
- lle des Sports (Quissac)\nAdresse : 150 avenue du Maréchal Juin\, 30260 Q
- uissac\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.9
- 13026\,3.994319\nWaze : https://waze.com/ul?ll=43.913026\,3.994319&navigat
- e=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M00042
- 6.pdf\nCode match : 2027-M000426
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 4 · Poule 1\nVCCV/Les nouveaux reçoit ASVG/NEW TEAM ONTHE BLOCK\nLieu
+  : Halle des Sports (Quissac)\nAdresse : 150 avenue du Maréchal Juin\, 30
+ 260 Quissac\nGoogle Maps : https://www.google.com/maps/search/?api=1&query
+ =43.913026\,3.994319\nWaze : https://waze.com/ul?ll=43.913026\,3.994319&na
+ vigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M
+ 000426.pdf\nCode match : 2027-M000426
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000426.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT NEW TEAM ONTHE BLOCK vs VCCV/Les nouveaux
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:PF1R016-PF-2@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261205T133000
+DTEND;TZID=Europe/Paris:20261205T153000
+SUMMARY:🏠 DOM Poussines/Mixtes 2 vs Plateau : Poussines/Mixtes 1\, BEZIE
+ RS MARAUSSAN\, ARAGO SETE mixte\, ARAGO SETE 1\, MAUGUIO (FFVB)
+LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Poussin(e)s · plateaux H
+ érault\nPlateau à domicile — Plateau : Poussines/Mixtes 1\, BEZIERS MA
+ RAUSSAN\, ARAGO SETE mixte\, ARAGO SETE 1\, MAUGUIO\nLieu : HALLE DES SPOR
+ TS (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : ht
+ tps://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : 
+ https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode match : PF1R
+ 016-PF-2
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Poussines/Mixtes 2 vs Plateau : Poussines/Mixtes 1\, B
+ EZIERS MARAUSSAN\, ARAGO SETE mixte\, ARAGO SETE 1\, MAUGUIO (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:PF1R016-PF-1@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261205T133000
+DTEND;TZID=Europe/Paris:20261205T153000
+SUMMARY:🏠 DOM Poussines/Mixtes 1 vs Plateau : Poussines/Mixtes 2\, ARAGO
+  SETE mixte\, MAUGUIO\, BEZIERS MARAUSSAN\, ARAGO SETE 1 (FFVB)
+LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Poussin(e)s · plateaux H
+ érault\nPlateau à domicile — Plateau : Poussines/Mixtes 2\, ARAGO SETE
+  mixte\, MAUGUIO\, BEZIERS MARAUSSAN\, ARAGO SETE 1\nLieu : HALLE DES SPOR
+ TS (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : ht
+ tps://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : 
+ https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode match : PF1R
+ 016-PF-1
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Poussines/Mixtes 1 vs Plateau : Poussines/Mixtes 2\, A
+ RAGO SETE mixte\, MAUGUIO\, BEZIERS MARAUSSAN\, ARAGO SETE 1 (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:MFBA015@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261205T173000
+DTEND;TZID=Europe/Paris:20261205T193000
+SUMMARY:🏠 DOM Minimes Féminines vs ARAGO SETE (FFVB)
+LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Minimes féminines · Hé
+ rault\nASVG/Minimes Féminines reçoit ARAGO SETE\nLieu : HALLE DES SPORTS
+  (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : http
+ s://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : ht
+ tps://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode match : MFBA01
+ 5
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Minimes Féminines vs ARAGO SETE (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:CFCA013@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261205T180000
+DTEND;TZID=Europe/Paris:20261205T200000
+SUMMARY:🚗 EXT Juniors Cadettes vs CASTRIES (FFVB)
+LOCATION:GYMNASE BERTAUD (CASTRIES)\, ROUTE DE SOMMIERES\, 34160 CASTRIES
+GEO:43.6800581;3.9881606
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Juniors/Cadettes · H
+ érault\nCASTRIES reçoit ASVG/Juniors Cadettes\nLieu : GYMNASE BERTAUD (C
+ ASTRIES)\nAdresse : ROUTE DE SOMMIERES\, 34160 CASTRIES\nGoogle Maps : htt
+ ps://www.google.com/maps/search/?api=1&query=43.6800581\,3.9881606\nWaze :
+  https://waze.com/ul?ll=43.6800581\,3.9881606&navigate=yes\nCode match : C
+ FCA013
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Juniors Cadettes vs CASTRIES (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFB058@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261205T200000
+DTEND;TZID=Europe/Paris:20261205T220000
+SUMMARY:🚗 EXT Régionale 2 Féminine vs BEZIERS VOLLEY 4 (FFVB)
+LOCATION:GYMNASE LA PRESIDENTE (BEZIERS)\, AVENUE PIERRE DE COUBERTIN\, 345
+ 00 BEZIERS
+GEO:43.337698;3.193918
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
+ e · Occitanie Est\nBEZIERS VOLLEY 4 reçoit ASVG/Régionale 2 Féminine\n
+ Lieu : GYMNASE LA PRESIDENTE (BEZIERS)\nAdresse : AVENUE PIERRE DE COUBERT
+ IN\, 34500 BEZIERS\nGoogle Maps : https://www.google.com/maps/search/?api=
+ 1&query=43.337698\,3.193918\nWaze : https://waze.com/ul?ll=43.337698\,3.19
+ 3918&navigate=yes\nCode match : RFB058
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Régionale 2 Féminine vs BEZIERS VOLLEY 4 (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -355,13 +796,13 @@ SUMMARY:🏠 DOM Club Dorothée vs VLM/5A Paf Attack!
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
- oule 1\nASVG/Club Dorothée reçoit VLM/5A Paf Attack!\nLieu : Halle des S
- ports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigea
- n\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141
- \,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes
- \nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000427.pdf
- \nCode match : 2027-M000427
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 4
+  · Poule 1\nASVG/Club Dorothée reçoit VLM/5A Paf Attack!\nLieu : Halle 
+ des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 
+ Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.4
+ 94141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigat
+ e=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M00042
+ 7.pdf\nCode match : 2027-M000427
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000427.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -378,13 +819,13 @@ SUMMARY:🏠 DOM NEW TEAM ONTHE BLOCK vs CLAPIERS/What’s the FOX
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
- oule 1\nASVG/NEW TEAM ONTHE BLOCK reçoit CLAPIERS/What’s the FOX\nLieu 
- : Halle des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\
- , 34770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&qu
- ery=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543
- &navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_202
- 7-M000429.pdf\nCode match : 2027-M000429
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 4
+  · Poule 1\nASVG/NEW TEAM ONTHE BLOCK reçoit CLAPIERS/What’s the FOX\n
+ Lieu : Halle des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béz
+ iers\, 34770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api
+ =1&query=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.7
+ 08543&navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FD
+ M_2027-M000429.pdf\nCode match : 2027-M000429
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000429.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -401,13 +842,13 @@ SUMMARY:🚗 EXT Vachatak vs MJCCV/5
 LOCATION:Groupe Scolaire Jacques CHIRAC (Castelnau-le-Lez)\, 135 Rue des An
  émones\, 34170 Castelnau-le-Lez
 GEO:43.62908275388946;3.902948090129197
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 2 
- · Poule 2\nMJCCV/5 reçoit ASVG/Vachatak\nLieu : Groupe Scolaire Jacques 
- CHIRAC (Castelnau-le-Lez)\nAdresse : 135 Rue des Anémones\, 34170 Casteln
- au-le-Lez\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=4
- 3.62908275388946\,3.902948090129197\nWaze : https://waze.com/ul?ll=43.6290
- 8275388946\,3.902948090129197&navigate=yes\nFeuille de match : https://www
- .volley34.fr/data/FDM/FDM_2027-M000204.pdf\nCode match : 2027-M000204
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 2 · Poule 2\nMJCCV/5 reçoit ASVG/Vachatak\nLieu : Groupe Scolaire Jac
+ ques CHIRAC (Castelnau-le-Lez)\nAdresse : 135 Rue des Anémones\, 34170 Ca
+ stelnau-le-Lez\nGoogle Maps : https://www.google.com/maps/search/?api=1&qu
+ ery=43.62908275388946\,3.902948090129197\nWaze : https://waze.com/ul?ll=43
+ .62908275388946\,3.902948090129197&navigate=yes\nFeuille de match : https:
+ //www.volley34.fr/data/FDM/FDM_2027-M000204.pdf\nCode match : 2027-M000204
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000204.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -424,13 +865,13 @@ SUMMARY:🚗 EXT WASHS vs SGVB/2
 LOCATION:CCR St Georges (St Georges d'Orques)\, Centre Communal des Rencont
  res\, Route de Lavérune (Les Combes)\, 34680 St Georges d'Orques
 GEO:43.605335;3.785411
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Masculin · Niveau
-  1\nSGVB/2 reçoit ASVG/WASHS\nLieu : CCR St Georges (St Georges d'Orques)
- \nAdresse : Centre Communal des Rencontres\, Route de Lavérune (Les Combe
- s)\, 34680 St Georges d'Orques\nGoogle Maps : https://www.google.com/maps/
- search/?api=1&query=43.605335\,3.785411\nWaze : https://waze.com/ul?ll=43.
- 605335\,3.785411&navigate=yes\nFeuille de match : https://www.volley34.fr/
- data/FDM/FDM_2027-M000527.pdf\nCode match : 2027-M000527
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
+ iveau 1\nSGVB/2 reçoit ASVG/WASHS\nLieu : CCR St Georges (St Georges d'Or
+ ques)\nAdresse : Centre Communal des Rencontres\, Route de Lavérune (Les 
+ Combes)\, 34680 St Georges d'Orques\nGoogle Maps : https://www.google.com/
+ maps/search/?api=1&query=43.605335\,3.785411\nWaze : https://waze.com/ul?l
+ l=43.605335\,3.785411&navigate=yes\nFeuille de match : https://www.volley3
+ 4.fr/data/FDM/FDM_2027-M000527.pdf\nCode match : 2027-M000527
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000527.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -447,13 +888,13 @@ SUMMARY:🚗 EXT NEW TEAM ONTHE BLOCK vs VLM/5A Paf Attack!
 LOCATION:Gymnase François RABELAIS (Alco)\, Rue de Malbosc\, 34070 Montpel
  lier
 GEO:43.624831;3.834872
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
- · Poule 1\nVLM/5A Paf Attack! reçoit ASVG/NEW TEAM ONTHE BLOCK\nLieu : G
- ymnase François RABELAIS (Alco)\nAdresse : Rue de Malbosc\, 34070 Montpel
- lier\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.624
- 831\,3.834872\nWaze : https://waze.com/ul?ll=43.624831\,3.834872&navigate=
- yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000432.
- pdf\nCode match : 2027-M000432
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 4 · Poule 1\nVLM/5A Paf Attack! reçoit ASVG/NEW TEAM ONTHE BLOCK\nLie
+ u : Gymnase François RABELAIS (Alco)\nAdresse : Rue de Malbosc\, 34070 Mo
+ ntpellier\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=4
+ 3.624831\,3.834872\nWaze : https://waze.com/ul?ll=43.624831\,3.834872&navi
+ gate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M00
+ 0432.pdf\nCode match : 2027-M000432
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000432.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -470,13 +911,13 @@ SUMMARY:🏠 DOM Vachatak vs VCV/les volleyrieurs
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 2 · P
- oule 2\nASVG/Vachatak reçoit VCV/les volleyrieurs\nLieu : Halle des Sport
- s Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nG
- oogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.
- 708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFe
- uille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000207.pdf\nCo
- de match : 2027-M000207
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 2
+  · Poule 2\nASVG/Vachatak reçoit VCV/les volleyrieurs\nLieu : Halle des 
+ Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gige
+ an\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.49414
+ 1\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=ye
+ s\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000207.pd
+ f\nCode match : 2027-M000207
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000207.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -493,12 +934,13 @@ SUMMARY:🏠 DOM WASHS vs VLM/1
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Masculin · Niveau 1\n
- ASVG/WASHS reçoit VLM/1\nLieu : Halle des Sports Patrice CANAYER (Gigean)
- \nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : https://www.g
- oogle.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : https://waz
- e.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match : https://w
- ww.volley34.fr/data/FDM/FDM_2027-M000532.pdf\nCode match : 2027-M000532
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Masculin · Nivea
+ u 1\nASVG/WASHS reçoit VLM/1\nLieu : Halle des Sports Patrice CANAYER (Gi
+ gean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : https://
+ www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : https:
+ //waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match : http
+ s://www.volley34.fr/data/FDM/FDM_2027-M000532.pdf\nCode match : 2027-M0005
+ 32
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000532.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -515,13 +957,13 @@ SUMMARY:🚗 EXT Club Dorothée vs VCV/Jack'Ass
 LOCATION:Salle Polyvalente (Vailhauquès)\, Salle Polyvalente Paul Bernard\
  , Rue des Écoles\, 34570 Vailhauquès
 GEO:43.669099;3.717802
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
- · Poule 1\nVCV/Jack'Ass reçoit ASVG/Club Dorothée\nLieu : Salle Polyval
- ente (Vailhauquès)\nAdresse : Salle Polyvalente Paul Bernard\, Rue des É
- coles\, 34570 Vailhauquès\nGoogle Maps : https://www.google.com/maps/sear
- ch/?api=1&query=43.669099\,3.717802\nWaze : https://waze.com/ul?ll=43.6690
- 99\,3.717802&navigate=yes\nFeuille de match : https://www.volley34.fr/data
- /FDM/FDM_2027-M000431.pdf\nCode match : 2027-M000431
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 4 · Poule 1\nVCV/Jack'Ass reçoit ASVG/Club Dorothée\nLieu : Salle Po
+ lyvalente (Vailhauquès)\nAdresse : Salle Polyvalente Paul Bernard\, Rue d
+ es Écoles\, 34570 Vailhauquès\nGoogle Maps : https://www.google.com/maps
+ /search/?api=1&query=43.669099\,3.717802\nWaze : https://waze.com/ul?ll=43
+ .669099\,3.717802&navigate=yes\nFeuille de match : https://www.volley34.fr
+ /data/FDM/FDM_2027-M000431.pdf\nCode match : 2027-M000431
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000431.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -538,13 +980,13 @@ SUMMARY:🏠 DOM Club Dorothée vs VCCV/Les nouveaux
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
- oule 1\nASVG/Club Dorothée reçoit VCCV/Les nouveaux\nLieu : Halle des Sp
- orts Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean
- \nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\
- ,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\
- nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000411.pdf\
- nCode match : 2027-M000411
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 4
+  · Poule 1\nASVG/Club Dorothée reçoit VCCV/Les nouveaux\nLieu : Halle d
+ es Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 G
+ igean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.49
+ 4141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate
+ =yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000411
+ .pdf\nCode match : 2027-M000411
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000411.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -561,13 +1003,13 @@ SUMMARY:🏠 DOM NEW TEAM ONTHE BLOCK vs ASV2M/Money Time
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
- oule 1\nASVG/NEW TEAM ONTHE BLOCK reçoit ASV2M/Money Time\nLieu : Halle d
- es Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 G
- igean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.49
- 4141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate
- =yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000412
- .pdf\nCode match : 2027-M000412
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 4
+  · Poule 1\nASVG/NEW TEAM ONTHE BLOCK reçoit ASV2M/Money Time\nLieu : Ha
+ lle des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34
+ 770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=
+ 43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&nav
+ igate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M0
+ 00412.pdf\nCode match : 2027-M000412
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000412.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -584,17 +1026,37 @@ SUMMARY:🏠 DOM WASHS vs MHSC/Les Beachers
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Masculin · Niveau 1\n
- ASVG/WASHS reçoit MHSC/Les Beachers\nLieu : Halle des Sports Patrice CANA
- YER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : h
- ttps://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze :
-  https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match
-  : https://www.volley34.fr/data/FDM/FDM_2027-M000511.pdf\nCode match : 202
- 7-M000511
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Masculin · Nivea
+ u 1\nASVG/WASHS reçoit MHSC/Les Beachers\nLieu : Halle des Sports Patrice
+  CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Map
+ s : https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nW
+ aze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de 
+ match : https://www.volley34.fr/data/FDM/FDM_2027-M000511.pdf\nCode match 
+ : 2027-M000511
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000511.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🏠 DOM WASHS vs MHSC/Les Beachers
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFB070@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20270109T190000
+DTEND;TZID=Europe/Paris:20270109T210000
+SUMMARY:🏠 DOM Régionale 2 Féminine vs VOLLEY BALL ST ESTEVE (FFVB)
+LOCATION:HALLES DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Régionale 2 Féminine ·
+  Occitanie Est\nASVG/Régionale 2 Féminine reçoit VOLLEY BALL ST ESTEVE\
+ nLieu : HALLES DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770 G
+ igean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.49
+ 4141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate
+ =yes\nCode match : RFB070
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Régionale 2 Féminine vs VOLLEY BALL ST ESTEVE (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -608,14 +1070,14 @@ LOCATION:Halle des Sports - Les Champs Noirs (St Mathieu de T.)\, Complexe
  sportif des Champs Noirs\, Chemin de la Ville\, 34270 St Mathieu de Trévi
  ers
 GEO:43.762333;3.860752
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 2 
- · Poule 2\nSMDT/Les Bras Cassés reçoit ASVG/Vachatak\nLieu : Halle des 
- Sports - Les Champs Noirs (St Mathieu de T.)\nAdresse : Complexe sportif d
- es Champs Noirs\, Chemin de la Ville\, 34270 St Mathieu de Tréviers\nGoog
- le Maps : https://www.google.com/maps/search/?api=1&query=43.762333\,3.860
- 752\nWaze : https://waze.com/ul?ll=43.762333\,3.860752&navigate=yes\nFeuil
- le de match : https://www.volley34.fr/data/FDM/FDM_2027-M000156.pdf\nCode 
- match : 2027-M000156
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 2 · Poule 2\nSMDT/Les Bras Cassés reçoit ASVG/Vachatak\nLieu : Halle
+  des Sports - Les Champs Noirs (St Mathieu de T.)\nAdresse : Complexe spor
+ tif des Champs Noirs\, Chemin de la Ville\, 34270 St Mathieu de Tréviers\
+ nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.762333\,
+ 3.860752\nWaze : https://waze.com/ul?ll=43.762333\,3.860752&navigate=yes\n
+ Feuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000156.pdf\n
+ Code match : 2027-M000156
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000156.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -632,13 +1094,13 @@ SUMMARY:🏠 DERBY Club Dorothée vs NEW TEAM ONTHE BLOCK
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
- oule 1\nASVG/Club Dorothée reçoit ASVG/NEW TEAM ONTHE BLOCK\nLieu : Hall
- e des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 3477
- 0 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43
- .494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navig
- ate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000
- 379.pdf\nCode match : 2027-M000379
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 4
+  · Poule 1\nASVG/Club Dorothée reçoit ASVG/NEW TEAM ONTHE BLOCK\nLieu :
+  Halle des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\,
+  34770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&que
+ ry=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&
+ navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027
+ -M000379.pdf\nCode match : 2027-M000379
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000379.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -655,17 +1117,40 @@ SUMMARY:🏠 DOM WASHS vs as3mt/Eagle4
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Masculin · Niveau 1\n
- ASVG/WASHS reçoit as3mt/Eagle4\nLieu : Halle des Sports Patrice CANAYER (
- Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : https:
- //www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : http
- s://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match : ht
- tps://www.volley34.fr/data/FDM/FDM_2027-M000480.pdf\nCode match : 2027-M00
- 0480
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Masculin · Nivea
+ u 1\nASVG/WASHS reçoit as3mt/Eagle4\nLieu : Halle des Sports Patrice CANA
+ YER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : h
+ ttps://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze :
+  https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match
+  : https://www.volley34.fr/data/FDM/FDM_2027-M000480.pdf\nCode match : 202
+ 7-M000480
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000480.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🏠 DOM WASHS vs as3mt/Eagle4
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFB075@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20270117T150000
+DTEND;TZID=Europe/Paris:20270117T170000
+SUMMARY:🚗 EXT Régionale 2 Féminine vs PERPIGNAN ROUSSILLON V.B 2 (FFVB
+ )
+LOCATION:GYMNASE ALSINA (PERPIGNAN)\, 20 AVENUE DU PRESIDENT DOUMER\, 66000
+  PERPIGNAN
+GEO:42.693629;2.885336
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
+ e · Occitanie Est\nPERPIGNAN ROUSSILLON V.B 2 reçoit ASVG/Régionale 2 F
+ éminine\nLieu : GYMNASE ALSINA (PERPIGNAN)\nAdresse : 20 AVENUE DU PRESID
+ ENT DOUMER\, 66000 PERPIGNAN\nGoogle Maps : https://www.google.com/maps/se
+ arch/?api=1&query=42.693629\,2.885336\nWaze : https://waze.com/ul?ll=42.69
+ 3629\,2.885336&navigate=yes\nCode match : RFB075
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Régionale 2 Féminine vs PERPIGNAN ROUSSILLON V.B 2 (
+ FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -678,13 +1163,13 @@ SUMMARY:🚗 EXT WASHS vs MHSC/Les Beachers
 LOCATION:Palais des Sports de Boirargues (Lattes)\, 13 rue du Merlot\, 3497
  0 Lattes
 GEO:43.58962691620008;3.9195008663032334
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Masculin · Niveau
-  1\nMHSC/Les Beachers reçoit ASVG/WASHS\nLieu : Palais des Sports de Boir
- argues (Lattes)\nAdresse : 13 rue du Merlot\, 34970 Lattes\nGoogle Maps : 
- https://www.google.com/maps/search/?api=1&query=43.58962691620008\,3.91950
- 08663032334\nWaze : https://waze.com/ul?ll=43.58962691620008\,3.9195008663
- 032334&navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/F
- DM_2027-M000483.pdf\nCode match : 2027-M000483
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
+ iveau 1\nMHSC/Les Beachers reçoit ASVG/WASHS\nLieu : Palais des Sports de
+  Boirargues (Lattes)\nAdresse : 13 rue du Merlot\, 34970 Lattes\nGoogle Ma
+ ps : https://www.google.com/maps/search/?api=1&query=43.58962691620008\,3.
+ 9195008663032334\nWaze : https://waze.com/ul?ll=43.58962691620008\,3.91950
+ 08663032334&navigate=yes\nFeuille de match : https://www.volley34.fr/data/
+ FDM/FDM_2027-M000483.pdf\nCode match : 2027-M000483
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000483.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -701,13 +1186,13 @@ SUMMARY:🏠 DOM Vachatak vs ASV2M/Sock Touch
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 2 · P
- oule 2\nASVG/Vachatak reçoit ASV2M/Sock Touch\nLieu : Halle des Sports Pa
- trice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogl
- e Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.7085
- 43\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuill
- e de match : https://www.volley34.fr/data/FDM/FDM_2027-M000161.pdf\nCode m
- atch : 2027-M000161
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 2
+  · Poule 2\nASVG/Vachatak reçoit ASV2M/Sock Touch\nLieu : Halle des Spor
+ ts Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\n
+ Google Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3
+ .708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nF
+ euille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000161.pdf\nC
+ ode match : 2027-M000161
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000161.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -724,13 +1209,13 @@ SUMMARY:🚗 EXT Club Dorothée vs VCCV/Les nouveaux
 LOCATION:Halle des Sports (Quissac)\, 150 avenue du Maréchal Juin\, 30260 
  Quissac
 GEO:43.913026;3.994319
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
- · Poule 1\nVCCV/Les nouveaux reçoit ASVG/Club Dorothée\nLieu : Halle de
- s Sports (Quissac)\nAdresse : 150 avenue du Maréchal Juin\, 30260 Quissac
- \nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.913026\
- ,3.994319\nWaze : https://waze.com/ul?ll=43.913026\,3.994319&navigate=yes\
- nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000383.pdf\
- nCode match : 2027-M000383
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 4 · Poule 1\nVCCV/Les nouveaux reçoit ASVG/Club Dorothée\nLieu : Hal
+ le des Sports (Quissac)\nAdresse : 150 avenue du Maréchal Juin\, 30260 Qu
+ issac\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.91
+ 3026\,3.994319\nWaze : https://waze.com/ul?ll=43.913026\,3.994319&navigate
+ =yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000383
+ .pdf\nCode match : 2027-M000383
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000383.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -747,13 +1232,13 @@ SUMMARY:🚗 EXT NEW TEAM ONTHE BLOCK vs ASV2M/Money Time
 LOCATION:Halle des sports (Villeneuve lès Maguelone)\, Allée du Collège\
  , 34750 Villeneuve lès Maguelone
 GEO:43.534621;3.852532
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
- · Poule 1\nASV2M/Money Time reçoit ASVG/NEW TEAM ONTHE BLOCK\nLieu : Hal
- le des sports (Villeneuve lès Maguelone)\nAdresse : Allée du Collège\, 
- 34750 Villeneuve lès Maguelone\nGoogle Maps : https://www.google.com/maps
- /search/?api=1&query=43.534621\,3.852532\nWaze : https://waze.com/ul?ll=43
- .534621\,3.852532&navigate=yes\nFeuille de match : https://www.volley34.fr
- /data/FDM/FDM_2027-M000384.pdf\nCode match : 2027-M000384
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 4 · Poule 1\nASV2M/Money Time reçoit ASVG/NEW TEAM ONTHE BLOCK\nLieu 
+ : Halle des sports (Villeneuve lès Maguelone)\nAdresse : Allée du Collè
+ ge\, 34750 Villeneuve lès Maguelone\nGoogle Maps : https://www.google.com
+ /maps/search/?api=1&query=43.534621\,3.852532\nWaze : https://waze.com/ul?
+ ll=43.534621\,3.852532&navigate=yes\nFeuille de match : https://www.volley
+ 34.fr/data/FDM/FDM_2027-M000384.pdf\nCode match : 2027-M000384
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000384.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -770,13 +1255,13 @@ SUMMARY:🚗 EXT Vachatak vs VCV/Récep' à l'Ouest
 LOCATION:Salle Polyvalente (Vailhauquès)\, Salle Polyvalente Paul Bernard\
  , Rue des Écoles\, 34570 Vailhauquès
 GEO:43.669099;3.717802
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 2 
- · Poule 2\nVCV/Récep' à l'Ouest reçoit ASVG/Vachatak\nLieu : Salle Pol
- yvalente (Vailhauquès)\nAdresse : Salle Polyvalente Paul Bernard\, Rue de
- s Écoles\, 34570 Vailhauquès\nGoogle Maps : https://www.google.com/maps/
- search/?api=1&query=43.669099\,3.717802\nWaze : https://waze.com/ul?ll=43.
- 669099\,3.717802&navigate=yes\nFeuille de match : https://www.volley34.fr/
- data/FDM/FDM_2027-M000166.pdf\nCode match : 2027-M000166
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 2 · Poule 2\nVCV/Récep' à l'Ouest reçoit ASVG/Vachatak\nLieu : Sall
+ e Polyvalente (Vailhauquès)\nAdresse : Salle Polyvalente Paul Bernard\, R
+ ue des Écoles\, 34570 Vailhauquès\nGoogle Maps : https://www.google.com/
+ maps/search/?api=1&query=43.669099\,3.717802\nWaze : https://waze.com/ul?l
+ l=43.669099\,3.717802&navigate=yes\nFeuille de match : https://www.volley3
+ 4.fr/data/FDM/FDM_2027-M000166.pdf\nCode match : 2027-M000166
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000166.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -793,13 +1278,13 @@ SUMMARY:🏠 DOM Club Dorothée vs ASV2M/Money Time
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
- oule 1\nASVG/Club Dorothée reçoit ASV2M/Money Time\nLieu : Halle des Spo
- rts Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\
- nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,
- 3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\n
- Feuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000387.pdf\n
- Code match : 2027-M000387
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 4
+  · Poule 1\nASVG/Club Dorothée reçoit ASV2M/Money Time\nLieu : Halle de
+ s Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gi
+ gean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.494
+ 141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=
+ yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000387.
+ pdf\nCode match : 2027-M000387
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000387.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -816,17 +1301,39 @@ SUMMARY:🏠 DOM WASHS vs SMDT/Les Saint’Tré
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Masculin · Niveau 1\n
- ASVG/WASHS reçoit SMDT/Les Saint’Tré\nLieu : Halle des Sports Patrice 
- CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps
-  : https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWa
- ze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de m
- atch : https://www.volley34.fr/data/FDM/FDM_2027-M000486.pdf\nCode match :
-  2027-M000486
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Masculin · Nivea
+ u 1\nASVG/WASHS reçoit SMDT/Les Saint’Tré\nLieu : Halle des Sports Pat
+ rice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle
+  Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.70854
+ 3\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille
+  de match : https://www.volley34.fr/data/FDM/FDM_2027-M000486.pdf\nCode ma
+ tch : 2027-M000486
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000486.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🏠 DOM WASHS vs SMDT/Les Saint’Tré
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFB089@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20270130T190000
+DTEND;TZID=Europe/Paris:20270130T210000
+SUMMARY:🏠 DOM Régionale 2 Féminine vs MONTPELLIER CASTELNAU VOLLEY-BAL
+ L 2 (FFVB)
+LOCATION:HALLES DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Régionale 2 Féminine ·
+  Occitanie Est\nASVG/Régionale 2 Féminine reçoit MONTPELLIER CASTELNAU 
+ VOLLEY-BALL 2\nLieu : HALLES DES SPORTS (Gigean)\nAdresse : Avenue de Béz
+ iers\, 34770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api
+ =1&query=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.7
+ 08543&navigate=yes\nCode match : RFB089
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Régionale 2 Féminine vs MONTPELLIER CASTELNAU VOLLEY
+ -BALL 2 (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -838,13 +1345,13 @@ DTEND;TZID=Europe/Paris:20270201T223000
 SUMMARY:🚗 EXT Club Dorothée vs CLAPIERS/What’s the FOX
 LOCATION:Gymnase Joël ABATI (Clapiers)\, Rue du Paraguay\, 34830 Clapiers
 GEO:43.652355;3.889964
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
- · Poule 1\nCLAPIERS/What’s the FOX reçoit ASVG/Club Dorothée\nLieu : 
- Gymnase Joël ABATI (Clapiers)\nAdresse : Rue du Paraguay\, 34830 Clapiers
- \nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.652355\
- ,3.889964\nWaze : https://waze.com/ul?ll=43.652355\,3.889964&navigate=yes\
- nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000391.pdf\
- nCode match : 2027-M000391
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 4 · Poule 1\nCLAPIERS/What’s the FOX reçoit ASVG/Club Dorothée\nLi
+ eu : Gymnase Joël ABATI (Clapiers)\nAdresse : Rue du Paraguay\, 34830 Cla
+ piers\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.65
+ 2355\,3.889964\nWaze : https://waze.com/ul?ll=43.652355\,3.889964&navigate
+ =yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000391
+ .pdf\nCode match : 2027-M000391
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000391.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -861,13 +1368,13 @@ SUMMARY:🏠 DOM Vachatak vs VCCV/Kiss Cool
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 2 · P
- oule 2\nASVG/Vachatak reçoit VCCV/Kiss Cool\nLieu : Halle des Sports Patr
- ice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle 
- Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543
- \nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille 
- de match : https://www.volley34.fr/data/FDM/FDM_2027-M000170.pdf\nCode mat
- ch : 2027-M000170
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 2
+  · Poule 2\nASVG/Vachatak reçoit VCCV/Kiss Cool\nLieu : Halle des Sports
+  Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGo
+ ogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.7
+ 08543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeu
+ ille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000170.pdf\nCod
+ e match : 2027-M000170
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000170.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -884,13 +1391,13 @@ SUMMARY:🏠 DOM WASHS vs OLAP/La Cucaracha
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Masculin · Niveau 1\n
- ASVG/WASHS reçoit OLAP/La Cucaracha\nLieu : Halle des Sports Patrice CANA
- YER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : h
- ttps://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze :
-  https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match
-  : https://www.volley34.fr/data/FDM/FDM_2027-M000489.pdf\nCode match : 202
- 7-M000489
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Masculin · Nivea
+ u 1\nASVG/WASHS reçoit OLAP/La Cucaracha\nLieu : Halle des Sports Patrice
+  CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Map
+ s : https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nW
+ aze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de 
+ match : https://www.volley34.fr/data/FDM/FDM_2027-M000489.pdf\nCode match 
+ : 2027-M000489
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000489.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -907,13 +1414,13 @@ SUMMARY:🚗 EXT NEW TEAM ONTHE BLOCK vs VCV/Jack'Ass
 LOCATION:Salle Polyvalente (Vailhauquès)\, Salle Polyvalente Paul Bernard\
  , Rue des Écoles\, 34570 Vailhauquès
 GEO:43.669099;3.717802
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
- · Poule 1\nVCV/Jack'Ass reçoit ASVG/NEW TEAM ONTHE BLOCK\nLieu : Salle P
- olyvalente (Vailhauquès)\nAdresse : Salle Polyvalente Paul Bernard\, Rue 
- des Écoles\, 34570 Vailhauquès\nGoogle Maps : https://www.google.com/map
- s/search/?api=1&query=43.669099\,3.717802\nWaze : https://waze.com/ul?ll=4
- 3.669099\,3.717802&navigate=yes\nFeuille de match : https://www.volley34.f
- r/data/FDM/FDM_2027-M000394.pdf\nCode match : 2027-M000394
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 4 · Poule 1\nVCV/Jack'Ass reçoit ASVG/NEW TEAM ONTHE BLOCK\nLieu : Sa
+ lle Polyvalente (Vailhauquès)\nAdresse : Salle Polyvalente Paul Bernard\,
+  Rue des Écoles\, 34570 Vailhauquès\nGoogle Maps : https://www.google.co
+ m/maps/search/?api=1&query=43.669099\,3.717802\nWaze : https://waze.com/ul
+ ?ll=43.669099\,3.717802&navigate=yes\nFeuille de match : https://www.volle
+ y34.fr/data/FDM/FDM_2027-M000394.pdf\nCode match : 2027-M000394
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000394.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -930,13 +1437,13 @@ SUMMARY:🚗 EXT WASHS vs CASTRIES/Turlute tutu
 LOCATION:Gymnase Jacques CHIRAC (Vendargues)\, Rue de la cave cooperative\,
   34740 Vendargues
 GEO:43.6540423;3.9718141
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Masculin · Niveau
-  1\nCASTRIES/Turlute tutu reçoit ASVG/WASHS\nLieu : Gymnase Jacques CHIRA
- C (Vendargues)\nAdresse : Rue de la cave cooperative\, 34740 Vendargues\nG
- oogle Maps : https://www.google.com/maps/search/?api=1&query=43.6540423\,3
- .9718141\nWaze : https://waze.com/ul?ll=43.6540423\,3.9718141&navigate=yes
- \nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000494.pdf
- \nCode match : 2027-M000494
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
+ iveau 1\nCASTRIES/Turlute tutu reçoit ASVG/WASHS\nLieu : Gymnase Jacques 
+ CHIRAC (Vendargues)\nAdresse : Rue de la cave cooperative\, 34740 Vendargu
+ es\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.65404
+ 23\,3.9718141\nWaze : https://waze.com/ul?ll=43.6540423\,3.9718141&navigat
+ e=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M00049
+ 4.pdf\nCode match : 2027-M000494
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000494.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -953,13 +1460,13 @@ SUMMARY:🏠 DOM NEW TEAM ONTHE BLOCK vs VCCV/Les nouveaux
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
- oule 1\nASVG/NEW TEAM ONTHE BLOCK reçoit VCCV/Les nouveaux\nLieu : Halle 
- des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 
- Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.4
- 94141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigat
- e=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M00039
- 8.pdf\nCode match : 2027-M000398
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 4
+  · Poule 1\nASVG/NEW TEAM ONTHE BLOCK reçoit VCCV/Les nouveaux\nLieu : H
+ alle des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 3
+ 4770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query
+ =43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&na
+ vigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M
+ 000398.pdf\nCode match : 2027-M000398
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000398.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -976,17 +1483,38 @@ SUMMARY:🚗 EXT Vachatak vs AVGM/Barbies Barbues
 LOCATION:Palais des sports (La Grande Motte)\, 100 Avenue du bois Couchant\
  , 34280 La Grande Motte
 GEO:43.563673;4.071038
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 2 
- · Poule 2\nAVGM/Barbies Barbues reçoit ASVG/Vachatak\nLieu : Palais des 
- sports (La Grande Motte)\nAdresse : 100 Avenue du bois Couchant\, 34280 La
-  Grande Motte\nGoogle Maps : https://www.google.com/maps/search/?api=1&que
- ry=43.563673\,4.071038\nWaze : https://waze.com/ul?ll=43.563673\,4.071038&
- navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027
- -M000173.pdf\nCode match : 2027-M000173
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 2 · Poule 2\nAVGM/Barbies Barbues reçoit ASVG/Vachatak\nLieu : Palais
+  des sports (La Grande Motte)\nAdresse : 100 Avenue du bois Couchant\, 342
+ 80 La Grande Motte\nGoogle Maps : https://www.google.com/maps/search/?api=
+ 1&query=43.563673\,4.071038\nWaze : https://waze.com/ul?ll=43.563673\,4.07
+ 1038&navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM
+ _2027-M000173.pdf\nCode match : 2027-M000173
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000173.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Vachatak vs AVGM/Barbies Barbues
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFB092@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20270227T200000
+DTEND;TZID=Europe/Paris:20270227T220000
+SUMMARY:🚗 EXT Régionale 2 Féminine vs NARBONNE VOLLEY (FFVB)
+LOCATION:PALAIS DU TRAVAIL (NARBONNE)\, 1 BOULEVARD FREDERIC MISTRAL\, 1110
+ 0 NARBONNE
+GEO:43.190164;3.0055
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
+ e · Occitanie Est\nNARBONNE VOLLEY reçoit ASVG/Régionale 2 Féminine\nL
+ ieu : PALAIS DU TRAVAIL (NARBONNE)\nAdresse : 1 BOULEVARD FREDERIC MISTRAL
+ \, 11100 NARBONNE\nGoogle Maps : https://www.google.com/maps/search/?api=1
+ &query=43.190164\,3.0055\nWaze : https://waze.com/ul?ll=43.190164\,3.0055&
+ navigate=yes\nCode match : RFB092
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Régionale 2 Féminine vs NARBONNE VOLLEY (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -998,13 +1526,13 @@ DTEND;TZID=Europe/Paris:20270301T223000
 SUMMARY:🚗 EXT NEW TEAM ONTHE BLOCK vs CLAPIERS/What’s the FOX
 LOCATION:Gymnase Joël ABATI (Clapiers)\, Rue du Paraguay\, 34830 Clapiers
 GEO:43.652355;3.889964
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
- · Poule 1\nCLAPIERS/What’s the FOX reçoit ASVG/NEW TEAM ONTHE BLOCK\nL
- ieu : Gymnase Joël ABATI (Clapiers)\nAdresse : Rue du Paraguay\, 34830 Cl
- apiers\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.6
- 52355\,3.889964\nWaze : https://waze.com/ul?ll=43.652355\,3.889964&navigat
- e=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M00040
- 1.pdf\nCode match : 2027-M000401
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 4 · Poule 1\nCLAPIERS/What’s the FOX reçoit ASVG/NEW TEAM ONTHE BLO
+ CK\nLieu : Gymnase Joël ABATI (Clapiers)\nAdresse : Rue du Paraguay\, 348
+ 30 Clapiers\nGoogle Maps : https://www.google.com/maps/search/?api=1&query
+ =43.652355\,3.889964\nWaze : https://waze.com/ul?ll=43.652355\,3.889964&na
+ vigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M
+ 000401.pdf\nCode match : 2027-M000401
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000401.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1021,13 +1549,13 @@ SUMMARY:🚗 EXT Club Dorothée vs VLM/5A Paf Attack!
 LOCATION:Gymnase François RABELAIS (Alco)\, Rue de Malbosc\, 34070 Montpel
  lier
 GEO:43.624831;3.834872
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
- · Poule 1\nVLM/5A Paf Attack! reçoit ASVG/Club Dorothée\nLieu : Gymnase
-  François RABELAIS (Alco)\nAdresse : Rue de Malbosc\, 34070 Montpellier\n
- Google Maps : https://www.google.com/maps/search/?api=1&query=43.624831\,3
- .834872\nWaze : https://waze.com/ul?ll=43.624831\,3.834872&navigate=yes\nF
- euille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000399.pdf\nC
- ode match : 2027-M000399
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 4 · Poule 1\nVLM/5A Paf Attack! reçoit ASVG/Club Dorothée\nLieu : Gy
+ mnase François RABELAIS (Alco)\nAdresse : Rue de Malbosc\, 34070 Montpell
+ ier\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.6248
+ 31\,3.834872\nWaze : https://waze.com/ul?ll=43.624831\,3.834872&navigate=y
+ es\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000399.p
+ df\nCode match : 2027-M000399
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000399.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1044,13 +1572,13 @@ SUMMARY:🏠 DOM Vachatak vs MJCCV/5
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 2 · P
- oule 2\nASVG/Vachatak reçoit MJCCV/5\nLieu : Halle des Sports Patrice CAN
- AYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : 
- https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze 
- : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de matc
- h : https://www.volley34.fr/data/FDM/FDM_2027-M000176.pdf\nCode match : 20
- 27-M000176
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 2
+  · Poule 2\nASVG/Vachatak reçoit MJCCV/5\nLieu : Halle des Sports Patric
+ e CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Ma
+ ps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\n
+ Waze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de
+  match : https://www.volley34.fr/data/FDM/FDM_2027-M000176.pdf\nCode match
+  : 2027-M000176
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000176.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1067,12 +1595,13 @@ SUMMARY:🏠 DOM WASHS vs SGVB/2
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Masculin · Niveau 1\n
- ASVG/WASHS reçoit SGVB/2\nLieu : Halle des Sports Patrice CANAYER (Gigean
- )\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : https://www.
- google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : https://wa
- ze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match : https://
- www.volley34.fr/data/FDM/FDM_2027-M000499.pdf\nCode match : 2027-M000499
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Masculin · Nivea
+ u 1\nASVG/WASHS reçoit SGVB/2\nLieu : Halle des Sports Patrice CANAYER (G
+ igean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : https:/
+ /www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : https
+ ://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match : htt
+ ps://www.volley34.fr/data/FDM/FDM_2027-M000499.pdf\nCode match : 2027-M000
+ 499
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000499.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1089,13 +1618,13 @@ SUMMARY:🚗 EXT Vachatak vs VCV/les volleyrieurs
 LOCATION:Salle Polyvalente (Vailhauquès)\, Salle Polyvalente Paul Bernard\
  , Rue des Écoles\, 34570 Vailhauquès
 GEO:43.669099;3.717802
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 2 
- · Poule 2\nVCV/les volleyrieurs reçoit ASVG/Vachatak\nLieu : Salle Polyv
- alente (Vailhauquès)\nAdresse : Salle Polyvalente Paul Bernard\, Rue des 
- Écoles\, 34570 Vailhauquès\nGoogle Maps : https://www.google.com/maps/se
- arch/?api=1&query=43.669099\,3.717802\nWaze : https://waze.com/ul?ll=43.66
- 9099\,3.717802&navigate=yes\nFeuille de match : https://www.volley34.fr/da
- ta/FDM/FDM_2027-M000179.pdf\nCode match : 2027-M000179
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 2 · Poule 2\nVCV/les volleyrieurs reçoit ASVG/Vachatak\nLieu : Salle 
+ Polyvalente (Vailhauquès)\nAdresse : Salle Polyvalente Paul Bernard\, Rue
+  des Écoles\, 34570 Vailhauquès\nGoogle Maps : https://www.google.com/ma
+ ps/search/?api=1&query=43.669099\,3.717802\nWaze : https://waze.com/ul?ll=
+ 43.669099\,3.717802&navigate=yes\nFeuille de match : https://www.volley34.
+ fr/data/FDM/FDM_2027-M000179.pdf\nCode match : 2027-M000179
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000179.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1112,13 +1641,13 @@ SUMMARY:🏠 DOM Club Dorothée vs VCV/Jack'Ass
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
- oule 1\nASVG/Club Dorothée reçoit VCV/Jack'Ass\nLieu : Halle des Sports 
- Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoo
- gle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.70
- 8543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeui
- lle de match : https://www.volley34.fr/data/FDM/FDM_2027-M000403.pdf\nCode
-  match : 2027-M000403
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 4
+  · Poule 1\nASVG/Club Dorothée reçoit VCV/Jack'Ass\nLieu : Halle des Sp
+ orts Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean
+ \nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\
+ ,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\
+ nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000403.pdf\
+ nCode match : 2027-M000403
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000403.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1135,13 +1664,13 @@ SUMMARY:🏠 DOM NEW TEAM ONTHE BLOCK vs VLM/5A Paf Attack!
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
- oule 1\nASVG/NEW TEAM ONTHE BLOCK reçoit VLM/5A Paf Attack!\nLieu : Halle
-  des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770
-  Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.
- 494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&naviga
- te=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M0004
- 04.pdf\nCode match : 2027-M000404
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 4
+  · Poule 1\nASVG/NEW TEAM ONTHE BLOCK reçoit VLM/5A Paf Attack!\nLieu : 
+ Halle des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 
+ 34770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&quer
+ y=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&n
+ avigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-
+ M000404.pdf\nCode match : 2027-M000404
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000404.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1158,17 +1687,120 @@ SUMMARY:🚗 EXT WASHS vs VLM/1
 LOCATION:Gymnase Micheline OSTERMEYER (Tesse)\, Complexe sportif Alain Dely
  lle\, 1161 Rue de Las Sorbes\, 34000 Montpellier
 GEO:43.614099;3.850148
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Masculin · Niveau
-  1\nVLM/1 reçoit ASVG/WASHS\nLieu : Gymnase Micheline OSTERMEYER (Tesse)\
- nAdresse : Complexe sportif Alain Delylle\, 1161 Rue de Las Sorbes\, 34000
-  Montpellier\nGoogle Maps : https://www.google.com/maps/search/?api=1&quer
- y=43.614099\,3.850148\nWaze : https://waze.com/ul?ll=43.614099\,3.850148&n
- avigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-
- M000504.pdf\nCode match : 2027-M000504
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
+ iveau 1\nVLM/1 reçoit ASVG/WASHS\nLieu : Gymnase Micheline OSTERMEYER (Te
+ sse)\nAdresse : Complexe sportif Alain Delylle\, 1161 Rue de Las Sorbes\, 
+ 34000 Montpellier\nGoogle Maps : https://www.google.com/maps/search/?api=1
+ &query=43.614099\,3.850148\nWaze : https://waze.com/ul?ll=43.614099\,3.850
+ 148&navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_
+ 2027-M000504.pdf\nCode match : 2027-M000504
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000504.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT WASHS vs VLM/1
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFB108@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20270313T190000
+DTEND;TZID=Europe/Paris:20270313T210000
+SUMMARY:🏠 DOM Régionale 2 Féminine vs MENDE LOZERE VOLLEY-BALL (FFVB)
+LOCATION:HALLES DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Régionale 2 Féminine ·
+  Occitanie Est\nASVG/Régionale 2 Féminine reçoit MENDE LOZERE VOLLEY-BA
+ LL\nLieu : HALLES DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 3477
+ 0 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43
+ .494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navig
+ ate=yes\nCode match : RFB108
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Régionale 2 Féminine vs MENDE LOZERE VOLLEY-BALL (FF
+ VB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFB126@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20270327T160000
+DTEND;TZID=Europe/Paris:20270327T180000
+SUMMARY:🚗 EXT Régionale 2 Féminine vs ALES AGGLO VOLLEY BALL (FFVB)
+LOCATION:GYMNASE DE LA PRAIRIE (ALES)\, 177 CHEMIN DES SPORTS\, 30100 ALES
+GEO:44.119603;4.088748
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
+ e · Occitanie Est\nALES AGGLO VOLLEY BALL reçoit ASVG/Régionale 2 Fémi
+ nine\nLieu : GYMNASE DE LA PRAIRIE (ALES)\nAdresse : 177 CHEMIN DES SPORTS
+ \, 30100 ALES\nGoogle Maps : https://www.google.com/maps/search/?api=1&que
+ ry=44.119603\,4.088748\nWaze : https://waze.com/ul?ll=44.119603\,4.088748&
+ navigate=yes\nCode match : RFB126
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Régionale 2 Féminine vs ALES AGGLO VOLLEY BALL (FFVB
+ )
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFB128@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20270403T190000
+DTEND;TZID=Europe/Paris:20270403T210000
+SUMMARY:🏠 DOM Régionale 2 Féminine vs MHSCVB ACADEMY LATTES 4 (FFVB)
+LOCATION:HALLES DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Régionale 2 Féminine ·
+  Occitanie Est\nASVG/Régionale 2 Féminine reçoit MHSCVB ACADEMY LATTES 
+ 4\nLieu : HALLES DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770
+  Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.
+ 494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&naviga
+ te=yes\nCode match : RFB128
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Régionale 2 Féminine vs MHSCVB ACADEMY LATTES 4 (FFV
+ B)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFB143@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20270424T170000
+DTEND;TZID=Europe/Paris:20270424T190000
+SUMMARY:🚗 EXT Régionale 2 Féminine vs SETE VOLLEY-BALL CLUB (FFVB)
+LOCATION:GYMNASE FERRARI (SETE)\, 2 RUE BAUDIN\, 34200 SETE
+GEO:43.409352;3.699162
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
+ e · Occitanie Est\nSETE VOLLEY-BALL CLUB reçoit ASVG/Régionale 2 Fémin
+ ine\nLieu : GYMNASE FERRARI (SETE)\nAdresse : 2 RUE BAUDIN\, 34200 SETE\nG
+ oogle Maps : https://www.google.com/maps/search/?api=1&query=43.409352\,3.
+ 699162\nWaze : https://waze.com/ul?ll=43.409352\,3.699162&navigate=yes\nCo
+ de match : RFB143
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Régionale 2 Féminine vs SETE VOLLEY-BALL CLUB (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFB147@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20270508T190000
+DTEND;TZID=Europe/Paris:20270508T210000
+SUMMARY:🏠 DOM Régionale 2 Féminine vs LE CRES VOLLEY-BALL 3 (FFVB)
+LOCATION:HALLES DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Régionale 2 Féminine ·
+  Occitanie Est\nASVG/Régionale 2 Féminine reçoit LE CRES VOLLEY-BALL 3\
+ nLieu : HALLES DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770 G
+ igean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.49
+ 4141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate
+ =yes\nCode match : RFB147
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Régionale 2 Féminine vs LE CRES VOLLEY-BALL 3 (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT

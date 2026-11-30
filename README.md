@@ -1,11 +1,12 @@
 # ASVG Créneaux
 
-Appli web installable (Android / iPhone) pour gérer les créneaux d'entraînement, les matchs et les reports des équipes de l'ASVG (championnat FSGT 34).
+Appli web installable (Android / iPhone) pour gérer les créneaux d'entraînement, les matchs et les reports des équipes de l'ASVG (championnat FSGT 34 et compétitions FFVB : comité de l'Hérault et Ligue Occitanie).
 
 **En ligne :** https://aucunlien34.github.io/asvg-creneaux/
 
 ## Fonctionnement
 
+- **Données des matchs FFVB** : la même Action retrouve chaque jour les poules où joue le club (n° FFVB 0340040) sur ffvbbeach.org (entités PTLR34 et LILR), lit leurs calendriers CSV et l'annuaire PDF des clubs pour les adresses des salles (`data/salles-ffvb.json`, localisées via OpenStreetMap). Les plateaux (poussin·e·s) sont regroupés en un événement par équipe. Une rencontre régionale occupe toute la salle, une rencontre départementale 1 terrain. Les reports FFVB se gèrent hors de l'appli.
 - **Données des matchs** : une GitHub Action (`.github/workflows/sync.yml`) interroge volley34.fr 4 fois par jour (`scripts/sync.mjs`). Elle publie `data/saison-AAAA.json`, la liste des salles (`data/gymnases.json`), l'historique des reports détectés (`data/changements.json`) et les agendas `ics/*.ics`.
 - **Réglages du club** (`data/config.json`) : créneaux, fermetures, libellés d'équipes, suivi des reports. Ils sont modifiés dans l'appli par les administrateurs puis « Publiés ».
 - **Données personnelles** : l'annuaire des responsables (PDF fédé) est importé sur chaque téléphone et n'est jamais publié.
@@ -23,6 +24,10 @@ Appli web installable (Android / iPhone) pour gérer les créneaux d'entraîneme
 | NEW TEAM ON THE BLOCK | `webcal://aucunlien34.github.io/asvg-creneaux/ics/ASVGX6.ics` |
 | Vachatak | `webcal://aucunlien34.github.io/asvg-creneaux/ics/ASVGX5.ics` |
 | WASHS | `webcal://aucunlien34.github.io/asvg-creneaux/ics/ASVGX1.ics` |
+| R2 Féminine (FFVB) | `webcal://aucunlien34.github.io/asvg-creneaux/ics/FFVB-RF.ics` |
+| Juniors Cadettes (FFVB) | `webcal://aucunlien34.github.io/asvg-creneaux/ics/FFVB-CF.ics` |
+| Minimes féminines (FFVB) | `webcal://aucunlien34.github.io/asvg-creneaux/ics/FFVB-MF.ics` |
+| Poussin·e·s 1 / 2 (FFVB) | `…/ics/FFVB-PF-1.ics`, `…/ics/FFVB-PF-2.ics` |
 | Tout le club | `webcal://aucunlien34.github.io/asvg-creneaux/ics/ASVG.ics` |
 
 ## Devenir administrateur

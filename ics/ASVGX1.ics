@@ -33,13 +33,13 @@ SUMMARY:🚗 EXT WASHS vs as3mt/Eagle4
 LOCATION:Gymnase Jean RAMEL (Figuerolles)\, rue José-Maria De Hérédia\, 
  34070 Montpellier
 GEO:43.605578;3.856689
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Masculin · Niveau
-  1\nas3mt/Eagle4 reçoit ASVG/WASHS\nLieu : Gymnase Jean RAMEL (Figuerolle
- s)\nAdresse : rue José-Maria De Hérédia\, 34070 Montpellier\nGoogle Map
- s : https://www.google.com/maps/search/?api=1&query=43.605578\,3.856689\nW
- aze : https://waze.com/ul?ll=43.605578\,3.856689&navigate=yes\nFeuille de 
- match : https://www.volley34.fr/data/FDM/FDM_2027-M000508.pdf\nCode match 
- : 2027-M000508
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
+ iveau 1\nas3mt/Eagle4 reçoit ASVG/WASHS\nLieu : Gymnase Jean RAMEL (Figue
+ rolles)\nAdresse : rue José-Maria De Hérédia\, 34070 Montpellier\nGoogl
+ e Maps : https://www.google.com/maps/search/?api=1&query=43.605578\,3.8566
+ 89\nWaze : https://waze.com/ul?ll=43.605578\,3.856689&navigate=yes\nFeuill
+ e de match : https://www.volley34.fr/data/FDM/FDM_2027-M000508.pdf\nCode m
+ atch : 2027-M000508
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000508.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -57,14 +57,14 @@ LOCATION:Halle des Sports - Les Champs Noirs (St Mathieu de T.)\, Complexe
  sportif des Champs Noirs\, Chemin de la Ville\, 34270 St Mathieu de Trévi
  ers
 GEO:43.762333;3.860752
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Masculin · Niveau
-  1\nSMDT/Les Saint’Tré reçoit ASVG/WASHS\nLieu : Halle des Sports - Le
- s Champs Noirs (St Mathieu de T.)\nAdresse : Complexe sportif des Champs N
- oirs\, Chemin de la Ville\, 34270 St Mathieu de Tréviers\nGoogle Maps : h
- ttps://www.google.com/maps/search/?api=1&query=43.762333\,3.860752\nWaze :
-  https://waze.com/ul?ll=43.762333\,3.860752&navigate=yes\nFeuille de match
-  : https://www.volley34.fr/data/FDM/FDM_2027-M000514.pdf\nCode match : 202
- 7-M000514
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
+ iveau 1\nSMDT/Les Saint’Tré reçoit ASVG/WASHS\nLieu : Halle des Sports
+  - Les Champs Noirs (St Mathieu de T.)\nAdresse : Complexe sportif des Cha
+ mps Noirs\, Chemin de la Ville\, 34270 St Mathieu de Tréviers\nGoogle Map
+ s : https://www.google.com/maps/search/?api=1&query=43.762333\,3.860752\nW
+ aze : https://waze.com/ul?ll=43.762333\,3.860752&navigate=yes\nFeuille de 
+ match : https://www.volley34.fr/data/FDM/FDM_2027-M000514.pdf\nCode match 
+ : 2027-M000514
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000514.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -80,12 +80,13 @@ DTEND;TZID=Europe/Paris:20261123T220000
 SUMMARY:🚗 EXT WASHS vs OLAP/La Cucaracha
 LOCATION:Halle des Sports (Pignan)\, Avenue de l'Europe\, 34570 Pignan
 GEO:43.580366;3.761414
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Masculin · Niveau
-  1\nOLAP/La Cucaracha reçoit ASVG/WASHS\nLieu : Halle des Sports (Pignan)
- \nAdresse : Avenue de l'Europe\, 34570 Pignan\nGoogle Maps : https://www.g
- oogle.com/maps/search/?api=1&query=43.580366\,3.761414\nWaze : https://waz
- e.com/ul?ll=43.580366\,3.761414&navigate=yes\nFeuille de match : https://w
- ww.volley34.fr/data/FDM/FDM_2027-M000517.pdf\nCode match : 2027-M000517
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
+ iveau 1\nOLAP/La Cucaracha reçoit ASVG/WASHS\nLieu : Halle des Sports (Pi
+ gnan)\nAdresse : Avenue de l'Europe\, 34570 Pignan\nGoogle Maps : https://
+ www.google.com/maps/search/?api=1&query=43.580366\,3.761414\nWaze : https:
+ //waze.com/ul?ll=43.580366\,3.761414&navigate=yes\nFeuille de match : http
+ s://www.volley34.fr/data/FDM/FDM_2027-M000517.pdf\nCode match : 2027-M0005
+ 17
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000517.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -102,13 +103,13 @@ SUMMARY:🏠 DOM WASHS vs CASTRIES/Turlute tutu
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Masculin · Niveau 1\n
- ASVG/WASHS reçoit CASTRIES/Turlute tutu\nLieu : Halle des Sports Patrice 
- CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps
-  : https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWa
- ze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de m
- atch : https://www.volley34.fr/data/FDM/FDM_2027-M000522.pdf\nCode match :
-  2027-M000522
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Masculin · Nivea
+ u 1\nASVG/WASHS reçoit CASTRIES/Turlute tutu\nLieu : Halle des Sports Pat
+ rice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle
+  Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.70854
+ 3\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille
+  de match : https://www.volley34.fr/data/FDM/FDM_2027-M000522.pdf\nCode ma
+ tch : 2027-M000522
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000522.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -125,13 +126,13 @@ SUMMARY:🚗 EXT WASHS vs SGVB/2
 LOCATION:CCR St Georges (St Georges d'Orques)\, Centre Communal des Rencont
  res\, Route de Lavérune (Les Combes)\, 34680 St Georges d'Orques
 GEO:43.605335;3.785411
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Masculin · Niveau
-  1\nSGVB/2 reçoit ASVG/WASHS\nLieu : CCR St Georges (St Georges d'Orques)
- \nAdresse : Centre Communal des Rencontres\, Route de Lavérune (Les Combe
- s)\, 34680 St Georges d'Orques\nGoogle Maps : https://www.google.com/maps/
- search/?api=1&query=43.605335\,3.785411\nWaze : https://waze.com/ul?ll=43.
- 605335\,3.785411&navigate=yes\nFeuille de match : https://www.volley34.fr/
- data/FDM/FDM_2027-M000527.pdf\nCode match : 2027-M000527
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
+ iveau 1\nSGVB/2 reçoit ASVG/WASHS\nLieu : CCR St Georges (St Georges d'Or
+ ques)\nAdresse : Centre Communal des Rencontres\, Route de Lavérune (Les 
+ Combes)\, 34680 St Georges d'Orques\nGoogle Maps : https://www.google.com/
+ maps/search/?api=1&query=43.605335\,3.785411\nWaze : https://waze.com/ul?l
+ l=43.605335\,3.785411&navigate=yes\nFeuille de match : https://www.volley3
+ 4.fr/data/FDM/FDM_2027-M000527.pdf\nCode match : 2027-M000527
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000527.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -148,12 +149,13 @@ SUMMARY:🏠 DOM WASHS vs VLM/1
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Masculin · Niveau 1\n
- ASVG/WASHS reçoit VLM/1\nLieu : Halle des Sports Patrice CANAYER (Gigean)
- \nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : https://www.g
- oogle.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : https://waz
- e.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match : https://w
- ww.volley34.fr/data/FDM/FDM_2027-M000532.pdf\nCode match : 2027-M000532
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Masculin · Nivea
+ u 1\nASVG/WASHS reçoit VLM/1\nLieu : Halle des Sports Patrice CANAYER (Gi
+ gean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : https://
+ www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : https:
+ //waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match : http
+ s://www.volley34.fr/data/FDM/FDM_2027-M000532.pdf\nCode match : 2027-M0005
+ 32
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000532.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -170,13 +172,13 @@ SUMMARY:🏠 DOM WASHS vs MHSC/Les Beachers
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Masculin · Niveau 1\n
- ASVG/WASHS reçoit MHSC/Les Beachers\nLieu : Halle des Sports Patrice CANA
- YER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : h
- ttps://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze :
-  https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match
-  : https://www.volley34.fr/data/FDM/FDM_2027-M000511.pdf\nCode match : 202
- 7-M000511
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Masculin · Nivea
+ u 1\nASVG/WASHS reçoit MHSC/Les Beachers\nLieu : Halle des Sports Patrice
+  CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Map
+ s : https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nW
+ aze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de 
+ match : https://www.volley34.fr/data/FDM/FDM_2027-M000511.pdf\nCode match 
+ : 2027-M000511
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000511.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -193,13 +195,13 @@ SUMMARY:🏠 DOM WASHS vs as3mt/Eagle4
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Masculin · Niveau 1\n
- ASVG/WASHS reçoit as3mt/Eagle4\nLieu : Halle des Sports Patrice CANAYER (
- Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : https:
- //www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : http
- s://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match : ht
- tps://www.volley34.fr/data/FDM/FDM_2027-M000480.pdf\nCode match : 2027-M00
- 0480
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Masculin · Nivea
+ u 1\nASVG/WASHS reçoit as3mt/Eagle4\nLieu : Halle des Sports Patrice CANA
+ YER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : h
+ ttps://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze :
+  https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match
+  : https://www.volley34.fr/data/FDM/FDM_2027-M000480.pdf\nCode match : 202
+ 7-M000480
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000480.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -216,13 +218,13 @@ SUMMARY:🚗 EXT WASHS vs MHSC/Les Beachers
 LOCATION:Palais des Sports de Boirargues (Lattes)\, 13 rue du Merlot\, 3497
  0 Lattes
 GEO:43.58962691620008;3.9195008663032334
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Masculin · Niveau
-  1\nMHSC/Les Beachers reçoit ASVG/WASHS\nLieu : Palais des Sports de Boir
- argues (Lattes)\nAdresse : 13 rue du Merlot\, 34970 Lattes\nGoogle Maps : 
- https://www.google.com/maps/search/?api=1&query=43.58962691620008\,3.91950
- 08663032334\nWaze : https://waze.com/ul?ll=43.58962691620008\,3.9195008663
- 032334&navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/F
- DM_2027-M000483.pdf\nCode match : 2027-M000483
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
+ iveau 1\nMHSC/Les Beachers reçoit ASVG/WASHS\nLieu : Palais des Sports de
+  Boirargues (Lattes)\nAdresse : 13 rue du Merlot\, 34970 Lattes\nGoogle Ma
+ ps : https://www.google.com/maps/search/?api=1&query=43.58962691620008\,3.
+ 9195008663032334\nWaze : https://waze.com/ul?ll=43.58962691620008\,3.91950
+ 08663032334&navigate=yes\nFeuille de match : https://www.volley34.fr/data/
+ FDM/FDM_2027-M000483.pdf\nCode match : 2027-M000483
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000483.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -239,13 +241,13 @@ SUMMARY:🏠 DOM WASHS vs SMDT/Les Saint’Tré
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Masculin · Niveau 1\n
- ASVG/WASHS reçoit SMDT/Les Saint’Tré\nLieu : Halle des Sports Patrice 
- CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps
-  : https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWa
- ze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de m
- atch : https://www.volley34.fr/data/FDM/FDM_2027-M000486.pdf\nCode match :
-  2027-M000486
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Masculin · Nivea
+ u 1\nASVG/WASHS reçoit SMDT/Les Saint’Tré\nLieu : Halle des Sports Pat
+ rice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle
+  Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.70854
+ 3\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille
+  de match : https://www.volley34.fr/data/FDM/FDM_2027-M000486.pdf\nCode ma
+ tch : 2027-M000486
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000486.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -262,13 +264,13 @@ SUMMARY:🏠 DOM WASHS vs OLAP/La Cucaracha
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Masculin · Niveau 1\n
- ASVG/WASHS reçoit OLAP/La Cucaracha\nLieu : Halle des Sports Patrice CANA
- YER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : h
- ttps://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze :
-  https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match
-  : https://www.volley34.fr/data/FDM/FDM_2027-M000489.pdf\nCode match : 202
- 7-M000489
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Masculin · Nivea
+ u 1\nASVG/WASHS reçoit OLAP/La Cucaracha\nLieu : Halle des Sports Patrice
+  CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Map
+ s : https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nW
+ aze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de 
+ match : https://www.volley34.fr/data/FDM/FDM_2027-M000489.pdf\nCode match 
+ : 2027-M000489
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000489.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -285,13 +287,13 @@ SUMMARY:🚗 EXT WASHS vs CASTRIES/Turlute tutu
 LOCATION:Gymnase Jacques CHIRAC (Vendargues)\, Rue de la cave cooperative\,
   34740 Vendargues
 GEO:43.6540423;3.9718141
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Masculin · Niveau
-  1\nCASTRIES/Turlute tutu reçoit ASVG/WASHS\nLieu : Gymnase Jacques CHIRA
- C (Vendargues)\nAdresse : Rue de la cave cooperative\, 34740 Vendargues\nG
- oogle Maps : https://www.google.com/maps/search/?api=1&query=43.6540423\,3
- .9718141\nWaze : https://waze.com/ul?ll=43.6540423\,3.9718141&navigate=yes
- \nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000494.pdf
- \nCode match : 2027-M000494
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
+ iveau 1\nCASTRIES/Turlute tutu reçoit ASVG/WASHS\nLieu : Gymnase Jacques 
+ CHIRAC (Vendargues)\nAdresse : Rue de la cave cooperative\, 34740 Vendargu
+ es\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.65404
+ 23\,3.9718141\nWaze : https://waze.com/ul?ll=43.6540423\,3.9718141&navigat
+ e=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M00049
+ 4.pdf\nCode match : 2027-M000494
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000494.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -308,12 +310,13 @@ SUMMARY:🏠 DOM WASHS vs SGVB/2
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Masculin · Niveau 1\n
- ASVG/WASHS reçoit SGVB/2\nLieu : Halle des Sports Patrice CANAYER (Gigean
- )\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : https://www.
- google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : https://wa
- ze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match : https://
- www.volley34.fr/data/FDM/FDM_2027-M000499.pdf\nCode match : 2027-M000499
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Masculin · Nivea
+ u 1\nASVG/WASHS reçoit SGVB/2\nLieu : Halle des Sports Patrice CANAYER (G
+ igean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : https:/
+ /www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : https
+ ://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de match : htt
+ ps://www.volley34.fr/data/FDM/FDM_2027-M000499.pdf\nCode match : 2027-M000
+ 499
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000499.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -330,13 +333,13 @@ SUMMARY:🚗 EXT WASHS vs VLM/1
 LOCATION:Gymnase Micheline OSTERMEYER (Tesse)\, Complexe sportif Alain Dely
  lle\, 1161 Rue de Las Sorbes\, 34000 Montpellier
 GEO:43.614099;3.850148
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Masculin · Niveau
-  1\nVLM/1 reçoit ASVG/WASHS\nLieu : Gymnase Micheline OSTERMEYER (Tesse)\
- nAdresse : Complexe sportif Alain Delylle\, 1161 Rue de Las Sorbes\, 34000
-  Montpellier\nGoogle Maps : https://www.google.com/maps/search/?api=1&quer
- y=43.614099\,3.850148\nWaze : https://waze.com/ul?ll=43.614099\,3.850148&n
- avigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-
- M000504.pdf\nCode match : 2027-M000504
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
+ iveau 1\nVLM/1 reçoit ASVG/WASHS\nLieu : Gymnase Micheline OSTERMEYER (Te
+ sse)\nAdresse : Complexe sportif Alain Delylle\, 1161 Rue de Las Sorbes\, 
+ 34000 Montpellier\nGoogle Maps : https://www.google.com/maps/search/?api=1
+ &query=43.614099\,3.850148\nWaze : https://waze.com/ul?ll=43.614099\,3.850
+ 148&navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_
+ 2027-M000504.pdf\nCode match : 2027-M000504
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000504.pdf
 BEGIN:VALARM
 ACTION:DISPLAY

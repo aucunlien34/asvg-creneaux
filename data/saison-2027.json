@@ -4,25 +4,184 @@
   {
    "code": "ASVGX2",
    "nom": "ASVG/Club Dorothée",
-   "court": "Club Dorothée"
+   "court": "Club Dorothée",
+   "fed": "FSGT"
   },
   {
    "code": "ASVGX6",
    "nom": "ASVG/NEW TEAM ONTHE BLOCK",
-   "court": "NEW TEAM ONTHE BLOCK"
+   "court": "NEW TEAM ONTHE BLOCK",
+   "fed": "FSGT"
   },
   {
    "code": "ASVGX5",
    "nom": "ASVG/Vachatak",
-   "court": "Vachatak"
+   "court": "Vachatak",
+   "fed": "FSGT"
   },
   {
    "code": "ASVGX1",
    "nom": "ASVG/WASHS",
-   "court": "WASHS"
+   "court": "WASHS",
+   "fed": "FSGT"
+  },
+  {
+   "code": "FFVB-CF",
+   "nom": "ASVG/Juniors Cadettes",
+   "court": "Juniors Cadettes",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "poule": "CFC - JUNIORS CADETTES 1ère phase POULE C"
+  },
+  {
+   "code": "FFVB-MF",
+   "nom": "ASVG/Minimes Féminines",
+   "court": "Minimes Féminines",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "poule": "MFB - MINIMES FEMININES 1ère phase POULE B"
+  },
+  {
+   "code": "FFVB-PF-1",
+   "nom": "ASVG/Poussines/Mixtes 1",
+   "court": "Poussines/Mixtes 1",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "poule": "PF1 - POUSSINES/MIXTES 1ère phase PLATEAU 1"
+  },
+  {
+   "code": "FFVB-PF-2",
+   "nom": "ASVG/Poussines/Mixtes 2",
+   "court": "Poussines/Mixtes 2",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "poule": "PF1 - POUSSINES/MIXTES 1ère phase PLATEAU 1"
+  },
+  {
+   "code": "FFVB-RF",
+   "nom": "ASVG/Régionale 2 Féminine",
+   "court": "Régionale 2 Féminine",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "poule": "RFB - Régionale 2 Féminine Occitanie Est"
   }
  ],
  "matchs": [
+  {
+   "code": "RFB007",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2026-09-19",
+   "heure": "17:00",
+   "dom": {
+    "code": "FFVB-0347228-ententecastriesvolleyball2",
+    "nom": "ENTENTE CASTRIES VOLLEY BALL 2"
+   },
+   "ext": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "lieu": "GYMNASE BERTAUD (CASTRIES)",
+   "gym": "FFVB-0347228-gymnasebertaud",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "RFB013",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2026-10-03",
+   "heure": "19:00",
+   "dom": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "ext": {
+    "code": "FFVB-0349271-montpelliercastelnauvolleyball1",
+    "nom": "MONTPELLIER CASTELNAU VOLLEY-BALL 1"
+   },
+   "lieu": "HALLES DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "CFCA003",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2026-10-10",
+   "heure": "16:00",
+   "dom": {
+    "code": "FFVB-0348589-lecres",
+    "nom": "LE CRES"
+   },
+   "ext": {
+    "code": "FFVB-CF",
+    "nom": "ASVG/Juniors Cadettes"
+   },
+   "lieu": "GYMNASE JEAN MOULIN (LE CRES)",
+   "gym": "FFVB-0348589-gymnasejeanmoulin",
+   "fdm": "",
+   "reporte": false,
+   "poule": "CFC",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "MFBA001",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2026-10-11",
+   "heure": "10:30",
+   "dom": {
+    "code": "FFVB-MF",
+    "nom": "ASVG/Minimes Féminines"
+   },
+   "ext": {
+    "code": "FFVB-0345657-meze",
+    "nom": "MEZE"
+   },
+   "lieu": "HALLE DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "MFB",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "RFB024",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2026-10-11",
+   "heure": "11:00",
+   "dom": {
+    "code": "FFVB-0344410-asljcroixargentmontpellier3",
+    "nom": "ASLJCROIX ARGENT MONTPELLIER 3"
+   },
+   "ext": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "lieu": "GYMNASE ALAIN COLAS (MONTPELLIER)",
+   "gym": "FFVB-0344410-gymnasealaincolas",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
+  },
   {
    "code": "2027-M000508",
    "comp": "CH",
@@ -40,6 +199,8 @@
    "gym": "MTP_RAMEL",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000508.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -59,6 +220,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000184.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -78,7 +241,78 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000407.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "MFBA006",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2026-11-07",
+   "heure": "13:30",
+   "dom": {
+    "code": "FFVB-0114939-narbonne",
+    "nom": "NARBONNE"
+   },
+   "ext": {
+    "code": "FFVB-MF",
+    "nom": "ASVG/Minimes Féminines"
+   },
+   "lieu": "PALAIS DU TRAVAIL (NARBONNE)",
+   "gym": "FFVB-0114939-palaisdutravail",
+   "fdm": "",
+   "reporte": false,
+   "poule": "MFB",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "RFB032",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2026-11-07",
+   "heure": "19:00",
+   "dom": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "ext": {
+    "code": "FFVB-0309840-volleyballgenerac",
+    "nom": "VOLLEY BALL GENERAC"
+   },
+   "lieu": "HALLES DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "CFCA005",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2026-11-08",
+   "heure": "10:30",
+   "dom": {
+    "code": "FFVB-0347482-setevbcjunior",
+    "nom": "SETE VBC junior"
+   },
+   "ext": {
+    "code": "FFVB-CF",
+    "nom": "ASVG/Juniors Cadettes"
+   },
+   "lieu": "GYMNASE FERRARI (SETE)",
+   "gym": "FFVB-0347482-gymnaseferrari",
+   "fdm": "",
+   "reporte": false,
+   "poule": "CFC",
+   "maj": "2026-11-30"
   },
   {
    "code": "2027-M000189",
@@ -97,7 +331,80 @@
    "gym": "V2M_HALLES_SPORTS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000189.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "PF1A001-PF-1",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": "salle",
+   "date": "2026-11-14",
+   "heure": "14:00",
+   "plateau": true,
+   "dom": {
+    "code": "FFVB-HOTE-mauguio",
+    "nom": "Plateau à MAUGUIO : Poussines/Mixtes 2, ARAGO SETE mixte, MAUGUIO, BEZIERS MARAUSSAN, ARAGO SETE 1"
+   },
+   "ext": {
+    "code": "FFVB-PF-1",
+    "nom": "ASVG/Poussines/Mixtes 1"
+   },
+   "lieu": "GYMNASE ETANG DE L'OR (MAUGUIO)",
+   "gym": "FFVB-0348496-gymnaseetangdelor",
+   "fdm": "",
+   "reporte": false,
+   "poule": "PF1",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "PF1A001-PF-2",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": "salle",
+   "date": "2026-11-14",
+   "heure": "14:00",
+   "plateau": true,
+   "dom": {
+    "code": "FFVB-HOTE-mauguio",
+    "nom": "Plateau à MAUGUIO : Poussines/Mixtes 1, BEZIERS MARAUSSAN, ARAGO SETE mixte, ARAGO SETE 1, MAUGUIO"
+   },
+   "ext": {
+    "code": "FFVB-PF-2",
+    "nom": "ASVG/Poussines/Mixtes 2"
+   },
+   "lieu": "GYMNASE ETANG DE L'OR (MAUGUIO)",
+   "gym": "FFVB-0348496-gymnaseetangdelor",
+   "fdm": "",
+   "reporte": false,
+   "poule": "PF1",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "CFCA008",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2026-11-14",
+   "heure": "18:00",
+   "dom": {
+    "code": "FFVB-0349271-montpelliercastelnauvb1",
+    "nom": "MONTPELLIER CASTELNAU VB 1"
+   },
+   "ext": {
+    "code": "FFVB-CF",
+    "nom": "ASVG/Juniors Cadettes"
+   },
+   "lieu": "SALLE MARIE AMELIE LE FUR (CASTELNAU LE LEZ)",
+   "gym": "FFVB-0349271-sallemarieamelielefur",
+   "fdm": "",
+   "reporte": false,
+   "poule": "CFC",
+   "maj": "2026-11-30"
   },
   {
    "code": "2027-M000514",
@@ -116,6 +423,8 @@
    "gym": "SMTP_HALLE_SPORTS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000514.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -135,6 +444,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000194.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -154,7 +465,55 @@
    "gym": "V2M_HALLES_SPORTS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000415.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "MFBA008",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2026-11-21",
+   "heure": "14:00",
+   "dom": {
+    "code": "FFVB-MF",
+    "nom": "ASVG/Minimes Féminines"
+   },
+   "ext": {
+    "code": "FFVB-0348292-gignac1",
+    "nom": "GIGNAC 1"
+   },
+   "lieu": "HALLE DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "MFB",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "RFB041",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2026-11-22",
+   "heure": "11:00",
+   "dom": {
+    "code": "FFVB-0307732-nimesvolleyball2",
+    "nom": "NIMES VOLLEY-BALL 2"
+   },
+   "ext": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "lieu": "GYMNASE GASTON LESSUT (NIMES)",
+   "gym": "FFVB-0307732-gymnasegastonlessut",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
   },
   {
    "code": "2027-M000517",
@@ -173,6 +532,8 @@
    "gym": "PIGNAN_HALLE_SPORTS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000517.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -192,6 +553,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000422.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -211,6 +574,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000419.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -230,7 +595,78 @@
    "gym": "QUISSAC",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000198.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "MFBA011",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2026-11-28",
+   "heure": "11:00",
+   "dom": {
+    "code": "FFVB-0347099-clermont",
+    "nom": "CLERMONT"
+   },
+   "ext": {
+    "code": "FFVB-MF",
+    "nom": "ASVG/Minimes Féminines"
+   },
+   "lieu": "GYMNASE N°2 (CLERMONT L'HERAULT)",
+   "gym": "FFVB-0347099-gymnasen2",
+   "fdm": "",
+   "reporte": false,
+   "poule": "MFB",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "CFCA012",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2026-11-28",
+   "heure": "16:00",
+   "dom": {
+    "code": "FFVB-CF",
+    "nom": "ASVG/Juniors Cadettes"
+   },
+   "ext": {
+    "code": "FFVB-0348292-gignac",
+    "nom": "GIGNAC"
+   },
+   "lieu": "HALLE DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "CFC",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "RFB051",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2026-11-28",
+   "heure": "19:00",
+   "dom": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "ext": {
+    "code": "FFVB-0344036-agdevolleyball2",
+    "nom": "AGDE VOLLEY BALL 2"
+   },
+   "lieu": "HALLES DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
   },
   {
    "code": "2027-M000201",
@@ -249,6 +685,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000201.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -268,6 +706,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000522.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -287,7 +727,126 @@
    "gym": "QUISSAC",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000426.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "PF1R016-PF-2",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": "salle",
+   "date": "2026-12-05",
+   "heure": "13:30",
+   "plateau": true,
+   "dom": {
+    "code": "FFVB-PF-2",
+    "nom": "ASVG/Poussines/Mixtes 2"
+   },
+   "ext": {
+    "code": "FFVB-PLATEAU",
+    "nom": "Plateau : Poussines/Mixtes 1, BEZIERS MARAUSSAN, ARAGO SETE mixte, ARAGO SETE 1, MAUGUIO"
+   },
+   "lieu": "HALLE DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "PF1",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "PF1R016-PF-1",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": "salle",
+   "date": "2026-12-05",
+   "heure": "13:30",
+   "plateau": true,
+   "dom": {
+    "code": "FFVB-PF-1",
+    "nom": "ASVG/Poussines/Mixtes 1"
+   },
+   "ext": {
+    "code": "FFVB-PLATEAU",
+    "nom": "Plateau : Poussines/Mixtes 2, ARAGO SETE mixte, MAUGUIO, BEZIERS MARAUSSAN, ARAGO SETE 1"
+   },
+   "lieu": "HALLE DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "PF1",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "MFBA015",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2026-12-05",
+   "heure": "17:30",
+   "dom": {
+    "code": "FFVB-MF",
+    "nom": "ASVG/Minimes Féminines"
+   },
+   "ext": {
+    "code": "FFVB-0343330-aragosete",
+    "nom": "ARAGO SETE"
+   },
+   "lieu": "HALLE DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "MFB",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "CFCA013",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2026-12-05",
+   "heure": "18:00",
+   "dom": {
+    "code": "FFVB-0347228-castries",
+    "nom": "CASTRIES"
+   },
+   "ext": {
+    "code": "FFVB-CF",
+    "nom": "ASVG/Juniors Cadettes"
+   },
+   "lieu": "GYMNASE BERTAUD (CASTRIES)",
+   "gym": "FFVB-0347228-gymnasebertaud",
+   "fdm": "",
+   "reporte": false,
+   "poule": "CFC",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "RFB058",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2026-12-05",
+   "heure": "20:00",
+   "dom": {
+    "code": "FFVB-0340015-beziersvolley4",
+    "nom": "BEZIERS VOLLEY 4"
+   },
+   "ext": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "lieu": "GYMNASE LA PRESIDENTE (BEZIERS)",
+   "gym": "FFVB-0340015-gymnaselapresidente",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
   },
   {
    "code": "2027-M000427",
@@ -306,6 +865,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000427.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -325,6 +886,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000429.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -344,6 +907,8 @@
    "gym": "CASTELNAU_JC",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000204.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -363,6 +928,8 @@
    "gym": "SGDO_CCR",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000527.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -382,6 +949,8 @@
    "gym": "MTP_RABELAIS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000432.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -401,6 +970,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000207.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -420,6 +991,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000532.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -439,6 +1012,8 @@
    "gym": "VAILHAUQUES_SALLE_POLYV",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000431.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -458,6 +1033,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000411.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -477,6 +1054,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000412.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -496,7 +1075,32 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000511.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "RFB070",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2027-01-09",
+   "heure": "19:00",
+   "dom": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "ext": {
+    "code": "FFVB-0668034-volleyballstesteve",
+    "nom": "VOLLEY BALL ST ESTEVE"
+   },
+   "lieu": "HALLES DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
   },
   {
    "code": "2027-M000156",
@@ -515,6 +1119,8 @@
    "gym": "SMTP_HALLE_SPORTS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000156.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -534,6 +1140,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000379.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -553,7 +1161,32 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000480.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "RFB075",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2027-01-17",
+   "heure": "15:00",
+   "dom": {
+    "code": "FFVB-0668467-perpignanroussillonvb2",
+    "nom": "PERPIGNAN ROUSSILLON V.B 2"
+   },
+   "ext": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "lieu": "GYMNASE ALSINA (PERPIGNAN)",
+   "gym": "FFVB-0668467-gymnasealsina",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
   },
   {
    "code": "2027-M000483",
@@ -572,6 +1205,8 @@
    "gym": "BOIRARGUES_PALAIS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000483.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -591,6 +1226,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000161.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -610,6 +1247,8 @@
    "gym": "QUISSAC",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000383.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -629,6 +1268,8 @@
    "gym": "V2M_HALLES_SPORTS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000384.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -648,6 +1289,8 @@
    "gym": "VAILHAUQUES_SALLE_POLYV",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000166.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -667,6 +1310,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000387.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -686,7 +1331,32 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000486.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "RFB089",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2027-01-30",
+   "heure": "19:00",
+   "dom": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "ext": {
+    "code": "FFVB-0349271-montpelliercastelnauvolleyball2",
+    "nom": "MONTPELLIER CASTELNAU VOLLEY-BALL 2"
+   },
+   "lieu": "HALLES DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
   },
   {
    "code": "2027-M000391",
@@ -705,6 +1375,8 @@
    "gym": "CLAPIERS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000391.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -724,6 +1396,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000170.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -743,6 +1417,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000489.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -762,6 +1438,8 @@
    "gym": "VAILHAUQUES_SALLE_POLYV",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000394.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -781,6 +1459,8 @@
    "gym": "VDRG_CHIRAC",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000494.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -800,6 +1480,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000398.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -819,7 +1501,32 @@
    "gym": "GDM_PALAIS_SPORTS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000173.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "RFB092",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2027-02-27",
+   "heure": "20:00",
+   "dom": {
+    "code": "FFVB-0114939-narbonnevolley",
+    "nom": "NARBONNE VOLLEY"
+   },
+   "ext": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "lieu": "PALAIS DU TRAVAIL (NARBONNE)",
+   "gym": "FFVB-0114939-palaisdutravail",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
   },
   {
    "code": "2027-M000401",
@@ -838,6 +1545,8 @@
    "gym": "CLAPIERS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000401.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -857,6 +1566,8 @@
    "gym": "MTP_RABELAIS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000399.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -876,6 +1587,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000176.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -895,6 +1608,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000499.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -914,6 +1629,8 @@
    "gym": "VAILHAUQUES_SALLE_POLYV",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000179.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -933,6 +1650,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000403.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -952,6 +1671,8 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000404.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
   },
   {
@@ -971,7 +1692,124 @@
    "gym": "MTP_TESSE",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000504.pdf",
    "reporte": false,
+   "fed": "FSGT",
+   "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "RFB108",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2027-03-13",
+   "heure": "19:00",
+   "dom": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "ext": {
+    "code": "FFVB-0488283-mendelozerevolleyball",
+    "nom": "MENDE LOZERE VOLLEY-BALL"
+   },
+   "lieu": "HALLES DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "RFB126",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2027-03-27",
+   "heure": "16:00",
+   "dom": {
+    "code": "FFVB-0306996-alesagglovolleyball",
+    "nom": "ALES AGGLO VOLLEY BALL"
+   },
+   "ext": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "lieu": "GYMNASE DE LA PRAIRIE (ALES)",
+   "gym": "FFVB-0306996-gymnasedelaprairie",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "RFB128",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2027-04-03",
+   "heure": "19:00",
+   "dom": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "ext": {
+    "code": "FFVB-0349150-mhscvbacademylattes4",
+    "nom": "MHSCVB ACADEMY LATTES 4"
+   },
+   "lieu": "HALLES DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "RFB143",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2027-04-24",
+   "heure": "17:00",
+   "dom": {
+    "code": "FFVB-0347482-setevolleyballclub",
+    "nom": "SETE VOLLEY-BALL CLUB"
+   },
+   "ext": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "lieu": "GYMNASE FERRARI (SETE)",
+   "gym": "FFVB-0347482-gymnaseferrari",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "RFB147",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Régional",
+   "occupation": "salle",
+   "date": "2027-05-08",
+   "heure": "19:00",
+   "dom": {
+    "code": "FFVB-RF",
+    "nom": "ASVG/Régionale 2 Féminine"
+   },
+   "ext": {
+    "code": "FFVB-0348589-lecresvolleyball3",
+    "nom": "LE CRES VOLLEY-BALL 3"
+   },
+   "lieu": "HALLES DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-11-30"
   }
  ],
  "adverses": [

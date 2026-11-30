@@ -310,5 +310,137 @@
   "plan": "https://goo.gl/a31dy6",
   "terrains": 1,
   "verification": "Adresse et GPS cohérents (OpenStreetMap)"
+ },
+ {
+  "code": "FFVB-0114939-palaisdutravail",
+  "nom": "PALAIS DU TRAVAIL",
+  "nomComplet": "PALAIS DU TRAVAIL (NARBONNE)",
+  "adresse": "1 BOULEVARD FREDERIC MISTRAL",
+  "cp": "11100",
+  "ville": "NARBONNE",
+  "lat": 43.190164,
+  "lon": 3.0055,
+  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
+ },
+ {
+  "code": "FFVB-0306996-gymnasedelaprairie",
+  "nom": "GYMNASE DE LA PRAIRIE",
+  "nomComplet": "GYMNASE DE LA PRAIRIE (ALES)",
+  "adresse": "177 CHEMIN DES SPORTS",
+  "cp": "30100",
+  "ville": "ALES",
+  "lat": 44.119603,
+  "lon": 4.088748,
+  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
+ },
+ {
+  "code": "FFVB-0307732-gymnasegastonlessut",
+  "nom": "GYMNASE GASTON LESSUT",
+  "nomComplet": "GYMNASE GASTON LESSUT (NIMES)",
+  "adresse": "102 RUE MASCARD",
+  "cp": "30900",
+  "ville": "NIMES",
+  "lat": 43.815696,
+  "lon": 4.330324,
+  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
+ },
+ {
+  "code": "FFVB-0340015-gymnaselapresidente",
+  "nom": "GYMNASE LA PRESIDENTE",
+  "nomComplet": "GYMNASE LA PRESIDENTE (BEZIERS)",
+  "adresse": "AVENUE PIERRE DE COUBERTIN",
+  "cp": "34500",
+  "ville": "BEZIERS",
+  "lat": 43.337698,
+  "lon": 3.193918,
+  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
+ },
+ {
+  "code": "FFVB-0344410-gymnasealaincolas",
+  "nom": "GYMNASE ALAIN COLAS",
+  "nomComplet": "GYMNASE ALAIN COLAS (MONTPELLIER)",
+  "adresse": "222 RUE DE L'ARNEL",
+  "cp": "34070",
+  "ville": "MONTPELLIER",
+  "lat": 43.590153,
+  "lon": 3.868275,
+  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
+ },
+ {
+  "code": "FFVB-0347099-gymnasen2",
+  "nom": "GYMNASE N°2",
+  "nomComplet": "GYMNASE N°2 (CLERMONT L'HERAULT)",
+  "adresse": "",
+  "cp": "34800",
+  "ville": "CLERMONT L'HERAULT",
+  "lat": null,
+  "lon": null,
+  "verification": "Adresse de l'annuaire FFVB (non localisée : lien Maps sur l'adresse)"
+ },
+ {
+  "code": "FFVB-0347228-gymnasebertaud",
+  "nom": "GYMNASE BERTAUD",
+  "nomComplet": "GYMNASE BERTAUD (CASTRIES)",
+  "adresse": "ROUTE DE SOMMIERES",
+  "cp": "34160",
+  "ville": "CASTRIES",
+  "lat": 43.6800581,
+  "lon": 3.9881606,
+  "verification": "Adresse de l'annuaire FFVB ; GPS de la base volley34 (Gymnase Babeth BERTAUD (Castries))"
+ },
+ {
+  "code": "FFVB-0347482-gymnaseferrari",
+  "nom": "GYMNASE FERRARI",
+  "nomComplet": "GYMNASE FERRARI (SETE)",
+  "adresse": "2 RUE BAUDIN",
+  "cp": "34200",
+  "ville": "SETE",
+  "lat": 43.409352,
+  "lon": 3.699162,
+  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
+ },
+ {
+  "code": "FFVB-0348496-gymnaseetangdelor",
+  "nom": "GYMNASE ETANG DE L'OR",
+  "nomComplet": "GYMNASE ETANG DE L'OR (MAUGUIO)",
+  "adresse": "RUE ALEXANDRE DUMAS",
+  "cp": "34130",
+  "ville": "MAUGUIO",
+  "lat": 43.611268,
+  "lon": 4.008909,
+  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
+ },
+ {
+  "code": "FFVB-0348589-gymnasejeanmoulin",
+  "nom": "GYMNASE JEAN MOULIN",
+  "nomComplet": "GYMNASE JEAN MOULIN (LE CRES)",
+  "adresse": "",
+  "cp": "34920",
+  "ville": "LE CRES",
+  "lat": 43.648161,
+  "lon": 3.942075,
+  "verification": "Localisée avec OpenStreetMap à partir du nom de la salle"
+ },
+ {
+  "code": "FFVB-0349271-sallemarieamelielefur",
+  "nom": "SALLE MARIE AMELIE LE FUR",
+  "nomComplet": "SALLE MARIE AMELIE LE FUR (CASTELNAU LE LEZ)",
+  "adresse": "515 AV. DE LA MONNAIE",
+  "cp": "34170",
+  "ville": "CASTELNAU LE LEZ",
+  "lat": 43.645527,
+  "lon": 3.91535,
+  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
+ },
+ {
+  "code": "FFVB-0668467-gymnasealsina",
+  "nom": "GYMNASE ALSINA",
+  "nomComplet": "GYMNASE ALSINA (PERPIGNAN)",
+  "adresse": "20 AVENUE DU PRESIDENT DOUMER",
+  "cp": "66000",
+  "ville": "PERPIGNAN",
+  "lat": 42.693629,
+  "lon": 2.885336,
+  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
  }
 ]

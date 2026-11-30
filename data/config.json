@@ -3,15 +3,52 @@
  "maj": "2026-11-30",
  "gymnaseDomicile": "GIGEAN",
  "creneaux": [
-  { "id": "mer", "jour": 3, "heure": "20:30", "terrains": 3, "actif": true, "label": "Mercredi" },
-  { "id": "ven", "jour": 5, "heure": "20:30", "terrains": 1, "actif": false, "label": "Vendredi (éventuel)" }
+  {
+   "id": "mer",
+   "jour": 3,
+   "heure": "20:30",
+   "terrains": 3,
+   "actif": true,
+   "label": "Mercredi"
+  },
+  {
+   "id": "ven",
+   "jour": 5,
+   "heure": "20:30",
+   "terrains": 1,
+   "actif": false,
+   "label": "Vendredi (éventuel)"
+  }
  ],
  "fermetures": [],
  "equipes": {
-  "ASVGX1": { "libelle": "4x4 Masculin · Niveau 1" },
-  "ASVGX5": { "libelle": "4x4 Mixte · Niveau 2 · Poule 2" },
-  "ASVGX2": { "libelle": "4x4 Mixte · Niveau 4 · Poule 1" },
-  "ASVGX6": { "libelle": "4x4 Mixte · Niveau 4 · Poule 1" }
+  "ASVGX1": {
+   "libelle": "4x4 Masculin · Niveau 1"
+  },
+  "ASVGX5": {
+   "libelle": "4x4 Mixte · Niveau 2 · Poule 2"
+  },
+  "ASVGX2": {
+   "libelle": "4x4 Mixte · Niveau 4 · Poule 1"
+  },
+  "ASVGX6": {
+   "libelle": "4x4 Mixte · Niveau 4 · Poule 1"
+  },
+  "FFVB-RF": {
+   "libelle": "FFVB · Régionale 2 Féminine · Occitanie Est"
+  },
+  "FFVB-CF": {
+   "libelle": "FFVB · Juniors/Cadettes · Hérault"
+  },
+  "FFVB-MF": {
+   "libelle": "FFVB · Minimes féminines · Hérault"
+  },
+  "FFVB-PF-1": {
+   "libelle": "FFVB · Poussin(e)s · plateaux Hérault"
+  },
+  "FFVB-PF-2": {
+   "libelle": "FFVB · Poussin(e)s · plateaux Hérault"
+  }
  },
  "reports": []
 }

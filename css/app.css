@@ -74,6 +74,7 @@ h3 { font-size: 15px; margin: 18px 0 8px; color: var(--doux); text-transform: up
 
 .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
 .chip { flex: none; border: 1px solid var(--bord); background: var(--carte); border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.chip.demi { border-color: var(--texte); font-weight: 600; }
 .chip.actif { background: var(--texte); color: var(--carte); border-color: var(--texte); }
 
 .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; letter-spacing: .03em; white-space: nowrap; }
@@ -153,3 +154,10 @@ details.carte summary { cursor: pointer; font-weight: 600; }
   .mois { top: 52px; }
   textarea { min-height: 180px; }
 }
+
+/* Jours de match (week-end) */
+.jour-match { border-left: 5px solid var(--orange); }
+.liste-matchs { margin-top: 8px; }
+.ligne-match { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--bord); font-size: 13.5px; }
+.ligne-match:first-child { border-top: 0; }
+.ligne-match .hm { font-weight: 700; min-width: 44px; }

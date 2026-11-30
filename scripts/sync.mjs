@@ -7,6 +7,7 @@ import {
   VOLLEY34, SITE_URL, norm, cleanSpaces, courtNom, parseNetDate, parisParts, todayParis, saisonCourante,
   construireICS, saisonLabel, matchsAnnules,
 } from '../js/core.js';
+import { decouvrirPoules, chargerFfvb } from './ffvb.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -92,6 +93,43 @@ const adverses = brut.filter(e => !club.some(m => m.code === e.MatchCode) && (ad
 
 const inconnus = [...new Set(club.filter(m => !m.gym).map(m => m.lieu))];
 if (inconnus.length) console.warn('Salles inconnues :', inconnus);
+for (const m of club) Object.assign(m, { fed: 'FSGT', occupation: 1 });
+
+// --- FFVB : comité de l'Hérault (PTLR34) + Ligue Occitanie (LILR) ---
+const FFVB = { entites: ['PTLR34', 'LILR'], clubNo: '0340040' };
+const fPoules = path.join(DATA, 'ffvb-poules.json');
+const fSallesFfvb = path.join(DATA, 'salles-ffvb.json');
+const avantSaison = readJson(path.join(DATA, `saison-${saison}.json`), null);
+let equipesFfvb = (avantSaison?.equipes || []).filter(e => e.fed === 'FFVB');
+let matchsFfvb = (avantSaison?.matchs || []).filter(m => m.fed === 'FFVB');
+let sallesFfvb = new Map(readJson(fSallesFfvb, []).map(s => [s.code, s]));
+try {
+  const pdfjs = (await import('pdfjs-dist/legacy/build/pdf.js')).default;
+  let poules = readJson(fPoules, null);
+  // les poules changent entre phases : redécouverte une fois par jour
+  if (!poules || poules.saison !== saison || poules.verifie !== todayParis()) {
+    const trouvees = await decouvrirPoules({ ...FFVB, saisonFfvb: `${saison - 1}/${saison}` });
+    poules = { saison, verifie: todayParis(), poules: trouvees.length ? trouvees : (poules?.saison === saison ? poules.poules : []) };
+    writeJson(fPoules, poules);
+  }
+  const r = await chargerFfvb({ saison, clubNo: FFVB.clubNo, poules: poules.poules, anciennesSalles: sallesFfvb, gymDomicile: 'GIGEAN', pdfjs });
+  if (r.matchs.length || !matchsFfvb.length) { equipesFfvb = r.equipes; matchsFfvb = r.matchs; sallesFfvb = r.salles; }
+  console.log(`FFVB : ${poules.poules.map(p => p.poule).join(', ')} → ${equipesFfvb.length} équipes, ${matchsFfvb.length} matchs`);
+} catch (e) {
+  console.warn(`FFVB indisponible, données précédentes conservées : ${e.message}`);
+}
+// salle FFVB non localisée : GPS de la même salle dans la base volley34 si elle y figure
+const motsSalle = t => cleanSpaces(String(t)).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(w => w.length >= 5 && !/^(gymnase|salle|halle|halles|sports|palais|complexe|sportif)$/.test(w));
+for (const s of sallesFfvb.values()) {
+  if (s.lat) continue;
+  const g = gymnases.find(g => g.lat && norm(g.ville) === norm(s.ville) && motsSalle(g.nom).some(w => motsSalle(s.nom).includes(w)));
+  if (g) Object.assign(s, { lat: g.lat, lon: g.lon, verification: `Adresse de l'annuaire FFVB ; GPS de la base volley34 (${g.nomComplet})` });
+}
+writeIfChanged(fSallesFfvb, JSON.stringify([...sallesFfvb.values()].sort((a, b) => a.code.localeCompare(b.code)), null, 1) + '\n');
+for (const e of equipesFfvb) equipesClub.set(e.code, e.nom);
+for (const e of equipesFfvb) codesAsvg.add(e.code);
+club.push(...matchsFfvb.map(m => { const c = { ...m }; delete c.maj; return c; }));
+gymnases.push(...sallesFfvb.values());
 
 // --- Détection des changements (reports) ---
 const fSaison = path.join(DATA, `saison-${saison}.json`);
@@ -102,8 +140,10 @@ const aujourdhui = todayParis();
 const majParCode = new Map((avant?.matchs || []).map(m => [m.code, m.maj]));
 if (avant) {
   const ancien = new Map(avant.matchs.map(m => [m.code, m]));
+  const equipesAvant = new Set((avant.equipes || []).map(e => e.code));
   for (const m of club) {
     const a = ancien.get(m.code);
+    if (!a && ![m.dom.code, m.ext.code].some(c => equipesAvant.has(c))) { majParCode.set(m.code, aujourdhui); continue; } // équipe ajoutée à l'appli : pas un changement
     if (!a) { changements.push({ detecte: aujourdhui, code: m.code, type: 'nouveau', apres: { date: m.date, heure: m.heure, lieu: m.lieu }, match: `${m.dom.nom} – ${m.ext.nom}` }); majParCode.set(m.code, aujourdhui); continue; }
     if (a.date !== m.date || a.heure !== m.heure || a.lieu !== m.lieu || a.dom.code !== m.dom.code) {
       changements.push({ detecte: aujourdhui, code: m.code, type: 'modifie', avant: { date: a.date, heure: a.heure, lieu: a.lieu }, apres: { date: m.date, heure: m.heure, lieu: m.lieu }, match: `${m.dom.nom} – ${m.ext.nom}` });
@@ -115,7 +155,9 @@ if (avant) {
 for (const m of club) m.maj = majParCode.get(m.code) || `${saison - 1}-09-01`;
 club.sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure));
 
-const equipes = [...equipesClub].map(([code, nom]) => ({ code, nom, court: courtNom(nom) })).sort((a, b) => a.court.localeCompare(b.court, 'fr'));
+const infosFfvb = new Map(equipesFfvb.map(e => [e.code, e]));
+const equipes = [...equipesClub].map(([code, nom]) => ({ code, nom, court: courtNom(nom), fed: 'FSGT', ...(infosFfvb.get(code) || {}) }))
+  .sort((a, b) => (a.fed === 'FSGT' ? 0 : 1) - (b.fed === 'FSGT' ? 0 : 1) || a.court.localeCompare(b.court, 'fr'));
 const sortie = { saison, equipes, matchs: club, adverses };
 const changeSaison = writeIfChanged(fSaison, JSON.stringify(sortie, null, 1) + '\n');
 writeIfChanged(path.join(DATA, 'gymnases.json'), JSON.stringify(gymnases, null, 1) + '\n');
@@ -142,4 +184,4 @@ if (changeSaison || !meta.derniereMaj) meta.derniereMaj = aujourdhui;
 meta.site = SITE_URL;
 writeJson(fMeta, meta);
 
-console.log(`${club.length} matchs ASVG, ${adverses.length} matchs adverses, ${equipes.length} équipes, ${changements.length} changements enregistrés.`);
+console.log(`${club.length} matchs (FSGT + FFVB), ${adverses.length} matchs adverses, ${equipes.length} équipes, ${changements.length} changements enregistrés.`);

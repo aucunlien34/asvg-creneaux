@@ -52,7 +52,7 @@ export function gymLien(g, type) {
     if (type === 'waze') return `https://waze.com/ul?ll=${g.lat},${g.lon}&navigate=yes`;
     return `https://www.google.com/maps/search/?api=1&query=${g.lat},${g.lon}`;
   }
-  const q = encodeURIComponent(gymAdresse(g));
+  const q = encodeURIComponent(g.adresse ? gymAdresse(g) : `${g.nom}, ${g.cp || ''} ${g.ville || ''}`);
   return type === 'waze' ? `https://waze.com/ul?q=${q}&navigate=yes` : `https://www.google.com/maps/search/?api=1&query=${q}`;
 }
 export function gymAdresse(g) {
@@ -71,7 +71,9 @@ export function telIntl(tel) {
 }
 
 // ---------- Matchs ----------
-export const COMPETITIONS = { CH: 'Championnat', CO: 'Coupe Robert Potier' };
+export const COMPETITIONS = { CH: 'Championnat FSGT', CO: 'Coupe Robert Potier', FFVB: 'FFVB' };
+// Terrains occupés par un match : une rencontre régionale FFVB (ou un plateau) prend toute la salle
+export const poidsMatch = (m, terrains) => (m.occupation === 'salle' ? terrains : Number(m.occupation) || 1);
 // Point de vue d'une équipe ASVG (ou du club si equipeCode est vide).
 // derby = deux équipes ASVG s'affrontent.
 export function vue(m, codesAsvg, equipeCode = '') {
@@ -127,10 +129,22 @@ export function calculerCreneaux({ config, matchs, saison }) {
   const out = [];
   const alertes = [];
   const datesCreneaux = new Set();
+  const terrainsSalle = Number(config.terrainsSalle) || Math.max(3, ...(config.creneaux || []).map(c => Number(c.terrains) || 0));
   for (let d = debut; d <= fin; d = addDays(d, 1)) {
     const wd = weekday(d);
     const duJour = actifs.filter(c => Number(c.jour) === wd).sort((a, b) => a.heure.localeCompare(b.heure));
-    if (!duJour.length) continue;
+    if (!duJour.length) {
+      // jour sans créneau d'entraînement mais avec des matchs à domicile (FFVB le week-end…)
+      const ms = (homeParDate.get(d) || []).slice().sort((a, b) => (a.heure || '99').localeCompare(b.heure || '99'));
+      if (ms.length) {
+        const ferme = estFerme(config, d, null);
+        out.push({ date: d, jourMatch: true, creneau: { id: 'jour-match', heure: ms.find(m => m.heure)?.heure || '', label: wd === 0 || wd === 6 ? 'Matchs du week-end' : 'Jour de match' },
+          ferme: ferme || null, matchs: ms, annules: ms.filter(m => annules.has(m.code)), reservations: [], terrains: terrainsSalle, libres: 0 });
+        datesCreneaux.add(d);
+        for (const m of ms) if (m.fed !== 'FFVB') alertes.push({ type: 'hors', date: d, match: m, texte: 'Match à domicile hors créneau' });
+      }
+      continue;
+    }
     datesCreneaux.add(d);
     const matchsJour = [...(homeParDate.get(d) || [])];
     const resaJour = [...(resaParDate.get(d) || [])];
@@ -141,10 +155,10 @@ export function calculerCreneaux({ config, matchs, saison }) {
       const rs = resaJour.filter(r => r.creneauId ? r.creneauId === c.id : i === 0);
       const ferme = estFerme(config, d, c.id);
       const n = Number(c.terrains) || 0;
-      const occupes = ms.length + rs.length;
+      const occupes = ms.reduce((t, m) => t + (annules.has(m.code) ? 0 : poidsMatch(m, n)), 0) + rs.length;
       const slot = { date: d, creneau: c, ferme: ferme || null, matchs: ms, annules: ms.filter(m => annules.has(m.code)), reservations: rs, terrains: n, libres: ferme ? 0 : Math.max(0, n - occupes) };
       if (ferme && ms.some(m => !annules.has(m.code))) alertes.push({ type: 'ferme', date: d, creneau: c, texte: `Match prévu alors que le créneau est fermé (${ferme.motif || 'fermeture'})` });
-      if (!ferme && occupes > n) alertes.push({ type: 'surcharge', date: d, creneau: c, texte: `${occupes} matchs pour ${n} terrain(s)` });
+      if (!ferme && occupes > n) alertes.push({ type: 'surcharge', date: d, creneau: c, texte: `${occupes} terrains nécessaires pour ${n} disponible(s)` });
       out.push(slot);
     });
   }
@@ -180,19 +194,21 @@ export function construireICS(opts) {
   const { nom, matchs, gymnases, codesAsvg, equipes = new Map(), contacts = null, equipe = '', annules = new Map() } = opts;
   const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ASVG//Creneaux//FR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     `X-WR-CALNAME:${icsEsc(nom)}`, 'X-WR-TIMEZONE:Europe/Paris', 'REFRESH-INTERVAL;VALUE=DURATION:PT6H', 'X-PUBLISHED-TTL:PT6H', ...VTIMEZONE];
-  for (const m of [...matchs].sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure))) {
+  for (const m of [...matchs].sort((a, b) => (a.date + (a.heure || '')).localeCompare(b.date + (b.heure || '')))) {
     const { dom, nous, eux, derby } = vue(m, codesAsvg, equipe);
     const g = gymnases.get(m.gym);
     const fin = hmin(m.heure) + 120;
     const hFin = `${String(Math.floor(fin / 60) % 24).padStart(2, '0')}:${String(fin % 60).padStart(2, '0')}`;
-    const comp = m.comp === 'CO' ? ' (Coupe)' : '';
+    const comp = m.comp === 'CO' ? ' (Coupe)' : m.fed === 'FFVB' ? ' (FFVB)' : '';
+    const sansHeure = !m.heure;
     const an = annules.get(m.code);
     const etat = !an ? '' : an.statut === 'accepte' && an.dateRetenue ? `🔁 REPORTÉ au ${fmtDateCourt(an.dateRetenue)} – ` : '❌ ANNULÉ (à reporter) – ';
-    const summary = etat + (derby && !equipe ? `🏠 DERBY ${courtNom(m.dom.nom)} vs ${courtNom(m.ext.nom)}${comp}` : `${dom ? '🏠 DOM' : '🚗 EXT'} ${courtNom(nous.nom)} vs ${eux.nom}${comp}`);
+    const summary = etat + (sansHeure ? '⏰? ' : '') + (derby && !equipe ? `🏠 DERBY ${courtNom(m.dom.nom)} vs ${courtNom(m.ext.nom)}${comp}` : `${dom ? '🏠 DOM' : '🚗 EXT'} ${courtNom(nous.nom)} vs ${eux.nom}${comp}`);
     const desc = [
       an ? `⚠️ Salle indisponible : match annulé à cette date. ${an.statut === 'accepte' && an.dateRetenue ? `Report convenu le ${fmtDateLong(an.dateRetenue)} (en attente de validation fédé).` : 'Nouvelle date à fixer.'}` : '',
       `${dom ? 'Match à DOMICILE' : 'Match à l\'EXTÉRIEUR'} — ${COMPETITIONS[m.comp] || 'Match'}${equipes.get(nous.code)?.libelle ? ' · ' + equipes.get(nous.code).libelle : ''}`,
-      `${m.dom.nom} reçoit ${m.ext.nom}`,
+      sansHeure ? 'Heure à confirmer' : '',
+      m.plateau ? (dom ? `Plateau à domicile — ${eux.nom}` : eux.nom) : `${m.dom.nom} reçoit ${m.ext.nom}`,
       `Lieu : ${m.lieu}`,
       g ? `Adresse : ${gymAdresse(g)}` : '',
       g ? `Google Maps : ${gymLien(g, 'maps')}` : '',
@@ -204,8 +220,8 @@ export function construireICS(opts) {
     L.push('BEGIN:VEVENT',
       `UID:${m.code}@asvg-creneaux`,
       `DTSTAMP:${(m.maj || '20260901').replace(/-/g, '')}T000000Z`,
-      `DTSTART;TZID=Europe/Paris:${icsLocal(m.date, m.heure)}`,
-      `DTEND;TZID=Europe/Paris:${icsLocal(fin >= 1440 ? addDays(m.date, 1) : m.date, hFin)}`,
+      sansHeure ? `DTSTART;VALUE=DATE:${m.date.replace(/-/g, '')}` : `DTSTART;TZID=Europe/Paris:${icsLocal(m.date, m.heure)}`,
+      sansHeure ? `DTEND;VALUE=DATE:${addDays(m.date, 1).replace(/-/g, '')}` : `DTEND;TZID=Europe/Paris:${icsLocal(fin >= 1440 ? addDays(m.date, 1) : m.date, hFin)}`,
       `SUMMARY:${icsEsc(summary)}`,
       `LOCATION:${icsEsc(g ? `${m.lieu}, ${gymAdresse(g)}` : m.lieu)}`,
       g && g.lat ? `GEO:${g.lat};${g.lon}` : '',

@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -17,7 +17,7 @@ const S = {
   meta: null, saison: null, data: null, configPub: null, config: null,
   gymnases: new Map(), changements: [], codesAsvg: new Set(), matchsByCode: new Map(), equipesByCode: new Map(),
   annuaire: LS.get('annuaire', null),
-  filtre: { equipe: LS.get('equipe', ''), periode: 'avenir', planning: 'avenir' },
+  filtre: { equipe: LS.get('equipe', ''), fed: '', periode: 'avenir', planning: 'avenir' },
   token: LS.get('token', ''),
   erreur: null,
 };
@@ -291,10 +291,25 @@ document.addEventListener('click', e => {
 window.addEventListener('hashchange', () => { rendre(); window.scrollTo(0, 0); });
 $('#btnRefresh').onclick = () => { toast('Actualisation…'); charger(); };
 
-function chipsEquipes(sel) {
-  return `<div class="chips">${[['', 'Toutes'], ...S.data.equipes.map(e => [e.code, e.court])].map(([c, n]) =>
-    `<button class="chip ${sel === c ? 'actif' : ''}" data-act="filtreEquipe" data-code="${c}">${esc(n)}</button>`).join('')}</div>`;
+// Filtres : fédération (Toutes / FSGT / FFVB) puis équipes de cette fédération
+const fedDe = code => S.equipesByCode.get(code)?.fed || 'FSGT';
+function chipsEquipes(sel, seulementFsgt = false) {
+  const feds = [...new Set(S.data.equipes.map(e => e.fed || 'FSGT'))];
+  const fed = seulementFsgt ? 'FSGT' : (sel ? fedDe(sel) : S.filtre.fed || '');
+  const ligneFed = !seulementFsgt && feds.length > 1
+    ? `<div class="chips">${[['', 'Tout le club'], ...feds.map(f => [f, f])].map(([f, n]) => `<button class="chip ${fed === f && !sel ? 'actif' : fed === f && f ? 'demi' : ''}" data-act="filtreFed" data-v="${f}">${n}</button>`).join('')}</div>` : '';
+  const equipes = S.data.equipes.filter(e => !fed || (e.fed || 'FSGT') === fed);
+  const ligneEq = fed || feds.length === 1
+    ? `<div class="chips">${(seulementFsgt ? [['', 'Toutes']] : []).concat(equipes.map(e => [e.code, e.court])).map(([c, n]) =>
+      `<button class="chip ${sel === c ? 'actif' : ''}" data-act="filtreEquipe" data-code="${c}">${esc(n)}</button>`).join('')}</div>` : '';
+  return ligneFed + ligneEq;
 }
+// Matchs selon le filtre courant (équipe, sinon fédération)
+function matchsVisibles() {
+  if (S.filtre.equipe) return matchsFiltres(S.filtre.equipe);
+  return S.data.matchs.filter(m => !S.filtre.fed || (m.fed || 'FSGT') === S.filtre.fed);
+}
+const nomOccupation = (m, n) => m.occupation === 'salle' ? 'salle entière' : `${C.poidsMatch(m, n)} terrain`;
 
 // ===== Planning =====
 function vPlanning() {
@@ -313,21 +328,39 @@ function vPlanning() {
   for (const s of liste) {
     const mo = s.date.slice(0, 7);
     if (mo !== mois) { mois = mo; h += `<div class="mois">${C.fmtMois(s.date)}</div>`; }
+    if (s.jourMatch) { h += carteJourMatch(s, auj); continue; }
     const etat = s.ferme ? `<span class="badge b-gris">${s.annules.length ? 'Salle indisponible' : 'Fermé'}</span>` : s.libres ? `<span class="badge b-ok">${s.libres} libre${s.libres > 1 ? 's' : ''}</span>` : '<span class="badge b-warn">Complet</span>';
     const t = [];
     for (const m of s.matchs) {
       const v = C.vue(m, S.codesAsvg);
       const nomM = v.derby ? `${C.courtNom(m.dom.nom)} – ${C.courtNom(m.ext.nom)}` : `${C.courtNom(v.nous.nom)} vs ${v.eux.nom}`;
       if (s.annules.includes(m)) { t.push(`<div class="terrain t-annule"><div class="t">Annulé · à reporter</div><span class="barre">${esc(nomM)}</span></div>`); continue; }
-      t.push(`<div class="terrain t-match"><div class="t">${v.derby ? 'Derby' : esc(C.courtNom(v.nous.nom))}</div>${esc(v.derby ? `${C.courtNom(m.dom.nom)} – ${C.courtNom(m.ext.nom)}` : 'vs ' + v.eux.nom)}</div>`);
+      const span = m.occupation === 'salle' ? ' style="grid-column:1/-1"' : '';
+      t.push(`<div class="terrain t-match"${span}><div class="t">${v.derby ? 'Derby' : esc(C.courtNom(v.nous.nom))}${m.occupation === 'salle' ? ' · salle entière' : ''}</div>${esc(v.derby ? `${C.courtNom(m.dom.nom)} – ${C.courtNom(m.ext.nom)}` : 'vs ' + v.eux.nom)}</div>`);
     }
+    // une rencontre « salle entière » remplit tous les terrains
+    const pleins = s.matchs.filter(m => !s.annules.includes(m)).reduce((n, m) => n + C.poidsMatch(m, s.terrains), 0) + s.reservations.length;
+    const restants = Math.max(0, s.terrains - pleins);
     for (const r of s.reservations) { const m = S.matchsByCode.get(r.code); t.push(`<div class="terrain t-resa"><div class="t">Report accepté</div>${esc(m ? libelleMatch(m) : r.code)}<div class="muted">en attente volley34</div></div>`); }
-    for (let i = t.length; i < s.terrains; i++) t.push(s.ferme ? `<div class="terrain t-ferme"><div class="t">Fermé</div>${esc(s.ferme.motif || '')}</div>` : '<div class="terrain t-libre"><div class="t">Libre</div>entraînement</div>');
+    for (let i = 0; i < (s.ferme ? Math.max(0, s.terrains - t.length) : restants); i++) t.push(s.ferme ? `<div class="terrain t-ferme"><div class="t">Fermé</div>${esc(s.ferme.motif || '')}</div>` : '<div class="terrain t-libre"><div class="t">Libre</div>entraînement</div>');
     h += `<div class="carte soir ${s.date < auj ? 'passe' : ''}"><div class="ligne"><strong>${C.fmtDateCourt(s.date)}</strong><span class="muted">${C.fmtHeure(s.creneau.heure)} · ${esc(s.creneau.label || '')}</span><span class="espace"></span>${etat}
       ${estAdmin() && s.date >= auj ? (s.ferme ? `<button class="btn petit" data-act="rouvrir" data-id="${s.ferme.id}">Rouvrir</button>` : `<button class="btn petit" data-act="fermer" data-date="${s.date}" data-creneau="${s.creneau.id}">🚫 ${s.matchs.length ? 'Salle indispo.' : 'Fermer'}</button>`) : ''}</div>
-      <div class="terrains" style="--n:${Math.max(s.terrains, t.length)}">${t.join('')}</div></div>`;
+      <div class="terrains" style="--n:${s.terrains}">${t.join('')}</div></div>`;
   }
   return h;
+}
+// Jour sans créneau d'entraînement mais avec des matchs à domicile (FFVB le week-end) : liste chronologique
+function carteJourMatch(s, auj) {
+  const lignes = s.matchs.map(m => {
+    const v = C.vue(m, S.codesAsvg);
+    const annule = s.annules.includes(m);
+    return `<div class="ligne-match ${annule ? 'barre' : ''}"><span class="hm">${m.heure ? C.fmtHeure(m.heure) : '?'}</span>
+      <span class="espace"><strong>${esc(C.courtNom(v.nous.nom))}</strong> ${esc(m.plateau ? '— plateau à domicile' : 'vs ' + v.eux.nom)}</span>
+      <span class="badge ${m.occupation === 'salle' ? 'b-dom' : 'b-gris'}">${nomOccupation(m, s.terrains)}</span></div>`;
+  }).join('');
+  return `<div class="carte soir jour-match ${s.date < auj ? 'passe' : ''}"><div class="ligne"><strong>${C.fmtDateCourt(s.date)}</strong><span class="muted">${esc(s.creneau.label)}</span><span class="espace"></span>
+    ${s.ferme ? `<span class="badge b-gris">Salle indisponible</span>${estAdmin() && s.date >= auj ? ` <button class="btn petit" data-act="rouvrir" data-id="${s.ferme.id}">Rouvrir</button>` : ''}` : `<span class="badge b-warn">Matchs à domicile</span>${estAdmin() && s.date >= auj ? ` <button class="btn petit" data-act="fermer" data-date="${s.date}" data-creneau="">🚫 Salle indispo.</button>` : ''}`}</div>
+    <div class="liste-matchs">${lignes}</div></div>`;
 }
 
 // ===== Matchs =====
@@ -344,13 +377,16 @@ function carteMatch(m, equipe) {
   const badges = [
     v.derby && !equipe ? '<span class="badge b-derby">DERBY</span>' : v.dom ? '<span class="badge b-dom">DOMICILE</span>' : '<span class="badge b-ext">EXTÉRIEUR</span>',
     m.comp === 'CO' ? '<span class="badge b-coupe">Coupe</span>' : '',
+    m.fed === 'FFVB' ? `<span class="badge b-coupe">FFVB · ${esc(m.niveau || '')}</span>` : '',
+    m.plateau ? '<span class="badge b-gris">Plateau</span>' : '',
+    !m.heure ? '<span class="badge b-warn">Heure à confirmer</span>' : '',
     m.reporte ? '<span class="badge b-warn">Reporté</span>' : '',
     an ? `<span class="badge b-dom">❌ Annulé · ${esc(an.motif || 'salle indisponible')}</span>` : '',
     etatRep ? `<span class="badge b-warn">${etatRep}</span>` : '',
   ].join(' ');
   const c = contactDe(v.eux.nom);
   return `<div class="carte match ${v.dom ? 'dom' : 'ext'} ${futur ? '' : 'passe'} ${an ? 'annule' : ''}">
-    <div class="quand"><div class="j">${jour}</div><div class="n">${jj}</div><div class="h">${C.fmtHeure(m.heure)}</div></div>
+    <div class="quand"><div class="j">${jour}</div><div class="n">${jj}</div><div class="h">${m.heure ? C.fmtHeure(m.heure) : '?'}</div></div>
     <div>
       <div class="ligne">${badges}</div>
       <div class="qui">${esc(libelleMatch(m, equipe))}</div>
@@ -359,20 +395,21 @@ function carteMatch(m, equipe) {
         ${g ? `<a class="btn petit" href="${C.gymLien(g, 'maps')}" target="_blank" rel="noopener" title="${esc(C.gymAdresse(g))}">🗺️ Maps</a><a class="btn petit" href="${C.gymLien(g, 'waze')}" target="_blank" rel="noopener">🚗 Waze</a>` : ''}
         ${m.fdm ? `<a class="btn petit" href="${esc(m.fdm)}" target="_blank" rel="noopener">📄 FDM</a>` : ''}
         ${c ? `<button class="btn petit" data-act="contact" data-nom="${esc(v.eux.nom)}" title="Contacter l'adversaire">📞</button>` : ''}
-        ${futur ? `<button class="btn petit" data-act="reporter" data-code="${m.code}" data-equipe="${v.nous.code}">🔁 Reporter</button>` : ''}
+        ${futur && m.fed !== 'FFVB' ? `<button class="btn petit" data-act="reporter" data-code="${m.code}" data-equipe="${v.nous.code}">🔁 Reporter</button>` : ''}
       </div>
     </div></div>`;
 }
 function vMatchs() {
   const auj = C.todayParis();
   const p = S.filtre.periode;
-  const liste = matchsFiltres().filter(m => p === 'tous' || (p === 'avenir' ? m.date >= auj : m.date < auj));
+  const liste = matchsVisibles().filter(m => p === 'tous' || (p === 'avenir' ? m.date >= auj : m.date < auj));
   if (p === 'passes') liste.reverse();
-  const recents = S.changements.filter(c => C.daysBetween(c.detecte, auj) <= 21 && S.matchsByCode.has(c.code) && (!S.filtre.equipe || S.matchsByCode.get(c.code).dom.code === S.filtre.equipe || S.matchsByCode.get(c.code).ext.code === S.filtre.equipe));
+  const visibles = new Set(matchsVisibles().map(m => m.code));
+  const recents = S.changements.filter(c => C.daysBetween(c.detecte, auj) <= 21 && visibles.has(c.code));
   let h = `<h2>Matchs</h2>${chipsEquipes(S.filtre.equipe)}
     <div class="chips">${[['avenir', 'À venir'], ['passes', 'Historique'], ['tous', 'Toute la saison']].map(([k, n]) => `<button class="chip ${p === k ? 'actif' : ''}" data-act="filtrePeriode" data-v="${k}">${n}</button>`).join('')}</div>`;
   if (recents.length) h += `<div class="alerte info"><strong>Changements détectés sur volley34.fr</strong>${recents.map(c => `<div>• ${C.fmtDateCourt(c.detecte)} — ${esc(c.match)} : ${c.type === 'modifie' ? `${C.fmtDateCourt(c.avant.date)} ${C.fmtHeure(c.avant.heure)} → <strong>${C.fmtDateCourt(c.apres.date)} ${C.fmtHeure(c.apres.heure)}</strong>${c.avant.lieu !== c.apres.lieu ? ` (${esc(c.apres.lieu)})` : ''}` : c.type === 'nouveau' ? 'nouveau match' : 'match retiré'}</div>`).join('')}</div>`;
-  if (!S.annuaire) h += `<div class="alerte info">📇 Importez l'annuaire PDF (Réglages) pour appeler ou écrire aux responsables adverses.</div>`;
+  if (!S.annuaire && S.filtre.fed !== 'FFVB' && fedDe(S.filtre.equipe) !== 'FFVB') h += `<div class="alerte info">📇 Importez l'annuaire PDF (Réglages) pour appeler ou écrire aux responsables adverses.</div>`;
   if (!liste.length) return h + '<div class="vide">Aucun match.</div>';
   let mois = '';
   for (const m of liste) {
@@ -415,7 +452,7 @@ function vReports() {
       ${r.dateRetenue ? `<div><strong>Retenu : ${C.fmtDateCourt(r.dateRetenue)}</strong>${r.reserveTerrain ? ' (terrain réservé chez nous)' : ''}</div>` : ''}
       ${r.salleIndispo ? `<div class="muted">❌ Match annulé : ${esc(r.motif || 'salle indisponible')}</div>` : ''}
       ${r.notes ? `<div class="muted">📝 ${esc(r.notes)}</div>` : ''}
-      ${['attente', 'propose'].includes(r.statut) && m && m.date >= C.todayParis() ? `<div class="btns"><button class="btn petit principal" data-act="reporter" data-code="${r.code}" data-equipe="${r.equipe}">📨 ${r.statut === 'attente' ? 'Proposer des dates' : 'Relancer / autres dates'}</button></div>` : ''}
+      ${['attente', 'propose'].includes(r.statut) && m && m.fed !== 'FFVB' && m.date >= C.todayParis() ? `<div class="btns"><button class="btn petit principal" data-act="reporter" data-code="${r.code}" data-equipe="${r.equipe}">📨 ${r.statut === 'attente' ? 'Proposer des dates' : 'Relancer / autres dates'}</button></div>` : ''}
       ${estAdmin() ? `<div class="btns">
         ${r.statut !== 'accepte' ? `<button class="btn petit" data-act="accepterReport" data-id="${r.id}">✔ Accepté</button>` : ''}
         ${r.statut === 'propose' ? `<button class="btn petit" data-act="statutReport" data-id="${r.id}" data-v="refuse">✖ Refusé</button>` : ''}
@@ -479,9 +516,10 @@ function texteReport(m) {
 function rendreReport() {
   if (!W.code) {
     const auj = C.todayParis();
-    const liste = matchsFiltres().filter(m => m.date >= auj);
-    ouvrirModal(`<h2>Quel match reporter ?</h2>${chipsEquipes(S.filtre.equipe)}
-      <div class="carte">${liste.map(m => `<label class="check" data-act="choisirMatch" data-code="${m.code}" data-equipe="${C.vue(m, S.codesAsvg, S.filtre.equipe).nous.code}"><span><strong>${C.fmtDateCourt(m.date)} ${C.fmtHeure(m.heure)}</strong> — ${esc(libelleMatch(m, S.filtre.equipe))}<br><span class="muted">${esc(m.lieu)}</span></span></label>`).join('') || '<div class="vide">Aucun match à venir.</div>'}</div>
+    const eq = fedDe(S.filtre.equipe) === 'FSGT' ? S.filtre.equipe : '';
+    const liste = matchsFiltres(eq).filter(m => m.date >= auj && m.fed !== 'FFVB');
+    ouvrirModal(`<h2>Quel match reporter ?</h2><p class="muted">Matchs FSGT (les reports FFVB se gèrent hors de l'appli).</p>${chipsEquipes(eq, true)}
+      <div class="carte">${liste.map(m => `<label class="check" data-act="choisirMatch" data-code="${m.code}" data-equipe="${C.vue(m, S.codesAsvg, eq).nous.code}"><span><strong>${C.fmtDateCourt(m.date)} ${C.fmtHeure(m.heure)}</strong> — ${esc(libelleMatch(m, eq))}<br><span class="muted">${esc(m.lieu)}</span></span></label>`).join('') || '<div class="vide">Aucun match à venir.</div>'}</div>
       <div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`);
     return;
   }
@@ -546,7 +584,9 @@ function vExports() {
     <a class="btn petit" href="${webcalUrl(code)}">📅 S'abonner</a>
     <a class="btn petit" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcalUrl(code))}" target="_blank" rel="noopener">Google Agenda</a>
     <button class="btn petit" data-act="copier" data-txt="${httpsIcs(code)}">🔗 Copier le lien</button></div></div>`;
-  h += '<h3>Par équipe</h3>' + S.data.equipes.map(e => carte(e.code, `ASVG · ${e.court}`, `${libelleEquipe(e.code)} — ${matchsFiltres(e.code).length} matchs`, false)).join('');
+  for (const fed of [...new Set(S.data.equipes.map(e => e.fed || 'FSGT'))]) {
+    h += `<h3>Équipes ${fed}</h3>` + S.data.equipes.filter(e => (e.fed || 'FSGT') === fed).map(e => carte(e.code, `ASVG · ${e.court}`, `${libelleEquipe(e.code)} — ${matchsFiltres(e.code).length} matchs`, false)).join('');
+  }
   h += '<h3>Club</h3>' + carte('ASVG', 'ASVG · tout le club', `${S.data.matchs.length} matchs, mois par mois + occupation des créneaux à domicile (plusieurs pages)`, true);
   if (avecContacts) h += `<label class="check carte"><input type="checkbox" id="icsContacts" ${LS.get('icsContacts', false) ? 'checked' : ''}><span>Inclure les contacts des responsables adverses dans les fichiers .ics téléchargés<br><span class="muted">Jamais dans les liens d'abonnement publics.</span></span></label>`;
   return h;
@@ -703,7 +743,8 @@ async function importerSauvegarde(f) {
 // ---------- Actions ----------
 const ACTIONS = {
   publier, annulerBrouillon, fermerModal,
-  filtreEquipe: d => { S.filtre.equipe = d.code; if ($('#modal').hidden) rendre(); else { rendre(); rendreReport(); } },
+  filtreFed: d => { S.filtre.fed = d.v; S.filtre.equipe = ''; rendre(); },
+  filtreEquipe: d => { S.filtre.equipe = d.code; if (d.code) S.filtre.fed = fedDe(d.code); if ($('#modal').hidden) rendre(); else { rendre(); rendreReport(); } },
   filtrePeriode: d => { S.filtre.periode = d.v; rendre(); },
   filtrePlanning: d => { S.filtre.planning = d.v; rendre(); },
   contact: d => modalContact(d.nom),
