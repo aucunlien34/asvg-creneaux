@@ -11,6 +11,17 @@
   "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
  },
  {
+  "code": "FFVB-0115113-sallemunicipale",
+  "nom": "SALLE MUNICIPALE",
+  "nomComplet": "SALLE MUNICIPALE (ROUBIA)",
+  "adresse": "AVENUE DES LOISIRS",
+  "cp": "11200",
+  "ville": "ROUBIA",
+  "lat": 43.246057,
+  "lon": 2.794862,
+  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
+ },
+ {
   "code": "FFVB-0306996-gymnasedelaprairie",
   "nom": "GYMNASE DE LA PRAIRIE",
   "nomComplet": "GYMNASE DE LA PRAIRIE (ALES)",
@@ -75,6 +86,17 @@
   "lat": 43.6800581,
   "lon": 3.9881606,
   "verification": "Adresse de l'annuaire FFVB ; GPS de la base volley34 (Gymnase Babeth BERTAUD (Castries))"
+ },
+ {
+  "code": "FFVB-0347482-gymnasedulido",
+  "nom": "GYMNASE DU LIDO",
+  "nomComplet": "GYMNASE DU LIDO (SETE)",
+  "adresse": "Complexe sportif du Lido, Boulevard Joliot-Curie",
+  "cp": "34200",
+  "ville": "SETE",
+  "lat": 43.395586,
+  "lon": 3.664962,
+  "verification": "Absent de l'annuaire FFVB : complexe sportif du Lido localisé avec OpenStreetMap (bd Joliot-Curie)"
  },
  {
   "code": "FFVB-0347482-gymnaseferrari",

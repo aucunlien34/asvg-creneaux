@@ -17,6 +17,16 @@
   {
    "codent": "LILR",
    "poule": "RFB"
+  },
+  {
+   "codent": "ACJEUNES",
+   "division": "CFX",
+   "titre": "COUPE DE FRANCE M18 FEMININ"
+  },
+  {
+   "codent": "ACJEUNES",
+   "division": "RFX",
+   "titre": "CHALLENGE DE FRANCE M18 FEMININ"
   }
  ]
 }

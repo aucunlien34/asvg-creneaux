@@ -95,8 +95,8 @@ const inconnus = [...new Set(club.filter(m => !m.gym).map(m => m.lieu))];
 if (inconnus.length) console.warn('Salles inconnues :', inconnus);
 for (const m of club) Object.assign(m, { fed: 'FSGT', occupation: 1 });
 
-// --- FFVB : comité de l'Hérault (PTLR34) + Ligue Occitanie (LILR) ---
-const FFVB = { entites: ['PTLR34', 'LILR'], clubNo: '0340040' };
+// --- FFVB : comité de l'Hérault (PTLR34), Ligue Occitanie (LILR), coupes de France jeunes (ACJEUNES) ---
+const FFVB = { entites: ['PTLR34', 'LILR', 'ACJEUNES'], clubNo: '0340040' };
 const fPoules = path.join(DATA, 'ffvb-poules.json');
 const fSallesFfvb = path.join(DATA, 'salles-ffvb.json');
 const avantSaison = readJson(path.join(DATA, `saison-${saison}.json`), null);
@@ -114,12 +114,17 @@ try {
   }
   const r = await chargerFfvb({ saison, clubNo: FFVB.clubNo, poules: poules.poules, anciennesSalles: sallesFfvb, gymDomicile: 'GIGEAN', pdfjs });
   if (r.matchs.length || !matchsFfvb.length) { equipesFfvb = r.equipes; matchsFfvb = r.matchs; sallesFfvb = r.salles; }
-  console.log(`FFVB : ${poules.poules.map(p => p.poule).join(', ')} → ${equipesFfvb.length} équipes, ${matchsFfvb.length} matchs`);
+  console.log(`FFVB : ${poules.poules.map(p => p.poule || p.division).join(', ')} → ${equipesFfvb.length} équipes, ${matchsFfvb.length} matchs`);
 } catch (e) {
   console.warn(`FFVB indisponible, données précédentes conservées : ${e.message}`);
 }
 // salle FFVB non localisée : GPS de la même salle dans la base volley34 si elle y figure
 const motsSalle = t => cleanSpaces(String(t)).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(w => w.length >= 5 && !/^(gymnase|salle|halle|halles|sports|palais|complexe|sportif)$/.test(w));
+// corrections vérifiées à la main (data/gymnases-verif.json), prioritaires
+for (const s of sallesFfvb.values()) {
+  const v = verif[s.code];
+  if (v) Object.assign(s, Object.fromEntries(Object.entries(v).filter(([, x]) => x !== undefined)));
+}
 for (const s of sallesFfvb.values()) {
   if (s.lat) continue;
   const g = gymnases.find(g => g.lat && norm(g.ville) === norm(s.ville) && motsSalle(g.nom).some(w => motsSalle(s.nom).includes(w)));

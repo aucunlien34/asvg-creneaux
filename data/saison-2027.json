@@ -26,6 +26,14 @@
    "fed": "FSGT"
   },
   {
+   "code": "FFVB-CDF-M18FEMININ",
+   "nom": "ASVG/Coupe/Challenge M18 F",
+   "court": "Coupe/Challenge M18 F",
+   "fed": "FFVB",
+   "niveau": "Coupe de France",
+   "poule": "COUPE DE FRANCE M18 FEMININ"
+  },
+  {
    "code": "FFVB-CF",
    "nom": "ASVG/Juniors Cadettes",
    "court": "Juniors Cadettes",
@@ -88,6 +96,31 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "CHQ001-CDF",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Coupe de France",
+   "occupation": "salle",
+   "plateau": true,
+   "tour": 1,
+   "date": "2026-09-27",
+   "heure": "11:00",
+   "dom": {
+    "code": "FFVB-CDF-M18FEMININ",
+    "nom": "ASVG/Coupe/Challenge M18 F"
+   },
+   "ext": {
+    "code": "FFVB-PLATEAU",
+    "nom": "Coupe de France · tour 1 (triangulaire) : ARAGO DE SETE VOLLEY-BALL, PERPIGNAN ROUSSILLON V.B"
+   },
+   "lieu": "HALLES DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "CHQ",
    "maj": "2026-11-30"
   },
   {
@@ -180,6 +213,31 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "RFT001-CDF",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Challenge de France",
+   "occupation": "salle",
+   "plateau": true,
+   "tour": 1,
+   "date": "2026-10-17",
+   "heure": "11:00",
+   "dom": {
+    "code": "FFVB-HOTE-0347482",
+    "nom": "Challenge de France · tour 1 (triangulaire) à SETE VOLLEY-BALL CLUB : SETE VOLLEY-BALL CLUB, M.J.C. COURSAN"
+   },
+   "ext": {
+    "code": "FFVB-CDF-M18FEMININ",
+    "nom": "ASVG/Coupe/Challenge M18 F"
+   },
+   "lieu": "GYMNASE DU LIDO (SETE)",
+   "gym": "FFVB-0347482-gymnasedulido",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFT",
    "maj": "2026-11-30"
   },
   {
@@ -404,6 +462,31 @@
    "fdm": "",
    "reporte": false,
    "poule": "CFC",
+   "maj": "2026-11-30"
+  },
+  {
+   "code": "RG4002-CDF",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Challenge de France",
+   "occupation": "salle",
+   "plateau": true,
+   "tour": 2,
+   "date": "2026-11-15",
+   "heure": "",
+   "dom": {
+    "code": "FFVB-HOTE-0115113",
+    "nom": "Challenge de France · tour 2 (triangulaire) à UNION SPORTIVE ROUBIANAISE : CASTRES MASSAGUEL VOLLEY BALL CLUB, UNION SPORTIVE ROUBIANAISE"
+   },
+   "ext": {
+    "code": "FFVB-CDF-M18FEMININ",
+    "nom": "ASVG/Coupe/Challenge M18 F"
+   },
+   "lieu": "SALLE MUNICIPALE (ROUBIA)",
+   "gym": "FFVB-0115113-sallemunicipale",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RG4",
    "maj": "2026-11-30"
   },
   {
@@ -931,6 +1014,31 @@
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "RFU007-CDF",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Challenge de France",
+   "occupation": "salle",
+   "plateau": true,
+   "tour": 3,
+   "date": "2026-12-13",
+   "heure": "11:00",
+   "dom": {
+    "code": "FFVB-CDF-M18FEMININ",
+    "nom": "ASVG/Coupe/Challenge M18 F"
+   },
+   "ext": {
+    "code": "FFVB-PLATEAU",
+    "nom": "Challenge de France · tour 3 (triangulaire) : NARBONNE VOLLEY, U.S. PONTET VOLLEY AVENIR"
+   },
+   "lieu": "HALLES DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFU",
+   "maj": "2026-11-30"
   },
   {
    "code": "2027-M000432",

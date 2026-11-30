@@ -32,12 +32,24 @@ export async function decouvrirPoules({ entites, saisonFfvb, clubNo }) {
       if (csv.some(l => l.EQA_no === clubNo || l.EQB_no === clubNo)) trouvees.push({ codent, poule });
       await pause(300);
     }
+    // coupes / challenges de France : organisés en divisions et en tours (entité ACJEUNES)
+    const reD = new RegExp(`vbspo_calendrier\\.php\\?saison=${saisonFfvb.replace('/', '\\/')}&codent=${codent}&division=([A-Z0-9]+)&tour=01`, 'g');
+    for (const m of [...new Set([...home.matchAll(reD)].map(x => x[1]))]) {
+      const csv = await exporterCsv(codent, '', saisonFfvb, m);
+      if (csv.some(l => l.EQA_no === clubNo || l.EQB_no === clubNo)) {
+        // intitulé : dernier texte avant le lien du tour 1 (« CHALLENGE DE FRANCE M18 FEMININ »)
+        const i = home.indexOf(`codent=${codent}&division=${m}&tour=01`);
+        const avant = home.slice(Math.max(0, i - 400), i).replace(/<[^>]*>/g, '|').split('|').map(s => cleanSpaces(s)).filter(Boolean);
+        trouvees.push({ codent, division: m, titre: avant.filter(s => /coupe|challenge/i.test(s)).pop() || m });
+      }
+      await pause(300);
+    }
   }
   return trouvees;
 }
 
-async function exporterCsv(codent, poule, saisonFfvb) {
-  const body = new URLSearchParams({ cal_saison: saisonFfvb, cal_codent: codent, cal_codpoule: poule, cal_coddiv: '', cal_codtour: '', typ_edition: 'E', type: 'RES', rech_equipe: '' });
+async function exporterCsv(codent, poule, saisonFfvb, division = '') {
+  const body = new URLSearchParams({ cal_saison: saisonFfvb, cal_codent: codent, cal_codpoule: poule, cal_coddiv: division, cal_codtour: '', typ_edition: 'E', type: 'RES', rech_equipe: '' });
   const brut = await texte(`${BASE}/resu/vbspo_calendrier_export.php`, body.toString());
   const lignes = brut.split(/\r?\n/).filter(l => l.trim());
   const entete = (lignes.shift() || '').split(';').map(h => h.trim());
@@ -119,7 +131,9 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
   const equipes = new Map();
   const matchs = [];
   const salles = new Map(anciennesSalles);
-  for (const { codent, poule } of poules) {
+  for (const entree of poules) {
+    if (entree.division) { await chargerCoupe({ ...entree, saisonFfvb, clubNo, gymDomicile, pdfjs, equipes, matchs, salles }); continue; }
+    const { codent, poule } = entree;
     const page = await texte(`${BASE}/resu/vbspo_calendrier.php?saison=${saisonFfvb}&codent=${codent}&poule=${poule}`);
     const titre = cleanSpaces((new RegExp(`${poule} - ([^<]+)`).exec(page) || [])[1] || poule);
     const regional = codent.startsWith('LI');
@@ -203,4 +217,53 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
   // localisation des nouvelles salles
   for (const s of salles.values()) if (s.aLocaliser) { Object.assign(s, await geocoder(s)); delete s.aLocaliser; }
   return { equipes: [...equipes.values()], matchs, salles };
+}
+
+// ---------- Coupe / Challenge de France jeunes : tours en triangulaires ----------
+// Une seule équipe par catégorie (ex. « M18 FEMININ ») : l'élimination en Coupe mène au Challenge, même groupe.
+async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDomicile, pdfjs, equipes, matchs, salles }) {
+  const categorie = (/M\d{2}\s+(FEMININ|MASCULIN)/i.exec(titre) || [])[0] || division;
+  const court = `Coupe/Challenge ${categorie.replace(/FEMININ/i, 'F').replace(/MASCULIN/i, 'M')}`;
+  const code = `FFVB-CDF-${norm(categorie).toUpperCase()}`;
+  const competition = /challenge/i.test(titre) ? 'Challenge de France' : 'Coupe de France';
+  if (!equipes.has(code)) equipes.set(code, { code, nom: `ASVG/${court}`, court, fed: 'FFVB', niveau: 'Coupe de France', poule: titre });
+
+  const csv = (await exporterCsv(codent, '', saisonFfvb, division)).filter(l => (l.EQA_no === clubNo || l.EQB_no === clubNo) && !/^x+$/i.test(l.EQA_nom) && !/^x+$/i.test(l.EQB_nom));
+  const parJour = new Map();
+  for (const l of csv) (parJour.get(l.Date) || parJour.set(l.Date, []).get(l.Date)).push(l);
+  for (const [date, ls] of parJour) {
+    ls.sort((a, b) => a.Match.localeCompare(b.Match));
+    const poule = ls[0].Match.slice(0, 3);
+    let adr = null;
+    try { adr = await sallesClubs(codent, poule, pdfjs); } catch (e) { console.warn(`Annuaire ${poule} indisponible : ${e.message}`); }
+    const nomSalle = ls.find(l => l.Salle)?.Salle || '';
+    // club qui reçoit : celui dont l'annuaire contient la salle (Gigean en priorité), sinon le recevant du 1er match
+    const clubs = [...new Set(ls.flatMap(l => [l.EQA_no, l.EQB_no]))];
+    const aLaSalle = no => (adr?.get(no) || []).some(x => cleSalle(x.nom) === cleSalle(nomSalle) || cleSalle(x.nom).includes(cleSalle(nomSalle)) || cleSalle(nomSalle).includes(cleSalle(x.nom)));
+    const recevant = (nomSalle && aLaSalle(clubNo) && clubNo) || clubs.find(no => no !== clubNo && nomSalle && aLaSalle(no)) || ls[0].EQA_no;
+    const nomClub = no => { const l = ls.find(x => x.EQA_no === no || x.EQB_no === no); return l ? cleanSpaces(l.EQA_no === no ? l.EQA_nom : l.EQB_nom) : no; };
+    let gym = null;
+    if (recevant === clubNo) gym = gymDomicile;
+    else if (nomSalle) {
+      const s = (adr?.get(recevant) || []).find(x => cleSalle(x.nom) === cleSalle(nomSalle)) || (adr?.get(recevant) || []).find(x => cleSalle(x.nom).includes(cleSalle(nomSalle)) || cleSalle(nomSalle).includes(cleSalle(x.nom)));
+      if (s) {
+        gym = `FFVB-${recevant}-${norm(s.nom)}`.slice(0, 60);
+        if (!salles.has(gym)) salles.set(gym, { code: gym, nom: s.nom, nomComplet: `${s.nom} (${s.ville})`, adresse: s.adresse, cp: s.cp, ville: s.ville, lat: null, lon: null, aLocaliser: true });
+      }
+    }
+    const adversaires = [...new Set(ls.map(l => (l.EQA_no === clubNo ? l.EQB_nom : l.EQA_nom)).map(cleanSpaces))];
+    const tour = Number(ls[0].Jo) || '';
+    const nous = { code, nom: `ASVG/${court}` };
+    const libelle = `${competition}${tour ? ` · tour ${tour}` : ''}${ls.length > 1 ? ' (triangulaire)' : ''}`;
+    const domicile = recevant === clubNo;
+    const ville = domicile ? 'Gigean' : (salles.get(gym)?.ville || nomClub(recevant));
+    matchs.push({
+      code: `${ls[0].Match}-CDF`, comp: 'FFVB', fed: 'FFVB', niveau: competition, occupation: 'salle', plateau: ls.length > 1, tour,
+      date, heure: ls.map(l => l.Heure).filter(h => h && h !== '00:00').sort()[0] || '',
+      dom: domicile ? nous : { code: `FFVB-HOTE-${recevant}`, nom: `${libelle} à ${nomClub(recevant)} : ${adversaires.join(', ')}` },
+      ext: domicile ? { code: 'FFVB-PLATEAU', nom: `${libelle} : ${adversaires.join(', ')}` } : nous,
+      lieu: nomSalle ? `${nomSalle} (${ville})` : 'Salle à confirmer', gym, fdm: '', reporte: false, poule,
+    });
+    await pause(300);
+  }
 }

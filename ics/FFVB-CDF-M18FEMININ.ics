@@ -1,0 +1,124 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ASVG//Creneaux//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ASVG Coupe/Challenge M18 F
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Paris
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:CHQ001-CDF@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20260927T110000
+DTEND;TZID=Europe/Paris:20260927T130000
+SUMMARY:🏠 DOM Coupe/Challenge M18 F vs Coupe de France · tour 1 (triang
+ ulaire) : ARAGO DE SETE VOLLEY-BALL\, PERPIGNAN ROUSSILLON V.B (FFVB)
+LOCATION:HALLES DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Coupe puis Challenge de F
+ rance M18 féminin\nPlateau à domicile — Coupe de France · tour 1 (tri
+ angulaire) : ARAGO DE SETE VOLLEY-BALL\, PERPIGNAN ROUSSILLON V.B\nLieu : 
+ HALLES DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nG
+ oogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.
+ 708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCo
+ de match : CHQ001-CDF
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Coupe/Challenge M18 F vs Coupe de France · tour 1 (tr
+ iangulaire) : ARAGO DE SETE VOLLEY-BALL\, PERPIGNAN ROUSSILLON V.B (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFT001-CDF@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261017T110000
+DTEND;TZID=Europe/Paris:20261017T130000
+SUMMARY:🚗 EXT Coupe/Challenge M18 F vs Challenge de France · tour 1 (tr
+ iangulaire) à SETE VOLLEY-BALL CLUB : SETE VOLLEY-BALL CLUB\, M.J.C. COUR
+ SAN (FFVB)
+LOCATION:GYMNASE DU LIDO (SETE)\, Complexe sportif du Lido\, Boulevard Joli
+ ot-Curie\, 34200 SETE
+GEO:43.395586;3.664962
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Coupe puis Challenge 
+ de France M18 féminin\nChallenge de France · tour 1 (triangulaire) à SE
+ TE VOLLEY-BALL CLUB : SETE VOLLEY-BALL CLUB\, M.J.C. COURSAN\nLieu : GYMNA
+ SE DU LIDO (SETE)\nAdresse : Complexe sportif du Lido\, Boulevard Joliot-C
+ urie\, 34200 SETE\nGoogle Maps : https://www.google.com/maps/search/?api=1
+ &query=43.395586\,3.664962\nWaze : https://waze.com/ul?ll=43.395586\,3.664
+ 962&navigate=yes\nCode match : RFT001-CDF
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Coupe/Challenge M18 F vs Challenge de France · tour 1
+  (triangulaire) à SETE VOLLEY-BALL CLUB : SETE VOLLEY-BALL CLUB\, M.J.C. 
+ COURSAN (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RG4002-CDF@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+SUMMARY:⏰? 🚗 EXT Coupe/Challenge M18 F vs Challenge de France · tour 
+ 2 (triangulaire) à UNION SPORTIVE ROUBIANAISE : CASTRES MASSAGUEL VOLLEY 
+ BALL CLUB\, UNION SPORTIVE ROUBIANAISE (FFVB)
+LOCATION:SALLE MUNICIPALE (ROUBIA)\, AVENUE DES LOISIRS\, 11200 ROUBIA
+GEO:43.246057;2.794862
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Coupe puis Challenge 
+ de France M18 féminin\nHeure à confirmer\nChallenge de France · tour 2 
+ (triangulaire) à UNION SPORTIVE ROUBIANAISE : CASTRES MASSAGUEL VOLLEY BA
+ LL CLUB\, UNION SPORTIVE ROUBIANAISE\nLieu : SALLE MUNICIPALE (ROUBIA)\nAd
+ resse : AVENUE DES LOISIRS\, 11200 ROUBIA\nGoogle Maps : https://www.googl
+ e.com/maps/search/?api=1&query=43.246057\,2.794862\nWaze : https://waze.co
+ m/ul?ll=43.246057\,2.794862&navigate=yes\nCode match : RG4002-CDF
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🚗 EXT Coupe/Challenge M18 F vs Challenge de France · t
+ our 2 (triangulaire) à UNION SPORTIVE ROUBIANAISE : CASTRES MASSAGUEL VOL
+ LEY BALL CLUB\, UNION SPORTIVE ROUBIANAISE (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:RFU007-CDF@asvg-creneaux
+DTSTAMP:20261130T000000Z
+DTSTART;TZID=Europe/Paris:20261213T110000
+DTEND;TZID=Europe/Paris:20261213T130000
+SUMMARY:🏠 DOM Coupe/Challenge M18 F vs Challenge de France · tour 3 (tr
+ iangulaire) : NARBONNE VOLLEY\, U.S. PONTET VOLLEY AVENIR (FFVB)
+LOCATION:HALLES DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Coupe puis Challenge de F
+ rance M18 féminin\nPlateau à domicile — Challenge de France · tour 3 
+ (triangulaire) : NARBONNE VOLLEY\, U.S. PONTET VOLLEY AVENIR\nLieu : HALLE
+ S DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle
+  Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.70854
+ 3\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode ma
+ tch : RFU007-CDF
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Coupe/Challenge M18 F vs Challenge de France · tour 3
+  (triangulaire) : NARBONNE VOLLEY\, U.S. PONTET VOLLEY AVENIR (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
