@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 

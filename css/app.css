@@ -34,7 +34,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px;
   padding: calc(8px + env(safe-area-inset-top)) 16px 8px; background: var(--rouge); color: #fff;
 }
-.topbar .logo { width: 38px; height: 38px; background: #fff; border-radius: 50%; padding: 2px; }
+.topbar .logo { height: 40px; width: auto; aspect-ratio: 264 / 167; background: #fff; border-radius: 8px; padding: 2px 3px; object-fit: contain; }
 .topbar .titre { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .topbar .titre strong { font-size: 17px; }
 .topbar .titre span { font-size: 12px; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

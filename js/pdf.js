@@ -56,11 +56,11 @@ const NOIR = 0, GRIS_DOM = 222;
 
 async function entete(doc, titre, sousTitre, ligne3) {
   const l = await logo();
-  if (l) doc.addImage(l, 'PNG', 12, 9, 22, 22);
+  if (l) doc.addImage(l, 'PNG', 12, 9, 32, 32 * 167 / 264);
   doc.setTextColor(NOIR);
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.text(t(titre), 38, 17);
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.text(t(sousTitre), 38, 23.5);
-  if (ligne3) { doc.setFontSize(9); doc.setTextColor(90); doc.text(t(ligne3), 38, 29); doc.setTextColor(NOIR); }
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.text(t(titre), 48, 17);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.text(t(sousTitre), 48, 23.5);
+  if (ligne3) { doc.setFontSize(9); doc.setTextColor(90); doc.text(t(ligne3), 48, 29); doc.setTextColor(NOIR); }
   doc.setFontSize(8); doc.setTextColor(90);
   doc.text(t(`Édité le ${C.fmtDateCourt(C.todayParis())}`), 198, 12, { align: 'right' });
   doc.setTextColor(NOIR);
