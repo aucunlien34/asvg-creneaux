@@ -1,0 +1,351 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ASVG//Creneaux//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ASVG Vachatak
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Paris
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:2027-M000184@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20261104T203000
+DTEND;TZID=Europe/Paris:20261104T223000
+SUMMARY:🏠 DOM Vachatak vs SMDT/Les Bras Cassés
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 2 · P
+ oule 2\nASVG/Vachatak reçoit SMDT/Les Bras Cassés\nLieu : Halle des Spor
+ ts Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\n
+ Google Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3
+ .708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nF
+ euille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000184.pdf\nC
+ ode match : 2027-M000184
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000184.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Vachatak vs SMDT/Les Bras Cassés
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000189@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20261112T201500
+DTEND;TZID=Europe/Paris:20261112T221500
+SUMMARY:🚗 EXT Vachatak vs ASV2M/Sock Touch
+LOCATION:Halle des sports (Villeneuve lès Maguelone)\, Allée du Collège\
+ , 34750 Villeneuve lès Maguelone
+GEO:43.534621;3.852532
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 2 
+ · Poule 2\nASV2M/Sock Touch reçoit ASVG/Vachatak\nLieu : Halle des sport
+ s (Villeneuve lès Maguelone)\nAdresse : Allée du Collège\, 34750 Villen
+ euve lès Maguelone\nGoogle Maps : https://www.google.com/maps/search/?api
+ =1&query=43.534621\,3.852532\nWaze : https://waze.com/ul?ll=43.534621\,3.8
+ 52532&navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FD
+ M_2027-M000189.pdf\nCode match : 2027-M000189
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000189.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Vachatak vs ASV2M/Sock Touch
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000194@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20261118T203000
+DTEND;TZID=Europe/Paris:20261118T223000
+SUMMARY:🏠 DOM Vachatak vs VCV/Récep' à l'Ouest
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 2 · P
+ oule 2\nASVG/Vachatak reçoit VCV/Récep' à l'Ouest\nLieu : Halle des Spo
+ rts Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\
+ nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,
+ 3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\n
+ Feuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000194.pdf\n
+ Code match : 2027-M000194
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000194.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Vachatak vs VCV/Récep' à l'Ouest
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000198@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20261126T201500
+DTEND;TZID=Europe/Paris:20261126T221500
+SUMMARY:🚗 EXT Vachatak vs VCCV/Kiss Cool
+LOCATION:Halle des Sports (Quissac)\, 150 avenue du Maréchal Juin\, 30260 
+ Quissac
+GEO:43.913026;3.994319
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 2 
+ · Poule 2\nVCCV/Kiss Cool reçoit ASVG/Vachatak\nLieu : Halle des Sports 
+ (Quissac)\nAdresse : 150 avenue du Maréchal Juin\, 30260 Quissac\nGoogle 
+ Maps : https://www.google.com/maps/search/?api=1&query=43.913026\,3.994319
+ \nWaze : https://waze.com/ul?ll=43.913026\,3.994319&navigate=yes\nFeuille 
+ de match : https://www.volley34.fr/data/FDM/FDM_2027-M000198.pdf\nCode mat
+ ch : 2027-M000198
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000198.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Vachatak vs VCCV/Kiss Cool
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000201@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20261202T203000
+DTEND;TZID=Europe/Paris:20261202T223000
+SUMMARY:🏠 DOM Vachatak vs AVGM/Barbies Barbues
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 2 · P
+ oule 2\nASVG/Vachatak reçoit AVGM/Barbies Barbues\nLieu : Halle des Sport
+ s Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nG
+ oogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.
+ 708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFe
+ uille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000201.pdf\nCo
+ de match : 2027-M000201
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000201.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Vachatak vs AVGM/Barbies Barbues
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000204@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20261210T203000
+DTEND;TZID=Europe/Paris:20261210T223000
+SUMMARY:🚗 EXT Vachatak vs MJCCV/5
+LOCATION:Groupe Scolaire Jacques CHIRAC (Castelnau-le-Lez)\, 135 Rue des An
+ émones\, 34170 Castelnau-le-Lez
+GEO:43.62908275388946;3.902948090129197
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 2 
+ · Poule 2\nMJCCV/5 reçoit ASVG/Vachatak\nLieu : Groupe Scolaire Jacques 
+ CHIRAC (Castelnau-le-Lez)\nAdresse : 135 Rue des Anémones\, 34170 Casteln
+ au-le-Lez\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=4
+ 3.62908275388946\,3.902948090129197\nWaze : https://waze.com/ul?ll=43.6290
+ 8275388946\,3.902948090129197&navigate=yes\nFeuille de match : https://www
+ .volley34.fr/data/FDM/FDM_2027-M000204.pdf\nCode match : 2027-M000204
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000204.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Vachatak vs MJCCV/5
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000207@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20261216T203000
+DTEND;TZID=Europe/Paris:20261216T223000
+SUMMARY:🏠 DOM Vachatak vs VCV/les volleyrieurs
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 2 · P
+ oule 2\nASVG/Vachatak reçoit VCV/les volleyrieurs\nLieu : Halle des Sport
+ s Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nG
+ oogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.
+ 708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFe
+ uille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000207.pdf\nCo
+ de match : 2027-M000207
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000207.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Vachatak vs VCV/les volleyrieurs
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000156@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270112T200000
+DTEND;TZID=Europe/Paris:20270112T220000
+SUMMARY:🚗 EXT Vachatak vs SMDT/Les Bras Cassés
+LOCATION:Halle des Sports - Les Champs Noirs (St Mathieu de T.)\, Complexe 
+ sportif des Champs Noirs\, Chemin de la Ville\, 34270 St Mathieu de Trévi
+ ers
+GEO:43.762333;3.860752
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 2 
+ · Poule 2\nSMDT/Les Bras Cassés reçoit ASVG/Vachatak\nLieu : Halle des 
+ Sports - Les Champs Noirs (St Mathieu de T.)\nAdresse : Complexe sportif d
+ es Champs Noirs\, Chemin de la Ville\, 34270 St Mathieu de Tréviers\nGoog
+ le Maps : https://www.google.com/maps/search/?api=1&query=43.762333\,3.860
+ 752\nWaze : https://waze.com/ul?ll=43.762333\,3.860752&navigate=yes\nFeuil
+ le de match : https://www.volley34.fr/data/FDM/FDM_2027-M000156.pdf\nCode 
+ match : 2027-M000156
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000156.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Vachatak vs SMDT/Les Bras Cassés
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000161@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270120T203000
+DTEND;TZID=Europe/Paris:20270120T223000
+SUMMARY:🏠 DOM Vachatak vs ASV2M/Sock Touch
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 2 · P
+ oule 2\nASVG/Vachatak reçoit ASV2M/Sock Touch\nLieu : Halle des Sports Pa
+ trice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogl
+ e Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.7085
+ 43\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuill
+ e de match : https://www.volley34.fr/data/FDM/FDM_2027-M000161.pdf\nCode m
+ atch : 2027-M000161
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000161.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Vachatak vs ASV2M/Sock Touch
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000166@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270126T203000
+DTEND;TZID=Europe/Paris:20270126T223000
+SUMMARY:🚗 EXT Vachatak vs VCV/Récep' à l'Ouest
+LOCATION:Salle Polyvalente (Vailhauquès)\, Salle Polyvalente Paul Bernard\
+ , Rue des Écoles\, 34570 Vailhauquès
+GEO:43.669099;3.717802
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 2 
+ · Poule 2\nVCV/Récep' à l'Ouest reçoit ASVG/Vachatak\nLieu : Salle Pol
+ yvalente (Vailhauquès)\nAdresse : Salle Polyvalente Paul Bernard\, Rue de
+ s Écoles\, 34570 Vailhauquès\nGoogle Maps : https://www.google.com/maps/
+ search/?api=1&query=43.669099\,3.717802\nWaze : https://waze.com/ul?ll=43.
+ 669099\,3.717802&navigate=yes\nFeuille de match : https://www.volley34.fr/
+ data/FDM/FDM_2027-M000166.pdf\nCode match : 2027-M000166
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000166.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Vachatak vs VCV/Récep' à l'Ouest
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000170@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270203T203000
+DTEND;TZID=Europe/Paris:20270203T223000
+SUMMARY:🏠 DOM Vachatak vs VCCV/Kiss Cool
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 2 · P
+ oule 2\nASVG/Vachatak reçoit VCCV/Kiss Cool\nLieu : Halle des Sports Patr
+ ice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle 
+ Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543
+ \nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille 
+ de match : https://www.volley34.fr/data/FDM/FDM_2027-M000170.pdf\nCode mat
+ ch : 2027-M000170
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000170.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Vachatak vs VCCV/Kiss Cool
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000173@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270225T200000
+DTEND;TZID=Europe/Paris:20270225T220000
+SUMMARY:🚗 EXT Vachatak vs AVGM/Barbies Barbues
+LOCATION:Palais des sports (La Grande Motte)\, 100 Avenue du bois Couchant\
+ , 34280 La Grande Motte
+GEO:43.563673;4.071038
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 2 
+ · Poule 2\nAVGM/Barbies Barbues reçoit ASVG/Vachatak\nLieu : Palais des 
+ sports (La Grande Motte)\nAdresse : 100 Avenue du bois Couchant\, 34280 La
+  Grande Motte\nGoogle Maps : https://www.google.com/maps/search/?api=1&que
+ ry=43.563673\,4.071038\nWaze : https://waze.com/ul?ll=43.563673\,4.071038&
+ navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027
+ -M000173.pdf\nCode match : 2027-M000173
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000173.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Vachatak vs AVGM/Barbies Barbues
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000176@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270303T203000
+DTEND;TZID=Europe/Paris:20270303T223000
+SUMMARY:🏠 DOM Vachatak vs MJCCV/5
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 2 · P
+ oule 2\nASVG/Vachatak reçoit MJCCV/5\nLieu : Halle des Sports Patrice CAN
+ AYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : 
+ https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze 
+ : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeuille de matc
+ h : https://www.volley34.fr/data/FDM/FDM_2027-M000176.pdf\nCode match : 20
+ 27-M000176
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000176.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Vachatak vs MJCCV/5
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000179@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270309T203000
+DTEND;TZID=Europe/Paris:20270309T223000
+SUMMARY:🚗 EXT Vachatak vs VCV/les volleyrieurs
+LOCATION:Salle Polyvalente (Vailhauquès)\, Salle Polyvalente Paul Bernard\
+ , Rue des Écoles\, 34570 Vailhauquès
+GEO:43.669099;3.717802
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 2 
+ · Poule 2\nVCV/les volleyrieurs reçoit ASVG/Vachatak\nLieu : Salle Polyv
+ alente (Vailhauquès)\nAdresse : Salle Polyvalente Paul Bernard\, Rue des 
+ Écoles\, 34570 Vailhauquès\nGoogle Maps : https://www.google.com/maps/se
+ arch/?api=1&query=43.669099\,3.717802\nWaze : https://waze.com/ul?ll=43.66
+ 9099\,3.717802&navigate=yes\nFeuille de match : https://www.volley34.fr/da
+ ta/FDM/FDM_2027-M000179.pdf\nCode match : 2027-M000179
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000179.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Vachatak vs VCV/les volleyrieurs
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

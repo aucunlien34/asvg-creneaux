@@ -1,0 +1,1707 @@
+{
+ "saison": 2027,
+ "equipes": [
+  {
+   "code": "ASVGX2",
+   "nom": "ASVG/Club Dorothée",
+   "court": "Club Dorothée"
+  },
+  {
+   "code": "ASVGX6",
+   "nom": "ASVG/NEW TEAM ONTHE BLOCK",
+   "court": "NEW TEAM ONTHE BLOCK"
+  },
+  {
+   "code": "ASVGX5",
+   "nom": "ASVG/Vachatak",
+   "court": "Vachatak"
+  },
+  {
+   "code": "ASVGX1",
+   "nom": "ASVG/WASHS",
+   "court": "WASHS"
+  }
+ ],
+ "matchs": [
+  {
+   "code": "2027-M000508",
+   "comp": "CH",
+   "date": "2026-11-03",
+   "heure": "19:45",
+   "dom": {
+    "code": "AS3MT8",
+    "nom": "as3mt/Eagle4"
+   },
+   "ext": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "lieu": "Gymnase Jean RAMEL (Figuerolles)",
+   "gym": "MTP_RAMEL",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000508.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000184",
+   "comp": "CH",
+   "date": "2026-11-04",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX5",
+    "nom": "ASVG/Vachatak"
+   },
+   "ext": {
+    "code": "SMDT1",
+    "nom": "SMDT/Les Bras Cassés"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000184.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000407",
+   "comp": "CH",
+   "date": "2026-11-04",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX6",
+    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
+   },
+   "ext": {
+    "code": "ASVGX2",
+    "nom": "ASVG/Club Dorothée"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000407.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000189",
+   "comp": "CH",
+   "date": "2026-11-12",
+   "heure": "20:15",
+   "dom": {
+    "code": "V2MX4",
+    "nom": "ASV2M/Sock Touch"
+   },
+   "ext": {
+    "code": "ASVGX5",
+    "nom": "ASVG/Vachatak"
+   },
+   "lieu": "Halle des sports (Villeneuve lès Maguelone)",
+   "gym": "V2M_HALLES_SPORTS",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000189.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000514",
+   "comp": "CH",
+   "date": "2026-11-17",
+   "heure": "20:00",
+   "dom": {
+    "code": "SMDT6",
+    "nom": "SMDT/Les Saint’Tré"
+   },
+   "ext": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "lieu": "Halle des Sports - Les Champs Noirs (St Mathieu de T.)",
+   "gym": "SMTP_HALLE_SPORTS",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000514.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000194",
+   "comp": "CH",
+   "date": "2026-11-18",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX5",
+    "nom": "ASVG/Vachatak"
+   },
+   "ext": {
+    "code": "VCVX5",
+    "nom": "VCV/Récep' à l'Ouest"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000194.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000415",
+   "comp": "CH",
+   "date": "2026-11-19",
+   "heure": "20:15",
+   "dom": {
+    "code": "V2M4",
+    "nom": "ASV2M/Money Time"
+   },
+   "ext": {
+    "code": "ASVGX2",
+    "nom": "ASVG/Club Dorothée"
+   },
+   "lieu": "Halle des sports (Villeneuve lès Maguelone)",
+   "gym": "V2M_HALLES_SPORTS",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000415.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000517",
+   "comp": "CH",
+   "date": "2026-11-23",
+   "heure": "20:00",
+   "dom": {
+    "code": "OLAP3",
+    "nom": "OLAP/La Cucaracha"
+   },
+   "ext": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "lieu": "Halle des Sports (Pignan)",
+   "gym": "PIGNAN_HALLE_SPORTS",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000517.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000422",
+   "comp": "CH",
+   "date": "2026-11-25",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX6",
+    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
+   },
+   "ext": {
+    "code": "VCVX8",
+    "nom": "VCV/Jack'Ass"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000422.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000419",
+   "comp": "CH",
+   "date": "2026-11-25",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX2",
+    "nom": "ASVG/Club Dorothée"
+   },
+   "ext": {
+    "code": "CLAPIERSX6",
+    "nom": "CLAPIERS/What’s the FOX"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000419.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000198",
+   "comp": "CH",
+   "date": "2026-11-26",
+   "heure": "20:15",
+   "dom": {
+    "code": "VCCV3",
+    "nom": "VCCV/Kiss Cool"
+   },
+   "ext": {
+    "code": "ASVGX5",
+    "nom": "ASVG/Vachatak"
+   },
+   "lieu": "Halle des Sports (Quissac)",
+   "gym": "QUISSAC",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000198.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000201",
+   "comp": "CH",
+   "date": "2026-12-02",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX5",
+    "nom": "ASVG/Vachatak"
+   },
+   "ext": {
+    "code": "AVGMX5",
+    "nom": "AVGM/Barbies Barbues"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000201.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000522",
+   "comp": "CH",
+   "date": "2026-12-02",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "ext": {
+    "code": "CASTRIESM2",
+    "nom": "CASTRIES/Turlute tutu"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000522.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000426",
+   "comp": "CH",
+   "date": "2026-12-03",
+   "heure": "20:15",
+   "dom": {
+    "code": "VCCV4",
+    "nom": "VCCV/Les nouveaux"
+   },
+   "ext": {
+    "code": "ASVGX6",
+    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
+   },
+   "lieu": "Halle des Sports (Quissac)",
+   "gym": "QUISSAC",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000426.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000427",
+   "comp": "CH",
+   "date": "2026-12-09",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX2",
+    "nom": "ASVG/Club Dorothée"
+   },
+   "ext": {
+    "code": "VLMX7",
+    "nom": "VLM/5A Paf Attack!"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000427.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000429",
+   "comp": "CH",
+   "date": "2026-12-09",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX6",
+    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
+   },
+   "ext": {
+    "code": "CLAPIERSX6",
+    "nom": "CLAPIERS/What’s the FOX"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000429.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000204",
+   "comp": "CH",
+   "date": "2026-12-10",
+   "heure": "20:30",
+   "dom": {
+    "code": "MJCCVX1",
+    "nom": "MJCCV/5"
+   },
+   "ext": {
+    "code": "ASVGX5",
+    "nom": "ASVG/Vachatak"
+   },
+   "lieu": "Groupe Scolaire Jacques CHIRAC (Castelnau-le-Lez)",
+   "gym": "CASTELNAU_JC",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000204.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000527",
+   "comp": "CH",
+   "date": "2026-12-10",
+   "heure": "21:00",
+   "dom": {
+    "code": "SGDO2",
+    "nom": "SGVB/2"
+   },
+   "ext": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "lieu": "CCR St Georges (St Georges d'Orques)",
+   "gym": "SGDO_CCR",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000527.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000432",
+   "comp": "CH",
+   "date": "2026-12-15",
+   "heure": "20:00",
+   "dom": {
+    "code": "VLMX7",
+    "nom": "VLM/5A Paf Attack!"
+   },
+   "ext": {
+    "code": "ASVGX6",
+    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
+   },
+   "lieu": "Gymnase François RABELAIS (Alco)",
+   "gym": "MTP_RABELAIS",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000432.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000207",
+   "comp": "CH",
+   "date": "2026-12-16",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX5",
+    "nom": "ASVG/Vachatak"
+   },
+   "ext": {
+    "code": "VCVX3",
+    "nom": "VCV/les volleyrieurs"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000207.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000532",
+   "comp": "CH",
+   "date": "2026-12-16",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "ext": {
+    "code": "VLM1",
+    "nom": "VLM/1"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000532.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000431",
+   "comp": "CH",
+   "date": "2026-12-17",
+   "heure": "20:45",
+   "dom": {
+    "code": "VCVX8",
+    "nom": "VCV/Jack'Ass"
+   },
+   "ext": {
+    "code": "ASVGX2",
+    "nom": "ASVG/Club Dorothée"
+   },
+   "lieu": "Salle Polyvalente (Vailhauquès)",
+   "gym": "VAILHAUQUES_SALLE_POLYV",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000431.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000411",
+   "comp": "CH",
+   "date": "2027-01-06",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX2",
+    "nom": "ASVG/Club Dorothée"
+   },
+   "ext": {
+    "code": "VCCV4",
+    "nom": "VCCV/Les nouveaux"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000411.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000412",
+   "comp": "CH",
+   "date": "2027-01-06",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX6",
+    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
+   },
+   "ext": {
+    "code": "V2M4",
+    "nom": "ASV2M/Money Time"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000412.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000511",
+   "comp": "CH",
+   "date": "2027-01-06",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "ext": {
+    "code": "LAMVACM1",
+    "nom": "MHSC/Les Beachers"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000511.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000156",
+   "comp": "CH",
+   "date": "2027-01-12",
+   "heure": "20:00",
+   "dom": {
+    "code": "SMDT1",
+    "nom": "SMDT/Les Bras Cassés"
+   },
+   "ext": {
+    "code": "ASVGX5",
+    "nom": "ASVG/Vachatak"
+   },
+   "lieu": "Halle des Sports - Les Champs Noirs (St Mathieu de T.)",
+   "gym": "SMTP_HALLE_SPORTS",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000156.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000379",
+   "comp": "CH",
+   "date": "2027-01-13",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX2",
+    "nom": "ASVG/Club Dorothée"
+   },
+   "ext": {
+    "code": "ASVGX6",
+    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000379.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000480",
+   "comp": "CH",
+   "date": "2027-01-13",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "ext": {
+    "code": "AS3MT8",
+    "nom": "as3mt/Eagle4"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000480.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000483",
+   "comp": "CH",
+   "date": "2027-01-18",
+   "heure": "20:00",
+   "dom": {
+    "code": "LAMVACM1",
+    "nom": "MHSC/Les Beachers"
+   },
+   "ext": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "lieu": "Palais des Sports de Boirargues (Lattes)",
+   "gym": "BOIRARGUES_PALAIS",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000483.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000161",
+   "comp": "CH",
+   "date": "2027-01-20",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX5",
+    "nom": "ASVG/Vachatak"
+   },
+   "ext": {
+    "code": "V2MX4",
+    "nom": "ASV2M/Sock Touch"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000161.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000383",
+   "comp": "CH",
+   "date": "2027-01-21",
+   "heure": "20:15",
+   "dom": {
+    "code": "VCCV4",
+    "nom": "VCCV/Les nouveaux"
+   },
+   "ext": {
+    "code": "ASVGX2",
+    "nom": "ASVG/Club Dorothée"
+   },
+   "lieu": "Halle des Sports (Quissac)",
+   "gym": "QUISSAC",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000383.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000384",
+   "comp": "CH",
+   "date": "2027-01-21",
+   "heure": "20:15",
+   "dom": {
+    "code": "V2M4",
+    "nom": "ASV2M/Money Time"
+   },
+   "ext": {
+    "code": "ASVGX6",
+    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
+   },
+   "lieu": "Halle des sports (Villeneuve lès Maguelone)",
+   "gym": "V2M_HALLES_SPORTS",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000384.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000166",
+   "comp": "CH",
+   "date": "2027-01-26",
+   "heure": "20:30",
+   "dom": {
+    "code": "VCVX5",
+    "nom": "VCV/Récep' à l'Ouest"
+   },
+   "ext": {
+    "code": "ASVGX5",
+    "nom": "ASVG/Vachatak"
+   },
+   "lieu": "Salle Polyvalente (Vailhauquès)",
+   "gym": "VAILHAUQUES_SALLE_POLYV",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000166.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000387",
+   "comp": "CH",
+   "date": "2027-01-27",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX2",
+    "nom": "ASVG/Club Dorothée"
+   },
+   "ext": {
+    "code": "V2M4",
+    "nom": "ASV2M/Money Time"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000387.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000486",
+   "comp": "CH",
+   "date": "2027-01-27",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "ext": {
+    "code": "SMDT6",
+    "nom": "SMDT/Les Saint’Tré"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000486.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000391",
+   "comp": "CH",
+   "date": "2027-02-01",
+   "heure": "20:30",
+   "dom": {
+    "code": "CLAPIERSX6",
+    "nom": "CLAPIERS/What’s the FOX"
+   },
+   "ext": {
+    "code": "ASVGX2",
+    "nom": "ASVG/Club Dorothée"
+   },
+   "lieu": "Gymnase Joël ABATI (Clapiers)",
+   "gym": "CLAPIERS",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000391.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000170",
+   "comp": "CH",
+   "date": "2027-02-03",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX5",
+    "nom": "ASVG/Vachatak"
+   },
+   "ext": {
+    "code": "VCCV3",
+    "nom": "VCCV/Kiss Cool"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000170.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000489",
+   "comp": "CH",
+   "date": "2027-02-03",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "ext": {
+    "code": "OLAP3",
+    "nom": "OLAP/La Cucaracha"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000489.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000394",
+   "comp": "CH",
+   "date": "2027-02-04",
+   "heure": "20:45",
+   "dom": {
+    "code": "VCVX8",
+    "nom": "VCV/Jack'Ass"
+   },
+   "ext": {
+    "code": "ASVGX6",
+    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
+   },
+   "lieu": "Salle Polyvalente (Vailhauquès)",
+   "gym": "VAILHAUQUES_SALLE_POLYV",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000394.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000494",
+   "comp": "CH",
+   "date": "2027-02-22",
+   "heure": "20:30",
+   "dom": {
+    "code": "CASTRIESM2",
+    "nom": "CASTRIES/Turlute tutu"
+   },
+   "ext": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "lieu": "Gymnase Jacques CHIRAC (Vendargues)",
+   "gym": "VDRG_CHIRAC",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000494.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000398",
+   "comp": "CH",
+   "date": "2027-02-24",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX6",
+    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
+   },
+   "ext": {
+    "code": "VCCV4",
+    "nom": "VCCV/Les nouveaux"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000398.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000173",
+   "comp": "CH",
+   "date": "2027-02-25",
+   "heure": "20:00",
+   "dom": {
+    "code": "AVGMX5",
+    "nom": "AVGM/Barbies Barbues"
+   },
+   "ext": {
+    "code": "ASVGX5",
+    "nom": "ASVG/Vachatak"
+   },
+   "lieu": "Palais des sports (La Grande Motte)",
+   "gym": "GDM_PALAIS_SPORTS",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000173.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000401",
+   "comp": "CH",
+   "date": "2027-03-01",
+   "heure": "20:30",
+   "dom": {
+    "code": "CLAPIERSX6",
+    "nom": "CLAPIERS/What’s the FOX"
+   },
+   "ext": {
+    "code": "ASVGX6",
+    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
+   },
+   "lieu": "Gymnase Joël ABATI (Clapiers)",
+   "gym": "CLAPIERS",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000401.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000399",
+   "comp": "CH",
+   "date": "2027-03-02",
+   "heure": "20:00",
+   "dom": {
+    "code": "VLMX7",
+    "nom": "VLM/5A Paf Attack!"
+   },
+   "ext": {
+    "code": "ASVGX2",
+    "nom": "ASVG/Club Dorothée"
+   },
+   "lieu": "Gymnase François RABELAIS (Alco)",
+   "gym": "MTP_RABELAIS",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000399.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000176",
+   "comp": "CH",
+   "date": "2027-03-03",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX5",
+    "nom": "ASVG/Vachatak"
+   },
+   "ext": {
+    "code": "MJCCVX1",
+    "nom": "MJCCV/5"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000176.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000499",
+   "comp": "CH",
+   "date": "2027-03-03",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "ext": {
+    "code": "SGDO2",
+    "nom": "SGVB/2"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000499.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000179",
+   "comp": "CH",
+   "date": "2027-03-09",
+   "heure": "20:30",
+   "dom": {
+    "code": "VCVX3",
+    "nom": "VCV/les volleyrieurs"
+   },
+   "ext": {
+    "code": "ASVGX5",
+    "nom": "ASVG/Vachatak"
+   },
+   "lieu": "Salle Polyvalente (Vailhauquès)",
+   "gym": "VAILHAUQUES_SALLE_POLYV",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000179.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000403",
+   "comp": "CH",
+   "date": "2027-03-10",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX2",
+    "nom": "ASVG/Club Dorothée"
+   },
+   "ext": {
+    "code": "VCVX8",
+    "nom": "VCV/Jack'Ass"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000403.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000404",
+   "comp": "CH",
+   "date": "2027-03-10",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX6",
+    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
+   },
+   "ext": {
+    "code": "VLMX7",
+    "nom": "VLM/5A Paf Attack!"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000404.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000504",
+   "comp": "CH",
+   "date": "2027-03-11",
+   "heure": "20:00",
+   "dom": {
+    "code": "VLM1",
+    "nom": "VLM/1"
+   },
+   "ext": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "lieu": "Gymnase Micheline OSTERMEYER (Tesse)",
+   "gym": "MTP_TESSE",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000504.pdf",
+   "reporte": false,
+   "maj": "2026-09-01"
+  }
+ ],
+ "adverses": [
+  {
+   "code": "2027-M000506",
+   "date": "2026-11-02",
+   "heure": "20:00",
+   "dom": "LAMVACM1",
+   "ext": "SMDT6"
+  },
+  {
+   "code": "2027-M000507",
+   "date": "2026-11-05",
+   "heure": "20:00",
+   "dom": "VLM1",
+   "ext": "CASTRIESM2"
+  },
+  {
+   "code": "2027-M000185",
+   "date": "2026-11-05",
+   "heure": "20:00",
+   "dom": "AVGMX5",
+   "ext": "VCVX5"
+  },
+  {
+   "code": "2027-M000183",
+   "date": "2026-11-05",
+   "heure": "20:15",
+   "dom": "VCCV3",
+   "ext": "VCVX3"
+  },
+  {
+   "code": "2027-M000409",
+   "date": "2026-11-05",
+   "heure": "20:15",
+   "dom": "V2M4",
+   "ext": "VLMX7"
+  },
+  {
+   "code": "2027-M000186",
+   "date": "2026-11-05",
+   "heure": "20:30",
+   "dom": "MJCCVX1",
+   "ext": "V2MX4"
+  },
+  {
+   "code": "2027-M000408",
+   "date": "2026-11-05",
+   "heure": "20:45",
+   "dom": "VCVX8",
+   "ext": "VCCV4"
+  },
+  {
+   "code": "2027-M000505",
+   "date": "2026-11-05",
+   "heure": "21:00",
+   "dom": "SGDO2",
+   "ext": "OLAP3"
+  },
+  {
+   "code": "2027-M000509",
+   "date": "2026-11-09",
+   "heure": "20:00",
+   "dom": "OLAP3",
+   "ext": "SMDT6"
+  },
+  {
+   "code": "2027-M000512",
+   "date": "2026-11-09",
+   "heure": "20:30",
+   "dom": "CASTRIESM2",
+   "ext": "AS3MT8"
+  },
+  {
+   "code": "2027-M000413",
+   "date": "2026-11-09",
+   "heure": "20:30",
+   "dom": "CLAPIERSX6",
+   "ext": "VCVX8"
+  },
+  {
+   "code": "2027-M000190",
+   "date": "2026-11-10",
+   "heure": "20:30",
+   "dom": "VCVX5",
+   "ext": "MJCCVX1"
+  },
+  {
+   "code": "2027-M000187",
+   "date": "2026-11-10",
+   "heure": "20:30",
+   "dom": "VCVX3",
+   "ext": "SMDT1"
+  },
+  {
+   "code": "2027-M000188",
+   "date": "2026-11-12",
+   "heure": "20:15",
+   "dom": "VCCV3",
+   "ext": "AVGMX5"
+  },
+  {
+   "code": "2027-M000510",
+   "date": "2026-11-12",
+   "heure": "21:00",
+   "dom": "SGDO2",
+   "ext": "VLM1"
+  },
+  {
+   "code": "2027-M000516",
+   "date": "2026-11-16",
+   "heure": "20:00",
+   "dom": "LAMVACM1",
+   "ext": "CASTRIESM2"
+  },
+  {
+   "code": "2027-M000515",
+   "date": "2026-11-17",
+   "heure": "19:45",
+   "dom": "AS3MT8",
+   "ext": "SGDO2"
+  },
+  {
+   "code": "2027-M000192",
+   "date": "2026-11-17",
+   "heure": "20:00",
+   "dom": "SMDT1",
+   "ext": "V2MX4"
+  },
+  {
+   "code": "2027-M000191",
+   "date": "2026-11-19",
+   "heure": "20:00",
+   "dom": "AVGMX5",
+   "ext": "VCVX3"
+  },
+  {
+   "code": "2027-M000513",
+   "date": "2026-11-19",
+   "heure": "20:00",
+   "dom": "VLM1",
+   "ext": "OLAP3"
+  },
+  {
+   "code": "2027-M000416",
+   "date": "2026-11-19",
+   "heure": "20:15",
+   "dom": "VCCV4",
+   "ext": "CLAPIERSX6"
+  },
+  {
+   "code": "2027-M000193",
+   "date": "2026-11-19",
+   "heure": "20:30",
+   "dom": "MJCCVX1",
+   "ext": "VCCV3"
+  },
+  {
+   "code": "2027-M000418",
+   "date": "2026-11-19",
+   "heure": "20:45",
+   "dom": "VCVX8",
+   "ext": "VLMX7"
+  },
+  {
+   "code": "2027-M000519",
+   "date": "2026-11-23",
+   "heure": "20:30",
+   "dom": "CASTRIESM2",
+   "ext": "SMDT6"
+  },
+  {
+   "code": "2027-M000421",
+   "date": "2026-11-24",
+   "heure": "20:00",
+   "dom": "VLMX7",
+   "ext": "VCCV4"
+  },
+  {
+   "code": "2027-M000195",
+   "date": "2026-11-24",
+   "heure": "20:30",
+   "dom": "VCVX3",
+   "ext": "V2MX4"
+  },
+  {
+   "code": "2027-M000197",
+   "date": "2026-11-24",
+   "heure": "20:30",
+   "dom": "VCVX5",
+   "ext": "SMDT1"
+  },
+  {
+   "code": "2027-M000518",
+   "date": "2026-11-26",
+   "heure": "20:00",
+   "dom": "VLM1",
+   "ext": "AS3MT8"
+  },
+  {
+   "code": "2027-M000196",
+   "date": "2026-11-26",
+   "heure": "20:00",
+   "dom": "AVGMX5",
+   "ext": "MJCCVX1"
+  },
+  {
+   "code": "2027-M000520",
+   "date": "2026-11-26",
+   "heure": "21:00",
+   "dom": "SGDO2",
+   "ext": "LAMVACM1"
+  },
+  {
+   "code": "2027-M000523",
+   "date": "2026-11-30",
+   "heure": "20:00",
+   "dom": "LAMVACM1",
+   "ext": "VLM1"
+  },
+  {
+   "code": "2027-M000424",
+   "date": "2026-11-30",
+   "heure": "20:30",
+   "dom": "CLAPIERSX6",
+   "ext": "VLMX7"
+  },
+  {
+   "code": "2027-M000521",
+   "date": "2026-12-01",
+   "heure": "19:45",
+   "dom": "AS3MT8",
+   "ext": "OLAP3"
+  },
+  {
+   "code": "2027-M000524",
+   "date": "2026-12-01",
+   "heure": "20:00",
+   "dom": "SMDT6",
+   "ext": "SGDO2"
+  },
+  {
+   "code": "2027-M000202",
+   "date": "2026-12-01",
+   "heure": "20:00",
+   "dom": "SMDT1",
+   "ext": "VCCV3"
+  },
+  {
+   "code": "2027-M000200",
+   "date": "2026-12-03",
+   "heure": "20:15",
+   "dom": "V2MX4",
+   "ext": "VCVX5"
+  },
+  {
+   "code": "2027-M000199",
+   "date": "2026-12-03",
+   "heure": "20:30",
+   "dom": "MJCCVX1",
+   "ext": "VCVX3"
+  },
+  {
+   "code": "2027-M000425",
+   "date": "2026-12-03",
+   "heure": "20:45",
+   "dom": "VCVX8",
+   "ext": "V2M4"
+  },
+  {
+   "code": "2027-M000525",
+   "date": "2026-12-07",
+   "heure": "20:00",
+   "dom": "OLAP3",
+   "ext": "CASTRIESM2"
+  },
+  {
+   "code": "2027-M000203",
+   "date": "2026-12-08",
+   "heure": "20:30",
+   "dom": "VCVX3",
+   "ext": "VCVX5"
+  },
+  {
+   "code": "2027-M000528",
+   "date": "2026-12-10",
+   "heure": "20:00",
+   "dom": "VLM1",
+   "ext": "SMDT6"
+  },
+  {
+   "code": "2027-M000206",
+   "date": "2026-12-10",
+   "heure": "20:00",
+   "dom": "AVGMX5",
+   "ext": "SMDT1"
+  },
+  {
+   "code": "2027-M000205",
+   "date": "2026-12-10",
+   "heure": "20:15",
+   "dom": "VCCV3",
+   "ext": "V2MX4"
+  },
+  {
+   "code": "2027-M000430",
+   "date": "2026-12-10",
+   "heure": "20:15",
+   "dom": "V2M4",
+   "ext": "VCCV4"
+  },
+  {
+   "code": "2027-M000526",
+   "date": "2026-12-11",
+   "heure": "20:00",
+   "dom": "AS3MT8",
+   "ext": "LAMVACM1"
+  },
+  {
+   "code": "2027-M000529",
+   "date": "2026-12-14",
+   "heure": "20:00",
+   "dom": "LAMVACM1",
+   "ext": "OLAP3"
+  },
+  {
+   "code": "2027-M000434",
+   "date": "2026-12-14",
+   "heure": "20:30",
+   "dom": "CLAPIERSX6",
+   "ext": "V2M4"
+  },
+  {
+   "code": "2027-M000530",
+   "date": "2026-12-14",
+   "heure": "20:30",
+   "dom": "CASTRIESM2",
+   "ext": "SGDO2"
+  },
+  {
+   "code": "2027-M000531",
+   "date": "2026-12-15",
+   "heure": "20:00",
+   "dom": "SMDT6",
+   "ext": "AS3MT8"
+  },
+  {
+   "code": "2027-M000209",
+   "date": "2026-12-15",
+   "heure": "20:00",
+   "dom": "SMDT1",
+   "ext": "MJCCVX1"
+  },
+  {
+   "code": "2027-M000208",
+   "date": "2026-12-15",
+   "heure": "20:30",
+   "dom": "VCVX5",
+   "ext": "VCCV3"
+  },
+  {
+   "code": "2027-M000210",
+   "date": "2026-12-17",
+   "heure": "20:15",
+   "dom": "V2MX4",
+   "ext": "AVGMX5"
+  },
+  {
+   "code": "2027-M000477",
+   "date": "2027-01-11",
+   "heure": "20:00",
+   "dom": "OLAP3",
+   "ext": "SGDO2"
+  },
+  {
+   "code": "2027-M000479",
+   "date": "2027-01-11",
+   "heure": "20:30",
+   "dom": "CASTRIESM2",
+   "ext": "VLM1"
+  },
+  {
+   "code": "2027-M000478",
+   "date": "2027-01-12",
+   "heure": "20:00",
+   "dom": "SMDT6",
+   "ext": "LAMVACM1"
+  },
+  {
+   "code": "2027-M000381",
+   "date": "2027-01-12",
+   "heure": "20:00",
+   "dom": "VLMX7",
+   "ext": "V2M4"
+  },
+  {
+   "code": "2027-M000155",
+   "date": "2027-01-12",
+   "heure": "20:30",
+   "dom": "VCVX3",
+   "ext": "VCCV3"
+  },
+  {
+   "code": "2027-M000157",
+   "date": "2027-01-12",
+   "heure": "20:30",
+   "dom": "VCVX5",
+   "ext": "AVGMX5"
+  },
+  {
+   "code": "2027-M000158",
+   "date": "2027-01-14",
+   "heure": "20:15",
+   "dom": "V2MX4",
+   "ext": "MJCCVX1"
+  },
+  {
+   "code": "2027-M000380",
+   "date": "2027-01-14",
+   "heure": "20:15",
+   "dom": "VCCV4",
+   "ext": "VCVX8"
+  },
+  {
+   "code": "2027-M000484",
+   "date": "2027-01-19",
+   "heure": "19:45",
+   "dom": "AS3MT8",
+   "ext": "CASTRIESM2"
+  },
+  {
+   "code": "2027-M000481",
+   "date": "2027-01-19",
+   "heure": "20:00",
+   "dom": "SMDT6",
+   "ext": "OLAP3"
+  },
+  {
+   "code": "2027-M000159",
+   "date": "2027-01-19",
+   "heure": "20:00",
+   "dom": "SMDT1",
+   "ext": "VCVX3"
+  },
+  {
+   "code": "2027-M000160",
+   "date": "2027-01-21",
+   "heure": "20:00",
+   "dom": "AVGMX5",
+   "ext": "VCCV3"
+  },
+  {
+   "code": "2027-M000482",
+   "date": "2027-01-21",
+   "heure": "20:00",
+   "dom": "VLM1",
+   "ext": "SGDO2"
+  },
+  {
+   "code": "2027-M000162",
+   "date": "2027-01-21",
+   "heure": "20:30",
+   "dom": "MJCCVX1",
+   "ext": "VCVX5"
+  },
+  {
+   "code": "2027-M000385",
+   "date": "2027-01-21",
+   "heure": "20:45",
+   "dom": "VCVX8",
+   "ext": "CLAPIERSX6"
+  },
+  {
+   "code": "2027-M000485",
+   "date": "2027-01-25",
+   "heure": "20:00",
+   "dom": "OLAP3",
+   "ext": "VLM1"
+  },
+  {
+   "code": "2027-M000488",
+   "date": "2027-01-25",
+   "heure": "20:30",
+   "dom": "CASTRIESM2",
+   "ext": "LAMVACM1"
+  },
+  {
+   "code": "2027-M000388",
+   "date": "2027-01-25",
+   "heure": "20:30",
+   "dom": "CLAPIERSX6",
+   "ext": "VCCV4"
+  },
+  {
+   "code": "2027-M000390",
+   "date": "2027-01-26",
+   "heure": "20:00",
+   "dom": "VLMX7",
+   "ext": "VCVX8"
+  },
+  {
+   "code": "2027-M000163",
+   "date": "2027-01-26",
+   "heure": "20:30",
+   "dom": "VCVX3",
+   "ext": "AVGMX5"
+  },
+  {
+   "code": "2027-M000164",
+   "date": "2027-01-28",
+   "heure": "20:15",
+   "dom": "V2MX4",
+   "ext": "SMDT1"
+  },
+  {
+   "code": "2027-M000165",
+   "date": "2027-01-28",
+   "heure": "20:15",
+   "dom": "VCCV3",
+   "ext": "MJCCVX1"
+  },
+  {
+   "code": "2027-M000487",
+   "date": "2027-01-28",
+   "heure": "21:00",
+   "dom": "SGDO2",
+   "ext": "AS3MT8"
+  },
+  {
+   "code": "2027-M000492",
+   "date": "2027-02-01",
+   "heure": "20:00",
+   "dom": "LAMVACM1",
+   "ext": "SGDO2"
+  },
+  {
+   "code": "2027-M000169",
+   "date": "2027-02-02",
+   "heure": "20:00",
+   "dom": "SMDT1",
+   "ext": "VCVX5"
+  },
+  {
+   "code": "2027-M000491",
+   "date": "2027-02-02",
+   "heure": "20:00",
+   "dom": "SMDT6",
+   "ext": "CASTRIESM2"
+  },
+  {
+   "code": "2027-M000167",
+   "date": "2027-02-04",
+   "heure": "20:15",
+   "dom": "V2MX4",
+   "ext": "VCVX3"
+  },
+  {
+   "code": "2027-M000393",
+   "date": "2027-02-04",
+   "heure": "20:15",
+   "dom": "VCCV4",
+   "ext": "VLMX7"
+  },
+  {
+   "code": "2027-M000168",
+   "date": "2027-02-04",
+   "heure": "20:30",
+   "dom": "MJCCVX1",
+   "ext": "AVGMX5"
+  },
+  {
+   "code": "2027-M000490",
+   "date": "2027-02-05",
+   "heure": "20:00",
+   "dom": "AS3MT8",
+   "ext": "VLM1"
+  },
+  {
+   "code": "2027-M000493",
+   "date": "2027-02-22",
+   "heure": "20:00",
+   "dom": "OLAP3",
+   "ext": "AS3MT8"
+  },
+  {
+   "code": "2027-M000396",
+   "date": "2027-02-23",
+   "heure": "20:00",
+   "dom": "VLMX7",
+   "ext": "CLAPIERSX6"
+  },
+  {
+   "code": "2027-M000171",
+   "date": "2027-02-23",
+   "heure": "20:30",
+   "dom": "VCVX3",
+   "ext": "MJCCVX1"
+  },
+  {
+   "code": "2027-M000172",
+   "date": "2027-02-23",
+   "heure": "20:30",
+   "dom": "VCVX5",
+   "ext": "V2MX4"
+  },
+  {
+   "code": "2027-M000495",
+   "date": "2027-02-25",
+   "heure": "20:00",
+   "dom": "VLM1",
+   "ext": "LAMVACM1"
+  },
+  {
+   "code": "2027-M000174",
+   "date": "2027-02-25",
+   "heure": "20:15",
+   "dom": "VCCV3",
+   "ext": "SMDT1"
+  },
+  {
+   "code": "2027-M000397",
+   "date": "2027-02-25",
+   "heure": "20:15",
+   "dom": "V2M4",
+   "ext": "VCVX8"
+  },
+  {
+   "code": "2027-M000496",
+   "date": "2027-02-25",
+   "heure": "21:00",
+   "dom": "SGDO2",
+   "ext": "SMDT6"
+  },
+  {
+   "code": "2027-M000498",
+   "date": "2027-03-01",
+   "heure": "20:00",
+   "dom": "LAMVACM1",
+   "ext": "AS3MT8"
+  },
+  {
+   "code": "2027-M000497",
+   "date": "2027-03-01",
+   "heure": "20:30",
+   "dom": "CASTRIESM2",
+   "ext": "OLAP3"
+  },
+  {
+   "code": "2027-M000178",
+   "date": "2027-03-02",
+   "heure": "20:00",
+   "dom": "SMDT1",
+   "ext": "AVGMX5"
+  },
+  {
+   "code": "2027-M000500",
+   "date": "2027-03-02",
+   "heure": "20:00",
+   "dom": "SMDT6",
+   "ext": "VLM1"
+  },
+  {
+   "code": "2027-M000175",
+   "date": "2027-03-02",
+   "heure": "20:30",
+   "dom": "VCVX5",
+   "ext": "VCVX3"
+  },
+  {
+   "code": "2027-M000177",
+   "date": "2027-03-04",
+   "heure": "20:15",
+   "dom": "V2MX4",
+   "ext": "VCCV3"
+  },
+  {
+   "code": "2027-M000402",
+   "date": "2027-03-04",
+   "heure": "20:15",
+   "dom": "VCCV4",
+   "ext": "V2M4"
+  },
+  {
+   "code": "2027-M000501",
+   "date": "2027-03-08",
+   "heure": "20:00",
+   "dom": "OLAP3",
+   "ext": "LAMVACM1"
+  },
+  {
+   "code": "2027-M000503",
+   "date": "2027-03-09",
+   "heure": "19:45",
+   "dom": "AS3MT8",
+   "ext": "SMDT6"
+  },
+  {
+   "code": "2027-M000182",
+   "date": "2027-03-11",
+   "heure": "20:00",
+   "dom": "AVGMX5",
+   "ext": "V2MX4"
+  },
+  {
+   "code": "2027-M000180",
+   "date": "2027-03-11",
+   "heure": "20:15",
+   "dom": "VCCV3",
+   "ext": "VCVX5"
+  },
+  {
+   "code": "2027-M000406",
+   "date": "2027-03-11",
+   "heure": "20:15",
+   "dom": "V2M4",
+   "ext": "CLAPIERSX6"
+  },
+  {
+   "code": "2027-M000181",
+   "date": "2027-03-11",
+   "heure": "20:30",
+   "dom": "MJCCVX1",
+   "ext": "SMDT1"
+  },
+  {
+   "code": "2027-M000502",
+   "date": "2027-03-11",
+   "heure": "21:00",
+   "dom": "SGDO2",
+   "ext": "CASTRIESM2"
+  }
+ ]
+}

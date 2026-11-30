@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASVG Créneaux</title>
+<meta name="description" content="Créneaux, matchs et reports des équipes ASVG — championnat FSGT 34">
+<meta name="theme-color" content="#c8102e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ASVG">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <img src="icons/logo-asvg.png" alt="" class="logo">
+  <div class="titre">
+    <strong>ASVG Créneaux</strong>
+    <span id="sousTitre">Chargement…</span>
+  </div>
+  <button id="btnRefresh" class="icone" title="Actualiser" aria-label="Actualiser">⟳</button>
+</header>
+<div id="bandeau"></div>
+<main id="vue" tabindex="-1"></main>
+<nav class="onglets" id="onglets">
+  <a href="#planning" data-tab="planning"><span>🗓️</span>Planning</a>
+  <a href="#matchs" data-tab="matchs"><span>🏐</span>Matchs</a>
+  <a href="#reports" data-tab="reports"><span>🔁</span>Reports</a>
+  <a href="#exports" data-tab="exports"><span>📤</span>Exports</a>
+  <a href="#reglages" data-tab="reglages"><span>⚙️</span>Réglages</a>
+</nav>
+<div id="modal" class="modal" hidden><div class="modal-boite" role="dialog" aria-modal="true"><div id="modalCorps"></div></div></div>
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "asvg-creneaux",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ASVG Créneaux — créneaux, matchs et reports du club ASVG (championnat FSGT 34)",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "serve": "npx --yes http-server -c-1 -p 8080 ."
+  },
+  "engines": { "node": ">=20" }
+}

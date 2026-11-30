@@ -1,0 +1,47 @@
+# ASVG Créneaux
+
+Appli web installable (Android / iPhone) pour gérer les créneaux d'entraînement, les matchs et les reports des équipes de l'ASVG (championnat FSGT 34).
+
+**En ligne :** https://aucunlien34.github.io/asvg-creneaux/
+
+## Fonctionnement
+
+- **Données des matchs** : une GitHub Action (`.github/workflows/sync.yml`) interroge volley34.fr 4 fois par jour (`scripts/sync.mjs`). Elle publie `data/saison-AAAA.json`, la liste des salles (`data/gymnases.json`), l'historique des reports détectés (`data/changements.json`) et les agendas `ics/*.ics`.
+- **Réglages du club** (`data/config.json`) : créneaux, fermetures, libellés d'équipes, suivi des reports. Ils sont modifiés dans l'appli par les administrateurs puis « Publiés ».
+- **Données personnelles** : l'annuaire des responsables (PDF fédé) est importé sur chaque téléphone et n'est jamais publié.
+
+## Installer l'appli
+
+- **Android (Chrome)** : ouvrir le lien › menu ⋮ › « Installer l'application ».
+- **iPhone (Safari)** : ouvrir le lien › Partager › « Sur l'écran d'accueil ». Importer ensuite l'annuaire **depuis l'appli installée** (iOS sépare ses données de celles de Safari).
+
+## Agendas (abonnement, mis à jour automatiquement)
+
+| Équipe | Lien |
+|---|---|
+| Club Dorothée | `webcal://aucunlien34.github.io/asvg-creneaux/ics/ASVGX2.ics` |
+| NEW TEAM ON THE BLOCK | `webcal://aucunlien34.github.io/asvg-creneaux/ics/ASVGX6.ics` |
+| Vachatak | `webcal://aucunlien34.github.io/asvg-creneaux/ics/ASVGX5.ics` |
+| WASHS | `webcal://aucunlien34.github.io/asvg-creneaux/ics/ASVGX1.ics` |
+| Tout le club | `webcal://aucunlien34.github.io/asvg-creneaux/ics/ASVG.ics` |
+
+## Devenir administrateur
+
+1. GitHub › Settings › Developer settings › Personal access tokens › **Fine-grained tokens** › Generate new token.
+2. Repository access : *Only select repositories* › `asvg-creneaux`. Permissions : **Contents : Read and write**.
+3. Dans l'appli : Réglages › Accès administrateur › coller la clé › « Enregistrer et tester ».
+
+Pour un autre administrateur, il faut l'ajouter comme collaborateur du dépôt, ou lui créer une clé.
+
+## Nouvelle saison
+
+Rien à faire : à partir d'août, la synchro bascule sur la nouvelle saison. Les saisons passées restent consultables (Réglages › Saison). Pensez à mettre à jour les libellés d'équipes et à réimporter l'annuaire.
+
+## Développement
+
+```
+npm run sync    # interroge volley34.fr et régénère data/ et ics/
+npm run serve   # http://localhost:8080
+```
+
+JavaScript natif, sans étape de build. `js/core.js` est partagé entre l'appli et le script de synchro.

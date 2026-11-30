@@ -1,0 +1,676 @@
+import * as C from './core.js';
+import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
+
+const VERSION = '1.0.0';
+const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
+const { esc } = C;
+
+// ---------- Stockage local (protégé : navigation privée, quotas…) ----------
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('asvg.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('asvg.' + k, JSON.stringify(v)); } catch { toast('Stockage local indisponible'); } },
+  del(k) { try { localStorage.removeItem('asvg.' + k); } catch { /* rien */ } },
+};
+
+// ---------- État ----------
+const S = {
+  meta: null, saison: null, data: null, configPub: null, config: null,
+  gymnases: new Map(), changements: [], codesAsvg: new Set(), matchsByCode: new Map(), equipesByCode: new Map(),
+  annuaire: LS.get('annuaire', null),
+  filtre: { equipe: LS.get('equipe', ''), periode: 'avenir', planning: 'avenir' },
+  token: LS.get('token', ''),
+  erreur: null,
+};
+const estAdmin = () => !!S.token;
+const brouillon = () => LS.get('brouillon', null);
+
+// ---------- Utilitaires UI ----------
+const $ = s => document.querySelector(s);
+let toastTimer;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2800); }
+function ouvrirModal(html) { $('#modalCorps').innerHTML = html; $('#modal').hidden = false; document.body.style.overflow = 'hidden'; }
+function fermerModal() { $('#modal').hidden = true; $('#modalCorps').innerHTML = ''; document.body.style.overflow = ''; }
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') fermerModal(); });
+function demander(question, oui = 'Confirmer', non = 'Annuler') {
+  return new Promise(res => {
+    ouvrirModal(`<p>${question}</p><div class="btns"><button class="btn principal" id="dOui">${esc(oui)}</button><button class="btn" id="dNon">${esc(non)}</button></div>`);
+    $('#dOui').onclick = () => { fermerModal(); res(true); };
+    $('#dNon').onclick = () => { fermerModal(); res(false); };
+  });
+}
+async function partagerFichier(blob, nom) {
+  const f = new File([blob], nom, { type: blob.type });
+  if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ files: [f], title: nom }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement('a'), { href: url, download: nom });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+async function copier(txt) {
+  try { await navigator.clipboard.writeText(txt); toast('Copié'); }
+  catch { ouvrirModal(`<p>Copiez le texte :</p><textarea readonly>${esc(txt)}</textarea><div class="btns"><button class="btn" onclick="this.closest('.modal').hidden=true">Fermer</button></div>`); }
+}
+const uid = () => Math.random().toString(36).slice(2, 9);
+
+// ---------- Chargement des données ----------
+async function lireJson(url) {
+  const r = await fetch(url, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`${url} : HTTP ${r.status}`);
+  return r.json();
+}
+async function charger() {
+  try {
+    S.meta = await lireJson('data/meta.json');
+    S.saison = LS.get('saison', null) || S.meta.saisonCourante;
+    if (!S.meta.saisons.includes(S.saison)) S.saison = S.meta.saisonCourante;
+    const [data, config, gyms, chg] = await Promise.all([
+      lireJson(`data/saison-${S.saison}.json`), lireJson('data/config.json'), lireJson('data/gymnases.json'), lireJson('data/changements.json').catch(() => []),
+    ]);
+    S.data = data; S.configPub = config; S.changements = chg;
+    S.gymnases = new Map(gyms.map(g => [g.code, g]));
+    S.codesAsvg = new Set(data.equipes.map(e => e.code));
+    S.matchsByCode = new Map(data.matchs.map(m => [m.code, m]));
+    S.equipesByCode = new Map(data.equipes.map(e => [e.code, e]));
+    const b = brouillon();
+    S.config = b || config;
+    S.erreur = null;
+  } catch (e) {
+    S.erreur = e.message;
+  }
+  majTitre();
+  rendre();
+}
+function majTitre() {
+  $('#sousTitre').textContent = S.data
+    ? `Saison ${C.saisonLabel(S.saison)} · à jour le ${S.meta.derniereVerif ? C.fmtDateCourt(S.meta.derniereVerif).slice(5, 10) : '?'}`
+    : (S.erreur ? 'Hors ligne / erreur de chargement' : 'Chargement…');
+}
+
+// ---------- Config (admin) ----------
+function modifierConfig(fn, msg) {
+  if (!estAdmin()) { toast('Réservé aux administrateurs (Réglages › Administration)'); return false; }
+  const c = structuredClone(S.config);
+  fn(c);
+  c.maj = C.todayParis();
+  c._base = S.config._base || S.configPub.maj;
+  S.config = c;
+  LS.set('brouillon', c);
+  if (msg) toast(msg);
+  rendre();
+  return true;
+}
+const b64 = s => { const bytes = new TextEncoder().encode(s); let bin = ''; bytes.forEach(x => { bin += String.fromCharCode(x); }); return btoa(bin); };
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+async function gh(path, opts = {}) {
+  const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/${path}`, {
+    ...opts, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${S.token}`, 'X-GitHub-Api-Version': '2022-11-28', ...(opts.headers || {}) },
+  });
+  if (!r.ok) { const t = await r.text(); throw new Error(`GitHub ${r.status} : ${t.slice(0, 160)}`); }
+  return r.json();
+}
+async function publier() {
+  const b = brouillon();
+  if (!b) return toast('Rien à publier');
+  try {
+    const distant = await gh(`contents/${GH.fichier}?ref=main`);
+    const actuel = JSON.parse(unb64(distant.content));
+    if (b._base && actuel.maj !== b._base && JSON.stringify(actuel) !== JSON.stringify(S.configPub)) {
+      const ok = await demander('Un autre administrateur a publié des modifications depuis que vous avez commencé. Publier quand même (vos réglages remplaceront les siens) ?', 'Publier quand même');
+      if (!ok) return;
+    }
+    const propre = { ...b }; delete propre._base;
+    await gh(`contents/${GH.fichier}`, {
+      method: 'PUT',
+      body: JSON.stringify({ message: `Configuration mise à jour (${C.todayParis()})`, content: b64(JSON.stringify(propre, null, 1) + '\n'), sha: distant.sha, branch: 'main' }),
+    });
+    S.configPub = propre; S.config = propre; LS.del('brouillon');
+    toast('Publié ✔ (visible par tous d\'ici 1 à 2 minutes)');
+    rendre();
+  } catch (e) { toast('Échec de la publication : ' + e.message); }
+}
+async function annulerBrouillon() {
+  if (!(await demander('Abandonner toutes les modifications non publiées ?', 'Abandonner'))) return;
+  LS.del('brouillon'); S.config = S.configPub; rendre();
+}
+
+// ---------- Accès aux données ----------
+const libelleEquipe = code => S.config?.equipes?.[code]?.libelle || '';
+const domicileGym = () => S.gymnases.get(S.config.gymnaseDomicile || 'GIGEAN');
+const domicileTexte = () => { const g = domicileGym(); return g ? `${g.nom}, ${g.ville}` : 'Gigean'; };
+function matchsFiltres(equipe = S.filtre.equipe) {
+  return S.data.matchs.filter(m => !equipe || m.dom.code === equipe || m.ext.code === equipe);
+}
+function contactDe(nom) { return S.annuaire?.equipes?.[C.norm(nom)] || null; }
+function creneaux() { return C.calculerCreneaux({ config: S.config, matchs: S.data.matchs, saison: S.saison }); }
+const webcalUrl = code => `${C.SITE_URL}ics/${code}.ics`.replace(/^https:/, 'webcal:');
+const httpsIcs = code => `${C.SITE_URL}ics/${code}.ics`;
+function libelleMatch(m, equipe = '') {
+  const v = C.vue(m, S.codesAsvg, equipe);
+  if (v.derby && !equipe) return `${C.courtNom(m.dom.nom)} vs ${C.courtNom(m.ext.nom)}`;
+  return `${C.courtNom(v.nous.nom)} vs ${v.eux.nom}`;
+}
+
+// ---------- Rendu ----------
+const vues = { planning: vPlanning, matchs: vMatchs, reports: vReports, exports: vExports, reglages: vReglages };
+function ongletCourant() { const h = location.hash.slice(1); return vues[h] ? h : 'planning'; }
+function rendre() {
+  const tab = ongletCourant();
+  document.querySelectorAll('#onglets a').forEach(a => a.classList.toggle('actif', a.dataset.tab === tab));
+  rendreBandeau();
+  const v = $('#vue');
+  if (!S.data) {
+    v.innerHTML = S.erreur ? `<div class="alerte err">Impossible de charger les données : ${esc(S.erreur)}</div><button class="btn" onclick="location.reload()">Réessayer</button>` : '<div class="vide">Chargement…</div>';
+    if (tab === 'reglages' && S.erreur) v.innerHTML += '<p class="muted">Vérifiez votre connexion.</p>';
+    return;
+  }
+  v.innerHTML = vues[tab]();
+  brancher(tab);
+}
+function rendreBandeau() {
+  const z = $('#bandeau');
+  const parts = [];
+  if (brouillon()) parts.push(`<div class="alerte warn ligne"><span>✏️ Modifications non publiées</span><span class="espace"></span><button class="btn petit principal" data-act="publier">Publier</button><button class="btn petit" data-act="annulerBrouillon">Abandonner</button></div>`);
+  if (S.meta?.derniereVerif && C.daysBetween(S.meta.derniereVerif, C.todayParis()) > 2) parts.push(`<div class="alerte warn">⚠️ La synchronisation avec volley34.fr n'a pas tourné depuis le ${C.fmtDateCourt(S.meta.derniereVerif)}.</div>`);
+  z.innerHTML = parts.join('');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const act = b.dataset.act;
+  const fn = ACTIONS[act];
+  if (fn) { if (b.tagName !== 'INPUT') e.preventDefault(); fn(b.dataset, b); }
+});
+window.addEventListener('hashchange', () => { rendre(); window.scrollTo(0, 0); });
+$('#btnRefresh').onclick = () => { toast('Actualisation…'); charger(); };
+
+function chipsEquipes(sel) {
+  return `<div class="chips">${[['', 'Toutes'], ...S.data.equipes.map(e => [e.code, e.court])].map(([c, n]) =>
+    `<button class="chip ${sel === c ? 'actif' : ''}" data-act="filtreEquipe" data-code="${c}">${esc(n)}</button>`).join('')}</div>`;
+}
+
+// ===== Planning =====
+function vPlanning() {
+  const { slots, alertes } = creneaux();
+  const auj = C.todayParis();
+  const avenir = S.filtre.planning === 'avenir';
+  const liste = slots.filter(s => !avenir || s.date >= auj);
+  const actifs = (S.config.creneaux || []).filter(c => c.actif !== false);
+  let h = `<h2>Créneaux à ${esc(domicileGym()?.ville || 'domicile')}</h2>
+  <p class="muted">${actifs.map(c => `${esc(c.label || C.JOURS[c.jour])} ${C.fmtHeure(c.heure)} · ${c.terrains} terrain${c.terrains > 1 ? 's' : ''}`).join(' — ') || 'Aucun créneau actif'}</p>
+  <div class="chips"><button class="chip ${avenir ? 'actif' : ''}" data-act="filtrePlanning" data-v="avenir">À venir</button><button class="chip ${!avenir ? 'actif' : ''}" data-act="filtrePlanning" data-v="tout">Toute la saison</button></div>`;
+  const al = alertes.filter(a => !avenir || a.date >= auj);
+  if (al.length) h += al.map(a => `<div class="alerte warn">⚠️ ${C.fmtDateCourt(a.date)} : ${esc(a.texte)}${a.match ? ` — ${esc(libelleMatch(a.match))}` : ''}</div>`).join('');
+  if (!liste.length) return h + '<div class="vide">Aucun créneau sur cette période.</div>';
+  let mois = '';
+  for (const s of liste) {
+    const mo = s.date.slice(0, 7);
+    if (mo !== mois) { mois = mo; h += `<div class="mois">${C.fmtMois(s.date)}</div>`; }
+    const etat = s.ferme ? '<span class="badge b-gris">Fermé</span>' : s.libres ? `<span class="badge b-ok">${s.libres} libre${s.libres > 1 ? 's' : ''}</span>` : '<span class="badge b-warn">Complet</span>';
+    const t = [];
+    for (const m of s.matchs) {
+      const v = C.vue(m, S.codesAsvg);
+      t.push(`<div class="terrain t-match"><div class="t">${v.derby ? 'Derby' : esc(C.courtNom(v.nous.nom))}</div>${esc(v.derby ? `${C.courtNom(m.dom.nom)} – ${C.courtNom(m.ext.nom)}` : 'vs ' + v.eux.nom)}</div>`);
+    }
+    for (const r of s.reservations) { const m = S.matchsByCode.get(r.code); t.push(`<div class="terrain t-resa"><div class="t">Report accepté</div>${esc(m ? libelleMatch(m) : r.code)}<div class="muted">en attente volley34</div></div>`); }
+    for (let i = t.length; i < s.terrains; i++) t.push(s.ferme ? `<div class="terrain t-ferme"><div class="t">Fermé</div>${esc(s.ferme.motif || '')}</div>` : '<div class="terrain t-libre"><div class="t">Libre</div>entraînement</div>');
+    h += `<div class="carte soir ${s.date < auj ? 'passe' : ''}"><div class="ligne"><strong>${C.fmtDateCourt(s.date)}</strong><span class="muted">${C.fmtHeure(s.creneau.heure)} · ${esc(s.creneau.label || '')}</span><span class="espace"></span>${etat}
+      ${estAdmin() && s.date >= auj ? (s.ferme ? `<button class="btn petit" data-act="rouvrir" data-id="${s.ferme.id}">Rouvrir</button>` : `<button class="btn petit" data-act="fermer" data-date="${s.date}" data-creneau="${s.creneau.id}">Fermer</button>`) : ''}</div>
+      <div class="terrains" style="--n:${Math.max(s.terrains, t.length)}">${t.join('')}</div></div>`;
+  }
+  return h;
+}
+
+// ===== Matchs =====
+function carteMatch(m, equipe) {
+  const auj = C.todayParis();
+  const v = C.vue(m, S.codesAsvg, equipe);
+  const g = S.gymnases.get(m.gym);
+  const [, , jj] = m.date.split('-');
+  const jour = C.fmtDateCourt(m.date).split(' ')[0];
+  const futur = m.date >= auj;
+  const rep = (S.config.reports || []).filter(r => r.code === m.code && ['propose', 'accepte'].includes(r.statut));
+  const badges = [
+    v.derby && !equipe ? '<span class="badge b-derby">DERBY</span>' : v.dom ? '<span class="badge b-dom">DOMICILE</span>' : '<span class="badge b-ext">EXTÉRIEUR</span>',
+    m.comp === 'CO' ? '<span class="badge b-coupe">Coupe</span>' : '',
+    m.reporte ? '<span class="badge b-warn">Reporté</span>' : '',
+    rep.length ? `<span class="badge b-warn">Report ${rep[0].statut === 'accepte' ? 'accepté' : 'proposé'}</span>` : '',
+  ].join(' ');
+  const c = contactDe(v.eux.nom);
+  return `<div class="carte match ${v.dom ? 'dom' : 'ext'} ${futur ? '' : 'passe'}">
+    <div class="quand"><div class="j">${jour}</div><div class="n">${jj}</div><div class="h">${C.fmtHeure(m.heure)}</div></div>
+    <div>
+      <div class="ligne">${badges}</div>
+      <div class="qui">${esc(libelleMatch(m, equipe))}</div>
+      <div class="muted">📍 ${esc(m.lieu)}</div>
+      <div class="btns">
+        ${g ? `<a class="btn petit" href="${C.gymLien(g, 'maps')}" target="_blank" rel="noopener" title="${esc(C.gymAdresse(g))}">🗺️ Maps</a><a class="btn petit" href="${C.gymLien(g, 'waze')}" target="_blank" rel="noopener">🚗 Waze</a>` : ''}
+        ${m.fdm ? `<a class="btn petit" href="${esc(m.fdm)}" target="_blank" rel="noopener">📄 FDM</a>` : ''}
+        ${c ? `<button class="btn petit" data-act="contact" data-nom="${esc(v.eux.nom)}" title="Contacter l'adversaire">📞</button>` : ''}
+        ${futur ? `<button class="btn petit" data-act="reporter" data-code="${m.code}" data-equipe="${v.nous.code}">🔁 Reporter</button>` : ''}
+      </div>
+    </div></div>`;
+}
+function vMatchs() {
+  const auj = C.todayParis();
+  const p = S.filtre.periode;
+  const liste = matchsFiltres().filter(m => p === 'tous' || (p === 'avenir' ? m.date >= auj : m.date < auj));
+  if (p === 'passes') liste.reverse();
+  const recents = S.changements.filter(c => C.daysBetween(c.detecte, auj) <= 21 && S.matchsByCode.has(c.code) && (!S.filtre.equipe || S.matchsByCode.get(c.code).dom.code === S.filtre.equipe || S.matchsByCode.get(c.code).ext.code === S.filtre.equipe));
+  let h = `<h2>Matchs</h2>${chipsEquipes(S.filtre.equipe)}
+    <div class="chips">${[['avenir', 'À venir'], ['passes', 'Historique'], ['tous', 'Toute la saison']].map(([k, n]) => `<button class="chip ${p === k ? 'actif' : ''}" data-act="filtrePeriode" data-v="${k}">${n}</button>`).join('')}</div>`;
+  if (recents.length) h += `<div class="alerte info"><strong>Changements détectés sur volley34.fr</strong>${recents.map(c => `<div>• ${C.fmtDateCourt(c.detecte)} — ${esc(c.match)} : ${c.type === 'modifie' ? `${C.fmtDateCourt(c.avant.date)} ${C.fmtHeure(c.avant.heure)} → <strong>${C.fmtDateCourt(c.apres.date)} ${C.fmtHeure(c.apres.heure)}</strong>${c.avant.lieu !== c.apres.lieu ? ` (${esc(c.apres.lieu)})` : ''}` : c.type === 'nouveau' ? 'nouveau match' : 'match retiré'}</div>`).join('')}</div>`;
+  if (!S.annuaire) h += `<div class="alerte info">📇 Importez l'annuaire PDF (Réglages) pour appeler ou écrire aux responsables adverses.</div>`;
+  if (!liste.length) return h + '<div class="vide">Aucun match.</div>';
+  let mois = '';
+  for (const m of liste) {
+    const mo = m.date.slice(0, 7);
+    if (mo !== mois) { mois = mo; h += `<div class="mois">${C.fmtMois(m.date)}</div>`; }
+    h += carteMatch(m, S.filtre.equipe);
+  }
+  return h;
+}
+function modalContact(nom) {
+  const c = contactDe(nom);
+  if (!c) return;
+  const bloc = (p, role) => p ? `<div class="carte"><div class="muted">${role}</div><strong>${esc(p.nom)}</strong>
+    <div class="btns">${p.tel ? `<a class="btn petit" href="tel:${C.telIntl(p.tel)}">📞 ${esc(p.tel)}</a><a class="btn petit" href="sms:${C.telIntl(p.tel)}">SMS</a><a class="btn petit" href="https://wa.me/${C.telIntl(p.tel).replace('+', '')}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+    ${p.mail ? `<a class="btn petit" href="mailto:${esc(p.mail)}">✉️ ${esc(p.mail)}</a>` : ''}</div></div>` : '';
+  ouvrirModal(`<h2>${esc(c.equipe)}</h2>${bloc(c.resp, 'Responsable')}${bloc(c.supp, 'Suppléant')}<div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`);
+}
+
+// ===== Reports =====
+const STATUTS = { propose: ['Proposé', 'b-warn'], accepte: ['Accepté', 'b-ok'], refuse: ['Refusé', 'b-gris'], annule: ['Annulé', 'b-gris'] };
+function vReports() {
+  const reps = [...(S.config.reports || [])].sort((a, b) => (b.cree || '').localeCompare(a.cree || ''));
+  let h = `<h2>Reports</h2>
+    <p class="muted">Choisissez un match : l'appli liste les créneaux libres à domicile, vérifie les disponibilités et prépare le message pour le capitaine adverse.</p>
+    <button class="btn principal" data-act="reporter">🔁 Proposer un report</button>`;
+  h += '<h3>Suivi</h3>';
+  if (!estAdmin()) h += '<p class="muted">Le suivi est tenu par les administrateurs du club.</p>';
+  if (!reps.length) return h + '<div class="vide">Aucun report en cours.</div>';
+  for (const r of reps) {
+    const m = S.matchsByCode.get(r.code);
+    const [lib, cls] = STATUTS[r.statut] || [r.statut, 'b-gris'];
+    const offic = C.reportOfficialise(r, S.matchsByCode);
+    h += `<div class="carte"><div class="ligne"><span class="badge ${cls}">${lib}</span>${offic ? '<span class="badge b-ok">Officialisé sur volley34</span>' : ''}<span class="espace"></span><span class="muted">${r.cree ? 'créé le ' + C.fmtDateCourt(r.cree) : ''}</span></div>
+      <div class="qui" style="font-weight:600;margin-top:6px">${m ? esc(libelleMatch(m, r.equipe)) : esc(r.code)}</div>
+      <div class="muted">Date initiale : ${r.dateInitiale ? C.fmtDateCourt(r.dateInitiale) : '?'}${m && m.date !== r.dateInitiale ? ` · date volley34 actuelle : ${C.fmtDateCourt(m.date)}` : ''}</div>
+      ${r.datesProposees?.length ? `<div class="muted">Proposé : ${r.datesProposees.map(d => C.fmtDateCourt(d.date)).join(', ')}</div>` : ''}
+      ${r.dateRetenue ? `<div><strong>Retenu : ${C.fmtDateCourt(r.dateRetenue)}</strong>${r.reserveTerrain ? ' (terrain réservé chez nous)' : ''}</div>` : ''}
+      ${r.notes ? `<div class="muted">📝 ${esc(r.notes)}</div>` : ''}
+      ${estAdmin() ? `<div class="btns">
+        ${r.statut !== 'accepte' ? `<button class="btn petit" data-act="accepterReport" data-id="${r.id}">✔ Accepté</button>` : ''}
+        ${r.statut === 'propose' ? `<button class="btn petit" data-act="statutReport" data-id="${r.id}" data-v="refuse">✖ Refusé</button>` : ''}
+        ${['propose', 'accepte'].includes(r.statut) ? `<button class="btn petit" data-act="statutReport" data-id="${r.id}" data-v="annule">Annuler</button>` : ''}
+        <button class="btn petit danger" data-act="supprimerReport" data-id="${r.id}">Supprimer</button></div>` : ''}
+    </div>`;
+  }
+  return h;
+}
+
+// Assistant de report
+const W = { code: '', equipe: '', mode: 'dom', choix: new Set(), texte: '', modifie: false, tous: false };
+function ouvrirReport(code, equipe) {
+  Object.assign(W, { code: code || '', equipe: equipe || '', choix: new Set(), modifie: false, tous: false });
+  if (W.code) { const m = S.matchsByCode.get(W.code); const v = C.vue(m, S.codesAsvg, W.equipe); W.equipe = v.nous.code; W.mode = v.dom ? 'dom' : 'inversion'; }
+  rendreReport();
+}
+function candidats(m) {
+  const auj = C.todayParis();
+  const { slots } = creneaux();
+  const nous = W.equipe;
+  const v = C.vue(m, S.codesAsvg, nous);
+  const eux = v.eux.code;
+  const tousMatchs = [...S.data.matchs.map(x => ({ date: x.date, dom: x.dom.code, ext: x.ext.code, code: x.code })), ...S.data.adverses];
+  const joue = (equipe, d) => tousMatchs.filter(x => x.code !== m.code && (x.dom === equipe || x.ext === equipe) && x.date === d).length > 0;
+  const joueSemaine = (equipe, d) => tousMatchs.filter(x => x.code !== m.code && (x.dom === equipe || x.ext === equipe) && C.mondayOf(x.date) === C.mondayOf(d)).length > 0;
+  return slots.filter(s => s.date > auj && !s.ferme && s.libres > 0 && s.date !== m.date).map(s => {
+    const notes = [];
+    let bloque = false;
+    if (joue(nous, s.date)) { notes.push('nous jouons déjà ce soir-là'); bloque = true; } else if (joueSemaine(nous, s.date)) notes.push('nous jouons déjà cette semaine');
+    if (joue(eux, s.date)) { notes.push('l\'adversaire joue ce soir-là'); bloque = true; } else if (joueSemaine(eux, s.date)) notes.push('l\'adversaire joue cette semaine');
+    return { s, notes, bloque };
+  });
+}
+function texteReport(m) {
+  const v = C.vue(m, S.codesAsvg, W.equipe);
+  const c = contactDe(v.eux.nom);
+  const prenom = c?.resp?.nom ? c.resp.nom.split(' ')[0] : '';
+  const sig = LS.get('signature', '') || 'l\'ASVG';
+  const nous = C.courtNom(v.nous.nom);
+  const quand = `${C.fmtDateLong(m.date)} à ${C.fmtHeure(m.heure)}`;
+  const choisis = [...W.choix].sort().map(k => { const [d, cid] = k.split('|'); const cr = S.config.creneaux.find(x => x.id === cid); return `- ${C.fmtDateLong(d)} à ${C.fmtHeure(cr?.heure)}`; });
+  const lieu = domicileGym() ? `${domicileGym().nom} (${domicileGym().ville})` : 'Gigean';
+  let corps;
+  if (W.mode === 'demande') corps = `Nous ne pourrons pas assurer notre match ${nous} – ${v.eux.nom} prévu le ${quand} (${m.lieu}, code ${m.code}).\nAuriez-vous d'autres dates à nous proposer ?`;
+  else {
+    const intro = W.mode === 'inversion'
+      ? `Nous ne pourrons pas assurer notre match ${nous} – ${v.eux.nom} prévu chez vous le ${quand} (code ${m.code}).\nSi cela vous convient, nous pourrions vous recevoir chez nous, ${lieu}, sur l'un de ces créneaux :`
+      : `Nous souhaiterions reporter notre match ${nous} – ${v.eux.nom} prévu le ${quand} (code ${m.code}).\nVoici nos créneaux disponibles, ${lieu} :`;
+    corps = `${intro}\n${choisis.length ? choisis.join('\n') : '- (choisir des créneaux)'}\n\nDites-nous ce qui vous arrange.`;
+  }
+  return `Bonjour${prenom ? ' ' + prenom : ''},\n\n${corps}\n\nMerci et à bientôt sur le terrain !\n${sig}`;
+}
+function rendreReport() {
+  if (!W.code) {
+    const auj = C.todayParis();
+    const liste = matchsFiltres().filter(m => m.date >= auj);
+    ouvrirModal(`<h2>Quel match reporter ?</h2>${chipsEquipes(S.filtre.equipe)}
+      <div class="carte">${liste.map(m => `<label class="check" data-act="choisirMatch" data-code="${m.code}" data-equipe="${C.vue(m, S.codesAsvg, S.filtre.equipe).nous.code}"><span><strong>${C.fmtDateCourt(m.date)} ${C.fmtHeure(m.heure)}</strong> — ${esc(libelleMatch(m, S.filtre.equipe))}<br><span class="muted">${esc(m.lieu)}</span></span></label>`).join('') || '<div class="vide">Aucun match à venir.</div>'}</div>
+      <div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`);
+    return;
+  }
+  const m = S.matchsByCode.get(W.code);
+  const v = C.vue(m, S.codesAsvg, W.equipe);
+  const c = contactDe(v.eux.nom);
+  if (!W.modifie) W.texte = texteReport(m);
+  const cands = W.mode === 'demande' ? [] : candidats(m);
+  const affiches = W.tous ? cands : cands.slice(0, 10);
+  const tel = c?.resp?.tel ? C.telIntl(c.resp.tel) : '';
+  const mails = [c?.resp?.mail, c?.supp?.mail].filter(Boolean);
+  const sujet = `Report du match ${C.courtNom(v.nous.nom)} – ${v.eux.nom} (${C.fmtDateCourt(m.date)})`;
+  ouvrirModal(`<h2>Reporter un match</h2>
+    <div class="carte"><strong>${esc(libelleMatch(m, W.equipe))}</strong><div class="muted">${C.fmtDateLong(m.date)} à ${C.fmtHeure(m.heure)} — ${esc(m.lieu)} · ${v.dom ? 'domicile' : 'extérieur'}</div></div>
+    ${v.dom ? '' : `<div class="chips">${[['inversion', 'Les recevoir chez nous'], ['demande', 'Leur demander des dates']].map(([k, n]) => `<button class="chip ${W.mode === k ? 'actif' : ''}" data-act="modeReport" data-v="${k}">${n}</button>`).join('')}</div>`}
+    ${W.mode !== 'demande' ? `<h3>Créneaux libres à domicile</h3><div class="carte">${affiches.map(({ s, notes, bloque }) => {
+      const k = `${s.date}|${s.creneau.id}`;
+      return `<label class="check"><input type="checkbox" data-act="choixCreneau" data-k="${k}" ${W.choix.has(k) ? 'checked' : ''}><span><strong>${C.fmtDateCourt(s.date)} ${C.fmtHeure(s.creneau.heure)}</strong> · ${s.libres} terrain${s.libres > 1 ? 's' : ''} libre${s.libres > 1 ? 's' : ''}
+        ${notes.length ? `<br><span class="badge ${bloque ? 'b-dom' : 'b-warn'}">${esc(notes.join(' · '))}</span>` : '<br><span class="badge b-ok">aucun conflit connu</span>'}</span></label>`;
+    }).join('') || '<div class="vide">Aucun créneau libre.</div>'}
+      ${!W.tous && cands.length > 10 ? `<button class="btn petit" data-act="tousCreneaux">Voir les ${cands.length} créneaux</button>` : ''}</div>` : ''}
+    <h3>Message ${c ? `pour ${esc(c.resp.nom)}` : ''}</h3>
+    ${c ? '' : '<div class="alerte info">Contact adverse inconnu : importez l\'annuaire PDF (Réglages) pour envoyer directement.</div>'}
+    <textarea id="msgReport">${esc(W.texte)}</textarea>
+    <div class="btns">
+      ${tel ? `<a class="btn" id="lienSms" href="sms:${tel}?&body=${encodeURIComponent(W.texte)}">SMS</a><a class="btn" id="lienWa" href="https://wa.me/${tel.replace('+', '')}?text=${encodeURIComponent(W.texte)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+      ${mails.length ? `<a class="btn" id="lienMail" href="mailto:${esc(mails[0])}?${mails[1] ? `cc=${encodeURIComponent(mails[1])}&` : ''}subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(W.texte)}">E-mail</a>` : ''}
+      <button class="btn" data-act="copierMsg">Copier</button>
+      ${navigator.share ? '<button class="btn" data-act="partagerMsg">Partager</button>' : ''}
+    </div>
+    <div class="btns">
+      ${estAdmin() ? '<button class="btn principal" data-act="enregistrerReport">Enregistrer dans le suivi</button>' : ''}
+      <button class="btn" data-act="fermerModal">Fermer</button>
+    </div>`);
+  $('#msgReport').addEventListener('input', e => { W.texte = e.target.value; W.modifie = true; majLiensMsg(tel, mails, sujet); });
+}
+function majLiensMsg(tel, mails, sujet) {
+  const t = encodeURIComponent(W.texte);
+  if ($('#lienSms')) $('#lienSms').href = `sms:${tel}?&body=${t}`;
+  if ($('#lienWa')) $('#lienWa').href = `https://wa.me/${tel.replace('+', '')}?text=${t}`;
+  if ($('#lienMail')) $('#lienMail').href = `mailto:${mails[0]}?${mails[1] ? `cc=${encodeURIComponent(mails[1])}&` : ''}subject=${encodeURIComponent(sujet)}&body=${t}`;
+}
+function modalAccepter(id) {
+  const r = S.config.reports.find(x => x.id === id);
+  const m = S.matchsByCode.get(r.code);
+  ouvrirModal(`<h2>Report accepté</h2><p class="muted">${m ? esc(libelleMatch(m, r.equipe)) : esc(r.code)}</p>
+    <div class="carte">${(r.datesProposees || []).map((d, i) => `<label class="check"><input type="radio" name="retenu" value="${d.date}|${d.creneauId}" ${i === 0 ? 'checked' : ''}><span>${C.fmtDateLong(d.date)} (créneau à domicile)</span></label>`).join('')}
+      <label class="check"><input type="radio" name="retenu" value="autre" ${r.datesProposees?.length ? '' : 'checked'}><span>Autre date <input type="date" id="autreDate"></span></label>
+      <label class="check"><input type="checkbox" id="reserve" ${r.mode !== 'demande' ? 'checked' : ''}><span>Le match se joue chez nous : réserver un terrain</span></label></div>
+    <label class="champ">Note (facultatif)<input type="text" id="noteReport" value="${esc(r.notes || '')}"></label>
+    <div class="btns"><button class="btn principal" data-act="validerAccept" data-id="${id}">Valider</button><button class="btn" data-act="fermerModal">Annuler</button></div>`);
+}
+
+// ===== Exports =====
+function vExports() {
+  const avecContacts = !!S.annuaire;
+  let h = `<h2>Exports</h2><p class="muted">PDF A4 noir & blanc (domicile = ligne grisée + pavé noir, extérieur = ligne blanche + cadre pointillé) et agendas .ics à transmettre aux joueurs.</p>
+  <div class="alerte info">📅 <strong>Abonnement (recommandé)</strong> : l'agenda se met à jour tout seul en cas de report. iPhone : touchez « S'abonner ». Android / Google Agenda : « Google Agenda » (depuis un ordinateur si besoin), ou copiez le lien dans « Ajouter un agenda › À partir de l'URL ».</div>`;
+  const carte = (code, titre, sous, estClub) => `<div class="carte"><strong>${esc(titre)}</strong><div class="muted">${esc(sous)}</div>
+    <div class="btns"><button class="btn petit" data-act="${estClub ? 'pdfClub' : 'pdfEquipe'}" data-code="${code}">📄 PDF A4</button>
+    <button class="btn petit" data-act="icsLocal" data-code="${estClub ? '' : code}">📥 Fichier .ics</button>
+    <a class="btn petit" href="${webcalUrl(code)}">📅 S'abonner</a>
+    <a class="btn petit" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcalUrl(code))}" target="_blank" rel="noopener">Google Agenda</a>
+    <button class="btn petit" data-act="copier" data-txt="${httpsIcs(code)}">🔗 Copier le lien</button></div></div>`;
+  h += '<h3>Par équipe</h3>' + S.data.equipes.map(e => carte(e.code, `ASVG · ${e.court}`, `${libelleEquipe(e.code)} — ${matchsFiltres(e.code).length} matchs`, false)).join('');
+  h += '<h3>Club</h3>' + carte('ASVG', 'ASVG · tout le club', `${S.data.matchs.length} matchs, mois par mois + occupation des créneaux à domicile (plusieurs pages)`, true);
+  if (avecContacts) h += `<label class="check carte"><input type="checkbox" id="icsContacts" ${LS.get('icsContacts', false) ? 'checked' : ''}><span>Inclure les contacts des responsables adverses dans les fichiers .ics téléchargés<br><span class="muted">Jamais dans les liens d'abonnement publics.</span></span></label>`;
+  return h;
+}
+function icsLocal(code) {
+  const avec = S.annuaire && LS.get('icsContacts', false);
+  const contacts = avec ? nom => { const c = contactDe(nom); return c ? `Contact ${c.equipe} : ${c.resp.nom} ${c.resp.tel}${c.supp ? ` / ${c.supp.nom} ${c.supp.tel}` : ''}` : null; } : null;
+  const e = S.equipesByCode.get(code);
+  const txt = C.construireICS({
+    nom: e ? `ASVG ${e.court}` : 'ASVG – tous les matchs', equipe: code, matchs: matchsFiltres(code), gymnases: S.gymnases, codesAsvg: S.codesAsvg,
+    equipes: new Map(Object.entries(S.config.equipes || {})), contacts,
+  });
+  partagerFichier(new Blob([txt], { type: 'text/calendar' }), `ASVG-${e ? C.norm(e.court) : 'club'}-${C.saisonLabel(S.saison)}.ics`);
+}
+
+// ===== Réglages =====
+function vReglages() {
+  const ann = S.annuaire;
+  const ctrl = LS.get('controle', null);
+  const cfg = S.config;
+  const admin = estAdmin();
+  const dis = admin ? '' : 'disabled';
+  let h = `<h2>Réglages</h2>
+  <details class="carte" open><summary>👤 Mon profil</summary>
+    <label class="champ">Signature des messages (prénom, équipe…)<input type="text" id="signature" value="${esc(LS.get('signature', ''))}" placeholder="Matthieu, capitaine Club Dorothée"></label>
+    <label class="champ">Mon équipe (filtre par défaut)<select id="equipeDefaut"><option value="">Toutes</option>${S.data.equipes.map(e => `<option value="${e.code}" ${LS.get('equipe', '') === e.code ? 'selected' : ''}>${esc(e.court)}</option>`).join('')}</select></label>
+  </details>
+  <details class="carte" ${ann ? '' : 'open'}><summary>📇 Annuaire des responsables ${ann ? '<span class="badge b-ok">importé</span>' : '<span class="badge b-warn">à importer</span>'}</summary>
+    <p class="muted">Le PDF « Contacts championnat » de la fédé. Les numéros restent uniquement sur ce téléphone.</p>
+    ${ann ? `<p>${Object.keys(ann.equipes).length} équipes — importé le ${C.fmtDateCourt(ann.importe)} (${esc(ann.fichier)})</p>` : ''}
+    <div class="btns"><label class="btn principal">Importer le PDF<input type="file" accept="application/pdf,.pdf" id="fAnnuaire" hidden></label>${ann ? '<button class="btn petit danger" data-act="supprAnnuaire">Effacer</button>' : ''}</div>
+  </details>
+  <details class="carte"><summary>✅ Contrôle du calendrier fédé ${ctrl ? (ctrl.differences ? `<span class="badge b-warn">${ctrl.differences} écart(s)</span>` : '<span class="badge b-ok">conforme</span>') : ''}</summary>
+    <p class="muted">Importez le PDF « Calendriers Championnat » : chaque match ASVG est comparé à volley34.fr (date, heure, lieu) pour repérer les reports.</p>
+    <div class="btns"><label class="btn">Importer le PDF calendrier<input type="file" accept="application/pdf,.pdf" id="fCalendrier" hidden></label></div>
+    ${ctrl ? rendreControle(ctrl) : ''}
+  </details>
+  <details class="carte"><summary>🕘 Changements détectés sur volley34.fr (${S.changements.length})</summary>
+    ${S.changements.length ? `<table class="simple">${[...S.changements].reverse().map(c => `<tr><td>${C.fmtDateCourt(c.detecte)}</td><td>${esc(c.match)}<br><span class="muted">${c.type === 'modifie' ? `${C.fmtDateCourt(c.avant.date)} ${C.fmtHeure(c.avant.heure)} ${esc(c.avant.lieu)} → ${C.fmtDateCourt(c.apres.date)} ${C.fmtHeure(c.apres.heure)} ${esc(c.apres.lieu)}` : c.type}</span></td></tr>`).join('')}</table>` : '<p class="muted">Aucun changement depuis la mise en service.</p>'}
+  </details>
+  <h3>Club ${admin ? '' : '<span class="badge b-gris">lecture seule</span>'}</h3>
+  <details class="carte" open><summary>🕗 Créneaux d'entraînement</summary>
+    ${(cfg.creneaux || []).map(c => `<div class="carte" data-creneau="${c.id}"><div class="grille2">
+      <label class="champ">Nom<input type="text" data-cf="label" value="${esc(c.label || '')}" ${dis}></label>
+      <label class="champ">Jour<select data-cf="jour" ${dis}>${[1, 2, 3, 4, 5, 6, 0].map(j => `<option value="${j}" ${Number(c.jour) === j ? 'selected' : ''}>${C.JOURS[j]}</option>`).join('')}</select></label>
+      <label class="champ">Heure<input type="time" data-cf="heure" value="${esc(c.heure)}" ${dis}></label>
+      <label class="champ">Terrains<input type="number" min="1" max="6" data-cf="terrains" value="${c.terrains}" ${dis}></label></div>
+      <div class="ligne"><label class="ligne"><input type="checkbox" data-cf="actif" ${c.actif !== false ? 'checked' : ''} ${dis}> Actif</label><span class="espace"></span>${admin ? `<button class="btn petit danger" data-act="supprCreneau" data-id="${c.id}">Supprimer</button>` : ''}</div></div>`).join('')}
+    ${admin ? '<button class="btn" data-act="ajoutCreneau">+ Ajouter un créneau</button>' : ''}
+  </details>
+  <details class="carte"><summary>🚫 Fermetures (${(cfg.fermetures || []).length})</summary>
+    ${(cfg.fermetures || []).length ? `<table class="simple">${[...cfg.fermetures].sort((a, b) => a.date.localeCompare(b.date)).map(f => `<tr><td>${C.fmtDateCourt(f.date)}${f.dateFin && f.dateFin !== f.date ? ` → ${C.fmtDateCourt(f.dateFin)}` : ''}</td><td>${esc(f.creneauId ? (cfg.creneaux.find(c => c.id === f.creneauId)?.label || f.creneauId) : 'Tous créneaux')}</td><td>${esc(f.motif || '')}</td><td>${admin ? `<button class="btn petit" data-act="rouvrir" data-id="${f.id}">✖</button>` : ''}</td></tr>`).join('')}</table>` : '<p class="muted">Aucune fermeture.</p>'}
+    ${admin ? `<div class="grille2"><label class="champ">Du<input type="date" id="fDu"></label><label class="champ">Au (facultatif)<input type="date" id="fAu"></label>
+      <label class="champ">Créneau<select id="fCr"><option value="">Tous</option>${cfg.creneaux.map(c => `<option value="${c.id}">${esc(c.label || c.id)}</option>`).join('')}</select></label>
+      <label class="champ">Motif<input type="text" id="fMotif" placeholder="Gymnase indisponible"></label></div><button class="btn" data-act="ajoutFermeture">+ Ajouter la fermeture</button>` : ''}
+  </details>
+  <details class="carte"><summary>🏐 Équipes</summary>
+    ${S.data.equipes.map(e => `<label class="champ">${esc(e.nom)}<input type="text" data-lib="${e.code}" value="${esc(libelleEquipe(e.code))}" ${dis} placeholder="ex. 4x4 Mixte · Niveau 4 · Poule 1"></label>`).join('')}
+  </details>
+  <details class="carte"><summary>📅 Saison</summary>
+    <label class="champ">Saison affichée<select id="saison">${S.meta.saisons.map(s => `<option value="${s}" ${s === S.saison ? 'selected' : ''}>${C.saisonLabel(s)}${s === S.meta.saisonCourante ? ' (en cours)' : ''}</option>`).join('')}</select></label>
+    <p class="muted">La nouvelle saison est récupérée automatiquement sur volley34.fr à partir d'août. Les saisons précédentes restent consultables.</p>
+  </details>
+  <h3>Administration</h3>
+  <details class="carte" ${admin ? '' : ''}><summary>🔑 Accès administrateur ${admin ? '<span class="badge b-ok">actif</span>' : ''}</summary>
+    <p class="muted">Les administrateurs modifient créneaux, fermetures et suivi des reports, puis « Publient » pour tout le monde. Il faut une clé GitHub (« fine-grained token ») limitée au dépôt <span class="code">${GH.owner}/${GH.repo}</span> avec la permission <em>Contents : Read and write</em>.</p>
+    <label class="champ">Clé GitHub<input type="password" id="token" value="${esc(S.token)}" autocomplete="off" placeholder="github_pat_…"></label>
+    <div class="btns"><button class="btn" data-act="enregToken">Enregistrer et tester</button>${admin ? '<button class="btn petit danger" data-act="supprToken">Retirer</button>' : ''}</div>
+  </details>
+  <details class="carte"><summary>💾 Sauvegarde</summary>
+    <p class="muted">Sauvegarde de ce téléphone : annuaire, profil, modifications non publiées, contrôle.</p>
+    <div class="btns"><button class="btn" data-act="exportSauvegarde">Exporter</button><label class="btn">Importer<input type="file" accept="application/json,.json" id="fSauvegarde" hidden></label></div>
+  </details>
+  <details class="carte"><summary>ℹ️ À propos</summary>
+    <p class="muted">ASVG Créneaux v${VERSION}. Données : volley34.fr (vérifié le ${S.meta.derniereVerif ? C.fmtDateCourt(S.meta.derniereVerif) : '?'}, dernier changement le ${S.meta.derniereMaj ? C.fmtDateCourt(S.meta.derniereMaj) : '?'}). Adresses des salles : base gymnases volley34, contrôlée avec OpenStreetMap.</p>
+    <details><summary class="muted">Vérification des adresses</summary><table class="simple">${[...new Set(S.data.matchs.map(m => m.gym))].map(c => S.gymnases.get(c)).filter(Boolean).map(g => `<tr><td><strong>${esc(g.nomComplet)}</strong><br>${esc(C.gymAdresse(g))}<br><span class="muted">${esc(g.verification || 'non vérifiée')}</span></td></tr>`).join('')}</table></details>
+  </details>`;
+  return h;
+}
+function rendreControle(ctrl) {
+  return `<p>${ctrl.identiques} match(s) identique(s) · ${ctrl.differences} écart(s) · ${ctrl.absentsApi.length} absent(s) de volley34 · ${ctrl.absentsPdf} absent(s) du PDF <span class="muted">(${esc(ctrl.fichier)}, ${C.fmtDateCourt(ctrl.date)})</span></p>
+    ${ctrl.details.length ? `<table class="simple">${ctrl.details.map(d => `<tr><td>${esc(d.match)}<br>${d.ecarts.map(e => `<span class="muted">${e[0]} : ${esc(e[1])} → <strong>${esc(e[2])}</strong></span>`).join('<br>')}</td></tr>`).join('')}</table>` : ''}
+    ${ctrl.absentsApi.length ? `<p class="muted">Absents de volley34 : ${ctrl.absentsApi.map(esc).join(' ; ')}</p>` : ''}`;
+}
+
+// ---------- Branchements après rendu ----------
+function brancher(tab) {
+  if (tab === 'exports') { const c = $('#icsContacts'); if (c) c.onchange = () => LS.set('icsContacts', c.checked); }
+  if (tab !== 'reglages') return;
+  $('#signature').onchange = e => { LS.set('signature', e.target.value.trim()); toast('Signature enregistrée'); };
+  $('#equipeDefaut').onchange = e => { LS.set('equipe', e.target.value); S.filtre.equipe = e.target.value; toast('Équipe par défaut enregistrée'); };
+  $('#saison').onchange = e => { LS.set('saison', Number(e.target.value)); charger(); };
+  $('#fAnnuaire').onchange = e => importerAnnuaire(e.target.files[0]);
+  $('#fCalendrier').onchange = e => importerCalendrier(e.target.files[0]);
+  $('#fSauvegarde').onchange = e => importerSauvegarde(e.target.files[0]);
+  document.querySelectorAll('[data-creneau] [data-cf]').forEach(inp => {
+    inp.onchange = () => {
+      const id = inp.closest('[data-creneau]').dataset.creneau;
+      const k = inp.dataset.cf;
+      const val = k === 'actif' ? inp.checked : k === 'terrains' ? Math.max(1, Number(inp.value) || 1) : k === 'jour' ? Number(inp.value) : inp.value;
+      modifierConfig(c => { Object.assign(c.creneaux.find(x => x.id === id), { [k]: val }); }, 'Créneau modifié (à publier)');
+    };
+  });
+  document.querySelectorAll('[data-lib]').forEach(inp => {
+    inp.onchange = () => modifierConfig(c => { c.equipes = c.equipes || {}; c.equipes[inp.dataset.lib] = { ...(c.equipes[inp.dataset.lib] || {}), libelle: inp.value.trim() }; }, 'Libellé modifié (à publier)');
+  });
+}
+
+// ---------- Imports ----------
+async function importerAnnuaire(f) {
+  if (!f) return;
+  toast('Lecture du PDF…');
+  try {
+    const equipes = C.extraireAnnuaire(await lireLignesPdf(f));
+    const n = Object.keys(equipes).length;
+    if (!n) throw new Error('aucune équipe reconnue — est-ce bien l\'annuaire des contacts ?');
+    S.annuaire = { importe: C.todayParis(), fichier: f.name, equipes };
+    LS.set('annuaire', S.annuaire);
+    const adv = new Set(S.data.matchs.flatMap(m => [m.dom.nom, m.ext.nom]));
+    const manquants = [...adv].filter(nm => !contactDe(nm));
+    toast(`${n} équipes importées${manquants.length ? ` · ${manquants.length} équipe(s) sans contact` : ''}`);
+    rendre();
+  } catch (e) { toast('Import impossible : ' + e.message); }
+}
+async function importerCalendrier(f) {
+  if (!f) return;
+  toast('Lecture du PDF…');
+  try {
+    const lignes = C.extraireLignesCalendrier((await lireLignesPdf(f)).map(r => r.map(i => i.s).join(' ')));
+    if (!lignes.length) throw new Error('aucun match reconnu');
+    const asvg = lignes.filter(l => /^ASVG\//i.test(l.dom) || /^ASVG\//i.test(l.ext));
+    const r = C.comparerCalendrier(asvg, S.data.matchs.filter(m => m.comp === 'CH'));
+    const ctrl = {
+      date: C.todayParis(), fichier: f.name, identiques: r.identiques.length, differences: r.differences.length,
+      absentsApi: r.absentsApi.map(l => `${l.dom} – ${l.ext} (${C.fmtDateCourt(l.date)})`), absentsPdf: r.absentsPdf.length,
+      details: r.differences.map(d => ({ match: `${d.pdf.dom} – ${d.pdf.ext}`, ecarts: d.ecarts })),
+    };
+    LS.set('controle', ctrl);
+    toast(r.differences.length ? `${r.differences.length} écart(s) : reports probables` : `${r.identiques.length} matchs ASVG conformes ✔`);
+    rendre();
+  } catch (e) { toast('Import impossible : ' + e.message); }
+}
+async function importerSauvegarde(f) {
+  if (!f) return;
+  try {
+    const o = JSON.parse(await f.text());
+    if (o.app !== 'asvg-creneaux') throw new Error('fichier non reconnu');
+    for (const k of ['annuaire', 'signature', 'equipe', 'controle', 'brouillon', 'icsContacts']) if (k in o.donnees) LS.set(k, o.donnees[k]);
+    toast('Sauvegarde restaurée'); setTimeout(() => location.reload(), 600);
+  } catch (e) { toast('Import impossible : ' + e.message); }
+}
+
+// ---------- Actions ----------
+const ACTIONS = {
+  publier, annulerBrouillon, fermerModal,
+  filtreEquipe: d => { S.filtre.equipe = d.code; if ($('#modal').hidden) rendre(); else { rendre(); rendreReport(); } },
+  filtrePeriode: d => { S.filtre.periode = d.v; rendre(); },
+  filtrePlanning: d => { S.filtre.planning = d.v; rendre(); },
+  contact: d => modalContact(d.nom),
+  copier: d => copier(d.txt),
+  reporter: d => ouvrirReport(d.code, d.equipe),
+  choisirMatch: d => { ouvrirReport(d.code, d.equipe); },
+  modeReport: d => { W.mode = d.v; W.modifie = false; rendreReport(); },
+  choixCreneau: (d, el) => { if (el.checked) W.choix.add(d.k); else W.choix.delete(d.k); W.modifie = false; const y = $('.modal-boite').scrollTop; rendreReport(); $('.modal-boite').scrollTop = y; },
+  tousCreneaux: () => { W.tous = true; rendreReport(); },
+  copierMsg: () => copier(W.texte),
+  partagerMsg: () => navigator.share({ text: W.texte }).catch(() => {}),
+  enregistrerReport: () => {
+    const m = S.matchsByCode.get(W.code);
+    const ok = modifierConfig(c => {
+      c.reports = c.reports || [];
+      c.reports.push({
+        id: uid(), code: W.code, equipe: W.equipe, statut: 'propose', mode: W.mode, cree: C.todayParis(), dateInitiale: m.date,
+        datesProposees: [...W.choix].sort().map(k => { const [date, creneauId] = k.split('|'); return { date, creneauId }; }),
+      });
+    }, 'Report ajouté au suivi (à publier)');
+    if (ok) fermerModal();
+  },
+  accepterReport: d => modalAccepter(d.id),
+  validerAccept: d => {
+    const v = document.querySelector('input[name=retenu]:checked')?.value;
+    let date = '', creneauId = '';
+    if (v === 'autre') date = $('#autreDate').value; else if (v) [date, creneauId] = v.split('|');
+    if (!date) return toast('Choisissez une date');
+    const reserve = $('#reserve').checked;
+    if (reserve && !creneauId) {
+      const cr = (S.config.creneaux || []).find(c => c.actif !== false && Number(c.jour) === C.weekday(date));
+      if (!cr) return toast('Aucun créneau à domicile ce jour-là : décochez « réserver un terrain »');
+      creneauId = cr.id;
+    }
+    const note = $('#noteReport').value.trim();
+    if (modifierConfig(c => { Object.assign(c.reports.find(r => r.id === d.id), { statut: 'accepte', dateRetenue: date, creneauId, reserveTerrain: reserve, notes: note }); }, 'Report accepté (à publier)')) fermerModal();
+  },
+  statutReport: d => modifierConfig(c => { c.reports.find(r => r.id === d.id).statut = d.v; }, 'Statut modifié (à publier)'),
+  supprimerReport: async d => { if (await demander('Supprimer ce report du suivi ?', 'Supprimer')) modifierConfig(c => { c.reports = c.reports.filter(r => r.id !== d.id); }); },
+  fermer: d => {
+    ouvrirModal(`<h2>Fermer le créneau</h2><p>${C.fmtDateLong(d.date)}</p><label class="champ">Motif<input type="text" id="motifF" placeholder="Gymnase indisponible"></label>
+      <div class="btns"><button class="btn principal" id="okF">Fermer ce créneau</button><button class="btn" data-act="fermerModal">Annuler</button></div>`);
+    $('#okF').onclick = () => { const motif = $('#motifF').value.trim(); fermerModal(); modifierConfig(c => { c.fermetures = c.fermetures || []; c.fermetures.push({ id: uid(), date: d.date, creneauId: d.creneau, motif }); }, 'Créneau fermé (à publier)'); };
+  },
+  rouvrir: d => modifierConfig(c => { c.fermetures = (c.fermetures || []).filter(f => f.id !== d.id); }, 'Fermeture retirée (à publier)'),
+  ajoutFermeture: () => {
+    const du = $('#fDu').value, au = $('#fAu').value;
+    if (!du) return toast('Indiquez une date');
+    if (au && au < du) return toast('La date de fin précède le début');
+    modifierConfig(c => { c.fermetures = c.fermetures || []; c.fermetures.push({ id: uid(), date: du, dateFin: au || undefined, creneauId: $('#fCr').value || undefined, motif: $('#fMotif').value.trim() }); }, 'Fermeture ajoutée (à publier)');
+  },
+  ajoutCreneau: () => modifierConfig(c => { c.creneaux.push({ id: uid(), jour: 3, heure: '20:30', terrains: 1, actif: true, label: 'Nouveau créneau' }); }),
+  supprCreneau: async d => { if (await demander('Supprimer ce créneau ?', 'Supprimer')) modifierConfig(c => { c.creneaux = c.creneaux.filter(x => x.id !== d.id); }); },
+  supprAnnuaire: async () => { if (await demander('Effacer l\'annuaire de ce téléphone ?', 'Effacer')) { LS.del('annuaire'); S.annuaire = null; rendre(); } },
+  enregToken: async () => {
+    const t = $('#token').value.trim();
+    if (!t) return toast('Saisissez la clé');
+    S.token = t;
+    try {
+      const r = await gh('');
+      if (!r.permissions?.push) throw new Error('cette clé ne permet pas d\'écrire dans le dépôt');
+      LS.set('token', t); toast('Accès administrateur activé ✔'); rendre();
+    } catch (e) { S.token = LS.get('token', ''); toast('Clé refusée : ' + e.message); }
+  },
+  supprToken: () => { LS.del('token'); S.token = ''; toast('Accès administrateur retiré'); rendre(); },
+  exportSauvegarde: () => {
+    const donnees = {};
+    for (const k of ['annuaire', 'signature', 'equipe', 'controle', 'brouillon', 'icsContacts']) { const v = LS.get(k, undefined); if (v !== undefined) donnees[k] = v; }
+    partagerFichier(new Blob([JSON.stringify({ app: 'asvg-creneaux', version: VERSION, date: C.todayParis(), donnees }, null, 1)], { type: 'application/json' }), `asvg-creneaux-sauvegarde-${C.todayParis()}.json`);
+  },
+  icsLocal: d => icsLocal(d.code),
+  pdfEquipe: async d => {
+    toast('Création du PDF…');
+    try {
+      const e = S.equipesByCode.get(d.code);
+      const blob = await pdfEquipe({ equipe: e, libelle: libelleEquipe(e.code), matchs: matchsFiltres(e.code), gymnases: S.gymnases, codesAsvg: S.codesAsvg, saison: S.saison, webcal: httpsIcs(e.code), domicileTexte: domicileTexte() });
+      partagerFichier(blob, `ASVG-${C.norm(e.court)}-${C.saisonLabel(S.saison)}.pdf`);
+    } catch (err) { toast('Erreur PDF : ' + err.message); }
+  },
+  pdfClub: async () => {
+    toast('Création du PDF…');
+    try {
+      const { slots } = creneaux();
+      for (const s of slots) for (const r of s.reservations) { const m = S.matchsByCode.get(r.code); r.libelle = m ? libelleMatch(m) : r.code; }
+      const blob = await pdfClub({ matchs: S.data.matchs, gymnases: S.gymnases, codesAsvg: S.codesAsvg, saison: S.saison, webcal: httpsIcs('ASVG'), domicileTexte: domicileTexte(), slots, equipesCourt: S.data.equipes.map(e => e.court) });
+      partagerFichier(blob, `ASVG-club-${C.saisonLabel(S.saison)}.pdf`);
+    } catch (err) { toast('Erreur PDF : ' + err.message); }
+  },
+};
+
+// ---------- Démarrage ----------
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+rendre();
+charger();

@@ -1,0 +1,302 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ASVG//Creneaux//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ASVG Club Dorothée
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Paris
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:2027-M000407@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20261104T203000
+DTEND;TZID=Europe/Paris:20261104T223000
+SUMMARY:🚗 EXT Club Dorothée vs ASVG/NEW TEAM ONTHE BLOCK
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
+ · Poule 1\nASVG/NEW TEAM ONTHE BLOCK reçoit ASVG/Club Dorothée\nLieu : 
+ Halle des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 
+ 34770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&quer
+ y=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&n
+ avigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-
+ M000407.pdf\nCode match : 2027-M000407
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000407.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Club Dorothée vs ASVG/NEW TEAM ONTHE BLOCK
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000415@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20261119T201500
+DTEND;TZID=Europe/Paris:20261119T221500
+SUMMARY:🚗 EXT Club Dorothée vs ASV2M/Money Time
+LOCATION:Halle des sports (Villeneuve lès Maguelone)\, Allée du Collège\
+ , 34750 Villeneuve lès Maguelone
+GEO:43.534621;3.852532
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
+ · Poule 1\nASV2M/Money Time reçoit ASVG/Club Dorothée\nLieu : Halle des
+  sports (Villeneuve lès Maguelone)\nAdresse : Allée du Collège\, 34750 
+ Villeneuve lès Maguelone\nGoogle Maps : https://www.google.com/maps/searc
+ h/?api=1&query=43.534621\,3.852532\nWaze : https://waze.com/ul?ll=43.53462
+ 1\,3.852532&navigate=yes\nFeuille de match : https://www.volley34.fr/data/
+ FDM/FDM_2027-M000415.pdf\nCode match : 2027-M000415
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000415.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Club Dorothée vs ASV2M/Money Time
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000419@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20261125T203000
+DTEND;TZID=Europe/Paris:20261125T223000
+SUMMARY:🏠 DOM Club Dorothée vs CLAPIERS/What’s the FOX
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
+ oule 1\nASVG/Club Dorothée reçoit CLAPIERS/What’s the FOX\nLieu : Hall
+ e des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 3477
+ 0 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43
+ .494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navig
+ ate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000
+ 419.pdf\nCode match : 2027-M000419
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000419.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Club Dorothée vs CLAPIERS/What’s the FOX
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000427@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20261209T203000
+DTEND;TZID=Europe/Paris:20261209T223000
+SUMMARY:🏠 DOM Club Dorothée vs VLM/5A Paf Attack!
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
+ oule 1\nASVG/Club Dorothée reçoit VLM/5A Paf Attack!\nLieu : Halle des S
+ ports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigea
+ n\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141
+ \,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes
+ \nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000427.pdf
+ \nCode match : 2027-M000427
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000427.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Club Dorothée vs VLM/5A Paf Attack!
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000431@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20261217T204500
+DTEND;TZID=Europe/Paris:20261217T224500
+SUMMARY:🚗 EXT Club Dorothée vs VCV/Jack'Ass
+LOCATION:Salle Polyvalente (Vailhauquès)\, Salle Polyvalente Paul Bernard\
+ , Rue des Écoles\, 34570 Vailhauquès
+GEO:43.669099;3.717802
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
+ · Poule 1\nVCV/Jack'Ass reçoit ASVG/Club Dorothée\nLieu : Salle Polyval
+ ente (Vailhauquès)\nAdresse : Salle Polyvalente Paul Bernard\, Rue des É
+ coles\, 34570 Vailhauquès\nGoogle Maps : https://www.google.com/maps/sear
+ ch/?api=1&query=43.669099\,3.717802\nWaze : https://waze.com/ul?ll=43.6690
+ 99\,3.717802&navigate=yes\nFeuille de match : https://www.volley34.fr/data
+ /FDM/FDM_2027-M000431.pdf\nCode match : 2027-M000431
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000431.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Club Dorothée vs VCV/Jack'Ass
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000411@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270106T203000
+DTEND;TZID=Europe/Paris:20270106T223000
+SUMMARY:🏠 DOM Club Dorothée vs VCCV/Les nouveaux
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
+ oule 1\nASVG/Club Dorothée reçoit VCCV/Les nouveaux\nLieu : Halle des Sp
+ orts Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean
+ \nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\
+ ,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\
+ nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000411.pdf\
+ nCode match : 2027-M000411
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000411.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Club Dorothée vs VCCV/Les nouveaux
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000379@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270113T203000
+DTEND;TZID=Europe/Paris:20270113T223000
+SUMMARY:🏠 DOM Club Dorothée vs ASVG/NEW TEAM ONTHE BLOCK
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
+ oule 1\nASVG/Club Dorothée reçoit ASVG/NEW TEAM ONTHE BLOCK\nLieu : Hall
+ e des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 3477
+ 0 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43
+ .494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navig
+ ate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000
+ 379.pdf\nCode match : 2027-M000379
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000379.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Club Dorothée vs ASVG/NEW TEAM ONTHE BLOCK
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000383@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270121T201500
+DTEND;TZID=Europe/Paris:20270121T221500
+SUMMARY:🚗 EXT Club Dorothée vs VCCV/Les nouveaux
+LOCATION:Halle des Sports (Quissac)\, 150 avenue du Maréchal Juin\, 30260 
+ Quissac
+GEO:43.913026;3.994319
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
+ · Poule 1\nVCCV/Les nouveaux reçoit ASVG/Club Dorothée\nLieu : Halle de
+ s Sports (Quissac)\nAdresse : 150 avenue du Maréchal Juin\, 30260 Quissac
+ \nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.913026\
+ ,3.994319\nWaze : https://waze.com/ul?ll=43.913026\,3.994319&navigate=yes\
+ nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000383.pdf\
+ nCode match : 2027-M000383
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000383.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Club Dorothée vs VCCV/Les nouveaux
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000387@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270127T203000
+DTEND;TZID=Europe/Paris:20270127T223000
+SUMMARY:🏠 DOM Club Dorothée vs ASV2M/Money Time
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
+ oule 1\nASVG/Club Dorothée reçoit ASV2M/Money Time\nLieu : Halle des Spo
+ rts Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\
+ nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,
+ 3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\n
+ Feuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000387.pdf\n
+ Code match : 2027-M000387
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000387.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Club Dorothée vs ASV2M/Money Time
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000391@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270201T203000
+DTEND;TZID=Europe/Paris:20270201T223000
+SUMMARY:🚗 EXT Club Dorothée vs CLAPIERS/What’s the FOX
+LOCATION:Gymnase Joël ABATI (Clapiers)\, Rue du Paraguay\, 34830 Clapiers
+GEO:43.652355;3.889964
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
+ · Poule 1\nCLAPIERS/What’s the FOX reçoit ASVG/Club Dorothée\nLieu : 
+ Gymnase Joël ABATI (Clapiers)\nAdresse : Rue du Paraguay\, 34830 Clapiers
+ \nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.652355\
+ ,3.889964\nWaze : https://waze.com/ul?ll=43.652355\,3.889964&navigate=yes\
+ nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000391.pdf\
+ nCode match : 2027-M000391
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000391.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Club Dorothée vs CLAPIERS/What’s the FOX
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000399@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270302T200000
+DTEND;TZID=Europe/Paris:20270302T220000
+SUMMARY:🚗 EXT Club Dorothée vs VLM/5A Paf Attack!
+LOCATION:Gymnase François RABELAIS (Alco)\, Rue de Malbosc\, 34070 Montpel
+ lier
+GEO:43.624831;3.834872
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat · 4x4 Mixte · Niveau 4 
+ · Poule 1\nVLM/5A Paf Attack! reçoit ASVG/Club Dorothée\nLieu : Gymnase
+  François RABELAIS (Alco)\nAdresse : Rue de Malbosc\, 34070 Montpellier\n
+ Google Maps : https://www.google.com/maps/search/?api=1&query=43.624831\,3
+ .834872\nWaze : https://waze.com/ul?ll=43.624831\,3.834872&navigate=yes\nF
+ euille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000399.pdf\nC
+ ode match : 2027-M000399
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000399.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Club Dorothée vs VLM/5A Paf Attack!
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000403@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270310T203000
+DTEND;TZID=Europe/Paris:20270310T223000
+SUMMARY:🏠 DOM Club Dorothée vs VCV/Jack'Ass
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — Championnat · 4x4 Mixte · Niveau 4 · P
+ oule 1\nASVG/Club Dorothée reçoit VCV/Jack'Ass\nLieu : Halle des Sports 
+ Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoo
+ gle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.70
+ 8543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nFeui
+ lle de match : https://www.volley34.fr/data/FDM/FDM_2027-M000403.pdf\nCode
+  match : 2027-M000403
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000403.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Club Dorothée vs VCV/Jack'Ass
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
