@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.1.2';
+const VERSION = '1.2.0';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -73,7 +73,8 @@ async function charger() {
     S.codesAsvg = new Set(data.equipes.map(e => e.code));
     S.matchsByCode = new Map(data.matchs.map(m => [m.code, m]));
     S.equipesByCode = new Map(data.equipes.map(e => [e.code, e]));
-    const b = brouillon();
+    let b = brouillon();
+    if (b && configsEgales(b, config)) { LS.del('brouillon'); b = null; }
     S.config = b || config;
     S.erreur = null;
   } catch (e) {
@@ -95,11 +96,79 @@ function modifierConfig(fn, msg) {
   fn(c);
   c.maj = C.todayParis();
   c._base = S.config._base || S.configPub.maj;
-  S.config = c;
-  LS.set('brouillon', c);
+  if (configsEgales(c, S.configPub)) {
+    // la modification annule les précédentes (ex. fermer puis rouvrir) : plus rien à publier
+    S.config = S.configPub;
+    LS.del('brouillon');
+  } else {
+    S.config = c;
+    LS.set('brouillon', c);
+  }
   if (msg) toast(msg);
   rendre();
   return true;
+}
+
+// ---------- Comparaison brouillon / version publiée ----------
+function canon(o) {
+  if (Array.isArray(o)) return o.map(canon);
+  if (o && typeof o === 'object') {
+    const r = {};
+    for (const k of Object.keys(o).sort()) if (o[k] !== undefined && o[k] !== '' && k !== 'maj' && k !== '_base') r[k] = canon(o[k]);
+    return r;
+  }
+  return o;
+}
+const configsEgales = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(b));
+
+function libelleReport(r) { const m = S.matchsByCode.get(r.code); return m ? libelleMatch(m, r.equipe) : r.code; }
+function libelleFermeture(f, cfg) {
+  const cr = f.creneauId ? (cfg.creneaux || []).find(c => c.id === f.creneauId)?.label || f.creneauId : 'tous créneaux';
+  return `${C.fmtDateCourt(f.date)}${f.dateFin && f.dateFin !== f.date ? ` → ${C.fmtDateCourt(f.dateFin)}` : ''} (${cr})${f.motif ? ' — ' + f.motif : ''}`;
+}
+// Liste lisible des différences entre la config publiée et le brouillon
+function listeChangements(pub, br) {
+  const out = [];
+  const parId = l => new Map((l || []).map(x => [x.id, x]));
+  const CHAMPS_CR = { label: 'nom', jour: 'jour', heure: 'heure', terrains: 'terrains', actif: 'actif' };
+  const val = (k, v) => k === 'jour' ? C.JOURS[v] : k === 'actif' ? (v !== false ? 'oui' : 'non') : k === 'heure' ? C.fmtHeure(v) : v;
+  // créneaux
+  const cp = parId(pub.creneaux), cb = parId(br.creneaux);
+  for (const [id, c] of cb) {
+    const a = cp.get(id);
+    if (!a) { out.push(`➕ Créneau ajouté : ${c.label || ''} ${C.JOURS[c.jour]} ${C.fmtHeure(c.heure)}, ${c.terrains} terrain(s)`); continue; }
+    for (const k of Object.keys(CHAMPS_CR)) if (String(a[k] ?? '') !== String(c[k] ?? '')) out.push(`✏️ Créneau « ${a.label || id} » : ${CHAMPS_CR[k]} ${val(k, a[k])} → ${val(k, c[k])}`);
+  }
+  for (const [id, a] of cp) if (!cb.has(id)) out.push(`➖ Créneau supprimé : ${a.label || id}`);
+  // fermetures
+  const fp = parId(pub.fermetures), fb = parId(br.fermetures);
+  for (const [id, f] of fb) if (!fp.has(id)) out.push(`🚫 Fermeture : ${libelleFermeture(f, br)}`);
+  for (const [id, f] of fp) if (!fb.has(id)) out.push(`✅ Réouverture : ${libelleFermeture(f, pub)}`);
+  // libellés d'équipes
+  const codes = new Set([...Object.keys(pub.equipes || {}), ...Object.keys(br.equipes || {})]);
+  for (const code of codes) {
+    const a = pub.equipes?.[code]?.libelle || '', b = br.equipes?.[code]?.libelle || '';
+    if (a !== b) out.push(`🏐 ${S.equipesByCode.get(code)?.court || code} : « ${a} » → « ${b} »`);
+  }
+  // reports
+  const nomStatut = s => (STATUTS[s] || [s])[0];
+  const rp = parId(pub.reports), rb = parId(br.reports);
+  for (const [id, r] of rb) {
+    const a = rp.get(id);
+    if (!a) {
+      out.push(r.statut === 'attente' ? `❌ Match annulé, à reporter : ${libelleReport(r)}` : `🔁 Nouveau report (${nomStatut(r.statut).toLowerCase()}) : ${libelleReport(r)}`);
+      continue;
+    }
+    const det = [];
+    if (a.statut !== r.statut) det.push(`${nomStatut(a.statut)} → ${nomStatut(r.statut)}`);
+    if (JSON.stringify(a.datesProposees || []) !== JSON.stringify(r.datesProposees || [])) det.push(`dates proposées : ${(r.datesProposees || []).map(d => C.fmtDateCourt(d.date)).join(', ') || 'aucune'}`);
+    if ((a.dateRetenue || '') !== (r.dateRetenue || '')) det.push(`date retenue : ${r.dateRetenue ? C.fmtDateCourt(r.dateRetenue) : 'aucune'}`);
+    if ((a.notes || '') !== (r.notes || '')) det.push('note modifiée');
+    if (det.length) out.push(`🔁 ${libelleReport(r)} : ${det.join(' · ')}`);
+  }
+  for (const [id, a] of rp) if (!rb.has(id)) out.push(`🗑️ Report retiré du suivi : ${libelleReport(a)}`);
+  if (!out.length && !configsEgales(pub, br)) out.push('Autres réglages modifiés');
+  return out;
 }
 const b64 = s => { const bytes = new TextEncoder().encode(s); let bin = ''; bytes.forEach(x => { bin += String.fromCharCode(x); }); return btoa(bin); };
 const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
@@ -199,9 +268,18 @@ function rendre() {
 function rendreBandeau() {
   const z = $('#bandeau');
   const parts = [];
-  if (brouillon()) parts.push(`<div class="alerte warn ligne"><span>✏️ Modifications non publiées</span><span class="espace"></span><button class="btn petit principal" data-act="publier">Publier</button><button class="btn petit" data-act="annulerBrouillon">Abandonner</button></div>`);
+  const b = brouillon();
+  if (b && S.configPub && S.data) {
+    const liste = listeChangements(S.configPub, b);
+    parts.push(`<div class="alerte warn"><details${S.detailBrouillon ? ' open' : ''} id="detBrouillon"><summary class="ligne" style="list-style:none;cursor:pointer">
+        <span>✏️ <strong>${liste.length} modification${liste.length > 1 ? 's' : ''} non publiée${liste.length > 1 ? 's' : ''}</strong> <span class="lien-detail">${S.detailBrouillon ? 'masquer' : 'voir'}</span></span></summary>
+        <ul class="liste-chg">${liste.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>
+      <div class="btns"><button class="btn petit principal" data-act="publier">Publier</button><button class="btn petit" data-act="annulerBrouillon">Abandonner</button></div></div>`);
+  }
   if (S.meta?.derniereVerif && C.daysBetween(S.meta.derniereVerif, C.todayParis()) > 2) parts.push(`<div class="alerte warn">⚠️ La synchronisation avec volley34.fr n'a pas tourné depuis le ${C.fmtDateCourt(S.meta.derniereVerif)}.</div>`);
   z.innerHTML = parts.join('');
+  const det = $('#detBrouillon');
+  if (det) det.addEventListener('toggle', () => { S.detailBrouillon = det.open; det.querySelector('.lien-detail').textContent = det.open ? 'masquer' : 'voir'; });
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');

@@ -114,6 +114,10 @@ h3 { font-size: 15px; margin: 18px 0 8px; color: var(--doux); text-transform: up
 .alerte.ok { background: var(--vert-p); color: var(--vert); }
 .alerte.err { background: var(--rouge-p); color: var(--rouge); }
 #bandeau .alerte { margin: 8px 16px 0; max-width: 828px; }
+#bandeau summary::-webkit-details-marker { display: none; }
+.lien-detail { text-decoration: underline; font-size: 13px; margin-left: 4px; }
+.liste-chg { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--texte); }
+.liste-chg li + li { margin-top: 3px; }
 @media (min-width: 892px) { #bandeau .alerte { margin: 8px auto 0; } }
 
 label.champ { display: block; font-size: 13px; color: var(--doux); margin-bottom: 8px; }
