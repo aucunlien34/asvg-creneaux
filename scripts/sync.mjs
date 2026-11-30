@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   VOLLEY34, SITE_URL, norm, cleanSpaces, courtNom, parseNetDate, parisParts, todayParis, saisonCourante,
-  construireICS, saisonLabel,
+  construireICS, saisonLabel, matchsAnnules,
 } from '../js/core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -125,7 +125,8 @@ writeJson(fChg, changements);
 const config = readJson(path.join(DATA, 'config.json'), {});
 const libelles = new Map(Object.entries(config.equipes || {}));
 const gymMap = new Map(gymnases.map(g => [g.code, g]));
-const base = { gymnases: gymMap, codesAsvg, equipes: libelles };
+const annules = matchsAnnules(config, new Map(club.map(m => [m.code, m])));
+const base = { gymnases: gymMap, codesAsvg, equipes: libelles, annules };
 for (const e of equipes) {
   writeIfChanged(path.join(ICS, `${e.code}.ics`), construireICS({ ...base, equipe: e.code, nom: `ASVG ${e.court}`, matchs: club.filter(m => m.dom.code === e.code || m.ext.code === e.code) }));
 }

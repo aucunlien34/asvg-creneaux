@@ -97,11 +97,28 @@ export function reservationsReports(config, matchsByCode) {
   return (config.reports || []).filter(r => r.statut === 'accepte' && r.reserveTerrain && r.dateRetenue && !reportOfficialise(r, matchsByCode));
 }
 
+// Salle indisponible : matchs à domicile tombant sur une fermeture (plage de dates, créneau éventuel)
+export function matchsTouches(config, matchs, f) {
+  const dom = config.gymnaseDomicile || 'GIGEAN';
+  const fin = f.dateFin || f.date;
+  const cr = f.creneauId ? (config.creneaux || []).find(c => c.id === f.creneauId) : null;
+  return matchs.filter(m => m.gym === dom && m.date >= f.date && m.date <= fin && (!cr || Number(cr.jour) === weekday(m.date)));
+}
+// Matchs annulés (salle indisponible) tant que leur report n'est pas officialisé sur volley34 : Map code → report
+export function matchsAnnules(config, matchsByCode) {
+  const out = new Map();
+  for (const r of config.reports || []) {
+    if (r.salleIndispo && ['attente', 'propose', 'accepte'].includes(r.statut) && !reportOfficialise(r, matchsByCode)) out.set(r.code, r);
+  }
+  return out;
+}
+
 export function calculerCreneaux({ config, matchs, saison }) {
   const { debut, fin } = saisonBornes(saison);
   const dom = config.gymnaseDomicile || 'GIGEAN';
   const actifs = (config.creneaux || []).filter(c => c.actif !== false);
   const matchsByCode = new Map(matchs.map(m => [m.code, m]));
+  const annules = matchsAnnules(config, matchsByCode);
   const homeParDate = new Map();
   for (const m of matchs) if (m.gym === dom) { (homeParDate.get(m.date) || homeParDate.set(m.date, []).get(m.date)).push(m); }
   const resaParDate = new Map();
@@ -125,8 +142,8 @@ export function calculerCreneaux({ config, matchs, saison }) {
       const ferme = estFerme(config, d, c.id);
       const n = Number(c.terrains) || 0;
       const occupes = ms.length + rs.length;
-      const slot = { date: d, creneau: c, ferme: ferme || null, matchs: ms, reservations: rs, terrains: n, libres: ferme ? 0 : Math.max(0, n - occupes) };
-      if (ferme && occupes) alertes.push({ type: 'ferme', date: d, creneau: c, texte: `Match prévu alors que le créneau est fermé (${ferme.motif || 'fermeture'})` });
+      const slot = { date: d, creneau: c, ferme: ferme || null, matchs: ms, annules: ms.filter(m => annules.has(m.code)), reservations: rs, terrains: n, libres: ferme ? 0 : Math.max(0, n - occupes) };
+      if (ferme && ms.some(m => !annules.has(m.code))) alertes.push({ type: 'ferme', date: d, creneau: c, texte: `Match prévu alors que le créneau est fermé (${ferme.motif || 'fermeture'})` });
       if (!ferme && occupes > n) alertes.push({ type: 'surcharge', date: d, creneau: c, texte: `${occupes} matchs pour ${n} terrain(s)` });
       out.push(slot);
     });
@@ -160,7 +177,7 @@ const icsLocal = (date, heure) => `${date.replace(/-/g, '')}T${(heure || '00:00'
 
 // opts : { nom, matchs, gymnases(Map code→g), codesAsvg(Set), equipes(Map code→{libelle}), contacts?(fn adversaireNom → texte|null), alarme? }
 export function construireICS(opts) {
-  const { nom, matchs, gymnases, codesAsvg, equipes = new Map(), contacts = null, equipe = '' } = opts;
+  const { nom, matchs, gymnases, codesAsvg, equipes = new Map(), contacts = null, equipe = '', annules = new Map() } = opts;
   const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ASVG//Creneaux//FR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     `X-WR-CALNAME:${icsEsc(nom)}`, 'X-WR-TIMEZONE:Europe/Paris', 'REFRESH-INTERVAL;VALUE=DURATION:PT6H', 'X-PUBLISHED-TTL:PT6H', ...VTIMEZONE];
   for (const m of [...matchs].sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure))) {
@@ -169,8 +186,11 @@ export function construireICS(opts) {
     const fin = hmin(m.heure) + 120;
     const hFin = `${String(Math.floor(fin / 60) % 24).padStart(2, '0')}:${String(fin % 60).padStart(2, '0')}`;
     const comp = m.comp === 'CO' ? ' (Coupe)' : '';
-    const summary = derby && !equipe ? `🏠 DERBY ${courtNom(m.dom.nom)} vs ${courtNom(m.ext.nom)}${comp}` : `${dom ? '🏠 DOM' : '🚗 EXT'} ${courtNom(nous.nom)} vs ${eux.nom}${comp}`;
+    const an = annules.get(m.code);
+    const etat = !an ? '' : an.statut === 'accepte' && an.dateRetenue ? `🔁 REPORTÉ au ${fmtDateCourt(an.dateRetenue)} – ` : '❌ ANNULÉ (à reporter) – ';
+    const summary = etat + (derby && !equipe ? `🏠 DERBY ${courtNom(m.dom.nom)} vs ${courtNom(m.ext.nom)}${comp}` : `${dom ? '🏠 DOM' : '🚗 EXT'} ${courtNom(nous.nom)} vs ${eux.nom}${comp}`);
     const desc = [
+      an ? `⚠️ Salle indisponible : match annulé à cette date. ${an.statut === 'accepte' && an.dateRetenue ? `Report convenu le ${fmtDateLong(an.dateRetenue)} (en attente de validation fédé).` : 'Nouvelle date à fixer.'}` : '',
       `${dom ? 'Match à DOMICILE' : 'Match à l\'EXTÉRIEUR'} — ${COMPETITIONS[m.comp] || 'Match'}${equipes.get(nous.code)?.libelle ? ' · ' + equipes.get(nous.code).libelle : ''}`,
       `${m.dom.nom} reçoit ${m.ext.nom}`,
       `Lieu : ${m.lieu}`,

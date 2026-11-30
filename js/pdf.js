@@ -101,20 +101,26 @@ function badgeCellule(doc, data, type) {
   doc.text(type, bx + bw / 2, by + 3.6, { align: 'center' });
   doc.setTextColor(NOIR);
 }
+// Mention ajoutée aux matchs annulés (salle indisponible)
+function mentionAnnule(m, annules) {
+  const r = annules && annules.get(m.code);
+  if (!r) return '';
+  return r.statut === 'accepte' && r.dateRetenue ? `\nREPORTÉ au ${C.fmtDateCourt(r.dateRetenue)}` : '\nANNULÉ - à reporter';
+}
 function lieuTexte(m, gymnases) {
   const g = gymnases.get(m.gym);
   return g ? `${g.nom}\n${[g.adresse, g.ville].filter(Boolean).join(', ')}` : m.lieu;
 }
 
 // PDF d'une équipe : une page A4 recto
-export async function pdfEquipe({ equipe, libelle, matchs, gymnases, codesAsvg, saison, webcal, domicileTexte }) {
+export async function pdfEquipe({ equipe, libelle, matchs, gymnases, codesAsvg, saison, webcal, domicileTexte, annules }) {
   const J = await jsPDF();
   const doc = new J({ unit: 'mm', format: 'a4' });
   await entete(doc, `ASVG · ${equipe.court}`, `${libelle || ''}${libelle ? ' - ' : ''}Saison ${C.saisonLabel(saison)}`, 'Calendrier des matchs - FSGT 34 Volley-ball');
   legende(doc, 38, domicileTexte);
   const lignes = matchs.map(m => {
     const v = C.vue(m, codesAsvg, equipe.code);
-    return { m, v, row: ['', C.fmtDateCourt(m.date), C.fmtHeure(m.heure), t(v.eux.nom + (m.comp === 'CO' ? '  (Coupe)' : '')), t(lieuTexte(m, gymnases))] };
+    return { m, v, row: ['', C.fmtDateCourt(m.date), C.fmtHeure(m.heure), t(v.eux.nom + (m.comp === 'CO' ? '  (Coupe)' : '') + mentionAnnule(m, annules)), t(lieuTexte(m, gymnases))] };
   });
   doc.autoTable({
     startY: 43, head: [['', 'Date', 'Heure', 'Adversaire', 'Lieu']], body: lignes.map(l => l.row), theme: 'grid',
@@ -138,7 +144,7 @@ export async function pdfEquipe({ equipe, libelle, matchs, gymnases, codesAsvg, 
 }
 
 // PDF club : tous les matchs mois par mois + occupation des créneaux à domicile
-export async function pdfClub({ matchs, gymnases, codesAsvg, saison, webcal, domicileTexte, slots, equipesCourt }) {
+export async function pdfClub({ matchs, gymnases, codesAsvg, saison, webcal, domicileTexte, slots, equipesCourt, annules }) {
   const J = await jsPDF();
   const doc = new J({ unit: 'mm', format: 'a4' });
   await entete(doc, 'ASVG · Planning du club', `Tous les matchs - Saison ${C.saisonLabel(saison)}`, 'Calendrier mois par mois - FSGT 34 Volley-ball');
@@ -156,7 +162,7 @@ export async function pdfClub({ matchs, gymnases, codesAsvg, saison, webcal, dom
     const equipe = v.derby ? `${C.courtNom(m.dom.nom)} / ${C.courtNom(m.ext.nom)}` : C.courtNom(v.nous.nom);
     const adv = v.derby ? 'Derby ASVG' : v.eux.nom;
     const g = gymnases.get(m.gym);
-    body.push(['', C.fmtDateCourt(m.date), C.fmtHeure(m.heure), t(equipe), t(adv + (m.comp === 'CO' ? ' (Coupe)' : '')), t(g ? `${g.nom} (${g.ville})` : m.lieu)]);
+    body.push(['', C.fmtDateCourt(m.date), C.fmtHeure(m.heure), t(equipe), t(adv + (m.comp === 'CO' ? ' (Coupe)' : '') + mentionAnnule(m, annules)), t(g ? `${g.nom} (${g.ville})` : m.lieu)]);
     meta.push(v);
   }
   doc.autoTable({
@@ -188,7 +194,11 @@ export async function pdfClub({ matchs, gymnases, codesAsvg, saison, webcal, dom
     const nT = Math.max(...futurs.map(s => s.terrains), 1);
     const corps = futurs.map(s => {
       const cells = [];
-      for (const m of s.matchs) cells.push({ txt: `MATCH\n${C.courtNom(m.dom.nom)} - ${C.courtNom(m.ext.nom)}`, type: 'match' });
+      for (const m of s.matchs) {
+        cells.push(annules && annules.has(m.code)
+          ? { txt: `ANNULÉ (à reporter)\n${C.courtNom(m.dom.nom)} - ${C.courtNom(m.ext.nom)}`, type: 'ferme' }
+          : { txt: `MATCH\n${C.courtNom(m.dom.nom)} - ${C.courtNom(m.ext.nom)}`, type: 'match' });
+      }
       for (const r of s.reservations) cells.push({ txt: `REPORT (à confirmer)\n${r.libelle || r.code}`, type: 'match' });
       while (cells.length < s.terrains) cells.push(s.ferme ? { txt: `FERMÉ${s.ferme.motif ? '\n' + s.ferme.motif : ''}`, type: 'ferme' } : { txt: 'LIBRE\nentraînement', type: 'libre' });
       while (cells.length < nT) cells.push({ txt: '-', type: 'na' });

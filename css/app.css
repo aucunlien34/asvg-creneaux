@@ -102,6 +102,9 @@ h3 { font-size: 15px; margin: 18px 0 8px; color: var(--doux); text-transform: up
 .t-match { background: var(--rouge-p); border: 1px solid var(--rouge); }
 .t-resa { background: var(--orange-p); border: 1px dashed var(--orange); }
 .t-libre { background: var(--vert-p); border: 1px solid var(--vert); color: var(--vert); font-weight: 600; }
+.t-annule { background: var(--gris-p); border: 1px dashed var(--rouge); color: var(--doux); }
+.t-annule .t { color: var(--rouge); }
+.barre, .match.annule .qui { text-decoration: line-through; text-decoration-color: var(--rouge); }
 .t-ferme { background: var(--gris-p); border: 1px solid var(--bord); color: var(--doux); }
 .mois { position: sticky; top: 54px; z-index: 5; background: var(--fond); padding: 6px 0; margin: 14px 0 6px; font-weight: 700; text-transform: capitalize; }
 

@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -143,6 +143,23 @@ function matchsFiltres(equipe = S.filtre.equipe) {
   return S.data.matchs.filter(m => !equipe || m.dom.code === equipe || m.ext.code === equipe);
 }
 function contactDe(nom) { return S.annuaire?.equipes?.[C.norm(nom)] || null; }
+function annules() { return C.matchsAnnules(S.config, S.matchsByCode); }
+// Ajoute une fermeture ; si salle indisponible, crée un report « À reporter » par match à domicile touché
+function ajouterFermeture(c, f, salleIndispo) {
+  c.fermetures = c.fermetures || [];
+  c.fermetures.push(f);
+  if (!salleIndispo) return 0;
+  c.reports = c.reports || [];
+  const auj = C.todayParis();
+  let n = 0;
+  for (const m of C.matchsTouches(c, S.data.matchs, f)) {
+    if (m.date < auj || c.reports.some(r => r.code === m.code && ['attente', 'propose', 'accepte'].includes(r.statut))) continue;
+    const v = C.vue(m, S.codesAsvg);
+    c.reports.push({ id: uid(), code: m.code, equipe: v.nous.code, statut: 'attente', mode: 'dom', salleIndispo: true, fermetureId: f.id, motif: f.motif || 'Salle indisponible', cree: auj, dateInitiale: m.date });
+    n++;
+  }
+  return n;
+}
 function creneaux() { return C.calculerCreneaux({ config: S.config, matchs: S.data.matchs, saison: S.saison }); }
 const webcalUrl = code => `${C.SITE_URL}ics/${code}.ics`.replace(/^https:/, 'webcal:');
 const httpsIcs = code => `${C.SITE_URL}ics/${code}.ics`;
@@ -207,16 +224,18 @@ function vPlanning() {
   for (const s of liste) {
     const mo = s.date.slice(0, 7);
     if (mo !== mois) { mois = mo; h += `<div class="mois">${C.fmtMois(s.date)}</div>`; }
-    const etat = s.ferme ? '<span class="badge b-gris">Fermé</span>' : s.libres ? `<span class="badge b-ok">${s.libres} libre${s.libres > 1 ? 's' : ''}</span>` : '<span class="badge b-warn">Complet</span>';
+    const etat = s.ferme ? `<span class="badge b-gris">${s.annules.length ? 'Salle indisponible' : 'Fermé'}</span>` : s.libres ? `<span class="badge b-ok">${s.libres} libre${s.libres > 1 ? 's' : ''}</span>` : '<span class="badge b-warn">Complet</span>';
     const t = [];
     for (const m of s.matchs) {
       const v = C.vue(m, S.codesAsvg);
+      const nomM = v.derby ? `${C.courtNom(m.dom.nom)} – ${C.courtNom(m.ext.nom)}` : `${C.courtNom(v.nous.nom)} vs ${v.eux.nom}`;
+      if (s.annules.includes(m)) { t.push(`<div class="terrain t-annule"><div class="t">Annulé · à reporter</div><span class="barre">${esc(nomM)}</span></div>`); continue; }
       t.push(`<div class="terrain t-match"><div class="t">${v.derby ? 'Derby' : esc(C.courtNom(v.nous.nom))}</div>${esc(v.derby ? `${C.courtNom(m.dom.nom)} – ${C.courtNom(m.ext.nom)}` : 'vs ' + v.eux.nom)}</div>`);
     }
     for (const r of s.reservations) { const m = S.matchsByCode.get(r.code); t.push(`<div class="terrain t-resa"><div class="t">Report accepté</div>${esc(m ? libelleMatch(m) : r.code)}<div class="muted">en attente volley34</div></div>`); }
     for (let i = t.length; i < s.terrains; i++) t.push(s.ferme ? `<div class="terrain t-ferme"><div class="t">Fermé</div>${esc(s.ferme.motif || '')}</div>` : '<div class="terrain t-libre"><div class="t">Libre</div>entraînement</div>');
     h += `<div class="carte soir ${s.date < auj ? 'passe' : ''}"><div class="ligne"><strong>${C.fmtDateCourt(s.date)}</strong><span class="muted">${C.fmtHeure(s.creneau.heure)} · ${esc(s.creneau.label || '')}</span><span class="espace"></span>${etat}
-      ${estAdmin() && s.date >= auj ? (s.ferme ? `<button class="btn petit" data-act="rouvrir" data-id="${s.ferme.id}">Rouvrir</button>` : `<button class="btn petit" data-act="fermer" data-date="${s.date}" data-creneau="${s.creneau.id}">Fermer</button>`) : ''}</div>
+      ${estAdmin() && s.date >= auj ? (s.ferme ? `<button class="btn petit" data-act="rouvrir" data-id="${s.ferme.id}">Rouvrir</button>` : `<button class="btn petit" data-act="fermer" data-date="${s.date}" data-creneau="${s.creneau.id}">🚫 ${s.matchs.length ? 'Salle indispo.' : 'Fermer'}</button>`) : ''}</div>
       <div class="terrains" style="--n:${Math.max(s.terrains, t.length)}">${t.join('')}</div></div>`;
   }
   return h;
@@ -230,15 +249,18 @@ function carteMatch(m, equipe) {
   const [, , jj] = m.date.split('-');
   const jour = C.fmtDateCourt(m.date).split(' ')[0];
   const futur = m.date >= auj;
-  const rep = (S.config.reports || []).filter(r => r.code === m.code && ['propose', 'accepte'].includes(r.statut));
+  const rep = (S.config.reports || []).filter(r => r.code === m.code && ['attente', 'propose', 'accepte'].includes(r.statut) && !C.reportOfficialise(r, S.matchsByCode));
+  const an = annules().get(m.code);
+  const etatRep = rep.length ? { attente: 'À reporter', propose: 'Report proposé', accepte: `Reporté au ${rep[0].dateRetenue ? C.fmtDateCourt(rep[0].dateRetenue) : '?'}` }[rep[0].statut] : '';
   const badges = [
     v.derby && !equipe ? '<span class="badge b-derby">DERBY</span>' : v.dom ? '<span class="badge b-dom">DOMICILE</span>' : '<span class="badge b-ext">EXTÉRIEUR</span>',
     m.comp === 'CO' ? '<span class="badge b-coupe">Coupe</span>' : '',
     m.reporte ? '<span class="badge b-warn">Reporté</span>' : '',
-    rep.length ? `<span class="badge b-warn">Report ${rep[0].statut === 'accepte' ? 'accepté' : 'proposé'}</span>` : '',
+    an ? `<span class="badge b-dom">❌ Annulé · ${esc(an.motif || 'salle indisponible')}</span>` : '',
+    etatRep ? `<span class="badge b-warn">${etatRep}</span>` : '',
   ].join(' ');
   const c = contactDe(v.eux.nom);
-  return `<div class="carte match ${v.dom ? 'dom' : 'ext'} ${futur ? '' : 'passe'}">
+  return `<div class="carte match ${v.dom ? 'dom' : 'ext'} ${futur ? '' : 'passe'} ${an ? 'annule' : ''}">
     <div class="quand"><div class="j">${jour}</div><div class="n">${jj}</div><div class="h">${C.fmtHeure(m.heure)}</div></div>
     <div>
       <div class="ligne">${badges}</div>
@@ -281,12 +303,15 @@ function modalContact(nom) {
 }
 
 // ===== Reports =====
-const STATUTS = { propose: ['Proposé', 'b-warn'], accepte: ['Accepté', 'b-ok'], refuse: ['Refusé', 'b-gris'], annule: ['Annulé', 'b-gris'] };
+const STATUTS = { attente: ['À reporter', 'b-dom'], propose: ['Proposé', 'b-warn'], accepte: ['Accepté', 'b-ok'], refuse: ['Refusé', 'b-gris'], annule: ['Abandonné', 'b-gris'] };
 function vReports() {
-  const reps = [...(S.config.reports || [])].sort((a, b) => (b.cree || '').localeCompare(a.cree || ''));
+  const ordre = { attente: 0, propose: 1, accepte: 2 };
+  const reps = [...(S.config.reports || [])].sort((a, b) => (ordre[a.statut] ?? 3) - (ordre[b.statut] ?? 3) || (b.cree || '').localeCompare(a.cree || ''));
+  const enAttente = reps.filter(r => r.statut === 'attente').length;
   let h = `<h2>Reports</h2>
     <p class="muted">Choisissez un match : l'appli liste les créneaux libres à domicile, vérifie les disponibilités et prépare le message pour le capitaine adverse.</p>
     <button class="btn principal" data-act="reporter">🔁 Proposer un report</button>`;
+  if (enAttente) h += `<div class="alerte err" style="margin-top:12px">❌ ${enAttente} match${enAttente > 1 ? 's' : ''} annulé${enAttente > 1 ? 's' : ''} (salle indisponible) en attente de nouvelles dates.</div>`;
   h += '<h3>Suivi</h3>';
   if (!estAdmin()) h += '<p class="muted">Le suivi est tenu par les administrateurs du club.</p>';
   if (!reps.length) return h + '<div class="vide">Aucun report en cours.</div>';
@@ -299,11 +324,13 @@ function vReports() {
       <div class="muted">Date initiale : ${r.dateInitiale ? C.fmtDateCourt(r.dateInitiale) : '?'}${m && m.date !== r.dateInitiale ? ` · date volley34 actuelle : ${C.fmtDateCourt(m.date)}` : ''}</div>
       ${r.datesProposees?.length ? `<div class="muted">Proposé : ${r.datesProposees.map(d => C.fmtDateCourt(d.date)).join(', ')}</div>` : ''}
       ${r.dateRetenue ? `<div><strong>Retenu : ${C.fmtDateCourt(r.dateRetenue)}</strong>${r.reserveTerrain ? ' (terrain réservé chez nous)' : ''}</div>` : ''}
+      ${r.salleIndispo ? `<div class="muted">❌ Match annulé : ${esc(r.motif || 'salle indisponible')}</div>` : ''}
       ${r.notes ? `<div class="muted">📝 ${esc(r.notes)}</div>` : ''}
+      ${['attente', 'propose'].includes(r.statut) && m && m.date >= C.todayParis() ? `<div class="btns"><button class="btn petit principal" data-act="reporter" data-code="${r.code}" data-equipe="${r.equipe}">📨 ${r.statut === 'attente' ? 'Proposer des dates' : 'Relancer / autres dates'}</button></div>` : ''}
       ${estAdmin() ? `<div class="btns">
         ${r.statut !== 'accepte' ? `<button class="btn petit" data-act="accepterReport" data-id="${r.id}">✔ Accepté</button>` : ''}
         ${r.statut === 'propose' ? `<button class="btn petit" data-act="statutReport" data-id="${r.id}" data-v="refuse">✖ Refusé</button>` : ''}
-        ${['propose', 'accepte'].includes(r.statut) ? `<button class="btn petit" data-act="statutReport" data-id="${r.id}" data-v="annule">Annuler</button>` : ''}
+        ${['attente', 'propose', 'accepte'].includes(r.statut) ? `<button class="btn petit" data-act="statutReport" data-id="${r.id}" data-v="annule" title="Abandonner ce report (le match reprend sa date initiale)">Abandonner</button>` : ''}
         <button class="btn petit danger" data-act="supprimerReport" data-id="${r.id}">Supprimer</button></div>` : ''}
     </div>`;
   }
@@ -311,10 +338,15 @@ function vReports() {
 }
 
 // Assistant de report
-const W = { code: '', equipe: '', mode: 'dom', choix: new Set(), texte: '', modifie: false, tous: false };
+const W = { reportId: '', code: '', equipe: '', mode: 'dom', choix: new Set(), texte: '', modifie: false, tous: false };
 function ouvrirReport(code, equipe) {
-  Object.assign(W, { code: code || '', equipe: equipe || '', choix: new Set(), modifie: false, tous: false });
-  if (W.code) { const m = S.matchsByCode.get(W.code); const v = C.vue(m, S.codesAsvg, W.equipe); W.equipe = v.nous.code; W.mode = v.dom ? 'dom' : 'inversion'; }
+  Object.assign(W, { reportId: '', code: code || '', equipe: equipe || '', choix: new Set(), modifie: false, tous: false });
+  if (W.code) {
+    const m = S.matchsByCode.get(W.code); const v = C.vue(m, S.codesAsvg, W.equipe); W.equipe = v.nous.code; W.mode = v.dom ? 'dom' : 'inversion';
+    // un report déjà suivi (« À reporter » ou « Proposé ») est complété plutôt que dupliqué
+    const r = (S.config.reports || []).find(x => x.code === W.code && ['attente', 'propose'].includes(x.statut));
+    if (r) { W.reportId = r.id; for (const d of r.datesProposees || []) W.choix.add(`${d.date}|${d.creneauId}`); }
+  }
   rendreReport();
 }
 function candidats(m) {
@@ -343,8 +375,10 @@ function texteReport(m) {
   const quand = `${C.fmtDateLong(m.date)} à ${C.fmtHeure(m.heure)}`;
   const choisis = [...W.choix].sort().map(k => { const [d, cid] = k.split('|'); const cr = S.config.creneaux.find(x => x.id === cid); return `- ${C.fmtDateLong(d)} à ${C.fmtHeure(cr?.heure)}`; });
   const lieu = domicileGym() ? `${domicileGym().nom} (${domicileGym().ville})` : 'Gigean';
+  const rAn = annules().get(m.code);
   let corps;
-  if (W.mode === 'demande') corps = `Nous ne pourrons pas assurer notre match ${nous} – ${v.eux.nom} prévu le ${quand} (${m.lieu}, code ${m.code}).\nAuriez-vous d'autres dates à nous proposer ?`;
+  if (rAn) corps = `Notre salle (${lieu}) est indisponible le ${quand} : notre match ${nous} – ${v.eux.nom} (code ${m.code}) ne pourra pas avoir lieu à cette date.\nVoici nos créneaux disponibles pour le reporter :\n${choisis.length ? choisis.join('\n') : '- (choisir des créneaux)'}\n\nDites-nous ce qui vous arrange.`;
+  else if (W.mode === 'demande') corps = `Nous ne pourrons pas assurer notre match ${nous} – ${v.eux.nom} prévu le ${quand} (${m.lieu}, code ${m.code}).\nAuriez-vous d'autres dates à nous proposer ?`;
   else {
     const intro = W.mode === 'inversion'
       ? `Nous ne pourrons pas assurer notre match ${nous} – ${v.eux.nom} prévu chez vous le ${quand} (code ${m.code}).\nSi cela vous convient, nous pourrions vous recevoir chez nous, ${lieu}, sur l'un de ces créneaux :`
@@ -390,7 +424,7 @@ function rendreReport() {
       ${navigator.share ? '<button class="btn" data-act="partagerMsg">Partager</button>' : ''}
     </div>
     <div class="btns">
-      ${estAdmin() ? '<button class="btn principal" data-act="enregistrerReport">Enregistrer dans le suivi</button>' : ''}
+      ${estAdmin() ? `<button class="btn principal" data-act="enregistrerReport">${W.reportId ? 'Mettre à jour le suivi (dates proposées)' : 'Enregistrer dans le suivi'}</button>` : ''}
       <button class="btn" data-act="fermerModal">Fermer</button>
     </div>`);
   $('#msgReport').addEventListener('input', e => { W.texte = e.target.value; W.modifie = true; majLiensMsg(tel, mails, sujet); });
@@ -434,7 +468,7 @@ function icsLocal(code) {
   const e = S.equipesByCode.get(code);
   const txt = C.construireICS({
     nom: e ? `ASVG ${e.court}` : 'ASVG – tous les matchs', equipe: code, matchs: matchsFiltres(code), gymnases: S.gymnases, codesAsvg: S.codesAsvg,
-    equipes: new Map(Object.entries(S.config.equipes || {})), contacts,
+    equipes: new Map(Object.entries(S.config.equipes || {})), contacts, annules: annules(),
   });
   partagerFichier(new Blob([txt], { type: 'text/calendar' }), `ASVG-${e ? C.norm(e.court) : 'club'}-${C.saisonLabel(S.saison)}.ics`);
 }
@@ -478,7 +512,8 @@ function vReglages() {
     ${(cfg.fermetures || []).length ? `<table class="simple">${[...cfg.fermetures].sort((a, b) => a.date.localeCompare(b.date)).map(f => `<tr><td>${C.fmtDateCourt(f.date)}${f.dateFin && f.dateFin !== f.date ? ` → ${C.fmtDateCourt(f.dateFin)}` : ''}</td><td>${esc(f.creneauId ? (cfg.creneaux.find(c => c.id === f.creneauId)?.label || f.creneauId) : 'Tous créneaux')}</td><td>${esc(f.motif || '')}</td><td>${admin ? `<button class="btn petit" data-act="rouvrir" data-id="${f.id}">✖</button>` : ''}</td></tr>`).join('')}</table>` : '<p class="muted">Aucune fermeture.</p>'}
     ${admin ? `<div class="grille2"><label class="champ">Du<input type="date" id="fDu"></label><label class="champ">Au (facultatif)<input type="date" id="fAu"></label>
       <label class="champ">Créneau<select id="fCr"><option value="">Tous</option>${cfg.creneaux.map(c => `<option value="${c.id}">${esc(c.label || c.id)}</option>`).join('')}</select></label>
-      <label class="champ">Motif<input type="text" id="fMotif" placeholder="Gymnase indisponible"></label></div><button class="btn" data-act="ajoutFermeture">+ Ajouter la fermeture</button>` : ''}
+      <label class="champ">Motif<input type="text" id="fMotif" value="Salle indisponible"></label></div>
+      <label class="check"><input type="checkbox" id="fSalle" checked><span><strong>Salle indisponible</strong> : annuler les matchs à domicile prévus sur cette période et les placer « À reporter »</span></label><button class="btn" data-act="ajoutFermeture">+ Ajouter la fermeture</button>` : ''}
   </details>
   <details class="carte"><summary>🏐 Équipes</summary>
     ${S.data.equipes.map(e => `<label class="champ">${esc(e.nom)}<input type="text" data-lib="${e.code}" value="${esc(libelleEquipe(e.code))}" ${dis} placeholder="ex. 4x4 Mixte · Niveau 4 · Poule 1"></label>`).join('')}
@@ -593,6 +628,11 @@ const ACTIONS = {
   partagerMsg: () => navigator.share({ text: W.texte }).catch(() => {}),
   enregistrerReport: () => {
     const m = S.matchsByCode.get(W.code);
+    const dates = [...W.choix].sort().map(k => { const [date, creneauId] = k.split('|'); return { date, creneauId }; });
+    if (W.reportId) {
+      if (modifierConfig(c => { Object.assign(c.reports.find(r => r.id === W.reportId), { statut: 'propose', mode: W.mode, datesProposees: dates }); }, 'Suivi mis à jour : dates proposées (à publier)')) fermerModal();
+      return;
+    }
     const ok = modifierConfig(c => {
       c.reports = c.reports || [];
       c.reports.push({
@@ -620,16 +660,38 @@ const ACTIONS = {
   statutReport: d => modifierConfig(c => { c.reports.find(r => r.id === d.id).statut = d.v; }, 'Statut modifié (à publier)'),
   supprimerReport: async d => { if (await demander('Supprimer ce report du suivi ?', 'Supprimer')) modifierConfig(c => { c.reports = c.reports.filter(r => r.id !== d.id); }); },
   fermer: d => {
-    ouvrirModal(`<h2>Fermer le créneau</h2><p>${C.fmtDateLong(d.date)}</p><label class="champ">Motif<input type="text" id="motifF" placeholder="Gymnase indisponible"></label>
+    const touches = C.matchsTouches(S.config, S.data.matchs, { date: d.date, creneauId: d.creneau });
+    const n0 = touches.length;
+    ouvrirModal(`<h2>Fermer le créneau</h2><p>${C.fmtDateLong(d.date)}</p>
+      <label class="check carte"><input type="checkbox" id="salleF" ${n0 ? 'checked' : ''}><span><strong>Salle indisponible</strong><br><span class="muted">${n0
+        ? `Annule ${n0 > 1 ? `les ${n0} matchs prévus` : 'le match prévu'} et ${n0 > 1 ? 'les place' : 'le place'} « À reporter » dans l'onglet Reports :<br>${touches.map(m => '• ' + esc(libelleMatch(m))).join('<br>')}`
+        : 'Aucun match à domicile ce soir-là.'}</span></span></label>
+      <label class="champ">Motif<input type="text" id="motifF" value="Salle indisponible"></label>
       <div class="btns"><button class="btn principal" id="okF">Fermer ce créneau</button><button class="btn" data-act="fermerModal">Annuler</button></div>`);
-    $('#okF').onclick = () => { const motif = $('#motifF').value.trim(); fermerModal(); modifierConfig(c => { c.fermetures = c.fermetures || []; c.fermetures.push({ id: uid(), date: d.date, creneauId: d.creneau, motif }); }, 'Créneau fermé (à publier)'); };
+    $('#okF').onclick = () => {
+      const motif = $('#motifF').value.trim(); const salle = $('#salleF').checked;
+      fermerModal();
+      let n = 0;
+      modifierConfig(c => { n = ajouterFermeture(c, { id: uid(), date: d.date, creneauId: d.creneau, motif }, salle); });
+      toast(n ? `Créneau fermé · ${n} match${n > 1 ? 's' : ''} à reporter (à publier)` : 'Créneau fermé (à publier)');
+    };
   },
-  rouvrir: d => modifierConfig(c => { c.fermetures = (c.fermetures || []).filter(f => f.id !== d.id); }, 'Fermeture retirée (à publier)'),
+  rouvrir: async d => {
+    const lies = (S.config.reports || []).filter(r => r.fermetureId === d.id && r.statut === 'attente');
+    if (lies.length && !(await demander(`Rouvrir le créneau ? ${lies.length > 1 ? `Les ${lies.length} matchs « À reporter » seront rétablis` : 'Le match « À reporter » sera rétabli'} à leur date initiale.`, 'Rouvrir'))) return;
+    modifierConfig(c => {
+      c.fermetures = (c.fermetures || []).filter(f => f.id !== d.id);
+      c.reports = (c.reports || []).filter(r => !(r.fermetureId === d.id && r.statut === 'attente'));
+    }, 'Fermeture retirée (à publier)');
+  },
   ajoutFermeture: () => {
     const du = $('#fDu').value, au = $('#fAu').value;
     if (!du) return toast('Indiquez une date');
     if (au && au < du) return toast('La date de fin précède le début');
-    modifierConfig(c => { c.fermetures = c.fermetures || []; c.fermetures.push({ id: uid(), date: du, dateFin: au || undefined, creneauId: $('#fCr').value || undefined, motif: $('#fMotif').value.trim() }); }, 'Fermeture ajoutée (à publier)');
+    const salle = $('#fSalle').checked;
+    let n = 0;
+    modifierConfig(c => { n = ajouterFermeture(c, { id: uid(), date: du, dateFin: au || undefined, creneauId: $('#fCr').value || undefined, motif: $('#fMotif').value.trim() }, salle); });
+    toast(n ? `Fermeture ajoutée · ${n} match${n > 1 ? 's' : ''} à reporter (à publier)` : 'Fermeture ajoutée (à publier)');
   },
   ajoutCreneau: () => modifierConfig(c => { c.creneaux.push({ id: uid(), jour: 3, heure: '20:30', terrains: 1, actif: true, label: 'Nouveau créneau' }); }),
   supprCreneau: async d => { if (await demander('Supprimer ce créneau ?', 'Supprimer')) modifierConfig(c => { c.creneaux = c.creneaux.filter(x => x.id !== d.id); }); },
@@ -655,7 +717,7 @@ const ACTIONS = {
     toast('Création du PDF…');
     try {
       const e = S.equipesByCode.get(d.code);
-      const blob = await pdfEquipe({ equipe: e, libelle: libelleEquipe(e.code), matchs: matchsFiltres(e.code), gymnases: S.gymnases, codesAsvg: S.codesAsvg, saison: S.saison, webcal: httpsIcs(e.code), domicileTexte: domicileTexte() });
+      const blob = await pdfEquipe({ equipe: e, libelle: libelleEquipe(e.code), matchs: matchsFiltres(e.code), gymnases: S.gymnases, codesAsvg: S.codesAsvg, saison: S.saison, webcal: httpsIcs(e.code), domicileTexte: domicileTexte(), annules: annules() });
       partagerFichier(blob, `ASVG-${C.norm(e.court)}-${C.saisonLabel(S.saison)}.pdf`);
     } catch (err) { toast('Erreur PDF : ' + err.message); }
   },
@@ -664,7 +726,7 @@ const ACTIONS = {
     try {
       const { slots } = creneaux();
       for (const s of slots) for (const r of s.reservations) { const m = S.matchsByCode.get(r.code); r.libelle = m ? libelleMatch(m) : r.code; }
-      const blob = await pdfClub({ matchs: S.data.matchs, gymnases: S.gymnases, codesAsvg: S.codesAsvg, saison: S.saison, webcal: httpsIcs('ASVG'), domicileTexte: domicileTexte(), slots, equipesCourt: S.data.equipes.map(e => e.court) });
+      const blob = await pdfClub({ matchs: S.data.matchs, gymnases: S.gymnases, codesAsvg: S.codesAsvg, saison: S.saison, webcal: httpsIcs('ASVG'), domicileTexte: domicileTexte(), slots, equipesCourt: S.data.equipes.map(e => e.court), annules: annules() });
       partagerFichier(blob, `ASVG-club-${C.saisonLabel(S.saison)}.pdf`);
     } catch (err) { toast('Erreur PDF : ' + err.message); }
   },
