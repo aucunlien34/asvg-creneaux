@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -104,10 +104,21 @@ function modifierConfig(fn, msg) {
 const b64 = s => { const bytes = new TextEncoder().encode(s); let bin = ''; bytes.forEach(x => { bin += String.fromCharCode(x); }); return btoa(bin); };
 const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
 async function gh(path, opts = {}) {
-  const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/${path}`, {
-    ...opts, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${S.token}`, 'X-GitHub-Api-Version': '2022-11-28', ...(opts.headers || {}) },
-  });
-  if (!r.ok) { const t = await r.text(); throw new Error(`GitHub ${r.status} : ${t.slice(0, 160)}`); }
+  // pas de « / » final : GitHub répond 404 à la vérification CORS et le navigateur affiche « Failed to fetch »
+  const url = `https://api.github.com/repos/${GH.owner}/${GH.repo}${path ? '/' + path : ''}`;
+  let r;
+  try {
+    r = await fetch(url, { ...opts, cache: 'no-store', headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${S.token}`, 'X-GitHub-Api-Version': '2022-11-28', ...(opts.headers || {}) } });
+  } catch {
+    throw new Error('GitHub injoignable (connexion internet ?)');
+  }
+  if (!r.ok) {
+    if (r.status === 401) throw new Error('clé invalide ou expirée');
+    if (r.status === 403 || r.status === 404) throw new Error('la clé n\'a pas accès au dépôt asvg-creneaux (vérifiez « Only select repositories » et « Contents : Read and write »)');
+    if (r.status === 409) throw new Error('conflit : rechargez l\'appli (⟳) puis republiez');
+    const t = await r.text();
+    throw new Error(`GitHub ${r.status} : ${t.slice(0, 160)}`);
+  }
   return r.json();
 }
 async function publier() {
@@ -697,7 +708,7 @@ const ACTIONS = {
   supprCreneau: async d => { if (await demander('Supprimer ce créneau ?', 'Supprimer')) modifierConfig(c => { c.creneaux = c.creneaux.filter(x => x.id !== d.id); }); },
   supprAnnuaire: async () => { if (await demander('Effacer l\'annuaire de ce téléphone ?', 'Effacer')) { LS.del('annuaire'); S.annuaire = null; rendre(); } },
   enregToken: async () => {
-    const t = $('#token').value.trim();
+    const t = $('#token').value.replace(/\s+/g, '');
     if (!t) return toast('Saisissez la clé');
     S.token = t;
     try {
