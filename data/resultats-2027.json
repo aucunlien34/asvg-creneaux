@@ -1,0 +1,1524 @@
+{
+ "saison": 2027,
+ "equipes": {
+  "ASVGX2": [
+   {
+    "titre": "Championnat 2027 - Mixte 4x4 · Niveau 4 - Poule 1",
+    "source": "https://www.volley34.fr/Pages/Classements.aspx?C=CH",
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "VCCV/Les nouveaux",
+      "pts": 9,
+      "j": 3,
+      "g": 3,
+      "p": 0,
+      "f": 0,
+      "ds": 7,
+      "dp": 75,
+      "nous": false
+     },
+     {
+      "rang": 2,
+      "nom": "ASVG/Club Dorothée",
+      "pts": 9,
+      "j": 3,
+      "g": 3,
+      "p": 0,
+      "f": 0,
+      "ds": 5,
+      "dp": 50,
+      "nous": true
+     },
+     {
+      "rang": 3,
+      "nom": "VCV/Jack'Ass",
+      "pts": 9,
+      "j": 4,
+      "g": 2,
+      "p": 2,
+      "f": 0,
+      "ds": 3,
+      "dp": 25,
+      "nous": false
+     },
+     {
+      "rang": 4,
+      "nom": "ASVG/NEW TEAM ONTHE BLOCK",
+      "pts": 5,
+      "j": 2,
+      "g": 1,
+      "p": 1,
+      "f": 0,
+      "ds": 1,
+      "dp": 32,
+      "nous": false
+     },
+     {
+      "rang": 5,
+      "nom": "CLAPIERS/What’s the FOX",
+      "pts": 3,
+      "j": 4,
+      "g": 1,
+      "p": 3,
+      "f": 0,
+      "ds": -7,
+      "dp": -98,
+      "nous": false
+     },
+     {
+      "rang": 6,
+      "nom": "ASV2M/Money Time",
+      "pts": 2,
+      "j": 1,
+      "g": 0,
+      "p": 1,
+      "f": 0,
+      "ds": -1,
+      "dp": -10,
+      "nous": false
+     },
+     {
+      "rang": 7,
+      "nom": "VLM/5A Paf Attack!",
+      "pts": 1,
+      "j": 3,
+      "g": 0,
+      "p": 3,
+      "f": 0,
+      "ds": -8,
+      "dp": -74,
+      "nous": false
+     }
+    ],
+    "matchs": [
+     {
+      "journee": "J1",
+      "dom": "ASVG/NEW TEAM ONTHE BLOCK",
+      "ext": "ASVG/Club Dorothée",
+      "sd": 2,
+      "se": 3,
+      "detail": "22-25 25-20 31-29 21-25 11-15",
+      "brut": "",
+      "code": "2027-M000407",
+      "date": "2026-11-04",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J3",
+      "dom": "ASV2M/Money Time",
+      "ext": "ASVG/Club Dorothée",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-18 26-24 21-25 16-25 09-15",
+      "brut": "",
+      "code": "2027-M000415",
+      "date": "2026-11-19",
+      "heure": "20:15"
+     },
+     {
+      "journee": "J4",
+      "dom": "ASVG/Club Dorothée",
+      "ext": "CLAPIERS/What’s the FOX",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-12 25-16 25-11",
+      "brut": "",
+      "code": "2027-M000419",
+      "date": "2026-11-25",
+      "heure": "20:30"
+     }
+    ]
+   }
+  ],
+  "ASVGX6": [
+   {
+    "titre": "Championnat 2027 - Mixte 4x4 · Niveau 4 - Poule 1",
+    "source": "https://www.volley34.fr/Pages/Classements.aspx?C=CH",
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "VCCV/Les nouveaux",
+      "pts": 9,
+      "j": 3,
+      "g": 3,
+      "p": 0,
+      "f": 0,
+      "ds": 7,
+      "dp": 75,
+      "nous": false
+     },
+     {
+      "rang": 2,
+      "nom": "ASVG/Club Dorothée",
+      "pts": 9,
+      "j": 3,
+      "g": 3,
+      "p": 0,
+      "f": 0,
+      "ds": 5,
+      "dp": 50,
+      "nous": false
+     },
+     {
+      "rang": 3,
+      "nom": "VCV/Jack'Ass",
+      "pts": 9,
+      "j": 4,
+      "g": 2,
+      "p": 2,
+      "f": 0,
+      "ds": 3,
+      "dp": 25,
+      "nous": false
+     },
+     {
+      "rang": 4,
+      "nom": "ASVG/NEW TEAM ONTHE BLOCK",
+      "pts": 5,
+      "j": 2,
+      "g": 1,
+      "p": 1,
+      "f": 0,
+      "ds": 1,
+      "dp": 32,
+      "nous": true
+     },
+     {
+      "rang": 5,
+      "nom": "CLAPIERS/What’s the FOX",
+      "pts": 3,
+      "j": 4,
+      "g": 1,
+      "p": 3,
+      "f": 0,
+      "ds": -7,
+      "dp": -98,
+      "nous": false
+     },
+     {
+      "rang": 6,
+      "nom": "ASV2M/Money Time",
+      "pts": 2,
+      "j": 1,
+      "g": 0,
+      "p": 1,
+      "f": 0,
+      "ds": -1,
+      "dp": -10,
+      "nous": false
+     },
+     {
+      "rang": 7,
+      "nom": "VLM/5A Paf Attack!",
+      "pts": 1,
+      "j": 3,
+      "g": 0,
+      "p": 3,
+      "f": 0,
+      "ds": -8,
+      "dp": -74,
+      "nous": false
+     }
+    ],
+    "matchs": [
+     {
+      "journee": "J1",
+      "dom": "ASVG/NEW TEAM ONTHE BLOCK",
+      "ext": "ASVG/Club Dorothée",
+      "sd": 2,
+      "se": 3,
+      "detail": "22-25 25-20 31-29 21-25 11-15",
+      "brut": "",
+      "code": "2027-M000407",
+      "date": "2026-11-04",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J4",
+      "dom": "ASVG/NEW TEAM ONTHE BLOCK",
+      "ext": "VCV/Jack'Ass",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-15 22-25 25-14 25-07",
+      "brut": "",
+      "code": "2027-M000422",
+      "date": "2026-11-25",
+      "heure": "20:30"
+     }
+    ]
+   }
+  ],
+  "ASVGX5": [
+   {
+    "titre": "Championnat 2027 - Mixte 4x4 · Niveau 2 - Poule 2",
+    "source": "https://www.volley34.fr/Pages/Classements.aspx?C=CH",
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "VCV/Récep' à l'Ouest",
+      "pts": 12,
+      "j": 4,
+      "g": 4,
+      "p": 0,
+      "f": 0,
+      "ds": 8,
+      "dp": 55,
+      "nous": false
+     },
+     {
+      "rang": 2,
+      "nom": "SMDT/Les Bras Cassés",
+      "pts": 11,
+      "j": 4,
+      "g": 3,
+      "p": 1,
+      "f": 0,
+      "ds": 7,
+      "dp": 47,
+      "nous": false
+     },
+     {
+      "rang": 3,
+      "nom": "AVGM/Barbies Barbues",
+      "pts": 11,
+      "j": 4,
+      "g": 3,
+      "p": 1,
+      "f": 0,
+      "ds": 6,
+      "dp": 33,
+      "nous": false
+     },
+     {
+      "rang": 4,
+      "nom": "VCCV/Kiss Cool",
+      "pts": 9,
+      "j": 4,
+      "g": 3,
+      "p": 1,
+      "f": 0,
+      "ds": 4,
+      "dp": 64,
+      "nous": false
+     },
+     {
+      "rang": 5,
+      "nom": "ASV2M/Sock Touch",
+      "pts": 8,
+      "j": 4,
+      "g": 2,
+      "p": 2,
+      "f": 0,
+      "ds": 0,
+      "dp": 24,
+      "nous": false
+     },
+     {
+      "rang": 6,
+      "nom": "MJCCV/5",
+      "pts": 6,
+      "j": 4,
+      "g": 1,
+      "p": 3,
+      "f": 0,
+      "ds": -5,
+      "dp": -63,
+      "nous": false
+     },
+     {
+      "rang": 7,
+      "nom": "VCV/les volleyrieurs",
+      "pts": 4,
+      "j": 4,
+      "g": 0,
+      "p": 4,
+      "f": 0,
+      "ds": -8,
+      "dp": -69,
+      "nous": false
+     },
+     {
+      "rang": 8,
+      "nom": "ASVG/Vachatak",
+      "pts": 0,
+      "j": 4,
+      "g": 0,
+      "p": 4,
+      "f": 0,
+      "ds": -12,
+      "dp": -91,
+      "nous": true
+     }
+    ],
+    "matchs": [
+     {
+      "journee": "J1",
+      "dom": "ASVG/Vachatak",
+      "ext": "SMDT/Les Bras Cassés",
+      "sd": 0,
+      "se": 3,
+      "detail": "17-25 17-25 16-25",
+      "brut": "",
+      "code": "2027-M000184",
+      "date": "2026-11-04",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J2",
+      "dom": "ASV2M/Sock Touch",
+      "ext": "ASVG/Vachatak",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-14 25-15 25-21",
+      "brut": "",
+      "code": "2027-M000189",
+      "date": "2026-11-12",
+      "heure": "20:15"
+     },
+     {
+      "journee": "J3",
+      "dom": "ASVG/Vachatak",
+      "ext": "VCV/Récep' à l'Ouest",
+      "sd": 0,
+      "se": 3,
+      "detail": "17-25 20-25 23-25",
+      "brut": "",
+      "code": "2027-M000194",
+      "date": "2026-11-18",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J4",
+      "dom": "VCCV/Kiss Cool",
+      "ext": "ASVG/Vachatak",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-20 25-10 25-19",
+      "brut": "",
+      "code": "2027-M000198",
+      "date": "2026-11-26",
+      "heure": "20:15"
+     }
+    ]
+   }
+  ],
+  "ASVGX1": [
+   {
+    "titre": "Championnat 2027 - Masculin 4x4 · Niveau 1",
+    "source": "https://www.volley34.fr/Pages/Classements.aspx?C=CH",
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "VLM/1",
+      "pts": 9,
+      "j": 3,
+      "g": 3,
+      "p": 0,
+      "f": 0,
+      "ds": 8,
+      "dp": 47,
+      "nous": false
+     },
+     {
+      "rang": 2,
+      "nom": "CASTRIES/Turlute tutu",
+      "pts": 7,
+      "j": 3,
+      "g": 2,
+      "p": 1,
+      "f": 0,
+      "ds": 2,
+      "dp": 12,
+      "nous": false
+     },
+     {
+      "rang": 3,
+      "nom": "SMDT/Les Saint’Tré",
+      "pts": 7,
+      "j": 3,
+      "g": 2,
+      "p": 1,
+      "f": 0,
+      "ds": 2,
+      "dp": 12,
+      "nous": false
+     },
+     {
+      "rang": 4,
+      "nom": "OLAP/La Cucaracha",
+      "pts": 7,
+      "j": 4,
+      "g": 2,
+      "p": 2,
+      "f": 0,
+      "ds": -1,
+      "dp": -15,
+      "nous": false
+     },
+     {
+      "rang": 5,
+      "nom": "ASVG/WASHS",
+      "pts": 5,
+      "j": 3,
+      "g": 1,
+      "p": 2,
+      "f": 0,
+      "ds": -2,
+      "dp": 16,
+      "nous": true
+     },
+     {
+      "rang": 6,
+      "nom": "SGVB/2",
+      "pts": 5,
+      "j": 3,
+      "g": 1,
+      "p": 2,
+      "f": 0,
+      "ds": -2,
+      "dp": 10,
+      "nous": false
+     },
+     {
+      "rang": 7,
+      "nom": "MHSC/Les Beachers",
+      "pts": 4,
+      "j": 2,
+      "g": 1,
+      "p": 1,
+      "f": 0,
+      "ds": 0,
+      "dp": -15,
+      "nous": false
+     },
+     {
+      "rang": 8,
+      "nom": "as3mt/Eagle4",
+      "pts": 2,
+      "j": 3,
+      "g": 0,
+      "p": 3,
+      "f": 0,
+      "ds": -7,
+      "dp": -67,
+      "nous": false
+     }
+    ],
+    "matchs": [
+     {
+      "journee": "J1",
+      "dom": "as3mt/Eagle4",
+      "ext": "ASVG/WASHS",
+      "sd": 1,
+      "se": 3,
+      "detail": "22-25 27-25 09-25 13-25",
+      "brut": "",
+      "code": "2027-M000508",
+      "date": "2026-11-03",
+      "heure": "19:45"
+     },
+     {
+      "journee": "J3",
+      "dom": "SMDT/Les Saint’Tré",
+      "ext": "ASVG/WASHS",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-18 25-19 20-25 25-23",
+      "brut": "",
+      "code": "2027-M000514",
+      "date": "2026-11-17",
+      "heure": "20:00"
+     },
+     {
+      "journee": "J4",
+      "dom": "OLAP/La Cucaracha",
+      "ext": "ASVG/WASHS",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-21 19-25 25-22 25-23",
+      "brut": "",
+      "code": "2027-M000517",
+      "date": "2026-11-23",
+      "heure": "20:00"
+     }
+    ]
+   }
+  ],
+  "FFVB-PF-1": [
+   {
+    "titre": "POUSSINES/MIXTES 1ère phase PLATEAU 1",
+    "source": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=PTLR34&poule=PF1",
+    "nomClassement": "GIGEAN 1",
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "GIGEAN 1",
+      "pts": 10,
+      "j": 5,
+      "g": 5,
+      "p": 0,
+      "f": 0,
+      "ds": 5,
+      "nous": true
+     },
+     {
+      "rang": 2,
+      "nom": "GIGEAN 2",
+      "pts": 9,
+      "j": 5,
+      "g": 4,
+      "p": 1,
+      "f": 0,
+      "ds": 3,
+      "nous": false
+     },
+     {
+      "rang": 3,
+      "nom": "MAUGUIO",
+      "pts": 8,
+      "j": 5,
+      "g": 3,
+      "p": 2,
+      "f": 0,
+      "ds": 1,
+      "nous": false
+     },
+     {
+      "rang": 4,
+      "nom": "ARAGO SETE mixte",
+      "pts": 7,
+      "j": 5,
+      "g": 2,
+      "p": 3,
+      "f": 0,
+      "ds": -1,
+      "nous": false
+     },
+     {
+      "rang": 5,
+      "nom": "BEZIERS MARAUSSAN",
+      "pts": 6,
+      "j": 5,
+      "g": 1,
+      "p": 4,
+      "f": 0,
+      "ds": -3,
+      "nous": false
+     },
+     {
+      "rang": 6,
+      "nom": "ARAGO SETE 1",
+      "pts": 5,
+      "j": 5,
+      "g": 0,
+      "p": 5,
+      "f": 0,
+      "ds": -5,
+      "nous": false
+     }
+    ],
+    "matchs": [
+     {
+      "code": "PF1A001",
+      "journee": "J1",
+      "date": "2026-11-14",
+      "heure": "14:00",
+      "dom": "GIGEAN 1",
+      "ext": "GIGEAN 2",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-14"
+     },
+     {
+      "code": "PF1A006",
+      "journee": "J2",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "ARAGO SETE mixte",
+      "ext": "GIGEAN 1",
+      "sd": 0,
+      "se": 1,
+      "detail": "15-25"
+     },
+     {
+      "code": "PF1A008",
+      "journee": "J3",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "GIGEAN 1",
+      "ext": "MAUGUIO",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-7"
+     },
+     {
+      "code": "PF1A011",
+      "journee": "J4",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "BEZIERS MARAUSSAN",
+      "ext": "GIGEAN 1",
+      "sd": 0,
+      "se": 1,
+      "detail": "7-25"
+     },
+     {
+      "code": "PF1A015",
+      "journee": "J5",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "GIGEAN 1",
+      "ext": "ARAGO SETE 1",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-7"
+     }
+    ]
+   }
+  ],
+  "FFVB-PF-2": [
+   {
+    "titre": "POUSSINES/MIXTES 1ère phase PLATEAU 1",
+    "source": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=PTLR34&poule=PF1",
+    "nomClassement": "GIGEAN 2",
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "GIGEAN 1",
+      "pts": 10,
+      "j": 5,
+      "g": 5,
+      "p": 0,
+      "f": 0,
+      "ds": 5,
+      "nous": false
+     },
+     {
+      "rang": 2,
+      "nom": "GIGEAN 2",
+      "pts": 9,
+      "j": 5,
+      "g": 4,
+      "p": 1,
+      "f": 0,
+      "ds": 3,
+      "nous": true
+     },
+     {
+      "rang": 3,
+      "nom": "MAUGUIO",
+      "pts": 8,
+      "j": 5,
+      "g": 3,
+      "p": 2,
+      "f": 0,
+      "ds": 1,
+      "nous": false
+     },
+     {
+      "rang": 4,
+      "nom": "ARAGO SETE mixte",
+      "pts": 7,
+      "j": 5,
+      "g": 2,
+      "p": 3,
+      "f": 0,
+      "ds": -1,
+      "nous": false
+     },
+     {
+      "rang": 5,
+      "nom": "BEZIERS MARAUSSAN",
+      "pts": 6,
+      "j": 5,
+      "g": 1,
+      "p": 4,
+      "f": 0,
+      "ds": -3,
+      "nous": false
+     },
+     {
+      "rang": 6,
+      "nom": "ARAGO SETE 1",
+      "pts": 5,
+      "j": 5,
+      "g": 0,
+      "p": 5,
+      "f": 0,
+      "ds": -5,
+      "nous": false
+     }
+    ],
+    "matchs": [
+     {
+      "code": "PF1A001",
+      "journee": "J1",
+      "date": "2026-11-14",
+      "heure": "14:00",
+      "dom": "GIGEAN 1",
+      "ext": "GIGEAN 2",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-14"
+     },
+     {
+      "code": "PF1A004",
+      "journee": "J2",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "BEZIERS MARAUSSAN",
+      "ext": "GIGEAN 2",
+      "sd": 0,
+      "se": 1,
+      "detail": "15-25"
+     },
+     {
+      "code": "PF1A007",
+      "journee": "J3",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "GIGEAN 2",
+      "ext": "ARAGO SETE mixte",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-20"
+     },
+     {
+      "code": "PF1A010",
+      "journee": "J4",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "ARAGO SETE 1",
+      "ext": "GIGEAN 2",
+      "sd": 0,
+      "se": 1,
+      "detail": "16-25"
+     },
+     {
+      "code": "PF1A013",
+      "journee": "J5",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "GIGEAN 2",
+      "ext": "MAUGUIO",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-13"
+     }
+    ]
+   }
+  ],
+  "FFVB-MF": [
+   {
+    "titre": "MINIMES FEMININES 1ère phase POULE B",
+    "source": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=PTLR34&poule=MFB",
+    "nomClassement": "GIGEAN",
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "ARAGO SETE",
+      "pts": 12,
+      "j": 4,
+      "g": 4,
+      "p": 0,
+      "f": 0,
+      "ds": 11,
+      "nous": false
+     },
+     {
+      "rang": 2,
+      "nom": "GIGEAN",
+      "pts": 8,
+      "j": 4,
+      "g": 3,
+      "p": 1,
+      "f": 0,
+      "ds": 4,
+      "nous": true
+     },
+     {
+      "rang": 3,
+      "nom": "NARBONNE",
+      "pts": 8,
+      "j": 4,
+      "g": 3,
+      "p": 1,
+      "f": 0,
+      "ds": 2,
+      "nous": false
+     },
+     {
+      "rang": 4,
+      "nom": "CLERMONT",
+      "pts": 5,
+      "j": 4,
+      "g": 2,
+      "p": 2,
+      "f": 0,
+      "ds": -1,
+      "nous": false
+     },
+     {
+      "rang": 5,
+      "nom": "MEZE",
+      "pts": 2,
+      "j": 4,
+      "g": 0,
+      "p": 4,
+      "f": 0,
+      "ds": -7,
+      "nous": false
+     },
+     {
+      "rang": 6,
+      "nom": "GIGNAC 1",
+      "pts": 1,
+      "j": 4,
+      "g": 0,
+      "p": 4,
+      "f": 0,
+      "ds": -9,
+      "nous": false
+     }
+    ],
+    "matchs": [
+     {
+      "code": "MFBA001",
+      "journee": "J1",
+      "date": "2026-10-11",
+      "heure": "10:30",
+      "dom": "GIGEAN",
+      "ext": "MEZE",
+      "sd": 3,
+      "se": 2,
+      "detail": "25-21 20-25 15-25 25-22 17-15"
+     },
+     {
+      "code": "MFBA006",
+      "journee": "J2",
+      "date": "2026-11-07",
+      "heure": "13:30",
+      "dom": "NARBONNE",
+      "ext": "GIGEAN",
+      "sd": 3,
+      "se": 1,
+      "detail": "16-25 25-20 25-18 25-16"
+     },
+     {
+      "code": "MFBA008",
+      "journee": "J3",
+      "date": "2026-11-21",
+      "heure": "14:00",
+      "dom": "GIGEAN",
+      "ext": "GIGNAC 1",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-17 25-21 25-23"
+     },
+     {
+      "code": "MFBA011",
+      "journee": "J4",
+      "date": "2026-11-28",
+      "heure": "11:00",
+      "dom": "CLERMONT",
+      "ext": "GIGEAN",
+      "sd": 1,
+      "se": 3,
+      "detail": "19-25 22-25 25-22 20-25"
+     }
+    ]
+   }
+  ],
+  "FFVB-CF": [
+   {
+    "titre": "JUNIORS CADETTES 1ère phase POULE C",
+    "source": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=PTLR34&poule=CFC",
+    "nomClassement": "GIGEAN",
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "MONTPELLIER CASTELNAU VB 1",
+      "pts": 11,
+      "j": 5,
+      "g": 4,
+      "p": 1,
+      "f": 0,
+      "ds": 7,
+      "nous": false
+     },
+     {
+      "rang": 2,
+      "nom": "GIGEAN",
+      "pts": 9,
+      "j": 4,
+      "g": 3,
+      "p": 1,
+      "f": 0,
+      "ds": 6,
+      "nous": true
+     },
+     {
+      "rang": 3,
+      "nom": "CASTRIES",
+      "pts": 8,
+      "j": 4,
+      "g": 3,
+      "p": 1,
+      "f": 0,
+      "ds": 3,
+      "nous": false
+     },
+     {
+      "rang": 4,
+      "nom": "GIGNAC",
+      "pts": 7,
+      "j": 4,
+      "g": 2,
+      "p": 2,
+      "f": 0,
+      "ds": 1,
+      "nous": false
+     },
+     {
+      "rang": 5,
+      "nom": "LE CRES",
+      "pts": 4,
+      "j": 5,
+      "g": 1,
+      "p": 4,
+      "f": 0,
+      "ds": -6,
+      "nous": false
+     },
+     {
+      "rang": 6,
+      "nom": "SETE VBC junior",
+      "pts": 1,
+      "j": 5,
+      "g": 0,
+      "p": 5,
+      "f": 0,
+      "ds": -12,
+      "nous": false
+     }
+    ],
+    "matchs": [
+     {
+      "code": "CFCA003",
+      "journee": "J1",
+      "date": "2026-10-10",
+      "heure": "16:00",
+      "dom": "LE CRES",
+      "ext": "GIGEAN",
+      "sd": 0,
+      "se": 3,
+      "detail": "13-25 14-25 13-25"
+     },
+     {
+      "code": "CFCA005",
+      "journee": "J2",
+      "date": "2026-11-08",
+      "heure": "10:30",
+      "dom": "SETE VBC junior",
+      "ext": "GIGEAN",
+      "sd": 0,
+      "se": 3,
+      "detail": "14-25 23-25 19-25"
+     },
+     {
+      "code": "CFCA008",
+      "journee": "J3",
+      "date": "2026-11-14",
+      "heure": "18:00",
+      "dom": "MONTPELLIER CASTELNAU VB 1",
+      "ext": "GIGEAN",
+      "sd": 3,
+      "se": 2,
+      "detail": "25-17 15-25 25-12 21-25 16-14"
+     },
+     {
+      "code": "CFCA012",
+      "journee": "J4",
+      "date": "2026-11-28",
+      "heure": "16:00",
+      "dom": "GIGEAN",
+      "ext": "GIGNAC",
+      "sd": 3,
+      "se": 2,
+      "detail": "15-25 25-18 15-25 25-20 16-14"
+     }
+    ]
+   }
+  ],
+  "FFVB-RF": [
+   {
+    "titre": "Régionale 2 Féminine Occitanie Est",
+    "source": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=LILR&poule=RFB",
+    "nomClassement": "AS VOLLEY GIGEANAIS",
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "VOLLEY BALL GENERAC",
+      "pts": 17,
+      "j": 6,
+      "g": 6,
+      "p": 0,
+      "f": 0,
+      "ds": 12,
+      "nous": false
+     },
+     {
+      "rang": 2,
+      "nom": "VOLLEY BALL ST ESTEVE",
+      "pts": 15,
+      "j": 5,
+      "g": 5,
+      "p": 0,
+      "f": 0,
+      "ds": 14,
+      "nous": false
+     },
+     {
+      "rang": 3,
+      "nom": "NIMES VOLLEY-BALL 2",
+      "pts": 15,
+      "j": 6,
+      "g": 5,
+      "p": 1,
+      "f": 0,
+      "ds": 10,
+      "nous": false
+     },
+     {
+      "rang": 4,
+      "nom": "MONTPELLIER CASTELNAU VOLLEY-BALL 1",
+      "pts": 14,
+      "j": 6,
+      "g": 5,
+      "p": 1,
+      "f": 0,
+      "ds": 11,
+      "nous": false
+     },
+     {
+      "rang": 5,
+      "nom": "BEZIERS VOLLEY 4",
+      "pts": 12,
+      "j": 5,
+      "g": 4,
+      "p": 1,
+      "f": 0,
+      "ds": 7,
+      "nous": false
+     },
+     {
+      "rang": 6,
+      "nom": "ENTENTE CASTRIES VOLLEY BALL 2",
+      "pts": 11,
+      "j": 5,
+      "g": 4,
+      "p": 1,
+      "f": 0,
+      "ds": 7,
+      "nous": false
+     },
+     {
+      "rang": 7,
+      "nom": "ASLJCROIX ARGENT MONTPELLIER 3",
+      "pts": 11,
+      "j": 6,
+      "g": 4,
+      "p": 2,
+      "f": 0,
+      "ds": 3,
+      "nous": false
+     },
+     {
+      "rang": 8,
+      "nom": "AGDE VOLLEY BALL 2",
+      "pts": 10,
+      "j": 5,
+      "g": 3,
+      "p": 2,
+      "f": 0,
+      "ds": 4,
+      "nous": false
+     },
+     {
+      "rang": 9,
+      "nom": "ALES AGGLO VOLLEY BALL",
+      "pts": 10,
+      "j": 6,
+      "g": 3,
+      "p": 3,
+      "f": 0,
+      "ds": 3,
+      "nous": false
+     },
+     {
+      "rang": 10,
+      "nom": "MHSCVB ACADEMY LATTES 4",
+      "pts": 5,
+      "j": 6,
+      "g": 2,
+      "p": 4,
+      "f": 0,
+      "ds": -6,
+      "nous": false
+     },
+     {
+      "rang": 11,
+      "nom": "SETE VOLLEY-BALL CLUB",
+      "pts": 5,
+      "j": 5,
+      "g": 1,
+      "p": 4,
+      "f": 0,
+      "ds": -5,
+      "nous": false
+     },
+     {
+      "rang": 12,
+      "nom": "AS VOLLEY GIGEANAIS",
+      "pts": 4,
+      "j": 6,
+      "g": 2,
+      "p": 4,
+      "f": 0,
+      "ds": -8,
+      "nous": true
+     },
+     {
+      "rang": 13,
+      "nom": "PERPIGNAN ROUSSILLON V.B 2",
+      "pts": 4,
+      "j": 5,
+      "g": 1,
+      "p": 4,
+      "f": 0,
+      "ds": -4,
+      "nous": false
+     },
+     {
+      "rang": 14,
+      "nom": "NARBONNE VOLLEY",
+      "pts": 4,
+      "j": 5,
+      "g": 1,
+      "p": 4,
+      "f": 0,
+      "ds": -8,
+      "nous": false
+     },
+     {
+      "rang": 15,
+      "nom": "MENDE LOZERE VOLLEY-BALL",
+      "pts": 3,
+      "j": 6,
+      "g": 1,
+      "p": 5,
+      "f": 0,
+      "ds": -9,
+      "nous": false
+     },
+     {
+      "rang": 16,
+      "nom": "LE CRES VOLLEY-BALL 3",
+      "pts": 0,
+      "j": 5,
+      "g": 0,
+      "p": 5,
+      "f": 0,
+      "ds": -13,
+      "nous": false
+     },
+     {
+      "rang": 17,
+      "nom": "MONTPELLIER CASTELNAU VOLLEY-BALL 2",
+      "pts": -1,
+      "j": 6,
+      "g": 0,
+      "p": 6,
+      "f": 0,
+      "ds": -18,
+      "nous": false
+     }
+    ],
+    "matchs": [
+     {
+      "code": "RFB007",
+      "journee": "J1",
+      "date": "2026-09-19",
+      "heure": "17:00",
+      "dom": "ENTENTE CASTRIES VOLLEY BALL 2",
+      "ext": "AS VOLLEY GIGEANAIS",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-13 25-22 25-15"
+     },
+     {
+      "code": "RFB013",
+      "journee": "J2",
+      "date": "2026-10-03",
+      "heure": "19:00",
+      "dom": "AS VOLLEY GIGEANAIS",
+      "ext": "MONTPELLIER CASTELNAU VOLLEY-BALL 1",
+      "sd": 0,
+      "se": 3,
+      "detail": "15-25 21-25 25-27"
+     },
+     {
+      "code": "RFB024",
+      "journee": "J3",
+      "date": "2026-10-11",
+      "heure": "11:00",
+      "dom": "ASLJCROIX ARGENT MONTPELLIER 3",
+      "ext": "AS VOLLEY GIGEANAIS",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-19 23-25 25-22 23-25 14-16"
+     },
+     {
+      "code": "RFB032",
+      "journee": "J4",
+      "date": "2026-11-07",
+      "heure": "19:00",
+      "dom": "AS VOLLEY GIGEANAIS",
+      "ext": "VOLLEY BALL GENERAC",
+      "sd": 1,
+      "se": 3,
+      "detail": "21-25 27-25 22-25 18-25"
+     },
+     {
+      "code": "RFB041",
+      "journee": "J5",
+      "date": "2026-11-22",
+      "heure": "11:00",
+      "dom": "NIMES VOLLEY-BALL 2",
+      "ext": "AS VOLLEY GIGEANAIS",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-23 21-25 25-16 25-8"
+     },
+     {
+      "code": "RFB051",
+      "journee": "J6",
+      "date": "2026-11-28",
+      "heure": "19:00",
+      "dom": "AS VOLLEY GIGEANAIS",
+      "ext": "AGDE VOLLEY BALL 2",
+      "sd": 3,
+      "se": 2,
+      "detail": "23-25 14-25 25-14 27-25 15-10"
+     }
+    ]
+   }
+  ],
+  "FFVB-CDF-M18FEMININ": [
+   {
+    "titre": "Coupe de France · tour 1 (M18 féminin)",
+    "date": "2026-09-27",
+    "source": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=ACJEUNES&division=CFX&tour=01",
+    "nomClassement": "AS VOLLEY GIGEANAIS",
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "PERPIGNAN ROUSSILLON V.B",
+      "pts": 4,
+      "j": 2,
+      "g": 2,
+      "p": 0,
+      "f": 0,
+      "ds": 4,
+      "nous": false
+     },
+     {
+      "rang": 2,
+      "nom": "ARAGO DE SETE VOLLEY-BALL",
+      "pts": 3,
+      "j": 2,
+      "g": 1,
+      "p": 1,
+      "f": 0,
+      "ds": -1,
+      "nous": false
+     },
+     {
+      "rang": 3,
+      "nom": "AS VOLLEY GIGEANAIS",
+      "pts": 2,
+      "j": 2,
+      "g": 0,
+      "p": 2,
+      "f": 0,
+      "ds": -3,
+      "nous": true
+     }
+    ],
+    "matchs": [
+     {
+      "code": "CHQ001",
+      "journee": "Tour 1",
+      "date": "2026-09-27",
+      "heure": "11:00",
+      "dom": "AS VOLLEY GIGEANAIS",
+      "ext": "ARAGO DE SETE VOLLEY-BALL",
+      "sd": 1,
+      "se": 2,
+      "detail": "21-25 25-17 5-15"
+     },
+     {
+      "code": "CHQ003",
+      "journee": "Tour 1",
+      "date": "2026-09-27",
+      "heure": "",
+      "dom": "AS VOLLEY GIGEANAIS",
+      "ext": "PERPIGNAN ROUSSILLON V.B",
+      "sd": 0,
+      "se": 2,
+      "detail": "15-25 14-25"
+     }
+    ]
+   },
+   {
+    "titre": "Challenge de France · tour 1 (M18 féminin)",
+    "date": "2026-10-17",
+    "source": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=ACJEUNES&division=RFX&tour=01",
+    "nomClassement": "AS VOLLEY GIGEANAIS",
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "AS VOLLEY GIGEANAIS",
+      "pts": 4,
+      "j": 2,
+      "g": 2,
+      "p": 0,
+      "f": 0,
+      "ds": 3,
+      "nous": true
+     },
+     {
+      "rang": 2,
+      "nom": "SETE VOLLEY-BALL CLUB",
+      "pts": 3,
+      "j": 2,
+      "g": 1,
+      "p": 1,
+      "f": 0,
+      "ds": 1,
+      "nous": false
+     },
+     {
+      "rang": 3,
+      "nom": "M.J.C. COURSAN",
+      "pts": 2,
+      "j": 2,
+      "g": 0,
+      "p": 2,
+      "f": 0,
+      "ds": -4,
+      "nous": false
+     }
+    ],
+    "matchs": [
+     {
+      "code": "RFT001",
+      "journee": "Tour 1",
+      "date": "2026-10-17",
+      "heure": "11:00",
+      "dom": "SETE VOLLEY-BALL CLUB",
+      "ext": "AS VOLLEY GIGEANAIS",
+      "sd": 1,
+      "se": 2,
+      "detail": "25-23 18-25 13-15"
+     },
+     {
+      "code": "RFT002",
+      "journee": "Tour 1",
+      "date": "2026-10-17",
+      "heure": "",
+      "dom": "AS VOLLEY GIGEANAIS",
+      "ext": "M.J.C. COURSAN",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-22 25-14"
+     }
+    ]
+   },
+   {
+    "titre": "Challenge de France · tour 3 (M18 féminin)",
+    "date": "2026-12-13",
+    "source": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=ACJEUNES&division=RFX&tour=03",
+    "nomClassement": "AS VOLLEY GIGEANAIS",
+    "classement": [],
+    "matchs": []
+   },
+   {
+    "titre": "Challenge de France · tour 2 (M18 féminin)",
+    "date": "2026-11-15",
+    "source": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=ACJEUNES&division=RFX&tour=02",
+    "nomClassement": "AS VOLLEY GIGEANAIS",
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "UNION SPORTIVE ROUBIANAISE",
+      "pts": 4,
+      "j": 2,
+      "g": 2,
+      "p": 0,
+      "f": 0,
+      "ds": 4,
+      "nous": false
+     },
+     {
+      "rang": 2,
+      "nom": "AS VOLLEY GIGEANAIS",
+      "pts": 3,
+      "j": 2,
+      "g": 1,
+      "p": 1,
+      "f": 0,
+      "ds": 0,
+      "nous": true
+     },
+     {
+      "rang": 3,
+      "nom": "CASTRES MASSAGUEL VOLLEY BALL CLUB",
+      "pts": 2,
+      "j": 2,
+      "g": 0,
+      "p": 2,
+      "f": 0,
+      "ds": -4,
+      "nous": false
+     }
+    ],
+    "matchs": [
+     {
+      "code": "RG4002",
+      "journee": "Tour 2",
+      "date": "2026-11-15",
+      "heure": "",
+      "dom": "CASTRES MASSAGUEL VOLLEY BALL CLUB",
+      "ext": "AS VOLLEY GIGEANAIS",
+      "sd": 0,
+      "se": 2,
+      "detail": "8-25 10-25"
+     },
+     {
+      "code": "RG4003",
+      "journee": "Tour 2",
+      "date": "2026-11-15",
+      "heure": "",
+      "dom": "UNION SPORTIVE ROUBIANAISE",
+      "ext": "AS VOLLEY GIGEANAIS",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-7 25-22"
+     }
+    ]
+   }
+  ]
+ }
+}

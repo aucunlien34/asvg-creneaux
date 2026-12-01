@@ -8,6 +8,7 @@ import {
   construireICS, saisonLabel, matchsAnnules,
 } from '../js/core.js';
 import { decouvrirPoules, chargerFfvb } from './ffvb.mjs';
+import { resultatsVolley34 } from './volley34-resultats.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -103,6 +104,9 @@ const avantSaison = readJson(path.join(DATA, `saison-${saison}.json`), null);
 let equipesFfvb = (avantSaison?.equipes || []).filter(e => e.fed === 'FFVB');
 let matchsFfvb = (avantSaison?.matchs || []).filter(m => m.fed === 'FFVB');
 let sallesFfvb = new Map(readJson(fSallesFfvb, []).map(s => [s.code, s]));
+const fResultats = path.join(DATA, `resultats-${saison}.json`);
+const resultatsAvant = readJson(fResultats, { equipes: {} }).equipes || {};
+let resultatsFfvb = new Map(Object.entries(resultatsAvant).filter(([c]) => c.startsWith('FFVB-')));
 try {
   const pdfjs = (await import('pdfjs-dist/legacy/build/pdf.js')).default;
   let poules = readJson(fPoules, null);
@@ -113,7 +117,7 @@ try {
     writeJson(fPoules, poules);
   }
   const r = await chargerFfvb({ saison, clubNo: FFVB.clubNo, poules: poules.poules, anciennesSalles: sallesFfvb, gymDomicile: 'GIGEAN', pdfjs });
-  if (r.matchs.length || !matchsFfvb.length) { equipesFfvb = r.equipes; matchsFfvb = r.matchs; sallesFfvb = r.salles; }
+  if (r.matchs.length || !matchsFfvb.length) { equipesFfvb = r.equipes; matchsFfvb = r.matchs; sallesFfvb = r.salles; resultatsFfvb = r.resultats; }
   console.log(`FFVB : ${poules.poules.map(p => p.poule || p.division).join(', ')} → ${equipesFfvb.length} équipes, ${matchsFfvb.length} matchs`);
 } catch (e) {
   console.warn(`FFVB indisponible, données précédentes conservées : ${e.message}`);
@@ -167,6 +171,35 @@ const sortie = { saison, equipes, matchs: club, adverses };
 const changeSaison = writeIfChanged(fSaison, JSON.stringify(sortie, null, 1) + '\n');
 writeIfChanged(path.join(DATA, 'gymnases.json'), JSON.stringify(gymnases, null, 1) + '\n');
 writeJson(fChg, changements);
+
+// --- Résultats et classements (toutes les équipes du club) ---
+const resultats = {};
+try {
+  const fsgt = equipes.filter(e => e.fed === 'FSGT');
+  const v34 = await resultatsVolley34(fsgt.map(e => e.nom));
+  const fsgtMatchs = club.filter(m => m.fed === 'FSGT');
+  for (const e of fsgt) {
+    const entrees = v34.get(norm(e.nom)) || [];
+    for (const en of entrees) {
+      en.nomClassement = e.nom;
+      // date et code du match : rencontre du calendrier avec les mêmes équipes
+      const pris = new Set();
+      for (const m of en.matchs) {
+        const c = fsgtMatchs.find(x => !pris.has(x.code) && norm(x.dom.nom) === norm(m.dom) && norm(x.ext.nom) === norm(m.ext));
+        if (c) { pris.add(c.code); Object.assign(m, { code: c.code, date: c.date, heure: c.heure }); }
+      }
+      en.matchs.sort((a, b) => (a.date || '9').localeCompare(b.date || '9') || a.journee.localeCompare(b.journee, 'fr', { numeric: true }));
+    }
+    if (entrees.length) resultats[e.code] = entrees;
+  }
+} catch (e) {
+  console.warn(`Résultats volley34 indisponibles, précédents conservés : ${e.message}`);
+  for (const [c, v] of Object.entries(resultatsAvant)) if (!c.startsWith('FFVB-')) resultats[c] = v;
+}
+for (const [c, v] of resultatsFfvb) resultats[c] = v;
+const nbRes = Object.values(resultats).flat().reduce((n, x) => n + x.matchs.length, 0);
+writeIfChanged(fResultats, JSON.stringify({ saison, equipes: resultats }, null, 1) + '\n');
+console.log(`Résultats : ${Object.keys(resultats).length} équipes, ${nbRes} matchs joués`);
 
 // --- Fichiers iCalendar publiés (sans aucune donnée personnelle) ---
 const config = readJson(path.join(DATA, 'config.json'), {});

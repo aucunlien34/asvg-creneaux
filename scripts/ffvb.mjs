@@ -126,15 +126,41 @@ const titreCourt = t => cleanSpaces(String(t || '')
  * opts : { saison, clubNo, poules:[{codent,poule}], anciennesSalles: Map, gymDomicile, pdfjs }
  * Renvoie { equipes, matchs, salles }
  */
+// ---------- Résultats : classements (page HTML) et scores (CSV) ----------
+const cellules = tr => [...tr.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map(c => cleanSpaces(c[1].replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#039;|&#39;/g, "'").replace(/&amp;/g, '&')));
+// Tous les tableaux de classement d'une page (une poule, ou toutes les triangulaires d'un tour de coupe)
+function classementsPage(html) {
+  const lignes = [...html.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(m => cellules(m[1]));
+  const tables = [];
+  let col = null;
+  for (const r of lignes) {
+    if (r.includes('Points') && r.includes('Jou.')) { col = Object.fromEntries(r.map((h, i) => [h, i])); tables.push([]); continue; }
+    if (col && /^\d+\.$/.test(r[0] || '')) {
+      const n = k => Number(r[col[k]]) || 0;
+      tables[tables.length - 1].push({ rang: parseInt(r[0], 10), nom: r[1], pts: n('Points'), j: n('Jou.'), g: n('Gag.'), p: n('Per.'), f: n('F.'), ds: n('Set.P') - n('Set.C') });
+    } else col = null;
+  }
+  return tables;
+}
+// Score d'une ligne du CSV (« 3/1 », « 25-13,25-22,… ») ; null si pas encore joué
+function resultatCsv(l, journee) {
+  const sets = /(\d+)\s*\/\s*(\d+)/.exec(l.Set || '');
+  if (!sets) return null;
+  return { code: l.Match, journee, date: l.Date, heure: l.Heure && l.Heure !== '00:00' ? l.Heure : '', dom: cleanSpaces(l.EQA_nom), ext: cleanSpaces(l.EQB_nom), sd: +sets[1], se: +sets[2], detail: (l.Score || '').split(',').map(x => x.trim()).filter(Boolean).join(' ') };
+}
+const ajouterResultat = (resultats, code, entree) => (resultats.get(code) || resultats.set(code, []).get(code)).push(entree);
+
 export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gymDomicile, pdfjs }) {
   const saisonFfvb = `${saison - 1}/${saison}`;
   const equipes = new Map();
   const matchs = [];
   const salles = new Map(anciennesSalles);
+  const resultats = new Map();
   for (const entree of poules) {
-    if (entree.division) { await chargerCoupe({ ...entree, saisonFfvb, clubNo, gymDomicile, pdfjs, equipes, matchs, salles }); continue; }
+    if (entree.division) { await chargerCoupe({ ...entree, saisonFfvb, clubNo, gymDomicile, pdfjs, equipes, matchs, salles, resultats }); continue; }
     const { codent, poule } = entree;
-    const page = await texte(`${BASE}/resu/vbspo_calendrier.php?saison=${saisonFfvb}&codent=${codent}&poule=${poule}`);
+    const urlPage = `${BASE}/resu/vbspo_calendrier.php?saison=${saisonFfvb}&codent=${codent}&poule=${poule}`;
+    const page = await texte(urlPage);
     const titre = cleanSpaces((new RegExp(`${poule} - ([^<]+)`).exec(page) || [])[1] || poule);
     const regional = codent.startsWith('LI');
     // plateaux : « Plateau retour à GIGEAN » précède les codes de match concernés
@@ -155,6 +181,16 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
       const n = (/(\d+)\s*$/.exec(nom) || [])[1];
       const court = titreCourt(titre) + (nosNoms.length > 1 && n ? ` ${n}` : '');
       equipes.set(codeEquipe(nom), { code: codeEquipe(nom), nom: `ASVG/${court}`, court, fed: 'FFVB', niveau: regional ? 'Régional' : 'Départemental', poule: `${poule} - ${titre}` });
+    }
+    // résultats et classement de chacune de nos équipes dans la poule
+    const tables = classementsPage(page);
+    for (const nom of nosNoms) {
+      const table = tables.find(t => t.some(r => norm(r.nom) === norm(nom))) || [];
+      ajouterResultat(resultats, codeEquipe(nom), {
+        titre: titre, source: urlPage, nomClassement: nom,
+        classement: table.map(r => ({ ...r, nous: norm(r.nom) === norm(nom) })),
+        matchs: csv.filter(l => l.EQA_nom === nom || l.EQB_nom === nom).map(l => resultatCsv(l, `J${Number(l.Jo) || l.Jo}`)).filter(Boolean),
+      });
     }
     const equipeDe = (no, nom) => no === clubNo ? { code: codeEquipe(nom), nom: equipes.get(codeEquipe(nom)).nom } : { code: `FFVB-${no}-${norm(nom)}`, nom: cleanSpaces(nom) };
 
@@ -216,12 +252,12 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
   }
   // localisation des nouvelles salles
   for (const s of salles.values()) if (s.aLocaliser) { Object.assign(s, await geocoder(s)); delete s.aLocaliser; }
-  return { equipes: [...equipes.values()], matchs, salles };
+  return { equipes: [...equipes.values()], matchs, salles, resultats };
 }
 
 // ---------- Coupe / Challenge de France jeunes : tours en triangulaires ----------
 // Une seule équipe par catégorie (ex. « M18 FEMININ ») : l'élimination en Coupe mène au Challenge, même groupe.
-async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDomicile, pdfjs, equipes, matchs, salles }) {
+async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDomicile, pdfjs, equipes, matchs, salles, resultats }) {
   const categorie = (/M\d{2}\s+(FEMININ|MASCULIN)/i.exec(titre) || [])[0] || division;
   const court = `Coupe/Challenge ${categorie.replace(/FEMININ/i, 'F').replace(/MASCULIN/i, 'M')}`;
   const code = `FFVB-CDF-${norm(categorie).toUpperCase()}`;
@@ -263,6 +299,19 @@ async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDo
       dom: domicile ? nous : { code: `FFVB-HOTE-${recevant}`, nom: `${libelle} à ${nomClub(recevant)} : ${adversaires.join(', ')}` },
       ext: domicile ? { code: 'FFVB-PLATEAU', nom: `${libelle} : ${adversaires.join(', ')}` } : nous,
       lieu: nomSalle ? `${nomSalle} (${ville})` : 'Salle à confirmer', gym, fdm: '', reporte: false, poule,
+    });
+    // résultats du tour : classement de notre triangulaire
+    const nomNous = nomClub(clubNo);
+    const scores = ls.map(l => resultatCsv(l, tour ? `Tour ${tour}` : '')).filter(Boolean);
+    let table = [];
+    if (scores.length) {
+      const urlTour = `${BASE}/resu/vbspo_calendrier.php?saison=${saisonFfvb}&codent=${codent}&division=${division}&tour=${String(ls[0].Jo).padStart(2, '0')}`;
+      try { table = classementsPage(await texte(urlTour)).find(t => t.some(r => norm(r.nom) === norm(nomNous))) || []; } catch (e) { console.warn(`Classement ${division} indisponible : ${e.message}`); }
+    }
+    ajouterResultat(resultats, code, {
+      titre: `${competition}${tour ? ` · tour ${tour}` : ''} (${categorie.replace(/FEMININ/i, 'féminin').replace(/MASCULIN/i, 'masculin')})`, date,
+      source: `${BASE}/resu/vbspo_calendrier.php?saison=${saisonFfvb}&codent=${codent}&division=${division}&tour=${String(ls[0].Jo).padStart(2, '0')}`,
+      nomClassement: nomNous, classement: table.map(r => ({ ...r, nous: norm(r.nom) === norm(nomNous) })), matchs: scores,
     });
     await pause(300);
   }

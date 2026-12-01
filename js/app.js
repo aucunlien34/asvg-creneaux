@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.4.0';
+const VERSION = '1.5.0';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -65,10 +65,11 @@ async function charger() {
     S.meta = await lireJson('data/meta.json');
     S.saison = LS.get('saison', null) || S.meta.saisonCourante;
     if (!S.meta.saisons.includes(S.saison)) S.saison = S.meta.saisonCourante;
-    const [data, config, gyms, chg] = await Promise.all([
+    const [data, config, gyms, chg, res] = await Promise.all([
       lireJson(`data/saison-${S.saison}.json`), lireJson('data/config.json'), lireJson('data/gymnases.json'), lireJson('data/changements.json').catch(() => []),
+      lireJson(`data/resultats-${S.saison}.json`).catch(() => null),
     ]);
-    S.data = data; S.configPub = config; S.changements = chg;
+    S.data = data; S.configPub = config; S.changements = chg; S.resultats = res?.equipes || {};
     S.gymnases = new Map(gyms.map(g => [g.code, g]));
     S.codesAsvg = new Set(data.equipes.map(e => e.code));
     S.matchsByCode = new Map(data.matchs.map(m => [m.code, m]));
@@ -82,6 +83,59 @@ async function charger() {
   }
   majTitre();
   rendre();
+  if (S.data) verifierChangements();
+}
+
+// ---------- Changements depuis la dernière ouverture (popup) ----------
+// Instantané local : matchs de « Mon équipe » (ou du club) + fermetures publiées
+function instantane() {
+  const equipe = LS.get('equipe', '');
+  const ann = C.matchsAnnules(S.configPub, S.matchsByCode);
+  const matchs = {};
+  for (const m of S.data.matchs) {
+    if (equipe && m.dom.code !== equipe && m.ext.code !== equipe) continue;
+    matchs[m.code] = [m.date, m.heure || '', m.lieu || '', ann.has(m.code) ? 1 : 0, m.reporte ? 1 : 0, libelleMatch(m, equipe)];
+  }
+  const fermetures = {};
+  for (const x of S.configPub.fermetures || []) fermetures[x.id] = [x.date, x.dateFin || '', x.creneauId || '', x.motif || ''];
+  return { cle: `${S.saison}|${equipe}`, vu: C.todayParis(), matchs, fermetures };
+}
+function differences(av, ap) {
+  const auj = C.todayParis();
+  const quand = (d, h) => `${C.fmtDateCourt(d)}${h ? ' ' + C.fmtHeure(h) : ''}`;
+  const l = [];
+  for (const [code, n] of Object.entries(ap.matchs)) {
+    const a = av.matchs[code];
+    if (!a) { if (n[0] >= auj) l.push(`🆕 Nouveau match : ${n[5]}, ${quand(n[0], n[1])}`); continue; }
+    if (a[0] < auj && n[0] < auj) continue;
+    if (a[0] !== n[0] || a[1] !== n[1]) l.push(`📅 ${n[5]} : ${quand(a[0], a[1])} → ${quand(n[0], n[1])}`);
+    if (a[2] !== n[2]) l.push(`📍 ${n[5]} : nouveau lieu, ${n[2]}`);
+    if (!a[3] && n[3]) l.push(`❌ ${n[5]} (${quand(n[0], n[1])}) : annulé, salle indisponible`);
+    if (a[3] && !n[3]) l.push(`✅ ${n[5]} (${quand(n[0], n[1])}) : rétabli`);
+    if (!a[4] && n[4]) l.push(`🔁 ${n[5]} : signalé reporté sur volley34`);
+  }
+  for (const [code, a] of Object.entries(av.matchs)) if (!ap.matchs[code] && a[0] >= auj) l.push(`🗑️ Match retiré : ${a[5]}, ${quand(a[0], a[1])}`);
+  const nomCr = id => (S.configPub.creneaux || []).find(c => c.id === id)?.label || '';
+  const periode = x => `${C.fmtDateCourt(x[0])}${x[1] && x[1] !== x[0] ? ' → ' + C.fmtDateCourt(x[1]) : ''}${x[2] ? ` (${nomCr(x[2])})` : ''}`;
+  for (const [id, n] of Object.entries(ap.fermetures)) if (!av.fermetures[id] && (n[1] || n[0]) >= auj) l.push(`🚫 Salle fermée le ${periode(n)}${n[3] ? ' : ' + n[3] : ''}`);
+  for (const [id, a] of Object.entries(av.fermetures)) if (!ap.fermetures[id] && (a[1] || a[0]) >= auj) l.push(`🔓 Salle rouverte le ${periode(a)}`);
+  return l;
+}
+function verifierChangements() {
+  const ap = instantane();
+  const av = LS.get('instantane', null);
+  LS.set('instantane', ap);
+  if (!av || av.cle !== ap.cle) return; // première ouverture ou autre équipe suivie : on mémorise seulement
+  const l = differences(av, ap);
+  if (!l.length || !$('#modal').hidden) return;
+  const equipe = LS.get('equipe', '');
+  const nom = equipe ? S.equipesByCode.get(equipe)?.court || equipe : 'tout le club';
+  const max = 30;
+  ouvrirModal(`<h2>🔔 Changements dans le planning</h2>
+    <p class="muted">Depuis votre dernière visite (${C.fmtDateCourt(av.vu)}), pour ${esc(nom)}.</p>
+    <ul class="liste-chg">${l.slice(0, max).map(x => `<li>${esc(x)}</li>`).join('')}${l.length > max ? `<li>… et ${l.length - max} autre(s)</li>` : ''}</ul>
+    <div class="btns"><a class="btn principal" href="#calendrier" data-act="fermerModal">Voir le calendrier</a><button class="btn" data-act="fermerModal">OK</button></div>
+    <p class="muted">Choisissez l'équipe suivie dans Réglages › Mon profil.</p>`);
 }
 function majTitre() {
   $('#sousTitre').textContent = S.data
@@ -250,11 +304,18 @@ function libelleMatch(m, equipe = '') {
 }
 
 // ---------- Rendu ----------
-const vues = { planning: vPlanning, matchs: vMatchs, reports: vReports, exports: vExports, reglages: vReglages };
-function ongletCourant() { const h = location.hash.slice(1); return vues[h] ? h : 'planning'; }
+const vues = { salle: vPlanning, calendrier: vMatchs, resultats: vResultats, reports: vReports, exports: vExports, reglages: vReglages };
+const ANCIENS = { planning: 'salle', matchs: 'calendrier' };
+// « Salle » : réservé aux administrateurs (clé GitHub enregistrée)
+function ongletCourant() {
+  let h = location.hash.slice(1);
+  h = ANCIENS[h] || h;
+  if (h === 'salle' && !estAdmin()) h = 'calendrier';
+  return vues[h] ? h : (estAdmin() ? 'salle' : 'calendrier');
+}
 function rendre() {
   const tab = ongletCourant();
-  document.querySelectorAll('#onglets a').forEach(a => a.classList.toggle('actif', a.dataset.tab === tab));
+  document.querySelectorAll('#onglets a').forEach(a => { a.classList.toggle('actif', a.dataset.tab === tab); if (a.dataset.tab === 'salle') a.hidden = !estAdmin(); });
   rendreBandeau();
   const v = $('#vue');
   if (!S.data) {
@@ -286,7 +347,7 @@ document.addEventListener('click', e => {
   if (!b) return;
   const act = b.dataset.act;
   const fn = ACTIONS[act];
-  if (fn) { if (b.tagName !== 'INPUT') e.preventDefault(); fn(b.dataset, b); }
+  if (fn) { if (b.tagName !== 'INPUT' && !b.getAttribute('href')) e.preventDefault(); fn(b.dataset, b); }
 });
 window.addEventListener('hashchange', () => { rendre(); window.scrollTo(0, 0); });
 $('#btnRefresh').onclick = () => { toast('Actualisation…'); charger(); };
@@ -318,7 +379,7 @@ function vPlanning() {
   const avenir = S.filtre.planning === 'avenir';
   const liste = slots.filter(s => !avenir || s.date >= auj);
   const actifs = (S.config.creneaux || []).filter(c => c.actif !== false);
-  let h = `<h2>Créneaux à ${esc(domicileGym()?.ville || 'domicile')}</h2>
+  let h = `<h2>Salle de ${esc(domicileGym()?.ville || 'domicile')}</h2>
   <p class="muted">${actifs.map(c => `${esc(c.label || C.JOURS[c.jour])} ${C.fmtHeure(c.heure)} · ${c.terrains} terrain${c.terrains > 1 ? 's' : ''}`).join(' — ') || 'Aucun créneau actif'}</p>
   <div class="chips"><button class="chip ${avenir ? 'actif' : ''}" data-act="filtrePlanning" data-v="avenir">À venir</button><button class="chip ${!avenir ? 'actif' : ''}" data-act="filtrePlanning" data-v="tout">Toute la saison</button></div>`;
   const al = alertes.filter(a => !avenir || a.date >= auj);
@@ -406,7 +467,7 @@ function vMatchs() {
   if (p === 'passes') liste.reverse();
   const visibles = new Set(matchsVisibles().map(m => m.code));
   const recents = S.changements.filter(c => C.daysBetween(c.detecte, auj) <= 21 && visibles.has(c.code));
-  let h = `<h2>Matchs</h2>${chipsEquipes(S.filtre.equipe)}
+  let h = `<h2>Calendrier</h2>${chipsEquipes(S.filtre.equipe)}
     <div class="chips">${[['avenir', 'À venir'], ['passes', 'Historique'], ['tous', 'Toute la saison']].map(([k, n]) => `<button class="chip ${p === k ? 'actif' : ''}" data-act="filtrePeriode" data-v="${k}">${n}</button>`).join('')}</div>`;
   if (recents.length) h += `<div class="alerte info"><strong>Changements détectés sur volley34.fr</strong>${recents.map(c => `<div>• ${C.fmtDateCourt(c.detecte)} — ${esc(c.match)} : ${c.type === 'modifie' ? `${C.fmtDateCourt(c.avant.date)} ${C.fmtHeure(c.avant.heure)} → <strong>${C.fmtDateCourt(c.apres.date)} ${C.fmtHeure(c.apres.heure)}</strong>${c.avant.lieu !== c.apres.lieu ? ` (${esc(c.apres.lieu)})` : ''}` : c.type === 'nouveau' ? 'nouveau match' : 'match retiré'}</div>`).join('')}</div>`;
   if (!S.annuaire && S.filtre.fed !== 'FFVB' && fedDe(S.filtre.equipe) !== 'FFVB') h += `<div class="alerte info">📇 Importez l'annuaire PDF (Réglages) pour appeler ou écrire aux responsables adverses.</div>`;
@@ -419,6 +480,64 @@ function vMatchs() {
   }
   return h;
 }
+// ===== Résultats =====
+const estNous = (nom, en, e) => C.norm(nom) === C.norm(en.nomClassement || e?.nom || '');
+function entreesResultats(code) {
+  return (S.resultats?.[code] || []).filter(en => en.classement.length || en.matchs.length)
+    .sort((a, b) => (a.date || a.matchs[0]?.date || '').localeCompare(b.date || b.matchs[0]?.date || ''));
+}
+function issue(m, en, e) {
+  if (m.sd == null) return { txt: m.brut || '?', cls: 'b-gris', v: '' };
+  const dom = estNous(m.dom, en, e), ext = estNous(m.ext, en, e);
+  if (dom === ext) return { txt: `${m.sd}-${m.se}`, cls: 'b-gris', v: '' };
+  const g = dom ? m.sd > m.se : m.se > m.sd;
+  return { txt: `${m.sd}-${m.se}`, cls: g ? 'b-ok' : 'b-dom', v: g ? 'V' : 'D' };
+}
+function vResultats() {
+  const sel = S.filtre.equipe;
+  let h = `<h2>Résultats</h2>${chipsEquipes(sel)}`;
+  if (!Object.keys(S.resultats || {}).length) return h + '<div class="vide">Aucun résultat publié pour cette saison.</div>';
+  const equipes = sel ? [S.equipesByCode.get(sel)].filter(Boolean) : S.data.equipes.filter(e => !S.filtre.fed || (e.fed || 'FSGT') === S.filtre.fed);
+  if (!sel) {
+    // vue d'ensemble : position et dernier résultat de chaque équipe
+    for (const e of equipes) {
+      const ens = entreesResultats(e.code);
+      const tous = ens.flatMap(en => en.matchs.map(m => ({ m, en }))).filter(x => x.m.sd != null).sort((a, b) => (a.m.date || '').localeCompare(b.m.date || ''));
+      const der = tous[tous.length - 1];
+      const enCl = [...ens].reverse().find(en => en.classement.some(r => r.nous));
+      const r = enCl?.classement.find(x => x.nous);
+      const bilan = tous.reduce((b, x) => { const i = issue(x.m, x.en, e); if (i.v) b[i.v]++; return b; }, { V: 0, D: 0 });
+      h += `<button class="carte res-equipe" data-act="filtreEquipe" data-code="${e.code}">
+        <div class="ligne"><strong>${esc(e.court)}</strong>${e.fed === 'FFVB' ? '<span class="badge b-coupe">FFVB</span>' : ''}<span class="espace"></span>${r ? `<span class="rang">${r.rang}<sup>${r.rang === 1 ? 'er' : 'e'}</sup><small>/${enCl.classement.length}</small></span>` : ''}</div>
+        <div class="muted">${r ? `${r.pts} pts · ` : ''}${bilan.V} victoire${bilan.V > 1 ? 's' : ''}, ${bilan.D} défaite${bilan.D > 1 ? 's' : ''}${enCl ? ' · ' + esc(enCl.titre) : ''}</div>
+        ${der ? `<div class="muted">Dernier : ${der.m.date ? C.fmtDateCourt(der.m.date) + ' · ' : ''}${esc(der.m.dom)} – ${esc(der.m.ext)} <span class="badge ${issue(der.m, der.en, e).cls}">${issue(der.m, der.en, e).txt}</span></div>` : '<div class="muted">Pas encore de match joué.</div>'}
+      </button>`;
+    }
+    return h + '<p class="muted">Sources : volley34.fr (FSGT) et ffvbbeach.org (FFVB), mises à jour 4 fois par jour.</p>';
+  }
+  const e = equipes[0];
+  const ens = entreesResultats(sel);
+  if (!ens.length) return h + '<div class="vide">Aucun résultat pour cette équipe.</div>';
+  for (const en of [...ens].reverse()) {
+    h += `<h3>${esc(en.titre)}</h3>`;
+    if (en.classement.length) {
+      h += `<div class="carte"><table class="simple classement"><tr><th></th><th>Équipe</th><th>Pts</th><th>J</th><th>G</th><th>P</th><th title="Différence de sets">±S</th></tr>
+        ${en.classement.map(r => `<tr class="${r.nous ? 'nous' : ''}"><td>${r.rang}</td><td>${esc(r.nom)}</td><td><strong>${r.pts}</strong></td><td>${r.j}</td><td>${r.g}</td><td>${r.p}</td><td>${r.ds > 0 ? '+' : ''}${r.ds}</td></tr>`).join('')}</table></div>`;
+    }
+    if (en.matchs.length) {
+      h += `<div class="carte">${[...en.matchs].reverse().map(m => {
+        const i = issue(m, en, e);
+        const d = estNous(m.dom, en, e);
+        return `<div class="res-match"><div class="ligne"><span class="muted">${m.date ? C.fmtDateCourt(m.date) : ''}${m.journee ? ' · ' + esc(m.journee) : ''}</span><span class="espace"></span>${i.v ? `<span class="badge ${i.cls}">${i.v === 'V' ? 'Victoire' : 'Défaite'}</span>` : ''}</div>
+          <div class="ligne"><span class="${d ? 'gras' : ''}">${esc(m.dom)}</span><span class="score">${esc(i.txt)}</span><span class="${estNous(m.ext, en, e) ? 'gras' : ''}">${esc(m.ext)}</span></div>
+          ${m.detail ? `<div class="muted">${esc(m.detail)}</div>` : ''}</div>`;
+      }).join('')}</div>`;
+    }
+    h += `<p class="muted"><a href="${esc(en.source)}" target="_blank" rel="noopener">Voir sur ${en.source.includes('volley34') ? 'volley34.fr' : 'ffvbbeach.org'}</a></p>`;
+  }
+  return h;
+}
+
 function modalContact(nom) {
   const c = contactDe(nom);
   if (!c) return;
@@ -612,7 +731,7 @@ function vReglages() {
   let h = `<h2>Réglages</h2>
   <details class="carte" open><summary>👤 Mon profil</summary>
     <label class="champ">Signature des messages (prénom, équipe…)<input type="text" id="signature" value="${esc(LS.get('signature', ''))}" placeholder="Matthieu, capitaine Club Dorothée"></label>
-    <label class="champ">Mon équipe (filtre par défaut)<select id="equipeDefaut"><option value="">Toutes</option>${S.data.equipes.map(e => `<option value="${e.code}" ${LS.get('equipe', '') === e.code ? 'selected' : ''}>${esc(e.court)}</option>`).join('')}</select></label>
+    <label class="champ">Mon équipe (filtre par défaut et alertes de changements)<select id="equipeDefaut"><option value="">Toutes</option>${S.data.equipes.map(e => `<option value="${e.code}" ${LS.get('equipe', '') === e.code ? 'selected' : ''}>${esc(e.court)}</option>`).join('')}</select></label>
   </details>
   <details class="carte" ${ann ? '' : 'open'}><summary>📇 Annuaire des responsables ${ann ? '<span class="badge b-ok">importé</span>' : '<span class="badge b-warn">à importer</span>'}</summary>
     <p class="muted">Le PDF « Contacts championnat » de la fédé. Les numéros restent uniquement sur ce téléphone.</p>
