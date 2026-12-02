@@ -208,3 +208,6 @@ ol.tuto li { margin: 6px 0; }
 /* ⟳ pendant la mise à jour FFVB / FSGT lancée par un admin */
 #btnRefresh.tourne { animation: tourne 1.2s linear infinite; }
 @keyframes tourne { to { transform: rotate(360deg); } }
+
+/* bandeau « nouvelle version » */
+#bandeauMaj { position: fixed; left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 12px; background: #1971c2; color: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.3); font-weight: 600; }

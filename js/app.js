@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.8.1';
+const VERSION = '1.8.2';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1079,6 +1079,7 @@ function vReglages() {
     <div class="btns"><button class="btn" data-act="exportSauvegarde">Exporter</button><label class="btn">Importer<input type="file" accept="application/json,.json" id="fSauvegarde" hidden></label></div>
   </details>
   <details class="carte"><summary>ℹ️ À propos</summary>
+    <div class="btns"><button class="btn petit" data-act="verifierVersion">🔄 Rechercher une mise à jour de l'appli</button></div>
     <p class="muted">ASVG Créneaux v${VERSION}. Données : volley34.fr (vérifié le ${S.meta.derniereVerif ? C.fmtDateCourt(S.meta.derniereVerif) : '?'}, dernier changement le ${S.meta.derniereMaj ? C.fmtDateCourt(S.meta.derniereMaj) : '?'}). Adresses des salles : base gymnases volley34, contrôlée avec OpenStreetMap.</p>
     <details><summary class="muted">Vérification des adresses</summary><table class="simple">${[...new Set(S.data.matchs.map(m => m.gym))].map(c => S.gymnases.get(c)).filter(Boolean).map(g => `<tr><td><strong>${esc(g.nomComplet)}</strong><br>${esc(C.gymAdresse(g))}<br><span class="muted">${esc(g.verification || 'non vérifiée')}</span></td></tr>`).join('')}</table></details>
   </details>`;
@@ -1167,6 +1168,7 @@ async function importerSauvegarde(f) {
 
 // ---------- Actions ----------
 const ACTIONS = {
+  verifierVersion: () => verifierVersion(true),
   choixVisuel: d => { LS.set('visuelChoix', { ...LS.get('visuelChoix', {}), [d.k]: d.v }); rendre(); },
   partagerVisuel: d => partagerVisuels(d.i),
   publier, annulerBrouillon, fermerModal,
@@ -1327,7 +1329,38 @@ const ACTIONS = {
   },
 };
 
+// ---------- Mise à jour de l'appli (sans désinstaller) ----------
+// La version en ligne se lit dans sw.js ; si elle diffère, un bandeau propose de mettre à jour.
+async function versionEnLigne() {
+  const r = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' });
+  return (await r.text()).match(/asvg-v([0-9.]+)/)?.[1] || null;
+}
+async function mettreAJourAppli() {
+  toast(`Mise à jour de l'appli…`);
+  try {
+    const reg = await navigator.serviceWorker?.getRegistration();
+    await reg?.update();
+    for (const k of await caches.keys()) await caches.delete(k);
+  } catch { /* rien */ }
+  location.reload();
+}
+async function verifierVersion(manuel = false) {
+  try {
+    const v = await versionEnLigne();
+    if (!v || v === VERSION) { if (manuel) toast(`Appli à jour (v${VERSION})`); return; }
+    if (manuel) return mettreAJourAppli();
+    if ($('#bandeauMaj')) return;
+    const b = document.createElement('div');
+    b.id = 'bandeauMaj';
+    b.innerHTML = `<span>✨ Nouvelle version ${esc(v)} disponible</span><button class="btn petit principal">Mettre à jour</button>`;
+    b.querySelector('button').onclick = mettreAJourAppli;
+    document.body.appendChild(b);
+  } catch { if (manuel) toast('Vérification impossible (connexion internet ?)'); }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') verifierVersion(); });
+
 // ---------- Démarrage ----------
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+setTimeout(verifierVersion, 3000);
 rendre();
 charger();
