@@ -38,7 +38,7 @@ Appli web installable (Android / iPhone) pour gérer les créneaux d'entraîneme
 ## Devenir administrateur
 
 1. GitHub › Settings › Developer settings › Personal access tokens › **Fine-grained tokens** › Generate new token.
-2. Repository access : *Only select repositories* › `asvg-creneaux`. Permissions : **Contents : Read and write**.
+2. Repository access : *Only select repositories* › `asvg-creneaux`. Permissions (bouton *Add permissions*) : **Contents : Read and write** et **Actions : Read and write**. Avec cette dernière, le bouton ⟳ du bandeau lance la mise à jour FFVB + volley34 et recharge l'appli quand elle est terminée.
 3. Dans l'appli : Réglages › Accès administrateur › coller la clé › « Enregistrer et tester ».
 
 Pour un autre administrateur, il faut l'ajouter comme collaborateur du dépôt, ou lui créer une clé.

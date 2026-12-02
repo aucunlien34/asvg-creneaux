@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.8.0';
+const VERSION = '1.8.1';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -268,12 +268,44 @@ async function gh(path, opts = {}) {
   }
   if (!r.ok) {
     if (r.status === 401) throw new Error('clé invalide ou expirée');
+    if ((r.status === 403 || r.status === 404) && path.startsWith('actions/')) throw new Error('la clé ne peut pas lancer la mise à jour (ajoutez la permission « Actions : Read and write »)');
     if (r.status === 403 || r.status === 404) throw new Error('la clé n\'a pas accès au dépôt asvg-creneaux (vérifiez « Only select repositories » et « Contents : Read and write »)');
     if (r.status === 409) throw new Error('conflit : rechargez l\'appli (⟳) puis republiez');
     const t = await r.text();
     throw new Error(`GitHub ${r.status} : ${t.slice(0, 160)}`);
   }
-  return r.json();
+  return r.status === 204 ? null : r.json();
+}
+// Admin : ⟳ lance le robot de synchro FFVB + volley34 (FSGT), suit son avancement puis recharge les données
+let majEnCours = false;
+async function lancerMaj() {
+  if (majEnCours) return toast('Mise à jour FFVB / FSGT déjà en cours…');
+  majEnCours = true;
+  const btn = $('#btnRefresh'); btn.classList.add('tourne');
+  const depuis = Date.now() - 60000;
+  try {
+    await gh('actions/workflows/sync.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main' }) });
+    toast('Mise à jour FFVB / FSGT lancée (2 à 4 min)…');
+    const fin = Date.now() + 10 * 60000;
+    let run = null;
+    while (Date.now() < fin) {
+      await new Promise(ok => setTimeout(ok, 15000));
+      const l = await gh('actions/workflows/sync.yml/runs?event=workflow_dispatch&per_page=5');
+      run = (l?.workflow_runs || []).find(x => Date.parse(x.created_at) >= depuis) || null;
+      if (run?.status === 'completed') break;
+    }
+    if (!run || run.status !== 'completed') { toast('Mise à jour toujours en cours : réessayez ⟳ dans quelques minutes'); return; }
+    if (run.conclusion !== 'success') { toast(`Mise à jour en échec (${run.conclusion}) : voir GitHub › Actions`); return; }
+    toast('Mise à jour terminée, publication du site…');
+    await new Promise(ok => setTimeout(ok, 45000)); // délai de mise en ligne GitHub Pages
+    await charger();
+    toast('✔ Données FFVB / FSGT à jour');
+  } catch (e) {
+    toast('Mise à jour : ' + e.message);
+    charger();
+  } finally {
+    majEnCours = false; btn.classList.remove('tourne');
+  }
 }
 async function publier() {
   const b = brouillon();
@@ -459,7 +491,10 @@ document.addEventListener('click', e => {
   if (fn) { if (b.tagName !== 'INPUT' && !b.getAttribute('href')) e.preventDefault(); fn(b.dataset, b); }
 });
 window.addEventListener('hashchange', () => { if (S.data && traiterLienDemande()) return; rendre(); window.scrollTo(0, 0); });
-$('#btnRefresh').onclick = () => { toast('Actualisation…'); charger(); };
+$('#btnRefresh').onclick = () => {
+  if (estAdmin()) return lancerMaj();
+  toast('Actualisation…'); charger();
+};
 
 // Filtres : fédération (Toutes / FSGT / FFVB) puis équipes de cette fédération
 const fedDe = code => S.equipesByCode.get(code)?.fed || 'FSGT';
@@ -1035,7 +1070,7 @@ function vReglages() {
   </details>
   <h3>Administration</h3>
   <details class="carte" ${admin ? '' : ''}><summary>🔑 Accès administrateur ${admin ? '<span class="badge b-ok">actif</span>' : ''}</summary>
-    <p class="muted">Les administrateurs modifient créneaux, fermetures et suivi des reports, puis « Publient » pour tout le monde. Il faut une clé GitHub (« fine-grained token ») limitée au dépôt <span class="code">${GH.owner}/${GH.repo}</span> avec la permission <em>Contents : Read and write</em>.</p>
+    <p class="muted">Les administrateurs modifient créneaux, fermetures et suivi des reports, puis « Publient » pour tout le monde. Il faut une clé GitHub (« fine-grained token ») limitée au dépôt <span class="code">${GH.owner}/${GH.repo}</span> avec les permissions <em>Contents : Read and write</em> et <em>Actions : Read and write</em> (cette dernière permet au bouton ⟳ du bandeau de lancer la mise à jour FFVB / FSGT).</p>
     <label class="champ">Clé GitHub<input type="password" id="token" value="${esc(S.token)}" autocomplete="off" placeholder="github_pat_…"></label>
     <div class="btns"><button class="btn" data-act="enregToken">Enregistrer et tester</button>${admin ? '<button class="btn petit danger" data-act="supprToken">Retirer</button>' : ''}</div>
   </details>
