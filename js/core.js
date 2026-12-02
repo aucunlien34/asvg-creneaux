@@ -110,7 +110,7 @@ export function matchsTouches(config, matchs, f) {
 export function matchsAnnules(config, matchsByCode) {
   const out = new Map();
   for (const r of config.reports || []) {
-    if (r.salleIndispo && ['attente', 'propose', 'accepte'].includes(r.statut) && !reportOfficialise(r, matchsByCode)) out.set(r.code, r);
+    if (r.salleIndispo && ['attente', 'valide', 'propose', 'accepte'].includes(r.statut) && !reportOfficialise(r, matchsByCode)) out.set(r.code, r);
   }
   return out;
 }

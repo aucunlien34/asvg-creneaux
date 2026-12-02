@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.6.1';
+const VERSION = '1.7.0';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -97,7 +97,7 @@ async function charger() {
   }
   majTitre();
   rendre();
-  if (S.data) verifierChangements();
+  if (S.data && !traiterLienDemande()) verifierChangements();
 }
 
 // ---------- Changements depuis la dernière ouverture (popup) ----------
@@ -112,7 +112,13 @@ function instantane() {
   }
   const fermetures = {};
   for (const x of S.configPub.fermetures || []) fermetures[x.id] = [x.date, x.dateFin || '', x.creneauId || '', x.motif || ''];
-  return { cle: `${S.saison}|${equipe}`, vu: C.todayParis(), matchs, fermetures };
+  const reports = {};
+  for (const r of S.configPub.reports || []) {
+    if (equipe && r.equipe !== equipe) continue;
+    const m = S.matchsByCode.get(r.code);
+    reports[r.id] = [r.statut, m ? libelleMatch(m, equipe) : r.code, r.dateRetenue || ''];
+  }
+  return { cle: `${S.saison}|${equipe}`, vu: C.todayParis(), matchs, fermetures, reports };
 }
 function differences(av, ap) {
   const auj = C.todayParis();
@@ -133,6 +139,14 @@ function differences(av, ap) {
   const periode = x => `${C.fmtDateCourt(x[0])}${x[1] && x[1] !== x[0] ? ' → ' + C.fmtDateCourt(x[1]) : ''}${x[2] ? ` (${nomCr(x[2])})` : ''}`;
   for (const [id, n] of Object.entries(ap.fermetures)) if (!av.fermetures[id] && (n[1] || n[0]) >= auj) l.push(`🚫 Salle fermée le ${periode(n)}${n[3] ? ' : ' + n[3] : ''}`);
   for (const [id, a] of Object.entries(av.fermetures)) if (!ap.fermetures[id] && (a[1] || a[0]) >= auj) l.push(`🔓 Salle rouverte le ${periode(a)}`);
+  if (av.reports) {
+    for (const [id, n] of Object.entries(ap.reports)) {
+      if (av.reports[id]?.[0] === n[0]) continue;
+      if (n[0] === 'valide') l.push(`✔ Report validé par un administrateur : ${n[1]}, à envoyer à l'adversaire (onglet Reports)`);
+      else if (n[0] === 'accepte') l.push(`🤝 Report accepté : ${n[1]}${n[2] ? `, le ${C.fmtDateCourt(n[2])}` : ''}`);
+      else if (n[0] === 'refuse') l.push(`✖ Report refusé : ${n[1]}`);
+    }
+  }
   return l;
 }
 function verifierChangements() {
@@ -301,7 +315,7 @@ function ajouterFermeture(c, f, salleIndispo) {
   const auj = C.todayParis();
   let n = 0;
   for (const m of C.matchsTouches(c, S.data.matchs, f)) {
-    if (m.date < auj || c.reports.some(r => r.code === m.code && ['attente', 'propose', 'accepte'].includes(r.statut))) continue;
+    if (m.date < auj || c.reports.some(r => r.code === m.code && ['attente', 'valide', 'propose', 'accepte'].includes(r.statut))) continue;
     const v = C.vue(m, S.codesAsvg);
     c.reports.push({ id: uid(), code: m.code, equipe: v.nous.code, statut: 'attente', mode: 'dom', salleIndispo: true, fermetureId: f.id, motif: f.motif || 'Salle indisponible', cree: auj, dateInitiale: m.date });
     n++;
@@ -363,7 +377,7 @@ document.addEventListener('click', e => {
   const fn = ACTIONS[act];
   if (fn) { if (b.tagName !== 'INPUT' && !b.getAttribute('href')) e.preventDefault(); fn(b.dataset, b); }
 });
-window.addEventListener('hashchange', () => { rendre(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (S.data && traiterLienDemande()) return; rendre(); window.scrollTo(0, 0); });
 $('#btnRefresh').onclick = () => { toast('Actualisation…'); charger(); };
 
 // Filtres : fédération (Toutes / FSGT / FFVB) puis équipes de cette fédération
@@ -446,9 +460,9 @@ function carteMatch(m, equipe) {
   const [, , jj] = m.date.split('-');
   const jour = C.fmtDateCourt(m.date).split(' ')[0];
   const futur = m.date >= auj;
-  const rep = (S.config.reports || []).filter(r => r.code === m.code && ['attente', 'propose', 'accepte'].includes(r.statut) && !C.reportOfficialise(r, S.matchsByCode));
+  const rep = (S.config.reports || []).filter(r => r.code === m.code && ['attente', 'valide', 'propose', 'accepte'].includes(r.statut) && !C.reportOfficialise(r, S.matchsByCode));
   const an = annules().get(m.code);
-  const etatRep = rep.length ? { attente: 'À reporter', propose: 'Report proposé', accepte: `Reporté au ${rep[0].dateRetenue ? C.fmtDateCourt(rep[0].dateRetenue) : '?'}` }[rep[0].statut] : '';
+  const etatRep = rep.length ? { attente: 'À reporter', valide: 'Report validé', propose: 'Report proposé', accepte: `Reporté au ${rep[0].dateRetenue ? C.fmtDateCourt(rep[0].dateRetenue) : '?'}` }[rep[0].statut] : '';
   const badges = [
     v.derby && !equipe ? '<span class="badge b-derby">DERBY</span>' : v.dom ? '<span class="badge b-dom">DOMICILE</span>' : '<span class="badge b-ext">EXTÉRIEUR</span>',
     m.comp === 'CO' ? '<span class="badge b-coupe">Coupe</span>' : '',
@@ -562,13 +576,13 @@ function modalContact(nom) {
 }
 
 // ===== Reports =====
-const STATUTS = { attente: ['À reporter', 'b-dom'], propose: ['Proposé', 'b-warn'], accepte: ['Accepté', 'b-ok'], refuse: ['Refusé', 'b-gris'], annule: ['Abandonné', 'b-gris'] };
+const STATUTS = { attente: ['À reporter', 'b-dom'], valide: ['Validé · à envoyer', 'b-coupe'], propose: ['Proposé', 'b-warn'], accepte: ['Accepté', 'b-ok'], refuse: ['Refusé', 'b-gris'], annule: ['Abandonné', 'b-gris'] };
 function vReports() {
-  const ordre = { attente: 0, propose: 1, accepte: 2 };
+  const ordre = { attente: 0, valide: 1, propose: 2, accepte: 3 };
   const reps = [...(S.config.reports || [])].sort((a, b) => (ordre[a.statut] ?? 3) - (ordre[b.statut] ?? 3) || (b.cree || '').localeCompare(a.cree || ''));
   const enAttente = reps.filter(r => r.statut === 'attente').length;
   let h = `<h2>Reports</h2>
-    <p class="muted">Choisissez un match : l'appli liste les créneaux libres à domicile, vérifie les disponibilités et prépare le message pour le capitaine adverse.</p>
+    <p class="muted">Choisissez un match : l'appli liste les créneaux libres à domicile, vérifie les disponibilités et prépare le message pour le capitaine adverse. ${estAdmin() ? '' : 'Votre proposition est d\'abord validée par un administrateur.'}</p>
     <button class="btn principal" data-act="reporter">🔁 Proposer un report</button>`;
   if (enAttente) h += `<div class="alerte err" style="margin-top:12px">❌ ${enAttente} match${enAttente > 1 ? 's' : ''} annulé${enAttente > 1 ? 's' : ''} (salle indisponible) en attente de nouvelles dates.</div>`;
   h += '<h3>Suivi</h3>';
@@ -581,15 +595,17 @@ function vReports() {
     h += `<div class="carte"><div class="ligne"><span class="badge ${cls}">${lib}</span>${offic ? '<span class="badge b-ok">Officialisé sur volley34</span>' : ''}<span class="espace"></span><span class="muted">${r.cree ? 'créé le ' + C.fmtDateCourt(r.cree) : ''}</span></div>
       <div class="qui" style="font-weight:600;margin-top:6px">${m ? esc(libelleMatch(m, r.equipe)) : esc(r.code)}</div>
       <div class="muted">Date initiale : ${r.dateInitiale ? C.fmtDateCourt(r.dateInitiale) : '?'}${m && m.date !== r.dateInitiale ? ` · date volley34 actuelle : ${C.fmtDateCourt(m.date)}` : ''}</div>
-      ${r.datesProposees?.length ? `<div class="muted">Proposé : ${r.datesProposees.map(d => C.fmtDateCourt(d.date)).join(', ')}</div>` : ''}
+      ${r.demandePar ? `<div class="muted">Demandé par ${esc(r.demandePar)}${r.valideLe ? `, validé le ${C.fmtDateCourt(r.valideLe)}` : ''}</div>` : ''}
+      ${r.datesProposees?.length ? `<div class="muted">${r.statut === 'valide' ? 'Dates validées' : 'Proposé'} : ${r.datesProposees.map(libDateProp).join(', ')}</div>` : ''}
       ${r.dateRetenue ? `<div><strong>Retenu : ${C.fmtDateCourt(r.dateRetenue)}</strong>${r.reserveTerrain ? ' (terrain réservé chez nous)' : ''}</div>` : ''}
       ${r.salleIndispo ? `<div class="muted">❌ Match annulé : ${esc(r.motif || 'salle indisponible')}</div>` : ''}
       ${r.notes ? `<div class="muted">📝 ${esc(r.notes)}</div>` : ''}
-      ${['attente', 'propose'].includes(r.statut) && m && m.fed !== 'FFVB' && m.date >= C.todayParis() ? `<div class="btns"><button class="btn petit principal" data-act="reporter" data-code="${r.code}" data-equipe="${r.equipe}">📨 ${r.statut === 'attente' ? 'Proposer des dates' : 'Relancer / autres dates'}</button></div>` : ''}
+      ${['attente', 'valide', 'propose'].includes(r.statut) && m && m.fed !== 'FFVB' && m.date >= C.todayParis() ? `<div class="btns"><button class="btn petit principal" data-act="reporter" data-code="${r.code}" data-equipe="${r.equipe}">📨 ${{ attente: 'Proposer des dates', valide: 'Envoyer à l\'adversaire' }[r.statut] || 'Relancer / autres dates'}</button></div>` : ''}
       ${estAdmin() ? `<div class="btns">
+        ${r.statut === 'valide' ? `<button class="btn petit" data-act="statutReport" data-id="${r.id}" data-v="propose" title="Le capitaine a envoyé le message à l'adversaire">📨 Envoyé</button>` : ''}
         ${r.statut !== 'accepte' ? `<button class="btn petit" data-act="accepterReport" data-id="${r.id}">✔ Accepté</button>` : ''}
         ${r.statut === 'propose' ? `<button class="btn petit" data-act="statutReport" data-id="${r.id}" data-v="refuse">✖ Refusé</button>` : ''}
-        ${['attente', 'propose', 'accepte'].includes(r.statut) ? `<button class="btn petit" data-act="statutReport" data-id="${r.id}" data-v="annule" title="Abandonner ce report (le match reprend sa date initiale)">Abandonner</button>` : ''}
+        ${['attente', 'valide', 'propose', 'accepte'].includes(r.statut) ? `<button class="btn petit" data-act="statutReport" data-id="${r.id}" data-v="annule" title="Abandonner ce report (le match reprend sa date initiale)">Abandonner</button>` : ''}
         <button class="btn petit danger" data-act="supprimerReport" data-id="${r.id}">Supprimer</button></div>` : ''}
     </div>`;
   }
@@ -597,14 +613,36 @@ function vReports() {
 }
 
 // Assistant de report
-const W = { reportId: '', code: '', equipe: '', mode: 'dom', choix: new Set(), texte: '', modifie: false, tous: false };
-function ouvrirReport(code, equipe) {
-  Object.assign(W, { reportId: '', code: code || '', equipe: equipe || '', choix: new Set(), modifie: false, tous: false });
+// Règles : un administrateur propose directement (et peut forcer une date hors créneau) ;
+// un capitaine choisit ses créneaux puis demande la validation par lien ; une fois validé, il envoie le message à l'adversaire.
+// Clé d'une date proposée : « 2026-12-09|<id créneau> », ou « 2026-12-12|@14:00 » hors créneau
+const W = { reportId: '', code: '', equipe: '', mode: 'dom', choix: new Set(), texte: '', modifie: false, tous: false, verrou: false, demande: null };
+const cleDe = d => `${d.date}|${d.hors ? '@' + d.heure : d.creneauId}`;
+function dateDeCle(k) {
+  const [date, x = ''] = k.split('|');
+  return x.startsWith('@') ? { date, creneauId: '', heure: x.slice(1), hors: true } : { date, creneauId: x };
+}
+const heureDeCle = k => { const d = dateDeCle(k); return d.hors ? d.heure : (S.config.creneaux || []).find(c => c.id === d.creneauId)?.heure || ''; };
+const datesChoisies = () => [...W.choix].sort().map(dateDeCle);
+const libDateProp = d => `${C.fmtDateCourt(d.date)}${d.hors ? ` ${C.fmtHeure(d.heure)} (hors créneau)` : ''}`;
+const lignesChoix = () => [...W.choix].sort().map(k => `- ${C.fmtDateLong(dateDeCle(k).date)} à ${C.fmtHeure(heureDeCle(k))}`);
+
+function ouvrirReport(code, equipe, demande = null) {
+  Object.assign(W, { reportId: '', code: code || '', equipe: equipe || '', choix: new Set(), modifie: false, tous: false, verrou: false, demande });
   if (W.code) {
-    const m = S.matchsByCode.get(W.code); const v = C.vue(m, S.codesAsvg, W.equipe); W.equipe = v.nous.code; W.mode = v.dom ? 'dom' : 'inversion';
-    // un report déjà suivi (« À reporter » ou « Proposé ») est complété plutôt que dupliqué
-    const r = (S.config.reports || []).find(x => x.code === W.code && ['attente', 'propose'].includes(x.statut));
-    if (r) { W.reportId = r.id; for (const d of r.datesProposees || []) W.choix.add(`${d.date}|${d.creneauId}`); }
+    const m = S.matchsByCode.get(W.code);
+    if (!m) { toast('Match introuvable (déjà joué ou retiré ?)'); return; }
+    const v = C.vue(m, S.codesAsvg, W.equipe); W.equipe = v.nous.code; W.mode = v.dom ? 'dom' : 'inversion';
+    // un report déjà suivi est complété plutôt que dupliqué
+    const r = (S.config.reports || []).find(x => x.code === W.code && ['attente', 'valide', 'propose'].includes(x.statut));
+    if (r) {
+      W.reportId = r.id;
+      if (r.mode) W.mode = r.mode;
+      for (const d of r.datesProposees || []) W.choix.add(cleDe(d));
+      // dates déjà validées : le capitaine les envoie telles quelles (en changer = nouvelle validation)
+      W.verrou = !estAdmin() && ['valide', 'propose'].includes(r.statut);
+    }
+    if (demande) { if (demande.m) W.mode = demande.m; W.choix = new Set(demande.d || []); }
   }
   rendreReport();
 }
@@ -619,13 +657,15 @@ function candidats(m) {
   // autres matchs de la même semaine : « le jeudi 10/12 »
   const joursSemaine = (equipe, d) => [...new Set(tousMatchs.filter(x => x.code !== m.code && (x.dom === equipe || x.ext === equipe) && C.mondayOf(x.date) === C.mondayOf(d)).map(x => x.date))].sort()
     .map(x => `le ${C.JOURS[C.weekday(x)]} ${x.slice(8, 10)}/${x.slice(5, 7)}`).join(' et ');
-  return slots.filter(s => s.date > auj && !s.ferme && s.libres > 0 && s.date !== m.date).map(s => {
-    const etat = (eq, soir, qui, libre) => { const sem = joursSemaine(eq, s.date); return joue(eq, s.date) ? ['ko', soir] : sem ? ['warn', `${qui} ${sem}`] : ['ok', libre]; };
+  const lignes = date => {
+    const etat = (eq, soir, qui, libre) => { const sem = joursSemaine(eq, date); return joue(eq, date) ? ['ko', soir] : sem ? ['warn', `${qui} ${sem}`] : ['ok', libre]; };
     const lNous = etat(nous, 'Nous jouons déjà ce soir-là', 'Nous jouons', 'Nous sommes libres');
     const lEux = etat(eux, 'L\'adversaire joue ce soir-là', 'L\'adversaire joue', 'Pas de match connu pour l\'adversaire');
-    const vac = (S.vacances || []).find(x => s.date >= x.debut && s.date <= x.fin);
-    return { s, lignes: [lNous, lEux, ...(vac ? [['vac', `${vac.nom} (zone C)`]] : [])], bloque: lNous[0] === 'ko' || lEux[0] === 'ko' };
-  });
+    const vac = (S.vacances || []).find(x => date >= x.debut && date <= x.fin);
+    return { lignes: [lNous, lEux, ...(vac ? [['vac', `${vac.nom} (zone C)`]] : [])], bloque: lNous[0] === 'ko' || lEux[0] === 'ko' };
+  };
+  const cands = slots.filter(s => s.date > auj && !s.ferme && s.libres > 0 && s.date !== m.date).map(s => ({ s, ...lignes(s.date) }));
+  return { cands, lignes };
 }
 function texteReport(m) {
   const v = C.vue(m, S.codesAsvg, W.equipe);
@@ -634,7 +674,7 @@ function texteReport(m) {
   const sig = LS.get('signature', '') || 'l\'ASVG';
   const nous = C.courtNom(v.nous.nom);
   const quand = `${C.fmtDateLong(m.date)} à ${C.fmtHeure(m.heure)}`;
-  const choisis = [...W.choix].sort().map(k => { const [d, cid] = k.split('|'); const cr = S.config.creneaux.find(x => x.id === cid); return `- ${C.fmtDateLong(d)} à ${C.fmtHeure(cr?.heure)}`; });
+  const choisis = lignesChoix();
   const lieu = domicileGym() ? `${domicileGym().nom} (${domicileGym().ville})` : 'Gigean';
   const rAn = annules().get(m.code);
   let corps;
@@ -648,6 +688,26 @@ function texteReport(m) {
   }
   return `Bonjour${prenom ? ' ' + prenom : ''},\n\n${corps}\n\nMerci et à bientôt sur le terrain !\n${sig}`;
 }
+// Demande de validation : lien qui rouvre l'assistant pré-rempli chez un administrateur
+const encoder = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const decoder = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
+function texteDemande(m) {
+  const sig = LS.get('signature', '') || 'un capitaine';
+  const lien = `${C.SITE_URL}#demande=${encoder({ c: W.code, e: W.equipe, m: W.mode, d: [...W.choix].sort(), s: sig, t: C.todayParis() })}`;
+  const dates = W.mode === 'demande' ? 'Proposition : demander des dates à l\'adversaire.' : `Créneaux proposés :\n${lignesChoix().join('\n')}`;
+  return `Demande de report à valider (appli ASVG)\n${libelleMatch(m, W.equipe)}, prévu le ${C.fmtDateLong(m.date)}${m.heure ? ' à ' + C.fmtHeure(m.heure) : ''}\n${dates}\n\nPour valider (administrateur) :\n${lien}\n\n${sig}`;
+}
+function traiterLienDemande() {
+  if (!location.hash.startsWith('#demande=')) return false;
+  let d = null;
+  try { d = decoder(location.hash.slice(9)); } catch { /* lien abîmé */ }
+  history.replaceState(null, '', location.pathname + location.search + '#reports');
+  rendre();
+  if (!d?.c) toast('Lien de demande illisible');
+  else if (!estAdmin()) toast('Ce lien de validation est réservé aux administrateurs');
+  else ouvrirReport(d.c, d.e, d);
+  return true;
+}
 function rendreReport() {
   if (!W.code) {
     const auj = C.todayParis();
@@ -658,26 +718,30 @@ function rendreReport() {
       <div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`);
     return;
   }
+  const admin = estAdmin();
+  const peutEnvoyer = admin || W.verrou;
   const m = S.matchsByCode.get(W.code);
   const v = C.vue(m, S.codesAsvg, W.equipe);
   const c = contactDe(v.eux.nom);
   if (!W.modifie) W.texte = texteReport(m);
-  const cands = W.mode === 'demande' ? [] : candidats(m);
+  const { cands, lignes } = W.mode === 'demande' ? { cands: [], lignes: null } : candidats(m);
   const affiches = W.tous ? cands : cands.slice(0, 10);
   const tel = c?.resp?.tel ? C.telIntl(c.resp.tel) : '';
   const mails = [c?.resp?.mail, c?.supp?.mail].filter(Boolean);
   const sujet = `Report du match ${C.courtNom(v.nous.nom)} – ${v.eux.nom} (${C.fmtDateCourt(m.date)})`;
-  ouvrirModal(`<h2>Reporter un match</h2>
-    <div class="carte"><strong>${esc(libelleMatch(m, W.equipe))}</strong><div class="muted">${C.fmtDateLong(m.date)} à ${C.fmtHeure(m.heure)} — ${esc(m.lieu)} · ${v.dom ? 'domicile' : 'extérieur'}</div></div>
-    ${v.dom ? '' : `<div class="chips">${[['inversion', 'Les recevoir chez nous'], ['demande', 'Leur demander des dates']].map(([k, n]) => `<button class="chip ${W.mode === k ? 'actif' : ''}" data-act="modeReport" data-v="${k}">${n}</button>`).join('')}</div>`}
-    ${W.mode !== 'demande' ? `<h3>Créneaux libres à domicile</h3><div class="carte cands">${affiches.map(({ s, lignes, bloque }) => {
-      const k = `${s.date}|${s.creneau.id}`;
-      return `<label class="check cand ${bloque ? 'bloque' : ''}"><input type="checkbox" data-act="choixCreneau" data-k="${k}" ${W.choix.has(k) ? 'checked' : ''}><span class="cand-corps">
-        <span class="cand-titre"><strong>${C.fmtDateCourt(s.date)} · ${C.fmtHeure(s.creneau.heure)}</strong><span class="muted">${s.libres} terrain${s.libres > 1 ? 's' : ''} libre${s.libres > 1 ? 's' : ''}</span></span>
-        ${lignes.map(([cls, t]) => `<span class="etat e-${cls}">${esc(t)}</span>`).join('')}</span></label>`;
-    }).join('') || '<div class="vide">Aucun créneau libre.</div>'}
-      ${!W.tous && cands.length > 10 ? `<button class="btn petit" data-act="tousCreneaux">Voir les ${cands.length} créneaux</button>` : ''}</div>` : ''}
-    <h3>Message ${c ? `pour ${esc(c.resp.nom)}` : ''}</h3>
+  const dis = W.verrou ? 'disabled' : '';
+  const ligneCand = (k, titre, droite, l, bloque) => `<label class="check cand ${bloque ? 'bloque' : ''}"><input type="checkbox" data-act="choixCreneau" data-k="${k}" ${W.choix.has(k) ? 'checked' : ''} ${dis}><span class="cand-corps">
+        <span class="cand-titre"><strong>${titre}</strong>${droite}</span>
+        ${l.map(([cls, t]) => `<span class="etat e-${cls}">${esc(t)}</span>`).join('')}</span></label>`;
+  // dates hors créneau (forcées par un administrateur)
+  const hors = [...W.choix].filter(k => dateDeCle(k).hors).sort().map(k => {
+    const d = dateDeCle(k); const x = lignes(d.date);
+    return ligneCand(k, `${C.fmtDateCourt(d.date)} · ${C.fmtHeure(d.heure)}`, '<span class="badge b-warn">Hors créneau</span>', x.lignes, x.bloque);
+  }).join('');
+  const choixVide = W.mode !== 'demande' && !W.choix.size;
+  let envoi;
+  if (peutEnvoyer) {
+    envoi = `<h3>Message ${c ? `pour ${esc(c.resp.nom)}` : ''}</h3>
     ${c ? '' : '<div class="alerte info">Contact adverse inconnu : importez l\'annuaire PDF (Réglages) pour envoyer directement.</div>'}
     <textarea id="msgReport">${esc(W.texte)}</textarea>
     <div class="btns">
@@ -685,12 +749,38 @@ function rendreReport() {
       ${mails.length ? `<a class="btn" id="lienMail" href="mailto:${esc(mails[0])}?${mails[1] ? `cc=${encodeURIComponent(mails[1])}&` : ''}subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(W.texte)}">E-mail</a>` : ''}
       <button class="btn" data-act="copierMsg">Copier</button>
       ${navigator.share ? '<button class="btn" data-act="partagerMsg">Partager</button>' : ''}
-    </div>
+    </div>`;
+  } else {
+    const td = texteDemande(m);
+    envoi = `<h3>Validation par un administrateur</h3>
+    <p class="muted">Envoyez la demande à un administrateur du club : il ouvre le lien, vérifie et valide. Vous pourrez ensuite envoyer le message à l'adversaire depuis l'onglet Reports.</p>
+    ${LS.get('signature', '') ? '' : '<div class="alerte warn">Indiquez votre nom dans Réglages › Mon profil (signature) pour que l\'administrateur sache qui demande.</div>'}
+    ${choixVide ? '<div class="alerte warn">Cochez au moins un créneau.</div>' : `<div class="btns">
+      <a class="btn principal" href="https://wa.me/?text=${encodeURIComponent(td)}" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href="sms:?&body=${encodeURIComponent(td)}">SMS</a>
+      <a class="btn" href="mailto:?subject=${encodeURIComponent('Demande de report : ' + sujet)}&body=${encodeURIComponent(td)}">E-mail</a>
+      <button class="btn" data-act="copierDemande">Copier</button>
+      ${navigator.share ? '<button class="btn" data-act="partagerDemande">Partager</button>' : ''}</div>`}`;
+  }
+  ouvrirModal(`<h2>Reporter un match</h2>
+    <div class="carte"><strong>${esc(libelleMatch(m, W.equipe))}</strong><div class="muted">${C.fmtDateLong(m.date)} à ${C.fmtHeure(m.heure)} — ${esc(m.lieu)} · ${v.dom ? 'domicile' : 'extérieur'}</div></div>
+    ${W.demande && admin ? `<div class="alerte info">📩 Demande de <strong>${esc(W.demande.s || '?')}</strong>${W.demande.t ? ` du ${C.fmtDateCourt(W.demande.t)}` : ''} : vérifiez (ou modifiez) les créneaux puis validez. Le capitaine enverra ensuite le message à l'adversaire.</div>` : ''}
+    ${W.verrou ? `<div class="alerte ok">✔ Dates validées par un administrateur : envoyez le message à l'adversaire.</div><div class="btns"><button class="btn petit" data-act="autresDates">Proposer d'autres dates (nouvelle validation)</button></div>` : ''}
+    ${!admin && !W.verrou ? '<div class="alerte info">Un report proposé par un capitaine doit être validé par un administrateur avant d\'être envoyé à l\'adversaire.</div>' : ''}
+    ${v.dom ? '' : `<div class="chips">${[['inversion', 'Les recevoir chez nous'], ['demande', 'Leur demander des dates']].map(([k, n]) => `<button class="chip ${W.mode === k ? 'actif' : ''}" data-act="modeReport" data-v="${k}" ${dis}>${n}</button>`).join('')}</div>`}
+    ${W.mode !== 'demande' ? `<h3>Créneaux libres à domicile</h3><div class="carte cands">${hors}${affiches.map(({ s, lignes: l, bloque }) =>
+      ligneCand(`${s.date}|${s.creneau.id}`, `${C.fmtDateCourt(s.date)} · ${C.fmtHeure(s.creneau.heure)}`, `<span class="muted">${s.libres} terrain${s.libres > 1 ? 's' : ''} libre${s.libres > 1 ? 's' : ''}</span>`, l, bloque)).join('') || (hors ? '' : '<div class="vide">Aucun créneau libre.</div>')}
+      ${!W.tous && cands.length > 10 ? `<button class="btn petit" data-act="tousCreneaux">Voir les ${cands.length} créneaux</button>` : ''}</div>
+      ${admin ? `<details class="carte"><summary>➕ Forcer une date hors créneau (administrateur)</summary>
+        <div class="grille2"><label class="champ">Date<input type="date" id="horsDate" min="${C.todayParis()}"></label><label class="champ">Heure<input type="time" id="horsHeure" value="20:30"></label></div>
+        <button class="btn petit" data-act="ajoutHors">Ajouter cette date</button></details>` : ''}` : ''}
+    ${envoi}
     <div class="btns">
-      ${estAdmin() ? `<button class="btn principal" data-act="enregistrerReport">${W.reportId ? 'Mettre à jour le suivi (dates proposées)' : 'Enregistrer dans le suivi'}</button>` : ''}
+      ${admin && W.demande ? '<button class="btn principal" data-act="validerDemande">✔ Valider la demande</button>' : ''}
+      ${admin && !W.demande ? `<button class="btn principal" data-act="enregistrerReport">${W.reportId ? 'Mettre à jour le suivi (dates proposées)' : 'Enregistrer dans le suivi'}</button>` : ''}
       <button class="btn" data-act="fermerModal">Fermer</button>
     </div>`);
-  $('#msgReport').addEventListener('input', e => { W.texte = e.target.value; W.modifie = true; majLiensMsg(tel, mails, sujet); });
+  $('#msgReport')?.addEventListener('input', e => { W.texte = e.target.value; W.modifie = true; majLiensMsg(tel, mails, sujet); });
 }
 function majLiensMsg(tel, mails, sujet) {
   const t = encodeURIComponent(W.texte);
@@ -698,13 +788,23 @@ function majLiensMsg(tel, mails, sujet) {
   if ($('#lienWa')) $('#lienWa').href = `https://wa.me/${tel.replace('+', '')}?text=${t}`;
   if ($('#lienMail')) $('#lienMail').href = `mailto:${mails[0]}?${mails[1] ? `cc=${encodeURIComponent(mails[1])}&` : ''}subject=${encodeURIComponent(sujet)}&body=${t}`;
 }
+function enregistrerDansSuivi(statut, extra = {}) {
+  const m = S.matchsByCode.get(W.code);
+  const dates = datesChoisies();
+  return modifierConfig(c => {
+    c.reports = c.reports || [];
+    const r = W.reportId && c.reports.find(x => x.id === W.reportId);
+    if (r) Object.assign(r, { statut, mode: W.mode, datesProposees: dates, ...extra });
+    else c.reports.push({ id: uid(), code: W.code, equipe: W.equipe, statut, mode: W.mode, cree: C.todayParis(), dateInitiale: m.date, datesProposees: dates, ...extra });
+  }, statut === 'valide' ? 'Demande validée (à publier)' : 'Report enregistré dans le suivi (à publier)');
+}
 function modalAccepter(id) {
   const r = S.config.reports.find(x => x.id === id);
   const m = S.matchsByCode.get(r.code);
   ouvrirModal(`<h2>Report accepté</h2><p class="muted">${m ? esc(libelleMatch(m, r.equipe)) : esc(r.code)}</p>
-    <div class="carte">${(r.datesProposees || []).map((d, i) => `<label class="check"><input type="radio" name="retenu" value="${d.date}|${d.creneauId}" ${i === 0 ? 'checked' : ''}><span>${C.fmtDateLong(d.date)} (créneau à domicile)</span></label>`).join('')}
+    <div class="carte">${(r.datesProposees || []).map((d, i) => `<label class="check"><input type="radio" name="retenu" value="${cleDe(d)}" ${i === 0 ? 'checked' : ''}><span>${C.fmtDateLong(d.date)} ${d.hors ? `à ${C.fmtHeure(d.heure)} (hors créneau)` : '(créneau à domicile)'}</span></label>`).join('')}
       <label class="check"><input type="radio" name="retenu" value="autre" ${r.datesProposees?.length ? '' : 'checked'}><span>Autre date <input type="date" id="autreDate"></span></label>
-      <label class="check"><input type="checkbox" id="reserve" ${r.mode !== 'demande' ? 'checked' : ''}><span>Le match se joue chez nous : réserver un terrain</span></label></div>
+      <label class="check"><input type="checkbox" id="reserve" ${r.mode !== 'demande' ? 'checked' : ''}><span>Le match se joue chez nous : réserver un terrain (sur un créneau d'entraînement)</span></label></div>
     <label class="champ">Note (facultatif)<input type="text" id="noteReport" value="${esc(r.notes || '')}"></label>
     <div class="btns"><button class="btn principal" data-act="validerAccept" data-id="${id}">Valider</button><button class="btn" data-act="fermerModal">Annuler</button></div>`);
 }
@@ -893,29 +993,29 @@ const ACTIONS = {
   tousCreneaux: () => { W.tous = true; rendreReport(); },
   copierMsg: () => copier(W.texte),
   partagerMsg: () => navigator.share({ text: W.texte }).catch(() => {}),
-  enregistrerReport: () => {
-    const m = S.matchsByCode.get(W.code);
-    const dates = [...W.choix].sort().map(k => { const [date, creneauId] = k.split('|'); return { date, creneauId }; });
-    if (W.reportId) {
-      if (modifierConfig(c => { Object.assign(c.reports.find(r => r.id === W.reportId), { statut: 'propose', mode: W.mode, datesProposees: dates }); }, 'Suivi mis à jour : dates proposées (à publier)')) fermerModal();
-      return;
-    }
-    const ok = modifierConfig(c => {
-      c.reports = c.reports || [];
-      c.reports.push({
-        id: uid(), code: W.code, equipe: W.equipe, statut: 'propose', mode: W.mode, cree: C.todayParis(), dateInitiale: m.date,
-        datesProposees: [...W.choix].sort().map(k => { const [date, creneauId] = k.split('|'); return { date, creneauId }; }),
-      });
-    }, 'Report ajouté au suivi (à publier)');
-    if (ok) fermerModal();
+  enregistrerReport: () => { if (enregistrerDansSuivi('propose')) fermerModal(); },
+  validerDemande: () => {
+    if (W.mode !== 'demande' && !W.choix.size) return toast('Cochez au moins un créneau');
+    if (enregistrerDansSuivi('valide', { demandePar: W.demande?.s || '', valideLe: C.todayParis() })) fermerModal();
   },
+  ajoutHors: () => {
+    const d = $('#horsDate').value, h = $('#horsHeure').value;
+    if (!d || !h) return toast('Indiquez la date et l\'heure');
+    if (d <= C.todayParis()) return toast('Choisissez une date à venir');
+    W.choix.add(`${d}|@${h}`); W.modifie = false; rendreReport();
+  },
+  autresDates: () => { W.verrou = false; W.modifie = false; rendreReport(); },
+  copierDemande: () => copier(texteDemande(S.matchsByCode.get(W.code))),
+  partagerDemande: () => navigator.share({ text: texteDemande(S.matchsByCode.get(W.code)) }).catch(() => {}),
   accepterReport: d => modalAccepter(d.id),
   validerAccept: d => {
     const v = document.querySelector('input[name=retenu]:checked')?.value;
     let date = '', creneauId = '';
     if (v === 'autre') date = $('#autreDate').value; else if (v) [date, creneauId] = v.split('|');
     if (!date) return toast('Choisissez une date');
-    const reserve = $('#reserve').checked;
+    const hors = (creneauId || '').startsWith('@');
+    if (hors) creneauId = '';
+    const reserve = $('#reserve').checked && !hors;
     if (reserve && !creneauId) {
       const cr = (S.config.creneaux || []).find(c => c.actif !== false && Number(c.jour) === C.weekday(date));
       if (!cr) return toast('Aucun créneau à domicile ce jour-là : décochez « réserver un terrain »');
