@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.5.0';
+const VERSION = '1.6.0';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -28,8 +28,21 @@ const brouillon = () => LS.get('brouillon', null);
 const $ = s => document.querySelector(s);
 let toastTimer;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2800); }
-function ouvrirModal(html) { $('#modalCorps').innerHTML = html; $('#modal').hidden = false; document.body.style.overflow = 'hidden'; }
-function fermerModal() { $('#modal').hidden = true; $('#modalCorps').innerHTML = ''; document.body.style.overflow = ''; }
+// Chaque fenêtre ouverte ajoute une entrée d'historique : le bouton Retour (Android, geste iPhone) la ferme
+let modalHist = false, hashApres = '';
+function ouvrirModal(html) {
+  if ($('#modal').hidden && !modalHist) { try { history.pushState({ modal: 1 }, ''); modalHist = true; } catch { /* rien */ } }
+  $('#modalCorps').innerHTML = html; $('#modal').hidden = false; document.body.style.overflow = 'hidden';
+}
+function cacherModal() { $('#modal').hidden = true; $('#modalCorps').innerHTML = ''; document.body.style.overflow = ''; }
+function fermerModal() {
+  cacherModal();
+  if (modalHist) { modalHist = false; history.back(); } else if (hashApres) { location.hash = hashApres; hashApres = ''; }
+}
+window.addEventListener('popstate', () => {
+  if (modalHist) { modalHist = false; cacherModal(); }
+  if (hashApres) { const h = hashApres; hashApres = ''; setTimeout(() => { location.hash = h; }, 0); }
+});
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') fermerModal(); });
 function demander(question, oui = 'Confirmer', non = 'Annuler') {
   return new Promise(res => {
@@ -65,10 +78,11 @@ async function charger() {
     S.meta = await lireJson('data/meta.json');
     S.saison = LS.get('saison', null) || S.meta.saisonCourante;
     if (!S.meta.saisons.includes(S.saison)) S.saison = S.meta.saisonCourante;
-    const [data, config, gyms, chg, res] = await Promise.all([
+    const [data, config, gyms, chg, res, vac] = await Promise.all([
       lireJson(`data/saison-${S.saison}.json`), lireJson('data/config.json'), lireJson('data/gymnases.json'), lireJson('data/changements.json').catch(() => []),
-      lireJson(`data/resultats-${S.saison}.json`).catch(() => null),
+      lireJson(`data/resultats-${S.saison}.json`).catch(() => null), lireJson('data/vacances.json').catch(() => []),
     ]);
+    S.vacances = vac;
     S.data = data; S.configPub = config; S.changements = chg; S.resultats = res?.equipes || {};
     S.gymnases = new Map(gyms.map(g => [g.code, g]));
     S.codesAsvg = new Set(data.equipes.map(e => e.code));
@@ -134,7 +148,7 @@ function verifierChangements() {
   ouvrirModal(`<h2>🔔 Changements dans le planning</h2>
     <p class="muted">Depuis votre dernière visite (${C.fmtDateCourt(av.vu)}), pour ${esc(nom)}.</p>
     <ul class="liste-chg">${l.slice(0, max).map(x => `<li>${esc(x)}</li>`).join('')}${l.length > max ? `<li>… et ${l.length - max} autre(s)</li>` : ''}</ul>
-    <div class="btns"><a class="btn principal" href="#calendrier" data-act="fermerModal">Voir le calendrier</a><button class="btn" data-act="fermerModal">OK</button></div>
+    <div class="btns"><button class="btn principal" data-act="voirCalendrier">Voir le calendrier</button><button class="btn" data-act="fermerModal">OK</button></div>
     <p class="muted">Choisissez l'équipe suivie dans Réglages › Mon profil.</p>`);
 }
 function majTitre() {
@@ -604,11 +618,11 @@ function candidats(m) {
   const joue = (equipe, d) => tousMatchs.filter(x => x.code !== m.code && (x.dom === equipe || x.ext === equipe) && x.date === d).length > 0;
   const joueSemaine = (equipe, d) => tousMatchs.filter(x => x.code !== m.code && (x.dom === equipe || x.ext === equipe) && C.mondayOf(x.date) === C.mondayOf(d)).length > 0;
   return slots.filter(s => s.date > auj && !s.ferme && s.libres > 0 && s.date !== m.date).map(s => {
-    const notes = [];
-    let bloque = false;
-    if (joue(nous, s.date)) { notes.push('nous jouons déjà ce soir-là'); bloque = true; } else if (joueSemaine(nous, s.date)) notes.push('nous jouons déjà cette semaine');
-    if (joue(eux, s.date)) { notes.push('l\'adversaire joue ce soir-là'); bloque = true; } else if (joueSemaine(eux, s.date)) notes.push('l\'adversaire joue cette semaine');
-    return { s, notes, bloque };
+    const etat = (eq, qui, libre) => joue(eq, s.date) ? ['ko', `${qui} ce soir-là`] : joueSemaine(eq, s.date) ? ['warn', `${qui} cette semaine`] : ['ok', libre];
+    const lNous = etat(nous, 'Nous jouons déjà', 'Nous sommes libres');
+    const lEux = etat(eux, 'L\'adversaire joue', 'Pas de match connu pour l\'adversaire');
+    const vac = (S.vacances || []).find(x => s.date >= x.debut && s.date <= x.fin);
+    return { s, lignes: [lNous, lEux, ...(vac ? [['vac', `${vac.nom} (zone C)`]] : [])], bloque: lNous[0] === 'ko' || lEux[0] === 'ko' };
   });
 }
 function texteReport(m) {
@@ -654,10 +668,11 @@ function rendreReport() {
   ouvrirModal(`<h2>Reporter un match</h2>
     <div class="carte"><strong>${esc(libelleMatch(m, W.equipe))}</strong><div class="muted">${C.fmtDateLong(m.date)} à ${C.fmtHeure(m.heure)} — ${esc(m.lieu)} · ${v.dom ? 'domicile' : 'extérieur'}</div></div>
     ${v.dom ? '' : `<div class="chips">${[['inversion', 'Les recevoir chez nous'], ['demande', 'Leur demander des dates']].map(([k, n]) => `<button class="chip ${W.mode === k ? 'actif' : ''}" data-act="modeReport" data-v="${k}">${n}</button>`).join('')}</div>`}
-    ${W.mode !== 'demande' ? `<h3>Créneaux libres à domicile</h3><div class="carte">${affiches.map(({ s, notes, bloque }) => {
+    ${W.mode !== 'demande' ? `<h3>Créneaux libres à domicile</h3><div class="carte cands">${affiches.map(({ s, lignes, bloque }) => {
       const k = `${s.date}|${s.creneau.id}`;
-      return `<label class="check"><input type="checkbox" data-act="choixCreneau" data-k="${k}" ${W.choix.has(k) ? 'checked' : ''}><span><strong>${C.fmtDateCourt(s.date)} ${C.fmtHeure(s.creneau.heure)}</strong> · ${s.libres} terrain${s.libres > 1 ? 's' : ''} libre${s.libres > 1 ? 's' : ''}
-        ${notes.length ? `<br><span class="badge ${bloque ? 'b-dom' : 'b-warn'}">${esc(notes.join(' · '))}</span>` : '<br><span class="badge b-ok">aucun conflit connu</span>'}</span></label>`;
+      return `<label class="check cand ${bloque ? 'bloque' : ''}"><input type="checkbox" data-act="choixCreneau" data-k="${k}" ${W.choix.has(k) ? 'checked' : ''}><span class="cand-corps">
+        <span class="cand-titre"><strong>${C.fmtDateCourt(s.date)} · ${C.fmtHeure(s.creneau.heure)}</strong><span class="muted">${s.libres} terrain${s.libres > 1 ? 's' : ''} libre${s.libres > 1 ? 's' : ''}</span></span>
+        ${lignes.map(([cls, t]) => `<span class="etat e-${cls}">${esc(t)}</span>`).join('')}</span></label>`;
     }).join('') || '<div class="vide">Aucun créneau libre.</div>'}
       ${!W.tous && cands.length > 10 ? `<button class="btn petit" data-act="tousCreneaux">Voir les ${cands.length} créneaux</button>` : ''}</div>` : ''}
     <h3>Message ${c ? `pour ${esc(c.resp.nom)}` : ''}</h3>
@@ -862,6 +877,7 @@ async function importerSauvegarde(f) {
 // ---------- Actions ----------
 const ACTIONS = {
   publier, annulerBrouillon, fermerModal,
+  voirCalendrier: () => { hashApres = 'calendrier'; fermerModal(); },
   filtreFed: d => { S.filtre.fed = d.v; S.filtre.equipe = ''; rendre(); },
   filtreEquipe: d => { S.filtre.equipe = d.code; if (d.code) S.filtre.fed = fedDe(d.code); if ($('#modal').hidden) rendre(); else { rendre(); rendreReport(); } },
   filtrePeriode: d => { S.filtre.periode = d.v; rendre(); },

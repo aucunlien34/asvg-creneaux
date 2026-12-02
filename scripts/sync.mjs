@@ -212,6 +212,31 @@ for (const e of equipes) {
 }
 writeIfChanged(path.join(ICS, 'ASVG.ics'), construireICS({ ...base, nom: 'ASVG – tous les matchs', matchs: club }));
 
+// --- Vacances scolaires (académie de Montpellier, zone C) : alertes dans les reports ---
+try {
+  const url = 'https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-calendrier-scolaire/records?where='
+    + encodeURIComponent(`location="Montpellier" and end_date>"${saison - 2}-09-01"`) + '&order_by=start_date&limit=50&select=description,start_date,end_date,population';
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const vus = new Set();
+  const vacances = [];
+  for (const x of (await r.json()).results) {
+    if (x.population === 'Enseignants') continue;
+    // début = 1er jour sans classe ; end_date = reprise des cours (sauf pont d'un jour : début = fin)
+    const debut = parisParts(new Date(x.start_date)).date;
+    const reprise = new Date(new Date(x.end_date).getTime() - 864e5);
+    const fin = parisParts(reprise).date < debut ? debut : parisParts(reprise).date;
+    const cle = `${x.description}|${debut}`;
+    if (vus.has(cle)) continue;
+    vus.add(cle);
+    vacances.push({ nom: cleanSpaces(x.description), debut, fin });
+  }
+  if (vacances.length) writeIfChanged(path.join(DATA, 'vacances.json'), JSON.stringify(vacances, null, 1) + '\n');
+  console.log(`Vacances scolaires : ${vacances.length} périodes`);
+} catch (e) {
+  console.warn(`Vacances scolaires indisponibles, fichier précédent conservé : ${e.message}`);
+}
+
 // --- Méta ---
 const fMeta = path.join(DATA, 'meta.json');
 const meta = readJson(fMeta, { saisons: [] });

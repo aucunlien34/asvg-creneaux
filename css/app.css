@@ -2,7 +2,7 @@
   --rouge: #c8102e; --rouge-f: #9e0b23; --rouge-p: #fde8eb;
   --fond: #f4f4f6; --carte: #ffffff; --texte: #1b1b1f; --doux: #6b6b75; --bord: #e2e2e8;
   --vert: #1f8a4c; --vert-p: #e3f5ea; --orange: #b85c00; --orange-p: #fff1e0; --bleu: #1d5fb8; --bleu-p: #e6efff;
-  --gris-p: #ececf0; --ombre: 0 1px 3px rgba(0,0,0,.08);
+  --gris-p: #ececf0; --ombre: 0 1px 3px rgba(0,0,0,.08); --rouge-t: #c8102e; --jaune: #a86b00;
   --nav-h: 62px;
   color-scheme: light;
 }
@@ -10,10 +10,12 @@
   :root:not([data-theme="light"]) {
     --fond: #121215; --carte: #1d1d22; --texte: #ececf1; --doux: #a0a0ab; --bord: #2f2f37;
     --rouge-p: #3a1218; --vert-p: #12301f; --orange-p: #3a2610; --bleu-p: #142640; --gris-p: #26262d; --ombre: none;
+    --vert: #4cc27e; --orange: #f0a040; --bleu: #6fa3f0; --rouge-t: #ff6b7d; --jaune: #f5c542;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
+  --vert: #4cc27e; --orange: #f0a040; --bleu: #6fa3f0; --rouge-t: #ff6b7d; --jaune: #f5c542;
   --fond: #121215; --carte: #1d1d22; --texte: #ececf1; --doux: #a0a0ab; --bord: #2f2f37;
   --rouge-p: #3a1218; --vert-p: #12301f; --orange-p: #3a2610; --bleu-p: #142640; --gris-p: #26262d; --ombre: none;
   color-scheme: dark;
@@ -141,6 +143,18 @@ table.classement tr.nous td { background: var(--vert-p); font-weight: 700; }
 .res-match + .res-match { border-top: 1px solid var(--bord); margin-top: 8px; padding-top: 8px; }
 .res-match .score { font-weight: 800; font-size: 16px; padding: 0 6px; }
 .gras { font-weight: 700; }
+/* Reports : créneaux candidats */
+.cands { padding: 4px 14px; }
+.cand { padding: 12px 0; align-items: flex-start; }
+.cand + .cand { border-top: 1px solid var(--bord); }
+.cand.bloque .cand-titre strong { text-decoration: line-through; opacity: .7; }
+.cand-corps { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.cand-titre { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 2px; }
+.etat { font-size: 13px; padding-left: 16px; position: relative; }
+.etat::before { content: ''; position: absolute; left: 2px; top: .45em; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.e-ok { color: var(--vert); } .e-warn { color: var(--orange); } .e-ko { color: var(--rouge-t); font-weight: 600; }
+.e-vac { color: var(--jaune); font-weight: 600; }
+.e-vac::before { content: '☀'; background: none; width: auto; height: auto; top: 0; left: 0; font-size: 12px; }
 table.simple { width: 100%; border-collapse: collapse; font-size: 13px; }
 table.simple td, table.simple th { padding: 6px 4px; border-bottom: 1px solid var(--bord); text-align: left; vertical-align: top; }
 

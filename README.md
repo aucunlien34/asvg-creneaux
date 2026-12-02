@@ -10,6 +10,7 @@ Appli web installable (Android / iPhone) pour gérer les créneaux d'entraîneme
 - **Données des matchs** : une GitHub Action (`.github/workflows/sync.yml`) interroge volley34.fr 4 fois par jour (`scripts/sync.mjs`). Elle publie `data/saison-AAAA.json`, la liste des salles (`data/gymnases.json`), l'historique des reports détectés (`data/changements.json`) et les agendas `ics/*.ics`.
 - **Résultats et classements** : la même Action lit les pages Classements / Résultats de volley34.fr (championnat et coupe) et, pour la FFVB, les scores du CSV et le classement de chaque poule (ou de la triangulaire de chaque tour de coupe) → `data/resultats-AAAA.json`, affichés dans l'onglet Résultats.
 - **Onglets** : Salle (occupation des créneaux, réservé aux administrateurs), Calendrier, Résultats, Reports, Exports, Réglages. À l'ouverture, une fenêtre signale les changements du calendrier (date, heure, lieu, annulation, fermeture de salle) depuis la visite précédente, pour l'équipe choisie dans Réglages › Mon profil (ou tout le club).
+- **Vacances scolaires** (zone C, académie de Montpellier) : récupérées par la même Action sur data.education.gouv.fr (`data/vacances.json`) et signalées en jaune sur les créneaux proposés pour un report.
 - **Réglages du club** (`data/config.json`) : créneaux, fermetures, libellés d'équipes, suivi des reports. Ils sont modifiés dans l'appli par les administrateurs puis « Publiés ».
 - **Données personnelles** : l'annuaire des responsables (PDF fédé) est importé sur chaque téléphone et n'est jamais publié.
 

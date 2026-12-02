@@ -1,5 +1,5 @@
 // Coquille de l'appli en cache (hors ligne) ; données toujours re-demandées au réseau en priorité.
-const VERSION = 'asvg-v1.5.0';
+const VERSION = 'asvg-v1.6.0';
 const COQUILLE = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/pdf.js', 'manifest.webmanifest',
   'icons/logo-asvg.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'vendor/jspdf.umd.min.js', 'vendor/jspdf.plugin.autotable.min.js', 'vendor/pdf.min.js', 'vendor/pdf.worker.min.js'];
