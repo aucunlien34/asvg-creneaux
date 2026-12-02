@@ -14,9 +14,9 @@
   {
    "id": "ven",
    "jour": 5,
-   "heure": "20:30",
+   "heure": "21:00",
    "terrains": 1,
-   "actif": false,
+   "actif": true,
    "label": "Vendredi (éventuel)"
   }
  ],
@@ -25,6 +25,12 @@
    "id": "55a7q7j",
    "date": "2026-12-09",
    "creneauId": "mer",
+   "motif": "Salle indisponible"
+  },
+  {
+   "id": "9970m1y",
+   "date": "2026-12-11",
+   "creneauId": "ven",
    "motif": "Salle indisponible"
   }
  ],
