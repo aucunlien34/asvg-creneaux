@@ -98,21 +98,24 @@ UID:2027-M000427@asvg-creneaux
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261209T203000
 DTEND;TZID=Europe/Paris:20261209T223000
-SUMMARY:🏠 DOM Club Dorothée vs VLM/5A Paf Attack!
+SUMMARY:❌ ANNULÉ (à reporter) – 🏠 DOM Club Dorothée vs VLM/5A Paf
+  Attack!
 LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
  4770 Gigean
 GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 4
-  · Poule 1\nASVG/Club Dorothée reçoit VLM/5A Paf Attack!\nLieu : Halle 
- des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 
- Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.4
- 94141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigat
- e=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M00042
- 7.pdf\nCode match : 2027-M000427
+DESCRIPTION:⚠️ Salle indisponible : match annulé à cette date. Nouvel
+ le date à fixer.\nMatch à DOMICILE — Championnat FSGT · 4x4 Mixte · 
+ Niveau 4 · Poule 1\nASVG/Club Dorothée reçoit VLM/5A Paf Attack!\nLieu 
+ : Halle des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\
+ , 34770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&qu
+ ery=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543
+ &navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_202
+ 7-M000427.pdf\nCode match : 2027-M000427
 URL:https://www.volley34.fr/data/FDM/FDM_2027-M000427.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🏠 DOM Club Dorothée vs VLM/5A Paf Attack!
+DESCRIPTION:❌ ANNULÉ (à reporter) – 🏠 DOM Club Dorothée vs VLM/5A
+  Paf Attack!
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
