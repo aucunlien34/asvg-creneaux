@@ -133,6 +133,9 @@ textarea { width: 100%; min-height: 220px; resize: vertical; font-size: 14px; }
 .check:last-child { border-bottom: 0; }
 .check input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
 
+.tel-ligne { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.btn-tel { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--vert); background: var(--vert-p); font-size: 16px; cursor: pointer; padding: 0; }
+.btn-tel:active { transform: scale(.92); }
 /* Résultats */
 .res-equipe { display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .res-equipe .rang { font-size: 22px; font-weight: 800; color: var(--rouge); }

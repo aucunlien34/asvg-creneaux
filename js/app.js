@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.7.2';
+const VERSION = '1.7.3';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -61,9 +61,9 @@ async function partagerFichier(blob, nom) {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
-async function copier(txt) {
-  try { await navigator.clipboard.writeText(txt); toast('Copié'); }
-  catch { ouvrirModal(`<p>Copiez le texte :</p><textarea readonly>${esc(txt)}</textarea><div class="btns"><button class="btn" onclick="this.closest('.modal').hidden=true">Fermer</button></div>`); }
+async function copier(txt, msg = 'Copié') {
+  try { await navigator.clipboard.writeText(txt); toast(msg); }
+  catch { ouvrirModal(`<p>Copiez le texte :</p><textarea readonly>${esc(txt)}</textarea><div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`); }
 }
 const uid = () => Math.random().toString(36).slice(2, 9);
 
@@ -481,10 +481,11 @@ function carteMatch(m, equipe) {
       <div class="ligne">${badges}</div>
       <div class="qui">${esc(libelleMatch(m, equipe))}</div>
       <div class="muted">📍 ${esc(m.lieu)}</div>
+      ${c?.resp?.tel ? `<div class="tel-ligne"><button class="btn-tel" data-act="copierTel" data-tel="${esc(c.resp.tel)}" title="Copier le numéro" aria-label="Copier le numéro">📞</button><span class="muted">${esc(c.resp.nom)} · <strong>${esc(c.resp.tel)}</strong></span></div>` : ''}
       <div class="btns">
         ${g ? `<a class="btn petit" href="${C.gymLien(g, 'maps')}" target="_blank" rel="noopener" title="${esc(C.gymAdresse(g))}">🗺️ Maps</a><a class="btn petit" href="${C.gymLien(g, 'waze')}" target="_blank" rel="noopener">🚗 Waze</a>` : ''}
         ${m.fdm ? `<a class="btn petit" href="${esc(m.fdm)}" target="_blank" rel="noopener">📄 FDM</a>` : ''}
-        ${c ? `<button class="btn petit" data-act="contact" data-nom="${esc(v.eux.nom)}" title="Contacter l'adversaire">📞</button>` : ''}
+        ${c ? `<button class="btn petit" data-act="contact" data-nom="${esc(v.eux.nom)}" title="Contacter l'adversaire">👤 Contact</button>` : ''}
         ${futur && m.fed !== 'FFVB' ? `<button class="btn petit" data-act="reporter" data-code="${m.code}" data-equipe="${v.nous.code}">🔁 Reporter</button>` : ''}
       </div>
     </div></div>`;
@@ -1002,6 +1003,7 @@ const ACTIONS = {
   filtrePeriode: d => { S.filtre.periode = d.v; rendre(); },
   filtrePlanning: d => { S.filtre.planning = d.v; rendre(); },
   contact: d => modalContact(d.nom),
+  copierTel: d => copier(d.tel, `Numéro copié : ${d.tel}`),
   copier: d => copier(d.txt),
   reporter: d => ouvrirReport(d.code, d.equipe),
   choisirMatch: d => { ouvrirReport(d.code, d.equipe); },
