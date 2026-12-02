@@ -270,14 +270,14 @@
      },
      {
       "rang": 2,
-      "nom": "SMDT/Les Bras Cassés",
-      "pts": 11,
-      "j": 4,
-      "g": 3,
+      "nom": "VCCV/Kiss Cool",
+      "pts": 12,
+      "j": 5,
+      "g": 4,
       "p": 1,
       "f": 0,
       "ds": 7,
-      "dp": 47,
+      "dp": 76,
       "nous": false
      },
      {
@@ -294,14 +294,14 @@
      },
      {
       "rang": 4,
-      "nom": "VCCV/Kiss Cool",
-      "pts": 9,
-      "j": 4,
+      "nom": "SMDT/Les Bras Cassés",
+      "pts": 11,
+      "j": 5,
       "g": 3,
-      "p": 1,
+      "p": 2,
       "f": 0,
       "ds": 4,
-      "dp": 64,
+      "dp": 35,
       "nous": false
      },
      {
@@ -413,6 +413,18 @@
     "classement": [
      {
       "rang": 1,
+      "nom": "OLAP/La Cucaracha",
+      "pts": 10,
+      "j": 5,
+      "g": 3,
+      "p": 2,
+      "f": 0,
+      "ds": 2,
+      "dp": -3,
+      "nous": false
+     },
+     {
+      "rang": 2,
       "nom": "VLM/1",
       "pts": 9,
       "j": 3,
@@ -424,7 +436,7 @@
       "nous": false
      },
      {
-      "rang": 2,
+      "rang": 3,
       "nom": "CASTRIES/Turlute tutu",
       "pts": 7,
       "j": 3,
@@ -436,7 +448,7 @@
       "nous": false
      },
      {
-      "rang": 3,
+      "rang": 4,
       "nom": "SMDT/Les Saint’Tré",
       "pts": 7,
       "j": 3,
@@ -445,18 +457,6 @@
       "f": 0,
       "ds": 2,
       "dp": 12,
-      "nous": false
-     },
-     {
-      "rang": 4,
-      "nom": "OLAP/La Cucaracha",
-      "pts": 7,
-      "j": 4,
-      "g": 2,
-      "p": 2,
-      "f": 0,
-      "ds": -1,
-      "dp": -15,
       "nous": false
      },
      {
@@ -499,12 +499,12 @@
       "rang": 8,
       "nom": "as3mt/Eagle4",
       "pts": 2,
-      "j": 3,
+      "j": 4,
       "g": 0,
-      "p": 3,
+      "p": 4,
       "f": 0,
-      "ds": -7,
-      "dp": -67,
+      "ds": -10,
+      "dp": -79,
       "nous": false
      }
     ],
