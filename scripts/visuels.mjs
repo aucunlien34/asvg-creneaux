@@ -275,7 +275,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const auj = todayParis();
     const lundi = arg || addDays(auj, -((weekday(auj) + 6) % 7) - 7);   // lundi de la semaine écoulée
     const fJson = path.join(ROOT, 'data', 'visuels.json');
-    const precedent = fs.existsSync(fJson) && !arg ? JSON.parse(fs.readFileSync(fJson, 'utf8')) : null;
+    const precedent = fs.existsSync(fJson) && !arg && !process.env.VISUELS_FORCE ? JSON.parse(fs.readFileSync(fJson, 'utf8')) : null;
     const r = genererSemaine({ lundi, saisonData, resultats, config, precedent });
     if (!r) { console.log(`Visuels de la semaine du ${lundi} : inchangés`); process.exit(0); }
     fs.writeFileSync(fJson, JSON.stringify(r, null, 1) + '\n');

@@ -29,6 +29,8 @@ jobs:
         run: node scripts/sync.mjs
       - name: Visuels de la semaine écoulée (régénérés seulement si les scores changent)
         continue-on-error: true
+        env:
+          VISUELS_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}   # lancement manuel : tout régénérer
         run: node scripts/visuels.mjs
       - name: Publier les changements
         run: |
