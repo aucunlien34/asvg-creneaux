@@ -51,10 +51,12 @@
    "libelle": "FFVB · Régionale 2 Féminine · Occitanie Est"
   },
   "FFVB-CF": {
-   "libelle": "FFVB · Juniors/Cadettes · Hérault"
+   "libelle": "FFVB · Juniors/Cadettes · Hérault",
+   "nom": "M15F DEP"
   },
   "FFVB-MF": {
-   "libelle": "FFVB · Minimes féminines · Hérault"
+   "libelle": "FFVB · Minimes féminines · Hérault",
+   "nom": "M18F DEP"
   },
   "FFVB-PF-1": {
    "libelle": "FFVB · Poussin(e)s · plateaux Hérault"
