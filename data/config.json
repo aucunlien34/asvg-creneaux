@@ -1,6 +1,6 @@
 {
  "version": 1,
- "maj": "2026-11-30",
+ "maj": "2026-12-02",
  "gymnaseDomicile": "GIGEAN",
  "creneaux": [
   {
@@ -20,7 +20,14 @@
    "label": "Vendredi (éventuel)"
   }
  ],
- "fermetures": [],
+ "fermetures": [
+  {
+   "id": "55a7q7j",
+   "date": "2026-12-09",
+   "creneauId": "mer",
+   "motif": "Salle indisponible"
+  }
+ ],
  "equipes": {
   "ASVGX1": {
    "libelle": "4x4 Masculin · Niveau 1"
@@ -53,5 +60,30 @@
    "libelle": "FFVB · Coupe puis Challenge de France M18 féminin"
   }
  },
- "reports": []
+ "reports": [
+  {
+   "id": "gi5beyf",
+   "code": "2027-M000427",
+   "equipe": "ASVGX2",
+   "statut": "attente",
+   "mode": "dom",
+   "salleIndispo": true,
+   "fermetureId": "55a7q7j",
+   "motif": "Salle indisponible",
+   "cree": "2026-12-02",
+   "dateInitiale": "2026-12-09"
+  },
+  {
+   "id": "sekzk1t",
+   "code": "2027-M000429",
+   "equipe": "ASVGX6",
+   "statut": "attente",
+   "mode": "dom",
+   "salleIndispo": true,
+   "fermetureId": "55a7q7j",
+   "motif": "Salle indisponible",
+   "cree": "2026-12-02",
+   "dateInitiale": "2026-12-09"
+  }
+ ]
 }
