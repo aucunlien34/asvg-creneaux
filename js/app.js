@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.6.0';
+const VERSION = '1.6.1';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -616,11 +616,13 @@ function candidats(m) {
   const eux = v.eux.code;
   const tousMatchs = [...S.data.matchs.map(x => ({ date: x.date, dom: x.dom.code, ext: x.ext.code, code: x.code })), ...S.data.adverses];
   const joue = (equipe, d) => tousMatchs.filter(x => x.code !== m.code && (x.dom === equipe || x.ext === equipe) && x.date === d).length > 0;
-  const joueSemaine = (equipe, d) => tousMatchs.filter(x => x.code !== m.code && (x.dom === equipe || x.ext === equipe) && C.mondayOf(x.date) === C.mondayOf(d)).length > 0;
+  // autres matchs de la même semaine : « le jeudi 10/12 »
+  const joursSemaine = (equipe, d) => [...new Set(tousMatchs.filter(x => x.code !== m.code && (x.dom === equipe || x.ext === equipe) && C.mondayOf(x.date) === C.mondayOf(d)).map(x => x.date))].sort()
+    .map(x => `le ${C.JOURS[C.weekday(x)]} ${x.slice(8, 10)}/${x.slice(5, 7)}`).join(' et ');
   return slots.filter(s => s.date > auj && !s.ferme && s.libres > 0 && s.date !== m.date).map(s => {
-    const etat = (eq, qui, libre) => joue(eq, s.date) ? ['ko', `${qui} ce soir-là`] : joueSemaine(eq, s.date) ? ['warn', `${qui} cette semaine`] : ['ok', libre];
-    const lNous = etat(nous, 'Nous jouons déjà', 'Nous sommes libres');
-    const lEux = etat(eux, 'L\'adversaire joue', 'Pas de match connu pour l\'adversaire');
+    const etat = (eq, soir, qui, libre) => { const sem = joursSemaine(eq, s.date); return joue(eq, s.date) ? ['ko', soir] : sem ? ['warn', `${qui} ${sem}`] : ['ok', libre]; };
+    const lNous = etat(nous, 'Nous jouons déjà ce soir-là', 'Nous jouons', 'Nous sommes libres');
+    const lEux = etat(eux, 'L\'adversaire joue ce soir-là', 'L\'adversaire joue', 'Pas de match connu pour l\'adversaire');
     const vac = (S.vacances || []).find(x => s.date >= x.debut && s.date <= x.fin);
     return { s, lignes: [lNous, lEux, ...(vac ? [['vac', `${vac.nom} (zone C)`]] : [])], bloque: lNous[0] === 'ko' || lEux[0] === 'ko' };
   });
