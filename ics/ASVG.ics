@@ -559,29 +559,6 @@ TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-M000422@asvg-creneaux
-DTSTAMP:20260901T000000Z
-DTSTART;TZID=Europe/Paris:20261125T203000
-DTEND;TZID=Europe/Paris:20261125T223000
-SUMMARY:🏠 DOM NEW TEAM ONTHE BLOCK vs VCV/Jack'Ass
-LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
- 4770 Gigean
-GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 4
-  · Poule 1\nASVG/NEW TEAM ONTHE BLOCK reçoit VCV/Jack'Ass\nLieu : Halle 
- des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 
- Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.4
- 94141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigat
- e=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M00042
- 2.pdf\nCode match : 2027-M000422
-URL:https://www.volley34.fr/data/FDM/FDM_2027-M000422.pdf
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🏠 DOM NEW TEAM ONTHE BLOCK vs VCV/Jack'Ass
-TRIGGER:-PT24H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:2027-M000419@asvg-creneaux
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261125T203000
@@ -601,6 +578,29 @@ URL:https://www.volley34.fr/data/FDM/FDM_2027-M000419.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🏠 DOM Club Dorothée vs CLAPIERS/What’s the FOX
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000422@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20261125T203000
+DTEND;TZID=Europe/Paris:20261125T223000
+SUMMARY:🏠 DOM NEW TEAM ONTHE BLOCK vs VCV/Jack'Ass
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 4
+  · Poule 1\nASVG/NEW TEAM ONTHE BLOCK reçoit VCV/Jack'Ass\nLieu : Halle 
+ des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 
+ Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.4
+ 94141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigat
+ e=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M00042
+ 2.pdf\nCode match : 2027-M000422
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000422.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM NEW TEAM ONTHE BLOCK vs VCV/Jack'Ass
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
