@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.7.5';
+const VERSION = '1.7.6';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -873,8 +873,8 @@ function tutoIos(p) {
   return `<ol class="tuto">
     ${p.navig === 'autre' ? `<li>Ouvrez de préférence cette page dans <strong>Safari</strong> (dans Chrome, le bouton Partager est dans la barre d'adresse et les étapes sont les mêmes).</li>` : ''}
     <li>Touchez le bouton <strong>Partager</strong> <span class="icone-tuto">⬆︎</span> (carré avec une flèche vers le haut ; sur les iOS récents il peut être dans le menu <strong>•••</strong>) ${p.ipad ? 'en haut à droite' : `en bas de l'écran`}.</li>
-    <li>Dans le menu qui s'ouvre, touchez <strong>« Voir plus »</strong> <span class="icone-tuto">⌄</span>.</li>
-    <li>Choisissez <strong>« Sur l'écran d'accueil »</strong> <span class="icone-tuto">⊞</span> (carré avec un +).</li>
+    <li>Dans le menu qui s'ouvre, sur la ligne de boutons ronds (Copier, Ajouter à Signets…), touchez le dernier : <strong>« En voir plus »</strong> <span class="icone-tuto">⌄</span>.</li>
+    <li>Dans la liste qui s'affiche, choisissez <strong>« Sur l'écran d'accueil »</strong> <span class="icone-tuto">⊞</span> (carré avec un +).</li>
     <li>Touchez <strong>« Ajouter »</strong> en haut à droite.</li>
     <li>Ouvrez ensuite ASVG depuis l'icône de l'écran d'accueil.</li></ol>
     <p class="muted">Sur iPhone, l'appli installée ne partage pas les réglages de Safari : réimportez l'annuaire et, si vous êtes administrateur, ressaisissez la clé dans l'appli installée.</p>`;
