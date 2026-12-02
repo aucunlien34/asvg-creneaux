@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.7.0';
+const VERSION = '1.7.1';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -584,6 +584,10 @@ function vReports() {
   let h = `<h2>Reports</h2>
     <p class="muted">Choisissez un match : l'appli liste les créneaux libres à domicile, vérifie les disponibilités et prépare le message pour le capitaine adverse. ${estAdmin() ? '' : 'Votre proposition est d\'abord validée par un administrateur.'}</p>
     <button class="btn principal" data-act="reporter">🔁 Proposer un report</button>`;
+  if (estAdmin()) h += `<details class="carte" style="margin-top:12px"><summary>📩 Demande reçue par message</summary>
+    <p class="muted">Si le lien ne s'ouvre pas dans l'appli (iPhone notamment) : copiez le message du capitaine et collez-le ici.</p>
+    <textarea id="txtDemande" rows="3" placeholder="Collez le message ou le lien"></textarea>
+    <div class="btns"><button class="btn petit principal" data-act="collerDemande">Ouvrir la demande</button></div></details>`;
   if (enAttente) h += `<div class="alerte err" style="margin-top:12px">❌ ${enAttente} match${enAttente > 1 ? 's' : ''} annulé${enAttente > 1 ? 's' : ''} (salle indisponible) en attente de nouvelles dates.</div>`;
   h += '<h3>Suivi</h3>';
   if (!estAdmin()) h += '<p class="muted">Le suivi est tenu par les administrateurs du club.</p>';
@@ -693,19 +697,30 @@ const encoder = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).repla
 const decoder = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
 function texteDemande(m) {
   const sig = LS.get('signature', '') || 'un capitaine';
-  const lien = `${C.SITE_URL}#demande=${encoder({ c: W.code, e: W.equipe, m: W.mode, d: [...W.choix].sort(), s: sig, t: C.todayParis() })}`;
+  const lien = `${C.SITE_URL}?demande=${encoder({ c: W.code, e: W.equipe, m: W.mode, d: [...W.choix].sort(), s: sig, t: C.todayParis() })}`;
   const dates = W.mode === 'demande' ? 'Proposition : demander des dates à l\'adversaire.' : `Créneaux proposés :\n${lignesChoix().join('\n')}`;
   return `Demande de report à valider (appli ASVG)\n${libelleMatch(m, W.equipe)}, prévu le ${C.fmtDateLong(m.date)}${m.heure ? ' à ' + C.fmtHeure(m.heure) : ''}\n${dates}\n\nPour valider (administrateur) :\n${lien}\n\n${sig}`;
 }
-function traiterLienDemande() {
-  if (!location.hash.startsWith('#demande=')) return false;
+// Lien reçu : …/?demande=XXXX (ou ancien format …/#demande=XXXX)
+const codeDemande = txt => (/demande=([A-Za-z0-9_-]{10,})/.exec(txt || '') || [])[1] || '';
+function ouvrirDemande(code) {
   let d = null;
-  try { d = decoder(location.hash.slice(9)); } catch { /* lien abîmé */ }
-  history.replaceState(null, '', location.pathname + location.search + '#reports');
+  try { d = decoder(code); } catch { /* lien abîmé */ }
+  if (!d?.c) return ouvrirModal('<h2>Lien illisible</h2><p>Le lien de demande est incomplet. Demandez au capitaine de le renvoyer, ou copiez le message entier.</p><div class="btns"><button class="btn" data-act="fermerModal">OK</button></div>');
+  if (!estAdmin()) {
+    return ouvrirModal(`<h2>Demande de report</h2><p>Ce lien sert à un <strong>administrateur</strong> pour valider la demande${d.s ? ` de ${esc(d.s)}` : ''}.</p>
+      <p class="muted">Si vous êtes administrateur : ouvrez l'appli <strong>installée</strong> (celle où votre clé est enregistrée), onglet Reports, et collez le message dans « Demande reçue par message ». Sur iPhone, un lien s'ouvre dans Safari, qui ne partage pas la clé de l'appli installée.</p>
+      <div class="btns"><button class="btn" data-act="fermerModal">OK</button></div>`);
+  }
+  if (!S.matchsByCode.get(d.c)) return ouvrirModal(`<h2>Match introuvable</h2><p>Le match ${esc(d.c)} n'est plus au calendrier (joué, retiré ou autre saison).</p><div class="btns"><button class="btn" data-act="fermerModal">OK</button></div>`);
+  ouvrirReport(d.c, d.e, d);
+}
+function traiterLienDemande() {
+  const code = codeDemande(location.search) || codeDemande(location.hash);
+  if (!code) return false;
+  history.replaceState(null, '', location.pathname + '#reports');
   rendre();
-  if (!d?.c) toast('Lien de demande illisible');
-  else if (!estAdmin()) toast('Ce lien de validation est réservé aux administrateurs');
-  else ouvrirReport(d.c, d.e, d);
+  ouvrirDemande(code);
   return true;
 }
 function rendreReport() {
@@ -1003,6 +1018,11 @@ const ACTIONS = {
     if (!d || !h) return toast('Indiquez la date et l\'heure');
     if (d <= C.todayParis()) return toast('Choisissez une date à venir');
     W.choix.add(`${d}|@${h}`); W.modifie = false; rendreReport();
+  },
+  collerDemande: () => {
+    const code = codeDemande($('#txtDemande').value);
+    if (!code) return toast('Aucun lien de demande dans ce texte');
+    ouvrirDemande(code);
   },
   autresDates: () => { W.verrou = false; W.modifie = false; rendreReport(); },
   copierDemande: () => copier(texteDemande(S.matchsByCode.get(W.code))),

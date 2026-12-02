@@ -1,9 +1,10 @@
 {
  "name": "ASVG Créneaux",
  "short_name": "ASVG",
- "description": "Créneaux, matchs et reports des équipes ASVG — championnat FSGT 34",
+ "description": "Créneaux, calendrier, résultats et reports des équipes ASVG (FSGT 34 et FFVB)",
  "lang": "fr",
- "start_url": "./#planning",
+ "start_url": "./",
+ "launch_handler": { "client_mode": "navigate-existing" },
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
