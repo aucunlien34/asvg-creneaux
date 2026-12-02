@@ -1,0 +1,28 @@
+{
+ "semaine": "2026-11-23",
+ "fin": "2026-11-29",
+ "genere": "2026-12-02",
+ "empreinte": "b4102f2a3918e79d",
+ "images": [
+  {
+   "fed": "FSGT",
+   "fichiers": {
+    "sombre-rouge": "visuels/2026-11-23-fsgt-sombre-rouge.png",
+    "sombre-bleu": "visuels/2026-11-23-fsgt-sombre-bleu.png",
+    "clair-rouge": "visuels/2026-11-23-fsgt-clair-rouge.png",
+    "clair-bleu": "visuels/2026-11-23-fsgt-clair-bleu.png"
+   },
+   "matchs": 4
+  },
+  {
+   "fed": "FFVB",
+   "fichiers": {
+    "sombre-rouge": "visuels/2026-11-23-ffvb-sombre-rouge.png",
+    "sombre-bleu": "visuels/2026-11-23-ffvb-sombre-bleu.png",
+    "clair-rouge": "visuels/2026-11-23-ffvb-clair-rouge.png",
+    "clair-bleu": "visuels/2026-11-23-ffvb-clair-bleu.png"
+   },
+   "matchs": 3
+  }
+ ]
+}

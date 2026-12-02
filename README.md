@@ -55,3 +55,18 @@ npm run serve   # http://localhost:8080
 ```
 
 JavaScript natif, sans étape de build. `js/core.js` est partagé entre l'appli et le script de synchro.
+
+## Visuels réseaux sociaux
+
+`scripts/visuels.mjs` fabrique chaque semaine (lundi → dimanche écoulés) les images « RÉSULTATS » au format Instagram portrait 1080×1350 : une série FSGT et une série FFVB, 4 matchs au plus par image (5 → 3 + 2).
+
+- Rendu : page HTML capturée par Chrome sans interface (`--headless=new --screenshot`). Chrome est cherché sous Windows ou dans `/usr/bin/google-chrome` (runner GitHub) ; `CHROME_PATH` force le chemin.
+- Polices Anton et Barlow Condensed (licence OFL, paquets `@fontsource`), intégrées dans la page. Pas d'emoji dans l'image (pas de police emoji sur le runner).
+- 4 variantes par image : fond sombre ou clair × couleur rouge ou bleue. L'administrateur choisit dans l'onglet **Visuels** (réservé), puis **Partager** (Instagram, WhatsApp…) ou **Télécharger**.
+- L'Action relance le script après chaque synchro : les images ne sont régénérées que si les scores de la semaine changent (empreinte dans `data/visuels.json`). Seule la dernière semaine est gardée dans `visuels/`.
+- Les autres utilisateurs voient les images de la semaine en écran d'accueil plein écran, une seule fois par semaine (version sombre, rouge pour la FSGT, bleue pour la FFVB).
+- `node scripts/visuels.mjs --demo` produit des planches de propositions dans `visuels/demo` (non publiées).
+
+## Noms affichés des équipes
+
+Réglages › Équipes : un administrateur peut donner à chaque équipe un **nom affiché** (`config.equipes[code].nom`). Il remplace le nom fédéral dans l'appli et sur les visuels ; codes, synchro, agendas et messages aux adversaires gardent le nom officiel.

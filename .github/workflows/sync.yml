@@ -27,11 +27,14 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Interroger volley34.fr et ffvbbeach.org
         run: node scripts/sync.mjs
+      - name: Visuels de la semaine écoulée (régénérés seulement si les scores changent)
+        continue-on-error: true
+        run: node scripts/visuels.mjs
       - name: Publier les changements
         run: |
           git config user.name "asvg-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data ics
+          git add data ics visuels
           if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
           git commit -m "Synchro volley34 + FFVB $(date -u +%Y-%m-%d)"
           git pull --rebase origin main

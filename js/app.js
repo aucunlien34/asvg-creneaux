@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.7.6';
+const VERSION = '1.8.0';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -78,10 +78,12 @@ async function charger() {
     S.meta = await lireJson('data/meta.json');
     S.saison = LS.get('saison', null) || S.meta.saisonCourante;
     if (!S.meta.saisons.includes(S.saison)) S.saison = S.meta.saisonCourante;
-    const [data, config, gyms, chg, res, vac] = await Promise.all([
+    const [data, config, gyms, chg, res, vac, vis] = await Promise.all([
       lireJson(`data/saison-${S.saison}.json`), lireJson('data/config.json'), lireJson('data/gymnases.json'), lireJson('data/changements.json').catch(() => []),
       lireJson(`data/resultats-${S.saison}.json`).catch(() => null), lireJson('data/vacances.json').catch(() => []),
+      lireJson('data/visuels.json').catch(() => null),
     ]);
+    S.visuels = vis;
     S.vacances = vac;
     S.data = data; S.configPub = config; S.changements = chg; S.resultats = res?.equipes || {};
     S.gymnases = new Map(gyms.map(g => [g.code, g]));
@@ -97,7 +99,7 @@ async function charger() {
   }
   majTitre();
   rendre();
-  if (S.data && !traiterLienDemande()) verifierChangements();
+  if (S.data && !traiterLienDemande() && !splashVisuels()) verifierChangements();
 }
 
 // ---------- Changements depuis la dernière ouverture (popup) ----------
@@ -300,6 +302,11 @@ async function annulerBrouillon() {
 
 // ---------- Accès aux données ----------
 const libelleEquipe = code => S.config?.equipes?.[code]?.libelle || '';
+// Nom affiché d'une équipe du club (renommage par un admin, affichage seulement : les codes ne changent pas)
+function appliquerNoms() {
+  for (const e of S.data?.equipes || []) { e.courtOrig ??= e.court; e.court = S.config?.equipes?.[e.code]?.nom || e.courtOrig; }
+}
+const nomEq = cote => S.equipesByCode?.get(cote?.code)?.court || C.courtNom(cote?.nom || '');
 const domicileGym = () => S.gymnases.get(S.config.gymnaseDomicile || 'GIGEAN');
 const domicileTexte = () => { const g = domicileGym(); return g ? `${g.nom}, ${g.ville}` : 'Gigean'; };
 function matchsFiltres(equipe = S.filtre.equipe) {
@@ -328,23 +335,96 @@ const webcalUrl = code => `${C.SITE_URL}ics/${code}.ics`.replace(/^https:/, 'web
 const httpsIcs = code => `${C.SITE_URL}ics/${code}.ics`;
 function libelleMatch(m, equipe = '') {
   const v = C.vue(m, S.codesAsvg, equipe);
-  if (v.derby && !equipe) return `${C.courtNom(m.dom.nom)} vs ${C.courtNom(m.ext.nom)}`;
-  return `${C.courtNom(v.nous.nom)} vs ${v.eux.nom}`;
+  if (v.derby && !equipe) return `${nomEq(m.dom)} vs ${nomEq(m.ext)}`;
+  return `${nomEq(v.nous)} vs ${v.eux.nom}`;
+}
+
+// ---------- Visuels réseaux sociaux (générés chaque lundi par l'Action) ----------
+const VAR_DEFAUT = { FSGT: 'sombre-rouge', FFVB: 'sombre-bleu' };
+const urlVisuel = (img, v) => `${img.fichiers[v] || Object.values(img.fichiers)[0]}?v=${S.visuels?.empreinte || ''}`;
+const nomVisuel = (img, i) => `ASVG-resultats-${img.fed}-${S.visuels.semaine}${S.visuels.images.filter(x => x.fed === img.fed).length > 1 ? `-${i + 1}` : ''}.png`;
+function varianteAdmin() { const p = LS.get('visuelChoix', {}); return `${p.fond || 'sombre'}-${p.couleur || 'rouge'}`; }
+function vVisuels() {
+  const V = S.visuels;
+  const p = LS.get('visuelChoix', {}), fond = p.fond || 'sombre', couleur = p.couleur || 'rouge';
+  const puce = (k, v, lib, actif) => `<button class="chip ${actif ? 'actif' : ''}" data-act="choixVisuel" data-k="${k}" data-v="${v}">${lib}</button>`;
+  let h = `<h2>📸 Visuels réseaux sociaux</h2>
+    <p class="muted">Résultats de la semaine écoulée, en images prêtes pour Instagram ou WhatsApp (1080×1350). Générés chaque lundi après la mise à jour des résultats, puis à nouveau si des scores arrivent en retard.</p>`;
+  if (!V?.images?.length) return h + `<div class="vide">${V ? `Aucun match joué du ${C.fmtDateCourt(V.semaine)} au ${C.fmtDateCourt(V.fin)}.` : 'Aucun visuel pour l\'instant.'}</div>`;
+  h += `<div class="carte"><div class="ligne"><strong>Fond</strong><span class="chips">${puce('fond', 'sombre', '🌙 Sombre', fond === 'sombre')}${puce('fond', 'clair', '☀️ Clair', fond === 'clair')}</span></div>
+    <div class="ligne"><strong>Couleur</strong><span class="chips">${puce('couleur', 'rouge', '🔴 Rouge', couleur === 'rouge')}${puce('couleur', 'bleu', '🔵 Bleu', couleur === 'bleu')}</span></div></div>
+    <p class="muted">Semaine du ${C.fmtDateCourt(V.semaine)} au ${C.fmtDateCourt(V.fin)} · ${V.images.length} image(s)</p>`;
+  const v = `${fond}-${couleur}`;
+  const parFed = {};
+  V.images.forEach((img, i) => {
+    const k = (parFed[img.fed] = (parFed[img.fed] ?? -1) + 1);
+    h += `<div class="carte visuel"><div class="ligne"><strong>${img.fed}</strong><span class="muted">${img.matchs} match(s)</span></div>
+      <img src="${esc(urlVisuel(img, v))}" alt="Résultats ${img.fed}" loading="lazy">
+      <div class="btns"><button class="btn principal" data-act="partagerVisuel" data-i="${i}">📤 Partager</button>
+      <a class="btn" href="${esc(urlVisuel(img, v))}" download="${esc(nomVisuel(img, k))}">⬇️ Télécharger</a></div></div>`;
+  });
+  if (V.images.length > 1) h += `<div class="btns"><button class="btn" data-act="partagerVisuel" data-i="tous">📤 Tout partager (${V.images.length} images)</button></div>`;
+  return h;
+}
+async function fichierVisuel(img, i, v) {
+  const r = await fetch(urlVisuel(img, v));
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const k = S.visuels.images.slice(0, i).filter(x => x.fed === img.fed).length;
+  return new File([await r.blob()], nomVisuel(img, k), { type: 'image/png' });
+}
+async function partagerVisuels(quoi) {
+  const V = S.visuels, v = varianteAdmin();
+  const liste = quoi === 'tous' ? V.images.map((img, i) => [img, i]) : [[V.images[Number(quoi)], Number(quoi)]];
+  let fichiers;
+  try { fichiers = await Promise.all(liste.map(([img, i]) => fichierVisuel(img, i, v))); } catch (e) { return toast(`Image indisponible (${e.message})`); }
+  if (navigator.canShare?.({ files: fichiers })) {
+    try { await navigator.share({ files: fichiers, title: 'Résultats ASVG' }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  for (const f of fichiers) await partagerFichier(f, f.name);   // repli : téléchargement
+}
+
+// Écran d'accueil : les visuels de la semaine, montrés une fois par semaine aux non-administrateurs
+function splashVisuels() {
+  const V = S.visuels;
+  if (estAdmin() || !V?.images?.length || S.saison !== S.meta.saisonCourante) return false;
+  if (V.semaine !== C.addDays(C.mondayOf(C.todayParis()), -7) || LS.get('splashVu', '') === V.semaine) return false;
+  LS.set('splashVu', V.semaine);
+  const d = document.createElement('div');
+  d.id = 'splash';
+  d.innerHTML = `<div class="splash-defile">${V.images.map(img => `<img src="${esc(urlVisuel(img, VAR_DEFAUT[img.fed]))}" alt="Résultats ${img.fed}">`).join('')}</div>
+    ${V.images.length > 1 ? `<div class="splash-points">${V.images.map((_, i) => `<i class="${i ? '' : 'actif'}"></i>`).join('')}</div>` : ''}
+    <div class="splash-btns"><button class="btn principal" data-splash="resultats">🏆 Voir les résultats</button><button class="btn" data-splash="fermer">Fermer</button></div>`;
+  document.body.appendChild(d);
+  const defile = d.querySelector('.splash-defile');
+  defile.addEventListener('scroll', () => {
+    const i = Math.round(defile.scrollLeft / defile.clientWidth);
+    d.querySelectorAll('.splash-points i').forEach((p, k) => p.classList.toggle('actif', k === i));
+  });
+  d.addEventListener('click', e => {
+    const b = e.target.closest('[data-splash]');
+    if (!b) return;
+    d.remove();
+    if (b.dataset.splash === 'resultats') location.hash = '#resultats';
+    verifierChangements();
+  });
+  return true;
 }
 
 // ---------- Rendu ----------
-const vues = { salle: vPlanning, calendrier: vMatchs, resultats: vResultats, reports: vReports, exports: vExports, reglages: vReglages };
+const vues = { salle: vPlanning, calendrier: vMatchs, resultats: vResultats, reports: vReports, exports: vExports, visuels: vVisuels, reglages: vReglages };
 const ANCIENS = { planning: 'salle', matchs: 'calendrier' };
-// « Salle » : réservé aux administrateurs (clé GitHub enregistrée)
+// « Salle » et « Visuels » : réservés aux administrateurs (clé GitHub enregistrée)
+const RESERVES = ['salle', 'visuels'];
 function ongletCourant() {
   let h = location.hash.slice(1);
   h = ANCIENS[h] || h;
-  if (h === 'salle' && !estAdmin()) h = 'calendrier';
+  if (RESERVES.includes(h) && !estAdmin()) h = 'calendrier';
   return vues[h] ? h : (estAdmin() ? 'salle' : 'calendrier');
 }
 function rendre() {
   const tab = ongletCourant();
-  document.querySelectorAll('#onglets a').forEach(a => { a.classList.toggle('actif', a.dataset.tab === tab); if (a.dataset.tab === 'salle') a.hidden = !estAdmin(); });
+  appliquerNoms();
+  document.querySelectorAll('#onglets a').forEach(a => { a.classList.toggle('actif', a.dataset.tab === tab); if (RESERVES.includes(a.dataset.tab)) a.hidden = !estAdmin(); });
   rendreBandeau();
   const v = $('#vue');
   if (!S.data) {
@@ -423,10 +503,10 @@ function vPlanning() {
     const t = [];
     for (const m of s.matchs) {
       const v = C.vue(m, S.codesAsvg);
-      const nomM = v.derby ? `${C.courtNom(m.dom.nom)} – ${C.courtNom(m.ext.nom)}` : `${C.courtNom(v.nous.nom)} vs ${v.eux.nom}`;
+      const nomM = v.derby ? `${nomEq(m.dom)} – ${nomEq(m.ext)}` : `${nomEq(v.nous)} vs ${v.eux.nom}`;
       if (s.annules.includes(m)) { t.push(`<div class="terrain t-annule"><div class="t">Annulé · à reporter</div><span class="barre">${esc(nomM)}</span></div>`); continue; }
       const span = m.occupation === 'salle' ? ' style="grid-column:1/-1"' : '';
-      t.push(`<div class="terrain t-match"${span}><div class="t">${v.derby ? 'Derby' : esc(C.courtNom(v.nous.nom))}${m.occupation === 'salle' ? ' · salle entière' : ''}</div>${esc(v.derby ? `${C.courtNom(m.dom.nom)} – ${C.courtNom(m.ext.nom)}` : 'vs ' + v.eux.nom)}</div>`);
+      t.push(`<div class="terrain t-match"${span}><div class="t">${v.derby ? 'Derby' : esc(nomEq(v.nous))}${m.occupation === 'salle' ? ' · salle entière' : ''}</div>${esc(v.derby ? `${nomEq(m.dom)} – ${nomEq(m.ext)}` : 'vs ' + v.eux.nom)}</div>`);
     }
     // une rencontre « salle entière » remplit tous les terrains
     const pleins = s.matchs.filter(m => !s.annules.includes(m)).reduce((n, m) => n + C.poidsMatch(m, s.terrains), 0) + s.reservations.length;
@@ -445,7 +525,7 @@ function carteJourMatch(s, auj) {
     const v = C.vue(m, S.codesAsvg);
     const annule = s.annules.includes(m);
     return `<div class="ligne-match ${annule ? 'barre' : ''}"><span class="hm">${m.heure ? C.fmtHeure(m.heure) : '?'}</span>
-      <span class="espace"><strong>${esc(C.courtNom(v.nous.nom))}</strong> ${esc(m.plateau ? '— plateau à domicile' : 'vs ' + v.eux.nom)}</span>
+      <span class="espace"><strong>${esc(nomEq(v.nous))}</strong> ${esc(m.plateau ? '— plateau à domicile' : 'vs ' + v.eux.nom)}</span>
       <span class="badge ${m.occupation === 'salle' ? 'b-dom' : 'b-gris'}">${nomOccupation(m, s.terrains)}</span></div>`;
   }).join('');
   return `<div class="carte soir jour-match ${s.date < auj ? 'passe' : ''}"><div class="ligne"><strong>${C.fmtDateCourt(s.date)}</strong><span class="muted">${esc(s.creneau.label)}</span><span class="espace"></span>
@@ -944,7 +1024,10 @@ function vReglages() {
       <label class="check"><input type="checkbox" id="fSalle" checked><span><strong>Salle indisponible</strong> : annuler les matchs à domicile prévus sur cette période et les placer « À reporter »</span></label><button class="btn" data-act="ajoutFermeture">+ Ajouter la fermeture</button>` : ''}
   </details>
   <details class="carte"><summary>🏐 Équipes</summary>
-    ${S.data.equipes.map(e => `<label class="champ">${esc(e.nom)}<input type="text" data-lib="${e.code}" value="${esc(libelleEquipe(e.code))}" ${dis} placeholder="ex. 4x4 Mixte · Niveau 4 · Poule 1"></label>`).join('')}
+    <p class="muted">Le nom affiché remplace le nom fédéral dans l'appli et sur les visuels des réseaux sociaux (la synchronisation n'est pas touchée). Laisser vide pour le nom d'origine.</p>
+    ${S.data.equipes.map(e => `<div class="carte"><div class="muted">${esc(e.nom)}${e.fed === 'FFVB' ? ' · FFVB' : ''}</div>
+      <label class="champ">Nom affiché<input type="text" data-nom="${e.code}" value="${esc(S.config?.equipes?.[e.code]?.nom || '')}" ${dis} placeholder="${esc(e.courtOrig || e.court)}"></label>
+      <label class="champ">Libellé<input type="text" data-lib="${e.code}" value="${esc(libelleEquipe(e.code))}" ${dis} placeholder="ex. 4x4 Mixte · Niveau 4 · Poule 1"></label></div>`).join('')}
   </details>
   <details class="carte"><summary>📅 Saison</summary>
     <label class="champ">Saison affichée<select id="saison">${S.meta.saisons.map(s => `<option value="${s}" ${s === S.saison ? 'selected' : ''}>${C.saisonLabel(s)}${s === S.meta.saisonCourante ? ' (en cours)' : ''}</option>`).join('')}</select></label>
@@ -992,6 +1075,14 @@ function brancher(tab) {
   });
   document.querySelectorAll('[data-lib]').forEach(inp => {
     inp.onchange = () => modifierConfig(c => { c.equipes = c.equipes || {}; c.equipes[inp.dataset.lib] = { ...(c.equipes[inp.dataset.lib] || {}), libelle: inp.value.trim() }; }, 'Libellé modifié (à publier)');
+  });
+  document.querySelectorAll('[data-nom]').forEach(inp => {
+    inp.onchange = () => modifierConfig(c => {
+      c.equipes = c.equipes || {};
+      const e = { ...(c.equipes[inp.dataset.nom] || {}) };
+      if (inp.value.trim()) e.nom = inp.value.trim(); else delete e.nom;
+      c.equipes[inp.dataset.nom] = e;
+    }, 'Nom affiché modifié (à publier)');
   });
 }
 
@@ -1041,6 +1132,8 @@ async function importerSauvegarde(f) {
 
 // ---------- Actions ----------
 const ACTIONS = {
+  choixVisuel: d => { LS.set('visuelChoix', { ...LS.get('visuelChoix', {}), [d.k]: d.v }); rendre(); },
+  partagerVisuel: d => partagerVisuels(d.i),
   publier, annulerBrouillon, fermerModal,
   voirCalendrier: () => { hashApres = 'calendrier'; fermerModal(); },
   filtreFed: d => { S.filtre.fed = d.v; S.filtre.equipe = ''; rendre(); },
