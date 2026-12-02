@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.7.1';
+const VERSION = '1.7.2';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -116,7 +116,7 @@ function instantane() {
   for (const r of S.configPub.reports || []) {
     if (equipe && r.equipe !== equipe) continue;
     const m = S.matchsByCode.get(r.code);
-    reports[r.id] = [r.statut, m ? libelleMatch(m, equipe) : r.code, r.dateRetenue || ''];
+    reports[r.id] = [r.statut, m ? libelleMatch(m, equipe) : r.code, r.dateRetenue || '', r.motifRefus || ''];
   }
   return { cle: `${S.saison}|${equipe}`, vu: C.todayParis(), matchs, fermetures, reports };
 }
@@ -145,6 +145,7 @@ function differences(av, ap) {
       if (n[0] === 'valide') l.push(`✔ Report validé par un administrateur : ${n[1]}, à envoyer à l'adversaire (onglet Reports)`);
       else if (n[0] === 'accepte') l.push(`🤝 Report accepté : ${n[1]}${n[2] ? `, le ${C.fmtDateCourt(n[2])}` : ''}`);
       else if (n[0] === 'refuse') l.push(`✖ Report refusé : ${n[1]}`);
+      else if (n[0] === 'rejete') l.push(`🚫 Demande de report non validée : ${n[1]}${n[3] ? ` (${n[3]})` : ''}`);
     }
   }
   return l;
@@ -576,9 +577,9 @@ function modalContact(nom) {
 }
 
 // ===== Reports =====
-const STATUTS = { attente: ['À reporter', 'b-dom'], valide: ['Validé · à envoyer', 'b-coupe'], propose: ['Proposé', 'b-warn'], accepte: ['Accepté', 'b-ok'], refuse: ['Refusé', 'b-gris'], annule: ['Abandonné', 'b-gris'] };
+const STATUTS = { attente: ['À reporter', 'b-dom'], valide: ['Validé · à envoyer', 'b-coupe'], propose: ['Proposé', 'b-warn'], accepte: ['Accepté', 'b-ok'], refuse: ['Refusé', 'b-gris'], annule: ['Abandonné', 'b-gris'], rejete: ['Demande refusée', 'b-gris'] };
 function vReports() {
-  const ordre = { attente: 0, valide: 1, propose: 2, accepte: 3 };
+  const ordre = { attente: 0, valide: 1, propose: 2, accepte: 3, rejete: 5 };
   const reps = [...(S.config.reports || [])].sort((a, b) => (ordre[a.statut] ?? 3) - (ordre[b.statut] ?? 3) || (b.cree || '').localeCompare(a.cree || ''));
   const enAttente = reps.filter(r => r.statut === 'attente').length;
   let h = `<h2>Reports</h2>
@@ -599,15 +600,16 @@ function vReports() {
     h += `<div class="carte"><div class="ligne"><span class="badge ${cls}">${lib}</span>${offic ? '<span class="badge b-ok">Officialisé sur volley34</span>' : ''}<span class="espace"></span><span class="muted">${r.cree ? 'créé le ' + C.fmtDateCourt(r.cree) : ''}</span></div>
       <div class="qui" style="font-weight:600;margin-top:6px">${m ? esc(libelleMatch(m, r.equipe)) : esc(r.code)}</div>
       <div class="muted">Date initiale : ${r.dateInitiale ? C.fmtDateCourt(r.dateInitiale) : '?'}${m && m.date !== r.dateInitiale ? ` · date volley34 actuelle : ${C.fmtDateCourt(m.date)}` : ''}</div>
-      ${r.demandePar ? `<div class="muted">Demandé par ${esc(r.demandePar)}${r.valideLe ? `, validé le ${C.fmtDateCourt(r.valideLe)}` : ''}</div>` : ''}
-      ${r.datesProposees?.length ? `<div class="muted">${r.statut === 'valide' ? 'Dates validées' : 'Proposé'} : ${r.datesProposees.map(libDateProp).join(', ')}</div>` : ''}
+      ${r.demandePar ? `<div class="muted">Demandé par ${esc(r.demandePar)}${r.valideLe ? `, validé le ${C.fmtDateCourt(r.valideLe)}` : ''}${r.rejeteLe ? `, refusé le ${C.fmtDateCourt(r.rejeteLe)}` : ''}</div>` : ''}
+      ${r.statut === 'rejete' && r.motifRefus ? `<div class="muted">🚫 Motif : ${esc(r.motifRefus)}</div>` : ''}
+      ${r.datesProposees?.length ? `<div class="muted">${{ valide: 'Dates validées', rejete: 'Dates demandées' }[r.statut] || 'Proposé'} : ${r.datesProposees.map(libDateProp).join(', ')}</div>` : ''}
       ${r.dateRetenue ? `<div><strong>Retenu : ${C.fmtDateCourt(r.dateRetenue)}</strong>${r.reserveTerrain ? ' (terrain réservé chez nous)' : ''}</div>` : ''}
       ${r.salleIndispo ? `<div class="muted">❌ Match annulé : ${esc(r.motif || 'salle indisponible')}</div>` : ''}
       ${r.notes ? `<div class="muted">📝 ${esc(r.notes)}</div>` : ''}
       ${['attente', 'valide', 'propose'].includes(r.statut) && m && m.fed !== 'FFVB' && m.date >= C.todayParis() ? `<div class="btns"><button class="btn petit principal" data-act="reporter" data-code="${r.code}" data-equipe="${r.equipe}">📨 ${{ attente: 'Proposer des dates', valide: 'Envoyer à l\'adversaire' }[r.statut] || 'Relancer / autres dates'}</button></div>` : ''}
       ${estAdmin() ? `<div class="btns">
         ${r.statut === 'valide' ? `<button class="btn petit" data-act="statutReport" data-id="${r.id}" data-v="propose" title="Le capitaine a envoyé le message à l'adversaire">📨 Envoyé</button>` : ''}
-        ${r.statut !== 'accepte' ? `<button class="btn petit" data-act="accepterReport" data-id="${r.id}">✔ Accepté</button>` : ''}
+        ${!['accepte', 'rejete'].includes(r.statut) ? `<button class="btn petit" data-act="accepterReport" data-id="${r.id}">✔ Accepté</button>` : ''}
         ${r.statut === 'propose' ? `<button class="btn petit" data-act="statutReport" data-id="${r.id}" data-v="refuse">✖ Refusé</button>` : ''}
         ${['attente', 'valide', 'propose', 'accepte'].includes(r.statut) ? `<button class="btn petit" data-act="statutReport" data-id="${r.id}" data-v="annule" title="Abandonner ce report (le match reprend sa date initiale)">Abandonner</button>` : ''}
         <button class="btn petit danger" data-act="supprimerReport" data-id="${r.id}">Supprimer</button></div>` : ''}
@@ -791,7 +793,7 @@ function rendreReport() {
         <button class="btn petit" data-act="ajoutHors">Ajouter cette date</button></details>` : ''}` : ''}
     ${envoi}
     <div class="btns">
-      ${admin && W.demande ? '<button class="btn principal" data-act="validerDemande">✔ Valider la demande</button>' : ''}
+      ${admin && W.demande ? '<button class="btn principal" data-act="validerDemande">✔ Valider la demande</button><button class="btn danger" data-act="refuserDemande">✖ Refuser la demande</button>' : ''}
       ${admin && !W.demande ? `<button class="btn principal" data-act="enregistrerReport">${W.reportId ? 'Mettre à jour le suivi (dates proposées)' : 'Enregistrer dans le suivi'}</button>` : ''}
       <button class="btn" data-act="fermerModal">Fermer</button>
     </div>`);
@@ -1009,6 +1011,31 @@ const ACTIONS = {
   copierMsg: () => copier(W.texte),
   partagerMsg: () => navigator.share({ text: W.texte }).catch(() => {}),
   enregistrerReport: () => { if (enregistrerDansSuivi('propose')) fermerModal(); },
+  refuserDemande: () => {
+    const m = S.matchsByCode.get(W.code);
+    const dem = W.demande, dates = datesChoisies(), mode = W.mode, code = W.code, equipe = W.equipe;
+    ouvrirModal(`<h2>Refuser la demande</h2><p class="muted">${esc(libelleMatch(m, equipe))} — demande de ${esc(dem?.s || '?')}</p>
+      <label class="champ">Motif (transmis au capitaine)<textarea id="motifRefus" rows="3" placeholder="ex. créneaux réservés aux entraînements jeunes ce mois-ci"></textarea></label>
+      <div class="btns"><button class="btn danger" id="okRefus">Refuser</button><button class="btn" data-act="fermerModal">Annuler</button></div>`);
+    $('#okRefus').onclick = () => {
+      const motif = $('#motifRefus').value.trim();
+      const ok = modifierConfig(c => {
+        c.reports = c.reports || [];
+        c.reports.push({ id: uid(), code, equipe, statut: 'rejete', mode, cree: dem?.t || C.todayParis(), dateInitiale: m.date, datesProposees: dates, demandePar: dem?.s || '', rejeteLe: C.todayParis(), motifRefus: motif });
+      }, 'Demande refusée (à publier)');
+      if (!ok) return;
+      // message de réponse au capitaine (numéro choisi dans l'appli de messagerie)
+      const sig = LS.get('signature', '') || 'un administrateur ASVG';
+      const txt = `Bonjour${dem?.s ? ' ' + dem.s.split(/[ (]/)[0] : ''},\n\nTa demande de report pour ${libelleMatch(m, equipe)} (prévu le ${C.fmtDateLong(m.date)}) n'est pas validée${motif ? ` : ${motif}` : '.'}\n\n${sig}`;
+      ouvrirModal(`<h2>Demande refusée</h2><p class="muted">Enregistré dans le suivi : pensez à <strong>publier</strong>. Prévenez le capitaine :</p>
+        <textarea readonly rows="6">${esc(txt)}</textarea>
+        <div class="btns"><a class="btn principal" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="sms:?&body=${encodeURIComponent(txt)}">SMS</a>
+        <a class="btn" href="mailto:?subject=${encodeURIComponent('Demande de report non validée')}&body=${encodeURIComponent(txt)}">E-mail</a>
+        <button class="btn" data-act="copier" data-txt="${esc(txt)}">Copier</button></div>
+        <div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`);
+    };
+  },
   validerDemande: () => {
     if (W.mode !== 'demande' && !W.choix.size) return toast('Cochez au moins un créneau');
     if (enregistrerDansSuivi('valide', { demandePar: W.demande?.s || '', valideLe: C.todayParis() })) fermerModal();
