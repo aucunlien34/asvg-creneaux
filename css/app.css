@@ -188,3 +188,8 @@ details.carte summary { cursor: pointer; font-weight: 600; }
 .ligne-match { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--bord); font-size: 13.5px; }
 .ligne-match:first-child { border-top: 0; }
 .ligne-match .hm { font-weight: 700; min-width: 44px; }
+
+/* Tuto d'installation */
+ol.tuto { margin: 8px 0; padding-left: 22px; line-height: 1.5; }
+ol.tuto li { margin: 6px 0; }
+.icone-tuto { display: inline-block; min-width: 1.6em; text-align: center; border: 1px solid var(--bord, #444); border-radius: 6px; padding: 0 4px; }
