@@ -100,5 +100,7 @@
    "dateInitiale": "2026-12-09"
   }
  ],
- "visuels": {}
+ "visuels": {
+  "theme": "saison"
+ }
 }
