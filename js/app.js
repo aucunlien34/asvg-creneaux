@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.9.4';
+const VERSION = '1.9.5';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1447,6 +1447,7 @@ const ACTIONS = {
   choixTheme: d => {
     LS.set('theme', d.v);
     if (d.v === 'sombre') document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', d.v === 'sombre' ? '#1e1e1e' : '#ffffff');
     rendre();
   },
   choixVisuel: d => { LS.set('visuelChoix', { ...LS.get('visuelChoix', {}), [d.k]: d.v }); rendre(); },

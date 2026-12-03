@@ -6,7 +6,7 @@
 <title>ASVG Créneaux</title>
 <meta name="description" content="Créneaux, calendrier, résultats et reports des équipes ASVG (FSGT 34 et FFVB)">
 <meta name="theme-color" content="#ffffff">
-<script>try { if (JSON.parse(localStorage.getItem('asvg.theme')) === 'sombre') document.documentElement.dataset.theme = 'dark'; } catch { /* rien */ }</script>
+<script>try { if (JSON.parse(localStorage.getItem('asvg.theme')) === 'sombre') { document.documentElement.dataset.theme = 'dark'; document.querySelector('meta[name=theme-color]').content = '#1e1e1e'; } } catch { /* rien */ }</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
