@@ -9,5 +9,48 @@
    "lieu": "Halle des Sports Patrice CANAYER (Gigean)"
   },
   "match": "ASVG/Club Dorothée – VLM/5A Paf Attack!"
+ },
+ {
+  "detecte": "2026-12-03",
+  "code": "2027-M000427",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-03-03",
+   "heure": "20:30",
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)"
+  },
+  "match": "ASVG/Club Dorothée – VLM/5A Paf Attack!"
+ },
+ {
+  "detecte": "2026-12-03",
+  "code": "2027-M000517",
+  "type": "modifie",
+  "avant": {
+   "date": "2026-11-23",
+   "heure": "20:00",
+   "lieu": "Halle des Sports (Pignan)"
+  },
+  "apres": {
+   "date": "2026-11-25",
+   "heure": "20:30",
+   "lieu": "Halle des Sports (Pignan)"
+  },
+  "match": "OLAP/La Cucaracha – ASVG/WASHS"
+ },
+ {
+  "detecte": "2026-12-03",
+  "code": "2027-M000399",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-03-02",
+   "heure": "20:00",
+   "lieu": "Gymnase François RABELAIS (Alco)"
+  },
+  "apres": {
+   "date": "2026-12-08",
+   "heure": "20:00",
+   "lieu": "Gymnase François RABELAIS (Alco)"
+  },
+  "match": "VLM/5A Paf Attack! – ASVG/Club Dorothée"
  }
 ]

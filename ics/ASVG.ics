@@ -537,28 +537,6 @@ TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-M000517@asvg-creneaux
-DTSTAMP:20260901T000000Z
-DTSTART;TZID=Europe/Paris:20261123T200000
-DTEND;TZID=Europe/Paris:20261123T220000
-SUMMARY:🚗 EXT WASHS vs OLAP/La Cucaracha
-LOCATION:Halle des Sports (Pignan)\, Avenue de l'Europe\, 34570 Pignan
-GEO:43.580366;3.761414
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
- iveau 1\nOLAP/La Cucaracha reçoit ASVG/WASHS\nLieu : Halle des Sports (Pi
- gnan)\nAdresse : Avenue de l'Europe\, 34570 Pignan\nGoogle Maps : https://
- www.google.com/maps/search/?api=1&query=43.580366\,3.761414\nWaze : https:
- //waze.com/ul?ll=43.580366\,3.761414&navigate=yes\nFeuille de match : http
- s://www.volley34.fr/data/FDM/FDM_2027-M000517.pdf\nCode match : 2027-M0005
- 17
-URL:https://www.volley34.fr/data/FDM/FDM_2027-M000517.pdf
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🚗 EXT WASHS vs OLAP/La Cucaracha
-TRIGGER:-PT24H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:2027-M000419@asvg-creneaux
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261125T203000
@@ -601,6 +579,28 @@ URL:https://www.volley34.fr/data/FDM/FDM_2027-M000422.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🏠 DOM NEW TEAM ONTHE BLOCK vs VCV/Jack'Ass
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000517@asvg-creneaux
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Europe/Paris:20261125T203000
+DTEND;TZID=Europe/Paris:20261125T223000
+SUMMARY:🚗 EXT WASHS vs OLAP/La Cucaracha
+LOCATION:Halle des Sports (Pignan)\, Avenue de l'Europe\, 34570 Pignan
+GEO:43.580366;3.761414
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Masculin · N
+ iveau 1\nOLAP/La Cucaracha reçoit ASVG/WASHS\nLieu : Halle des Sports (Pi
+ gnan)\nAdresse : Avenue de l'Europe\, 34570 Pignan\nGoogle Maps : https://
+ www.google.com/maps/search/?api=1&query=43.580366\,3.761414\nWaze : https:
+ //waze.com/ul?ll=43.580366\,3.761414&navigate=yes\nFeuille de match : http
+ s://www.volley34.fr/data/FDM/FDM_2027-M000517.pdf\nCode match : 2027-M0005
+ 17
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000517.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT WASHS vs OLAP/La Cucaracha
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -858,6 +858,29 @@ DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Régionale 2 Féminine vs BEZIERS VOLLEY 4 (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000399@asvg-creneaux
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Europe/Paris:20261208T200000
+DTEND;TZID=Europe/Paris:20261208T220000
+SUMMARY:🚗 EXT Club Dorothée vs VLM/5A Paf Attack!
+LOCATION:Gymnase François RABELAIS (Alco)\, Rue de Malbosc\, 34070 Montpel
+ lier
+GEO:43.624831;3.834872
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 4 · Poule 1\nVLM/5A Paf Attack! reçoit ASVG/Club Dorothée\nLieu : Gy
+ mnase François RABELAIS (Alco)\nAdresse : Rue de Malbosc\, 34070 Montpell
+ ier\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.6248
+ 31\,3.834872\nWaze : https://waze.com/ul?ll=43.624831\,3.834872&navigate=y
+ es\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000399.p
+ df\nCode match : 2027-M000399
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000399.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Club Dorothée vs VLM/5A Paf Attack!
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -1618,25 +1641,28 @@ TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-M000399@asvg-creneaux
-DTSTAMP:20260901T000000Z
-DTSTART;TZID=Europe/Paris:20270302T200000
-DTEND;TZID=Europe/Paris:20270302T220000
-SUMMARY:🚗 EXT Club Dorothée vs VLM/5A Paf Attack!
-LOCATION:Gymnase François RABELAIS (Alco)\, Rue de Malbosc\, 34070 Montpel
- lier
-GEO:43.624831;3.834872
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
- au 4 · Poule 1\nVLM/5A Paf Attack! reçoit ASVG/Club Dorothée\nLieu : Gy
- mnase François RABELAIS (Alco)\nAdresse : Rue de Malbosc\, 34070 Montpell
- ier\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.6248
- 31\,3.834872\nWaze : https://waze.com/ul?ll=43.624831\,3.834872&navigate=y
- es\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000399.p
- df\nCode match : 2027-M000399
-URL:https://www.volley34.fr/data/FDM/FDM_2027-M000399.pdf
+UID:2027-M000427@asvg-creneaux
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Europe/Paris:20270303T203000
+DTEND;TZID=Europe/Paris:20270303T223000
+SUMMARY:❌ ANNULÉ (à reporter) – 🏠 DOM Club Dorothée vs VLM/5A Paf
+  Attack!
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:⚠️ Salle indisponible : match annulé à cette date. Nouvel
+ le date à fixer.\nMatch à DOMICILE — Championnat FSGT · 4x4 Mixte · 
+ Niveau 4 · Poule 1\nASVG/Club Dorothée reçoit VLM/5A Paf Attack!\nLieu 
+ : Halle des Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\
+ , 34770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&qu
+ ery=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543
+ &navigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_202
+ 7-M000427.pdf\nCode match : 2027-M000427
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000427.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🚗 EXT Club Dorothée vs VLM/5A Paf Attack!
+DESCRIPTION:❌ ANNULÉ (à reporter) – 🏠 DOM Club Dorothée vs VLM/5A
+  Paf Attack!
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT

@@ -2,8 +2,13 @@ name: Synchro volley34 + FFVB
 
 on:
   schedule:
-    - cron: '17 4,10,16,21 * * *'   # 4 fois par jour (UTC)
+    - cron: '17 * * * *'   # toutes les heures : GitHub saute ou retarde beaucoup de passages programmés
   workflow_dispatch:
+    inputs:
+      visuels:
+        description: 'Régénérer tous les visuels'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['data/config.json', 'data/gymnases-verif.json', 'js/core.js', 'scripts/**', 'package.json']
@@ -30,7 +35,7 @@ jobs:
       - name: Visuels de la semaine écoulée (régénérés seulement si les scores changent)
         continue-on-error: true
         env:
-          VISUELS_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}   # lancement manuel : tout régénérer
+          VISUELS_FORCE: ${{ inputs.visuels && '1' || '' }}   # case « Régénérer tous les visuels » cochée au lancement manuel
         run: node scripts/visuels.mjs
       - name: Publier les changements
         run: |

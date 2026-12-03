@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.8.2';
+const VERSION = '1.8.3';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -585,7 +585,8 @@ function carteMatch(m, equipe) {
     m.fed === 'FFVB' ? `<span class="badge b-coupe">FFVB · ${esc(m.niveau || '')}</span>` : '',
     m.plateau ? '<span class="badge b-gris">Plateau</span>' : '',
     !m.heure ? '<span class="badge b-warn">Heure à confirmer</span>' : '',
-    m.reporte ? '<span class="badge b-warn">Reporté</span>' : '',
+    m.reporte ? `<span class="badge b-warn">Reporté${m.dateOrigine && m.dateOrigine !== m.date ? ` (prévu le ${C.fmtDateCourt(m.dateOrigine)})` : ''}</span>` : '',
+    m.dateDouteuse ? '<span class="badge b-warn">Date à confirmer avec la FSGT</span>' : '',
     an ? `<span class="badge b-dom">❌ Annulé · ${esc(an.motif || 'salle indisponible')}</span>` : '',
     etatRep ? `<span class="badge b-warn">${etatRep}</span>` : '',
   ].join(' ');

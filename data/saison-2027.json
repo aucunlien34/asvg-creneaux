@@ -257,6 +257,7 @@
    "gym": "MTP_RAMEL",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000508.pdf",
    "reporte": false,
+   "dateOrigine": "2026-11-03",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -278,6 +279,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000184.pdf",
    "reporte": false,
+   "dateOrigine": "2026-11-04",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -299,6 +301,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000407.pdf",
    "reporte": false,
+   "dateOrigine": "2026-11-04",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -389,6 +392,7 @@
    "gym": "V2M_HALLES_SPORTS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000189.pdf",
    "reporte": false,
+   "dateOrigine": "2026-11-12",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -506,6 +510,7 @@
    "gym": "SMTP_HALLE_SPORTS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000514.pdf",
    "reporte": false,
+   "dateOrigine": "2026-11-17",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -527,6 +532,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000194.pdf",
    "reporte": false,
+   "dateOrigine": "2026-11-18",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -548,6 +554,7 @@
    "gym": "V2M_HALLES_SPORTS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000415.pdf",
    "reporte": false,
+   "dateOrigine": "2026-11-19",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -599,27 +606,6 @@
    "maj": "2026-11-30"
   },
   {
-   "code": "2027-M000517",
-   "comp": "CH",
-   "date": "2026-11-23",
-   "heure": "20:00",
-   "dom": {
-    "code": "OLAP3",
-    "nom": "OLAP/La Cucaracha"
-   },
-   "ext": {
-    "code": "ASVGX1",
-    "nom": "ASVG/WASHS"
-   },
-   "lieu": "Halle des Sports (Pignan)",
-   "gym": "PIGNAN_HALLE_SPORTS",
-   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000517.pdf",
-   "reporte": false,
-   "fed": "FSGT",
-   "occupation": 1,
-   "maj": "2026-09-01"
-  },
-  {
    "code": "2027-M000419",
    "comp": "CH",
    "date": "2026-11-25",
@@ -636,6 +622,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000419.pdf",
    "reporte": false,
+   "dateOrigine": "2026-11-25",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -657,9 +644,32 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000422.pdf",
    "reporte": false,
+   "dateOrigine": "2026-11-25",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000517",
+   "comp": "CH",
+   "date": "2026-11-25",
+   "heure": "20:30",
+   "dom": {
+    "code": "OLAP3",
+    "nom": "OLAP/La Cucaracha"
+   },
+   "ext": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "lieu": "Halle des Sports (Pignan)",
+   "gym": "PIGNAN_HALLE_SPORTS",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000517.pdf",
+   "reporte": true,
+   "dateOrigine": "2026-11-23",
+   "fed": "FSGT",
+   "occupation": 1,
+   "maj": "2026-12-03"
   },
   {
    "code": "2027-M000198",
@@ -678,6 +688,7 @@
    "gym": "QUISSAC",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000198.pdf",
    "reporte": false,
+   "dateOrigine": "2026-11-26",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -768,6 +779,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000201.pdf",
    "reporte": false,
+   "dateOrigine": "2026-12-02",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -789,6 +801,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000522.pdf",
    "reporte": false,
+   "dateOrigine": "2026-12-02",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -810,6 +823,7 @@
    "gym": "QUISSAC",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000426.pdf",
    "reporte": false,
+   "dateOrigine": "2026-12-03",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -932,6 +946,28 @@
    "maj": "2026-11-30"
   },
   {
+   "code": "2027-M000399",
+   "comp": "CH",
+   "date": "2026-12-08",
+   "heure": "20:00",
+   "dom": {
+    "code": "VLMX7",
+    "nom": "VLM/5A Paf Attack!"
+   },
+   "ext": {
+    "code": "ASVGX2",
+    "nom": "ASVG/Club Dorothée"
+   },
+   "lieu": "Gymnase François RABELAIS (Alco)",
+   "gym": "MTP_RABELAIS",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000399.pdf",
+   "reporte": true,
+   "dateOrigine": "2027-03-02",
+   "fed": "FSGT",
+   "occupation": 1,
+   "maj": "2026-12-03"
+  },
+  {
    "code": "2027-M000429",
    "comp": "CH",
    "date": "2026-12-09",
@@ -948,6 +984,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000429.pdf",
    "reporte": false,
+   "dateOrigine": "2026-12-09",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -969,6 +1006,7 @@
    "gym": "CASTELNAU_JC",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000204.pdf",
    "reporte": false,
+   "dateOrigine": "2026-12-10",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -990,6 +1028,7 @@
    "gym": "SGDO_CCR",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000527.pdf",
    "reporte": false,
+   "dateOrigine": "2026-12-10",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1036,6 +1075,7 @@
    "gym": "MTP_RABELAIS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000432.pdf",
    "reporte": false,
+   "dateOrigine": "2026-12-15",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1057,6 +1097,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000207.pdf",
    "reporte": false,
+   "dateOrigine": "2026-12-16",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1078,6 +1119,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000532.pdf",
    "reporte": false,
+   "dateOrigine": "2026-12-16",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1099,6 +1141,7 @@
    "gym": "VAILHAUQUES_SALLE_POLYV",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000431.pdf",
    "reporte": false,
+   "dateOrigine": "2026-12-17",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1120,6 +1163,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000411.pdf",
    "reporte": false,
+   "dateOrigine": "2027-01-06",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1141,6 +1185,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000412.pdf",
    "reporte": false,
+   "dateOrigine": "2027-01-06",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1162,6 +1207,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000511.pdf",
    "reporte": false,
+   "dateOrigine": "2027-01-06",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1206,6 +1252,7 @@
    "gym": "SMTP_HALLE_SPORTS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000156.pdf",
    "reporte": false,
+   "dateOrigine": "2027-01-12",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1227,6 +1274,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000379.pdf",
    "reporte": false,
+   "dateOrigine": "2027-01-13",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1248,6 +1296,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000480.pdf",
    "reporte": false,
+   "dateOrigine": "2027-01-13",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1292,6 +1341,7 @@
    "gym": "BOIRARGUES_PALAIS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000483.pdf",
    "reporte": false,
+   "dateOrigine": "2027-01-18",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1313,6 +1363,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000161.pdf",
    "reporte": false,
+   "dateOrigine": "2027-01-20",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1334,6 +1385,7 @@
    "gym": "QUISSAC",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000383.pdf",
    "reporte": false,
+   "dateOrigine": "2027-01-21",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1355,6 +1407,7 @@
    "gym": "V2M_HALLES_SPORTS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000384.pdf",
    "reporte": false,
+   "dateOrigine": "2027-01-21",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1376,6 +1429,7 @@
    "gym": "VAILHAUQUES_SALLE_POLYV",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000166.pdf",
    "reporte": false,
+   "dateOrigine": "2027-01-26",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1397,6 +1451,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000387.pdf",
    "reporte": false,
+   "dateOrigine": "2027-01-27",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1418,6 +1473,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000486.pdf",
    "reporte": false,
+   "dateOrigine": "2027-01-27",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1462,6 +1518,7 @@
    "gym": "CLAPIERS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000391.pdf",
    "reporte": false,
+   "dateOrigine": "2027-02-01",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1483,6 +1540,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000170.pdf",
    "reporte": false,
+   "dateOrigine": "2027-02-03",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1504,6 +1562,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000489.pdf",
    "reporte": false,
+   "dateOrigine": "2027-02-03",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1525,6 +1584,7 @@
    "gym": "VAILHAUQUES_SALLE_POLYV",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000394.pdf",
    "reporte": false,
+   "dateOrigine": "2027-02-04",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1546,6 +1606,7 @@
    "gym": "VDRG_CHIRAC",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000494.pdf",
    "reporte": false,
+   "dateOrigine": "2027-02-22",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1567,6 +1628,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000398.pdf",
    "reporte": false,
+   "dateOrigine": "2027-02-24",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1588,6 +1650,7 @@
    "gym": "GDM_PALAIS_SPORTS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000173.pdf",
    "reporte": false,
+   "dateOrigine": "2027-02-25",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1632,30 +1695,33 @@
    "gym": "CLAPIERS",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000401.pdf",
    "reporte": false,
+   "dateOrigine": "2027-03-01",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
   },
   {
-   "code": "2027-M000399",
+   "code": "2027-M000427",
    "comp": "CH",
-   "date": "2027-03-02",
-   "heure": "20:00",
+   "date": "2027-03-03",
+   "heure": "20:30",
    "dom": {
-    "code": "VLMX7",
-    "nom": "VLM/5A Paf Attack!"
-   },
-   "ext": {
     "code": "ASVGX2",
     "nom": "ASVG/Club Dorothée"
    },
-   "lieu": "Gymnase François RABELAIS (Alco)",
-   "gym": "MTP_RABELAIS",
-   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000399.pdf",
-   "reporte": false,
+   "ext": {
+    "code": "VLMX7",
+    "nom": "VLM/5A Paf Attack!"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000427.pdf",
+   "reporte": true,
+   "dateOrigine": "2026-12-09",
+   "dateDouteuse": true,
    "fed": "FSGT",
    "occupation": 1,
-   "maj": "2026-09-01"
+   "maj": "2026-12-03"
   },
   {
    "code": "2027-M000176",
@@ -1674,6 +1740,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000176.pdf",
    "reporte": false,
+   "dateOrigine": "2027-03-03",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1695,6 +1762,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000499.pdf",
    "reporte": false,
+   "dateOrigine": "2027-03-03",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1716,6 +1784,7 @@
    "gym": "VAILHAUQUES_SALLE_POLYV",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000179.pdf",
    "reporte": false,
+   "dateOrigine": "2027-03-09",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1737,6 +1806,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000403.pdf",
    "reporte": false,
+   "dateOrigine": "2027-03-10",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1758,6 +1828,7 @@
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000404.pdf",
    "reporte": false,
+   "dateOrigine": "2027-03-10",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1779,6 +1850,7 @@
    "gym": "MTP_TESSE",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000504.pdf",
    "reporte": false,
+   "dateOrigine": "2027-03-11",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1901,13 +1973,6 @@
  ],
  "adverses": [
   {
-   "code": "2027-M000506",
-   "date": "2026-11-02",
-   "heure": "20:00",
-   "dom": "LAMVACM1",
-   "ext": "SMDT6"
-  },
-  {
    "code": "2027-M000507",
    "date": "2026-11-05",
    "heure": "20:00",
@@ -1922,32 +1987,11 @@
    "ext": "VCVX5"
   },
   {
-   "code": "2027-M000183",
-   "date": "2026-11-05",
-   "heure": "20:15",
-   "dom": "VCCV3",
-   "ext": "VCVX3"
-  },
-  {
-   "code": "2027-M000409",
-   "date": "2026-11-05",
-   "heure": "20:15",
-   "dom": "V2M4",
-   "ext": "VLMX7"
-  },
-  {
    "code": "2027-M000186",
    "date": "2026-11-05",
    "heure": "20:30",
    "dom": "MJCCVX1",
    "ext": "V2MX4"
-  },
-  {
-   "code": "2027-M000408",
-   "date": "2026-11-05",
-   "heure": "20:45",
-   "dom": "VCVX8",
-   "ext": "VCCV4"
   },
   {
    "code": "2027-M000505",
@@ -1964,6 +2008,13 @@
    "ext": "SMDT6"
   },
   {
+   "code": "2027-M000183",
+   "date": "2026-11-09",
+   "heure": "20:15",
+   "dom": "VCCV3",
+   "ext": "VCVX3"
+  },
+  {
    "code": "2027-M000512",
    "date": "2026-11-09",
    "heure": "20:30",
@@ -1978,6 +2029,13 @@
    "ext": "VCVX8"
   },
   {
+   "code": "2027-M000408",
+   "date": "2026-11-10",
+   "heure": "20:30",
+   "dom": "VCVX8",
+   "ext": "VCCV4"
+  },
+  {
    "code": "2027-M000190",
    "date": "2026-11-10",
    "heure": "20:30",
@@ -1985,18 +2043,18 @@
    "ext": "MJCCVX1"
   },
   {
-   "code": "2027-M000187",
-   "date": "2026-11-10",
-   "heure": "20:30",
-   "dom": "VCVX3",
-   "ext": "SMDT1"
-  },
-  {
    "code": "2027-M000188",
    "date": "2026-11-12",
    "heure": "20:15",
    "dom": "VCCV3",
    "ext": "AVGMX5"
+  },
+  {
+   "code": "2027-M000187",
+   "date": "2026-11-12",
+   "heure": "20:45",
+   "dom": "VCVX3",
+   "ext": "SMDT1"
   },
   {
    "code": "2027-M000510",
@@ -2011,13 +2069,6 @@
    "heure": "20:00",
    "dom": "LAMVACM1",
    "ext": "CASTRIESM2"
-  },
-  {
-   "code": "2027-M000515",
-   "date": "2026-11-17",
-   "heure": "19:45",
-   "dom": "AS3MT8",
-   "ext": "SGDO2"
   },
   {
    "code": "2027-M000192",
@@ -2111,13 +2162,6 @@
    "ext": "LAMVACM1"
   },
   {
-   "code": "2027-M000523",
-   "date": "2026-11-30",
-   "heure": "20:00",
-   "dom": "LAMVACM1",
-   "ext": "VLM1"
-  },
-  {
    "code": "2027-M000424",
    "date": "2026-11-30",
    "heure": "20:30",
@@ -2146,18 +2190,18 @@
    "ext": "VCCV3"
   },
   {
+   "code": "2027-M000523",
+   "date": "2026-12-03",
+   "heure": "20:00",
+   "dom": "LAMVACM1",
+   "ext": "VLM1"
+  },
+  {
    "code": "2027-M000200",
    "date": "2026-12-03",
    "heure": "20:15",
    "dom": "V2MX4",
    "ext": "VCVX5"
-  },
-  {
-   "code": "2027-M000199",
-   "date": "2026-12-03",
-   "heure": "20:30",
-   "dom": "MJCCVX1",
-   "ext": "VCVX3"
   },
   {
    "code": "2027-M000425",
@@ -2223,13 +2267,6 @@
    "ext": "OLAP3"
   },
   {
-   "code": "2027-M000434",
-   "date": "2026-12-14",
-   "heure": "20:30",
-   "dom": "CLAPIERSX6",
-   "ext": "V2M4"
-  },
-  {
    "code": "2027-M000530",
    "date": "2026-12-14",
    "heure": "20:30",
@@ -2237,11 +2274,11 @@
    "ext": "SGDO2"
   },
   {
-   "code": "2027-M000531",
-   "date": "2026-12-15",
-   "heure": "20:00",
-   "dom": "SMDT6",
-   "ext": "AS3MT8"
+   "code": "2027-M000434",
+   "date": "2026-12-14",
+   "heure": "20:30",
+   "dom": "CLAPIERSX6",
+   "ext": "V2M4"
   },
   {
    "code": "2027-M000209",
@@ -2249,6 +2286,13 @@
    "heure": "20:00",
    "dom": "SMDT1",
    "ext": "MJCCVX1"
+  },
+  {
+   "code": "2027-M000531",
+   "date": "2026-12-15",
+   "heure": "20:00",
+   "dom": "SMDT6",
+   "ext": "AS3MT8"
   },
   {
    "code": "2027-M000208",
@@ -2263,6 +2307,34 @@
    "heure": "20:15",
    "dom": "V2MX4",
    "ext": "AVGMX5"
+  },
+  {
+   "code": "2027-M000506",
+   "date": "2027-01-04",
+   "heure": "20:00",
+   "dom": "LAMVACM1",
+   "ext": "SMDT6"
+  },
+  {
+   "code": "2027-M000409",
+   "date": "2027-01-07",
+   "heure": "20:15",
+   "dom": "V2M4",
+   "ext": "VLMX7"
+  },
+  {
+   "code": "2027-M000199",
+   "date": "2027-01-07",
+   "heure": "20:30",
+   "dom": "MJCCVX1",
+   "ext": "VCVX3"
+  },
+  {
+   "code": "2027-M000515",
+   "date": "2027-01-08",
+   "heure": "20:00",
+   "dom": "AS3MT8",
+   "ext": "SGDO2"
   },
   {
    "code": "2027-M000477",

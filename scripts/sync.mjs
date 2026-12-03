@@ -59,7 +59,8 @@ const equipesClub = new Map(equipesApi.filter(e => e.CodeClub === CLUB).map(e =>
 
 // --- Calendrier : septembre → juillet ---
 const mois = [];
-for (let i = 0; i < 11; i++) { const m = ((8 + i) % 12) + 1; mois.push({ m, y: m >= 9 ? saison - 1 : saison }); }
+// volley34 range les matchs à leur date retenue (FinalDate) : on lit aussi l'année d'avant (dates mal saisies)
+for (let i = 0; i < 24; i++) { const m = ((8 + i) % 12) + 1; mois.push({ m, y: saison - 2 + Math.floor((8 + i) / 12) }); }
 const events = [];
 for (const { m, y } of mois) {
   const d = await post('Calendriers.asmx/GetCalendar',
@@ -71,7 +72,11 @@ const brut = events.filter(e => e.CalendarEventType === 'M' && e.MatchCode && !v
 const estClub = (code, nom) => (code || '').startsWith(CLUB) || /^ASVG\//i.test(nom || '');
 
 function versMatch(e) {
-  const debut = parseNetDate(e.CalendarEventStartDate);
+  // FinalDate = date retenue après report ; CalendarEventStartDate = date d'origine
+  const origine = parseNetDate(e.CalendarEventStartDate);
+  let debut = parseNetDate(e.FinalDate || e.CalendarEventStartDate), douteux = false;
+  // date antérieure à la saison = faute de frappe d'année sur volley34 : ramenée dans la saison et signalée
+  if (parisParts(debut).date < `${saison - 1}-08-01`) { debut = new Date(debut); debut.setFullYear(debut.getFullYear() + 1); douteux = true; }
   const { date, heure } = parisParts(debut);
   const lieu = cleanSpaces(e.CalendarEventPlace);
   return {
@@ -80,7 +85,9 @@ function versMatch(e) {
     ext: { code: e.EquipeVisiteursCode, nom: cleanSpaces(e.NomVisiteurs) },
     lieu, gym: gymParNom.get(norm(lieu)) || null,
     fdm: e.FDM ? VOLLEY34 + e.FDM : '',
-    reporte: !!e.MatchReporte,
+    reporte: !!e.MatchReporte || +debut !== +origine,
+    dateOrigine: parisParts(origine).date,
+    ...(douteux ? { dateDouteuse: true } : {}),
   };
 }
 const club = brut.filter(e => estClub(e.EquipeLocauxCode, e.NomLocaux) || estClub(e.EquipeVisiteursCode, e.NomVisiteurs)).map(versMatch);
