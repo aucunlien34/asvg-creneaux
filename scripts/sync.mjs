@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   VOLLEY34, SITE_URL, norm, cleanSpaces, courtNom, parseNetDate, parisParts, todayParis, saisonCourante,
-  construireICS, saisonLabel, matchsAnnules,
+  construireICS, saisonLabel, matchsAnnules, cleLogo,
 } from '../js/core.js';
 import { decouvrirPoules, chargerFfvb } from './ffvb.mjs';
 import { resultatsVolley34 } from './volley34-resultats.mjs';
@@ -98,6 +98,28 @@ const adversairesCodes = new Set(club.flatMap(m => [m.dom.code, m.ext.code]).fil
 const adverses = brut.filter(e => !club.some(m => m.code === e.MatchCode) && (adversairesCodes.has(e.EquipeLocauxCode) || adversairesCodes.has(e.EquipeVisiteursCode)))
   .map(e => { const m = versMatch(e); return { code: m.code, date: m.date, heure: m.heure, dom: m.dom.code, ext: m.ext.code }; })
   .sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure));
+
+// --- Logos des clubs FSGT adverses (fournis par volley34) : logos/<clé>.png, téléchargés une seule fois ---
+const LOGOS = path.join(ROOT, 'logos');
+fs.mkdirSync(LOGOS, { recursive: true });
+{
+  const aCharger = new Map();
+  for (const e of brut) for (const [nom, url] of [[e.NomLocaux, e.LogoLocaux], [e.NomVisiteurs, e.LogoVisiteurs]]) {
+    const k = cleLogo(nom);
+    if (k && k !== 'v34-asvg' && url && !aCharger.has(k) && !['png', 'jpg', 'webp'].some(x => fs.existsSync(path.join(LOGOS, `${k}.${x}`)))) aCharger.set(k, url.replace(/^http:/, 'https:'));
+  }
+  let n = 0;
+  for (const [k, url] of aCharger) {
+    try {
+      const r = await fetch(url);
+      const type = r.headers.get('content-type') || '';
+      if (!r.ok || !/^image\/(png|jpeg)/.test(type)) continue;
+      fs.writeFileSync(path.join(LOGOS, `${k}.${type.includes('png') ? 'png' : 'jpg'}`), Buffer.from(await r.arrayBuffer()));
+      n++;
+    } catch { /* logo indisponible : nom seul sur les visuels */ }
+  }
+  if (n) console.log(`Logos volley34 : ${n} nouveau(x)`);
+}
 
 const inconnus = [...new Set(club.filter(m => !m.gym).map(m => m.lieu))];
 if (inconnus.length) console.warn('Salles inconnues :', inconnus);

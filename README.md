@@ -69,11 +69,12 @@ Couleurs du club : rouge vif `#E00411` (majoritaire), bleu cyan `#009FE3`, bleu 
 - les **résultats** de la semaine écoulée (lundi → dimanche) : une série FSGT, une série FFVB, 4 matchs au plus par image (5 → 3 + 2) ;
 - les **annonces** de la semaine en cours : un récapitulatif (4 matchs par image) et une **affiche par match** (plateaux d'un même jour regroupés, matchs annulés exclus).
 
-- 4 variantes par image : fond clair ou sombre × rouge ou bleu. **Thème de saison** automatique (octobre rose, Halloween, Noël, nouvel an, fin de saison), ou imposé par un administrateur (`config.visuels.theme`, onglet Visuels, à publier).
+- 4 variantes par image : fond clair ou sombre × rouge ou bleu. **Thème de saison** automatique (octobre rose, Halloween, Noël, nouvel an, fin de saison), ou imposé par un administrateur (`config.visuels.theme`, onglet Visuels) : le choix passe avant la date.
 - Rendu : page HTML capturée par Chrome sans interface (`--headless=new --screenshot`) ; `CHROME_PATH` force le chemin. Pas d'emoji dans les images (pas de police emoji sur le runner).
 - L'Action relance le script après chaque synchro ; tout est régénéré quand l'empreinte change (scores, matchs, thème, noms affichés). Les images sont publiées sur la **branche `visuels`**, écrasée à chaque fois (le dépôt ne grossit pas) ; l'index est `data/visuels.json`. L'appli les lit sur raw.githubusercontent.com.
 - Onglet **Visuels** (administrateurs) : Annonces / Résultats, choix du fond, de la couleur et du thème, **Partager** (Instagram, WhatsApp…) ou **Télécharger**.
 - Les autres utilisateurs voient, une fois par semaine, le récapitulatif des matchs et les résultats en écran d'accueil.
+- **Logos des adversaires** (`logos/<clé>.png|jpg`) : clubs FSGT téléchargés depuis volley34 par la synchro (clé `v34-<code club>`) ; clubs FFVB ajoutés par un administrateur dans Réglages › Logos des adversaires (image réduite à 400 px, enregistrée directement dans le dépôt). Clé FFVB : mots distinctifs du nom, sans « volley », « ball », numéro d'équipe… (« ENTENTE CASTRIES VOLLEY BALL 2 » → `castries`).
 - `node scripts/visuels.mjs --demo [theme]` produit des planches d'essai dans `visuels/demo`.
 
 ## Calendrier, reports et conflits
@@ -82,6 +83,10 @@ Couleurs du club : rouge vif `#E00411` (majoritaire), bleu cyan `#009FE3`, bleu 
 - Report : choix **chez nous / chez eux** (un match à domicile peut se jouer chez l'adversaire et inversement) et de la **salle**, proposée selon l'équipe qui reçoit (la nôtre, ou les salles où l'adversaire a déjà reçu), avec la liste complète en secours.
 - Un report saisi dans l'appli que volley34 contredit (match déplacé à une autre date) est signalé « Conflit FSGT » dans la liste, avec la comparaison des deux dates dans la fiche ; « Revenir à volley34 » abandonne le report.
 - La synchro FSGT lit la date retenue après report (`FinalDate` de volley34). Une date antérieure à la saison (faute de frappe d'année sur volley34) est ramenée dans la saison et marquée « Date à confirmer avec la FSGT ».
+
+## Publier ou enregistrer directement
+
+« Publier » ne concerne que le planning (créneaux, fermetures, reports). Le thème des visuels, les noms affichés, les libellés et les logos sont enregistrés tout de suite dans le dépôt ; l'appli suit ensuite la fabrication des visuels et les affiche dès qu'ils sont prêts.
 
 ## Noms affichés des équipes
 

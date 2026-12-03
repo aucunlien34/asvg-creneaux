@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.9.0';
+const VERSION = '1.9.1';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -327,6 +327,89 @@ async function publier() {
     rendre();
   } catch (e) { toast('Échec de la publication : ' + e.message); }
 }
+// Réglages hors planning (thème des visuels, noms affichés, libellés) : écrits directement dans la configuration
+// publiée, sans passer par le brouillon ni « Publier ». Un brouillon de planning en cours reçoit la même modification.
+async function enregistrerDirect(fn, msg, visuels = false) {
+  if (!estAdmin()) { toast('Réservé aux administrateurs (Réglages › Administration)'); return false; }
+  try {
+    const distant = await gh(`contents/${GH.fichier}?ref=main`);
+    const actuel = JSON.parse(unb64(distant.content));
+    fn(actuel);
+    actuel.maj = C.todayParis();
+    await gh(`contents/${GH.fichier}`, {
+      method: 'PUT',
+      body: JSON.stringify({ message: `Réglages mis à jour (${C.todayParis()})`, content: b64(JSON.stringify(actuel, null, 1) + '\n'), sha: distant.sha, branch: 'main' }),
+    });
+    const b = brouillon();
+    S.configPub = actuel;
+    if (b) { fn(b); b._base = actuel.maj; S.config = b; LS.set('brouillon', b); } else S.config = actuel;
+    toast(msg);
+    if (visuels) suivreVisuels();
+    rendre();
+    return true;
+  } catch (e) { toast('Enregistrement impossible : ' + e.message); return false; }
+}
+// Après un changement qui refait les visuels : relit data/visuels.json jusqu'à la nouvelle version (8 minutes au plus)
+let suiviVisuels = null;
+function suivreVisuels() {
+  clearInterval(suiviVisuels);
+  const avant = S.visuels?.empreinte, fin = Date.now() + 8 * 60000;
+  S.visuelsAttente = true;
+  suiviVisuels = setInterval(async () => {
+    try {
+      const v = await lireJson(`data/visuels.json?t=${Date.now()}`);
+      if (v?.empreinte && v.empreinte !== avant) { S.visuels = v; S.visuelsAttente = false; clearInterval(suiviVisuels); toast('Visuels mis à jour ✔'); if (ongletCourant() === 'visuels') rendre(); return; }
+    } catch { /* réseau : on réessaie */ }
+    if (Date.now() > fin) { S.visuelsAttente = false; clearInterval(suiviVisuels); if (ongletCourant() === 'visuels') rendre(); }
+  }, 20000);
+}
+// Logo d'un club adverse : image réduite (400 px max) en PNG, envoyée dans logos/<clé>.png
+async function envoyerLogo(cle, fichier) {
+  if (!estAdmin()) return toast('Réservé aux administrateurs');
+  try {
+    const img = await createImageBitmap(fichier);
+    const k = Math.min(1, 400 / Math.max(img.width, img.height));
+    const cv = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * k), height: Math.round(img.height * k) });
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    const blob = await new Promise(ok => cv.toBlob(ok, 'image/png'));
+    const octets = new Uint8Array(await blob.arrayBuffer());
+    let bin = '';
+    for (let i = 0; i < octets.length; i += 0x8000) bin += String.fromCharCode(...octets.subarray(i, i + 0x8000));
+    const contenu = btoa(bin);
+    let sha;
+    try { sha = (await gh(`contents/logos/${cle}.png?ref=main`)).sha; } catch { /* nouveau logo */ }
+    await gh(`contents/logos/${cle}.png`, { method: 'PUT', body: JSON.stringify({ message: `Logo ${cle}`, content: contenu, branch: 'main', ...(sha ? { sha } : {}) }) });
+    S.logosAjoutes = { ...(S.logosAjoutes || {}), [cle]: URL.createObjectURL(blob) };
+    toast('Logo enregistré ✔ (visuels refaits dans 3 minutes environ)');
+    suivreVisuels();
+    rendre();
+  } catch (e) { toast('Logo non enregistré : ' + e.message); }
+}
+// Réglages › Logos des adversaires : FSGT chargés depuis volley34 par la synchro ; les autres ajoutés ici
+function clubsAdverses() {
+  const clubs = new Map();
+  const ajout = (nom, fed) => {
+    const k = C.cleLogo(nom);
+    if (k && k !== 'v34-asvg' && !clubs.has(k)) clubs.set(k, { k, nom: nom.includes('/') ? nom.split('/')[0] : nom.replace(/\s+\d+$/, ''), fed });
+  };
+  for (const m of S.data.matchs) for (const t of [m.dom, m.ext]) {
+    if (S.codesAsvg.has(t.code)) continue;
+    if (m.plateau || t.code === 'FFVB-PLATEAU') { for (const x of (t.nom.split(':').slice(1).join(':') || '').split(',')) if (x.trim() && !/poussin/i.test(x)) ajout(x.trim(), m.fed); continue; }
+    ajout(t.nom, m.fed);
+  }
+  return [...clubs.values()].sort((a, b) => a.fed.localeCompare(b.fed) || a.nom.localeCompare(b.nom, 'fr'));
+}
+function carteLogos() {
+  const clubs = clubsAdverses();
+  // vignette : logos/<clé>.png, puis .jpg ; sinon « aucun logo »
+  const vignette = k => S.logosAjoutes?.[k] ? `<img src="${S.logosAjoutes[k]}" alt="" class="logo-club">`
+    : `<img src="logos/${k}.png" alt="" class="logo-club" onerror="if(!this.dataset.j){this.dataset.j=1;this.src='logos/${k}.jpg'}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'muted logo-club vide-logo',textContent:'aucun logo'}))}">`;
+  return `<details class="carte"><summary>🛡️ Logos des adversaires (visuels)</summary>
+    <p class="muted">Les logos des clubs FSGT viennent de volley34.fr automatiquement. Pour les autres, choisissez une image (capture du site ou de la page Facebook du club) : elle est enregistrée tout de suite et les visuels sont refaits.</p>
+    ${clubs.map(c => `<div class="ligne logo-ligne">${vignette(c.k)}<span class="espace"><strong>${esc(c.nom)}</strong><br><span class="muted">${c.fed}</span></span>
+      <label class="btn petit">📷 Choisir<input type="file" accept="image/*" data-logo="${c.k}" hidden></label></div>`).join('')}
+  </details>`;
+}
 async function annulerBrouillon() {
   if (!(await demander('Abandonner toutes les modifications non publiées ?', 'Abandonner'))) return;
   LS.del('brouillon'); S.config = S.configPub; rendre();
@@ -410,8 +493,10 @@ function vVisuels() {
     <div class="bascule"><button class="${onglet === 'annonces' ? 'actif' : ''}" data-act="ongletVisuel" data-v="annonces">Annonces de la semaine</button><button class="${onglet === 'resultats' ? 'actif ext' : ''}" data-act="ongletVisuel" data-v="resultats">Résultats</button></div>
     <div class="carte"><div class="ligne"><strong>Fond</strong><span class="chips">${puce('fond', 'clair', '☀️ Clair', fond === 'clair')}${puce('fond', 'sombre', '🌙 Sombre', fond === 'sombre')}</span></div>
     <div class="ligne"><strong>Couleur</strong><span class="chips">${puce('couleur', 'rouge', '🔴 Rouge', couleur === 'rouge')}${puce('couleur', 'bleu', '🔵 Bleu', couleur === 'bleu')}</span></div>
-    <div class="ligne"><strong>Thème</strong><span class="chips">${Object.entries(THEMES_VISUELS).map(([k, n]) => `<button class="chip ${themeCfg === k ? 'actif' : ''}" data-act="themeVisuel" data-v="${k}">${k === 'auto' && V?.themeNom && themeCfg === 'auto' ? `Automatique (${esc(V.themeNom)})` : n}</button>`).join('')}</span></div>
-    <p class="muted">Le thème suit le calendrier (octobre rose, Halloween, Noël, nouvel an, fin de saison). Un changement de thème se publie comme les autres réglages ; les images sont refaites en 3 minutes environ.</p></div>`;
+    <div class="ligne"><strong>Thème</strong><span class="chips">${Object.entries(THEMES_VISUELS).map(([k, n]) => `<button class="chip ${themeCfg === k ? 'actif' : ''}" data-act="themeVisuel" data-v="${k}">${k === 'auto' && themeCfg === 'auto' ? `Automatique (${esc(C.THEMES_NOMS[C.themeDu(C.addDays(C.mondayOf(C.todayParis()), 3), {})])})` : n}</button>`).join('')}</span></div>
+    <p class="muted">Le thème suit le calendrier (octobre rose, Halloween, Noël, nouvel an, fin de saison). Un choix de thème est enregistré tout de suite et passe avant la date ; les images sont refaites en 3 minutes environ.</p></div>`;
+  const attendu = C.themeDu(C.addDays(C.mondayOf(C.todayParis()), 3), S.config);
+  if (S.visuelsAttente || (V && V.theme !== attendu)) h += `<div class="alerte info">⏳ Images en cours de fabrication avec le thème <strong>${esc(C.THEMES_NOMS[attendu] || attendu)}</strong> (3 minutes environ) : elles s'afficheront ici toutes seules.</div>`;
   if (!V) return h + '<div class="vide">Les visuels sont en cours de génération : revenez dans quelques minutes.</div>';
   const liste = listeVisuels(onglet);
   const A = V.annonces;
@@ -1204,6 +1289,7 @@ function vReglages() {
       <label class="champ">Nom affiché<input type="text" data-nom="${e.code}" value="${esc(S.config?.equipes?.[e.code]?.nom || '')}" ${dis} placeholder="${esc(e.courtOrig || e.court)}"></label>
       <label class="champ">Libellé<input type="text" data-lib="${e.code}" value="${esc(libelleEquipe(e.code))}" ${dis} placeholder="ex. 4x4 Mixte · Niveau 4 · Poule 1"></label></div>`).join('')}
   </details>
+  ${admin ? carteLogos() : ''}
   <details class="carte"><summary>📅 Saison</summary>
     <label class="champ">Saison affichée<select id="saison">${S.meta.saisons.map(s => `<option value="${s}" ${s === S.saison ? 'selected' : ''}>${C.saisonLabel(s)}${s === S.meta.saisonCourante ? ' (en cours)' : ''}</option>`).join('')}</select></label>
     <p class="muted">La nouvelle saison est récupérée automatiquement sur volley34.fr à partir d'août. Les saisons précédentes restent consultables.</p>
@@ -1249,17 +1335,19 @@ function brancher(tab) {
       modifierConfig(c => { Object.assign(c.creneaux.find(x => x.id === id), { [k]: val }); }, 'Créneau modifié (à publier)');
     };
   });
+  // libellés et noms affichés : enregistrés tout de suite (pas de « Publier », réservé au planning)
   document.querySelectorAll('[data-lib]').forEach(inp => {
-    inp.onchange = () => modifierConfig(c => { c.equipes = c.equipes || {}; c.equipes[inp.dataset.lib] = { ...(c.equipes[inp.dataset.lib] || {}), libelle: inp.value.trim() }; }, 'Libellé modifié (à publier)');
+    inp.onchange = () => enregistrerDirect(c => { c.equipes = c.equipes || {}; c.equipes[inp.dataset.lib] = { ...(c.equipes[inp.dataset.lib] || {}), libelle: inp.value.trim() }; }, 'Libellé enregistré ✔');
   });
   document.querySelectorAll('[data-nom]').forEach(inp => {
-    inp.onchange = () => modifierConfig(c => {
+    inp.onchange = () => enregistrerDirect(c => {
       c.equipes = c.equipes || {};
       const e = { ...(c.equipes[inp.dataset.nom] || {}) };
       if (inp.value.trim()) e.nom = inp.value.trim(); else delete e.nom;
       c.equipes[inp.dataset.nom] = e;
-    }, 'Nom affiché modifié (à publier)');
+    }, 'Nom affiché enregistré ✔ (visuels refaits dans 3 minutes environ)', true);
   });
+  document.querySelectorAll('[data-logo]').forEach(inp => { inp.onchange = () => inp.files[0] && envoyerLogo(inp.dataset.logo, inp.files[0]); });
 }
 
 // ---------- Imports ----------
@@ -1318,7 +1406,7 @@ const ACTIONS = {
   partagerVisuel: d => partagerVisuels(d.i),
   telechargerVisuel: d => partagerVisuels(d.i, true),
   ongletVisuel: d => { LS.set('visuelOnglet', d.v); rendre(); },
-  themeVisuel: d => modifierConfig(c => { c.visuels = { ...(c.visuels || {}), theme: d.v }; if (d.v === 'auto') delete c.visuels.theme; }, `Thème des visuels : ${THEMES_VISUELS[d.v]} (à publier)`),
+  themeVisuel: d => enregistrerDirect(c => { c.visuels = { ...(c.visuels || {}), theme: d.v }; if (d.v === 'auto') delete c.visuels.theme; }, `Thème des visuels : ${THEMES_VISUELS[d.v]} ✔ (images refaites dans 3 minutes environ)`, true),
   publier, annulerBrouillon, fermerModal,
   voirCalendrier: () => { hashApres = 'calendrier'; fermerModal(); },
   filtreFed: d => { S.filtre.fed = d.v; S.filtre.equipe = ''; rendre(); },

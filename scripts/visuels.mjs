@@ -15,7 +15,8 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { norm, esc, addDays, weekday, todayParis, saisonLabel, matchsAnnules, MOIS, JOURS } from '../js/core.js';
+import { norm, esc, addDays, weekday, todayParis, saisonLabel, matchsAnnules, cleLogo, themeDu, MOIS, JOURS } from '../js/core.js';
+export { themeDu };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MAX = 4;
@@ -31,6 +32,18 @@ const css = () => (polices ||= `
 @font-face{font-family:Graffiti;src:url(${police('sedgwick-ave-display', 'sedgwick-ave-display-latin-400-normal.woff2')})}`);
 let logo = null;
 const logoAsvg = () => (logo ||= `data:image/png;base64,${fs.readFileSync(path.join(ROOT, 'icons', 'logo-asvg.png')).toString('base64')}`);
+// Logos des clubs adverses : logos/<clé>.png|jpg (volley34 automatiquement, ou ajoutés par un administrateur)
+const logosCache = new Map();
+function logoClub(nom) {
+  const k = cleLogo(nom);
+  if (!k) return '';
+  if (!logosCache.has(k)) {
+    const f = ['png', 'jpg', 'webp'].map(x => path.join(ROOT, 'logos', `${k}.${x}`)).find(x => fs.existsSync(x));
+    logosCache.set(k, f ? `data:image/${path.extname(f).slice(1).replace('jpg', 'jpeg')};base64,${fs.readFileSync(f).toString('base64')}` : '');
+  }
+  return logosCache.get(k);
+}
+const logoDe = e => e.nous ? logoAsvg() : e.logo || '';
 
 // ---------- Noms ----------
 const NOUS = /^ASVG\b|VOLLEY GIGEANAIS|^ASV GIGEAN|^GIGEAN\b/i;
@@ -91,7 +104,7 @@ export function lignesResultats({ saisonData, resultats, config = {}, fed, debut
         const nd = NOUS.test(r.dom), ne = NOUS.test(r.ext);
         const nousDom = nd || (!ne && m?.dom?.code === eq.code), nousExt = ne || !nousDom;
         const eqDe = c => (m && eqs.get(m[c]?.code)) || eq;   // derby : chaque côté son équipe
-        const cote = (c, brut, nous) => nous ? { nom: nomNous(eqDe(c), brut, config), nous: true } : { nom: court(brut), nous: false };
+        const cote = (c, brut, nous) => nous ? { nom: nomNous(eqDe(c), brut, config), nous: true } : { nom: court(brut), nous: false, logo: logoClub(m?.[c]?.nom && !m[c].nom.startsWith('ASVG/') ? m[c].nom : brut) };
         const competition = /coupe|challenge/i.test(en.titre) ? en.titre.replace(/\s*\(.*\)$/, '')
           : fed === 'FSGT' ? (/Poule\s*\w+/i.exec(en.titre)?.[0] || '') : titreLieu(en.titre.replace(/\s*1ère phase|\s*2e(me)? phase/i, ''));
         lignes.push({
@@ -132,7 +145,7 @@ export function lignesAnnonces({ saisonData, config = {}, debut, fin }) {
       ? (m.ext.nom.split(':').slice(1).join(':') || '').split(',').map(x => court(x.replace(/^.*Poussin\w*\/Mixtes \d.*$/i, ''))).filter(Boolean)
       : [];
     const cote = (c, e) => e ? { nom: nomNous(e, m[c].nom, config), nous: true }
-      : { nom: m.plateau ? (adverses.length > 2 ? 'PLATEAU' : adverses.join(' / ') || 'PLATEAU') : court(m[c].nom), nous: false };
+      : { nom: m.plateau ? (adverses.length > 2 ? 'PLATEAU' : adverses.join(' / ') || 'PLATEAU') : court(m[c].nom), nous: false, logo: m.plateau ? '' : logoClub(m[c].nom) };
     lignes.push({
       code: m.code, fed: m.fed, date: m.date, heure: m.heure || '', lieu,
       categorie: categorie(eq, `${m.niveau || ''} ${eq.poule || ''}`),
@@ -153,17 +166,6 @@ export const THEMES = {
   'nouvel-an': { nom: 'Nouvel an', traits: ['#D4AF37', '#E00411'], slogan: 'Bonne année sportive !', mot: '#B8901E' },
   'fin-saison': { nom: 'Fin de saison', traits: ['#5CE1E6', '#38B6FF'], slogan: 'Merci à tous pour cette saison !', mot: '#009FE3' },
 };
-export function themeDu(date, config = {}) {
-  const force = config.visuels?.theme;
-  if (force && force !== 'auto' && THEMES[force]) return force;
-  const md = date.slice(5);
-  if (md >= '10-28' && md <= '11-02') return 'halloween';
-  if (md >= '10-01' && md <= '10-27') return 'octobre-rose';
-  if (md >= '12-01' && md <= '12-26') return 'noel';
-  if (md >= '12-27' || md <= '01-15') return 'nouvel-an';
-  if (md >= '06-01' && md <= '07-31') return 'fin-saison';
-  return 'saison';
-}
 
 // ---------- Mise en page commune ----------
 // rouge : rouge vif + graffiti bleu clair ; bleu : bleu cyan + graffiti cyan (pavés de score cyan, texte noir)
@@ -225,7 +227,7 @@ function cartesLignes(lignes, { style, couleur, centre, slogan }) {
   const haut = 540, bas = slogan ? 120 : 60;
   const zone = HAUTEUR - haut - bas;
   const hL = Math.min(190, Math.floor((zone - (n - 1) * 26) / n));
-  const equipe = (e, cote) => `<div class="eq ${cote}">${e.nous ? `<img src="${logoAsvg()}" alt="">` : ''}<div class="nom ajuste">${esc(e.nom.toUpperCase())}</div></div>`;
+  const equipe = (e, cote) => `<div class="eq ${cote}">${logoDe(e) ? `<img src="${logoDe(e)}" alt="">` : ''}<div class="nom ajuste">${esc(e.nom.toUpperCase())}</div></div>`;
   const cartes = lignes.map(l => `<div class="ligne" style="height:${hL}px">
     <div class="bandeau"><span>${esc(dateCourte(l.date).toUpperCase())}${l.heure ? ` · ${esc(heureTxt(l.heure).toUpperCase())}` : ''}</span><span class="lieu">${esc(l.lieu.toUpperCase())}</span></div>
     <div class="corps">${equipe(l.dom, 'g')}<div class="pave">${centre(l)}</div>${equipe(l.ext, 'd')}</div></div>`).join('');
@@ -237,7 +239,7 @@ main{position:absolute;z-index:1;left:60px;right:60px;top:${haut}px;height:${zon
 .corps{flex:1;display:flex;align-items:stretch;background:${sombre ? '#222' : '#fff'}}
 .eq{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:0 18px}
 .eq.d{flex-direction:row-reverse}
-.eq img{height:${Math.min(84, hL - 60)}px;flex:none}
+.eq img{height:${Math.min(84, hL - 60)}px;max-width:130px;object-fit:contain;flex:none}
 .nom{flex:1;font-family:Anton;font-size:${hL > 160 ? 50 : 42}px;line-height:1.25;text-align:center;white-space:nowrap;overflow:hidden}
 .pave{flex:none;width:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:${c.pave};color:${c.paveTxt};clip-path:polygon(0 0,100% 0,84% 100%,16% 100%);line-height:1}
 .pave .score{font-family:Anton;font-size:${hL > 160 ? 70 : 58}px;letter-spacing:2px}
@@ -276,7 +278,7 @@ export function htmlAffiche({ ligne: l, saison, style = 'clair', couleur = 'roug
   const c = ACCENT[couleur] || ACCENT.rouge;
   const sombre = style === 'sombre';
   const weekend = [0, 6].includes(weekday(l.date));
-  const cote = e => e.nous ? `<div class="cote"><img src="${logoAsvg()}" alt=""><div class="nom ajuste-h">${esc(e.nom.toUpperCase())}</div></div>`
+  const cote = e => logoDe(e) ? `<div class="cote"><img src="${logoDe(e)}" alt=""><div class="nom ajuste-h">${esc(e.nom.toUpperCase())}</div></div>`
     : `<div class="cote"><div class="nom grand-nom ajuste-h">${esc(e.nom.toUpperCase())}</div></div>`;
   const corps = `<section class="face">${cote(l.dom)}<div class="milieu"><span class="vs">vs</span><span class="cat">${esc(l.categorie)}</span></div>${cote(l.ext)}</section>
 <div class="ruban r1"><span>${esc(`${dateLongue(l.date)}${l.heure ? ' ' + heureTxt(l.heure) : ''}`.toUpperCase())}</span></div>
@@ -284,7 +286,7 @@ export function htmlAffiche({ ligne: l, saison, style = 'clair', couleur = 'roug
   const cssA = `
 .face{position:absolute;z-index:1;left:40px;right:40px;top:560px;height:330px;display:flex;align-items:center;gap:10px}
 .cote{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:18px}
-.cote img{height:170px}
+.cote img{height:170px;max-width:300px;object-fit:contain}
 .cote .grand-nom{height:308px;font-size:84px;line-height:1.05}
 .cote .nom{width:100%;height:120px;font-family:Anton;font-size:62px;line-height:1.05;text-align:center;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
 .milieu{flex:none;width:200px;display:flex;flex-direction:column;align-items:center}

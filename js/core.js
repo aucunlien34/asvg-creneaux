@@ -12,6 +12,32 @@ export function norm(s) {
     .toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 export const cleanSpaces = s => String(s || '').replace(/\s+/g, ' ').trim();
+
+// Clé du logo d'un club adverse (fichier logos/<clé>.png ou .jpg) :
+// FSGT « VLM/5A Paf Attack! » → « vlm » (code club volley34) ;
+// FFVB « ENTENTE CASTRIES VOLLEY BALL 2 » et « CASTRIES » → « castries » (mots distinctifs, triés).
+const MOTS_VIDES = new Set(['volley', 'ball', 'volleyball', 'vb', 'vbc', 'club', 'de', 'du', 'des', 'la', 'le', 'les', 'l', 'd', 'et', 'entente',
+  'union', 'sportive', 'us', 'as', 'association', 'mjc', 'academy', 'agglo', 'avenir', 'junior', 'juniors', 'mixte', 'mixtes', 'v', 'b', 'u', 's', 'm', 'j', 'c']);
+export function cleLogo(nom) {
+  const n = String(nom || '');
+  const mots = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+  if (n.includes('/')) return 'v34-' + mots(n.split('/')[0]).join('-');
+  return [...new Set(mots(n).filter(w => !MOTS_VIDES.has(w) && !/^\d+$/.test(w)))].sort().join('-');
+}
+
+// Thèmes de saison des visuels (couleurs dans scripts/visuels.mjs) ; un choix d'administrateur passe avant la date
+export const THEMES_NOMS = { saison: 'Saison', 'octobre-rose': 'Octobre rose', halloween: 'Halloween', noel: 'Noël', 'nouvel-an': 'Nouvel an', 'fin-saison': 'Fin de saison' };
+export function themeDu(date, config = {}) {
+  const force = config.visuels?.theme;
+  if (force && force !== 'auto' && THEMES_NOMS[force]) return force;
+  const md = date.slice(5);
+  if (md >= '10-28' && md <= '11-02') return 'halloween';
+  if (md >= '10-01' && md <= '10-27') return 'octobre-rose';
+  if (md >= '12-01' && md <= '12-26') return 'noel';
+  if (md >= '12-27' || md <= '01-15') return 'nouvel-an';
+  if (md >= '06-01' && md <= '07-31') return 'fin-saison';
+  return 'saison';
+}
 export const courtNom = nom => cleanSpaces(nom).replace(/^ASVG\//i, '');
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
