@@ -1,6 +1,6 @@
 {
  "version": 1,
- "maj": "2026-12-02",
+ "maj": "2026-12-03",
  "gymnaseDomicile": "GIGEAN",
  "creneaux": [
   {
@@ -73,13 +73,19 @@
    "id": "gi5beyf",
    "code": "2027-M000427",
    "equipe": "ASVGX2",
-   "statut": "attente",
+   "statut": "propose",
    "mode": "dom",
    "salleIndispo": true,
    "fermetureId": "55a7q7j",
    "motif": "Salle indisponible",
    "cree": "2026-12-02",
-   "dateInitiale": "2026-12-09"
+   "dateInitiale": "2026-12-09",
+   "datesProposees": [
+    {
+     "date": "2027-03-03",
+     "creneauId": "mer"
+    }
+   ]
   },
   {
    "id": "sekzk1t",
