@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.9.5';
+const VERSION = '1.9.6';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -834,11 +834,8 @@ function vMatchs() {
   const p = S.filtre.periode;
   const liste = matchsVisibles().filter(m => p === 'tous' || (p === 'avenir' ? m.date >= auj : m.date < auj));
   if (p === 'passes') liste.reverse();
-  const visibles = new Set(matchsVisibles().map(m => m.code));
-  const recents = S.changements.filter(c => C.daysBetween(c.detecte, auj) <= 21 && visibles.has(c.code));
   let h = `<h2>Calendrier</h2>${chipsEquipes(S.filtre.equipe)}
     <div class="chips">${[['avenir', 'À venir'], ['passes', 'Historique'], ['tous', 'Toute la saison']].map(([k, n]) => `<button class="chip ${p === k ? 'actif' : ''}" data-act="filtrePeriode" data-v="${k}">${n}</button>`).join('')}</div>`;
-  if (recents.length && estAdmin()) h += `<div class="alerte info"><strong>Changements détectés sur volley34.fr</strong>${recents.map(c => `<div>• ${C.fmtDateCourt(c.detecte)} — ${esc(c.match)} : ${c.type === 'modifie' ? `${C.fmtDateCourt(c.avant.date)} ${C.fmtHeure(c.avant.heure)} → <strong>${C.fmtDateCourt(c.apres.date)} ${C.fmtHeure(c.apres.heure)}</strong>${c.avant.lieu !== c.apres.lieu ? ` (${esc(c.apres.lieu)})` : ''}` : c.type === 'nouveau' ? 'nouveau match' : 'match retiré'}</div>`).join('')}</div>`;
   if (!S.annuaire && S.filtre.fed !== 'FFVB' && fedDe(S.filtre.equipe) !== 'FFVB') h += `<div class="alerte info">📇 Importez l'annuaire PDF (Réglages) pour appeler ou écrire aux responsables adverses.</div>`;
   if (!liste.length) return h + '<div class="vide">Aucun match.</div>';
   let mois = '';
