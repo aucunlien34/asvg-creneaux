@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ASVG Créneaux</title>
 <meta name="description" content="Créneaux, calendrier, résultats et reports des équipes ASVG (FSGT 34 et FFVB)">
-<meta name="theme-color" content="#121215">
+<meta name="theme-color" content="#E00411">
+<script>try { if (JSON.parse(localStorage.getItem('asvg.theme')) === 'sombre') document.documentElement.dataset.theme = 'dark'; } catch { /* rien */ }</script>
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/oswald-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -18,8 +21,8 @@
 <header class="topbar">
   <img src="icons/logo-asvg.png" alt="" class="logo">
   <div class="titre">
-    <strong>ASVG</strong>
-    <span id="sousTitre">Chargement…</span>
+    <strong>ASVG CRÉNEAUX</strong>
+    <span id="sousTitre" class="graff">Chargement…</span>
   </div>
   <button id="btnRefresh" class="icone" title="Actualiser" aria-label="Actualiser">⟳</button>
 </header>

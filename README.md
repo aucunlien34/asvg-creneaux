@@ -22,6 +22,9 @@ Appli web installable (Android / iPhone) pour gérer les créneaux d'entraîneme
 
 ## Agendas (abonnement, mis à jour automatiquement)
 
+Équipes FSGT : l'appli propose l'**abonnement officiel volley34** (`https://www.volley34.fr/icalendar.aspx?equipe=<code>`, section Calendrier du site) plutôt qu'un calendrier en double. Nos fichiers `ics/<code>.ics` restent générés à chaque synchro, en secours si l'abonnement volley34 ne fonctionne plus (ils contiennent aussi les reports saisis dans l'appli). Équipes FFVB et « tout le club » : nos fichiers ci-dessous.
+
+
 | Équipe | Lien |
 |---|---|
 | Club Dorothée | `webcal://aucunlien34.github.io/asvg-creneaux/ics/ASVGX2.ics` |
@@ -56,16 +59,29 @@ npm run serve   # http://localhost:8080
 
 JavaScript natif, sans étape de build. `js/core.js` est partagé entre l'appli et le script de synchro.
 
+## Charte graphique
+
+Couleurs du club : rouge vif `#E00411` (majoritaire), bleu cyan `#009FE3`, bleu clair `#38B6FF`, cyan `#5CE1E6`, noir et gris. Polices : Knockout et Sprite Graffiti (charte du club) sont payantes ; l'appli et les visuels utilisent leurs équivalents libres (licence OFL, dossier `fonts/`) : **Anton** (titres), **Sedgwick Ave Display** (sous-titres « graffiti »), **Oswald** (texte). Affichage clair par défaut, sombre au choix (Réglages › Mon profil).
+
 ## Visuels réseaux sociaux
 
-`scripts/visuels.mjs` fabrique chaque semaine (lundi → dimanche écoulés) les images « RÉSULTATS » au format Instagram portrait 1080×1350 : une série FSGT et une série FFVB, 4 matchs au plus par image (5 → 3 + 2).
+`scripts/visuels.mjs` fabrique, au format Instagram portrait 1080×1350 et à la charte du club :
+- les **résultats** de la semaine écoulée (lundi → dimanche) : une série FSGT, une série FFVB, 4 matchs au plus par image (5 → 3 + 2) ;
+- les **annonces** de la semaine en cours : un récapitulatif (4 matchs par image) et une **affiche par match** (plateaux d'un même jour regroupés, matchs annulés exclus).
 
-- Rendu : page HTML capturée par Chrome sans interface (`--headless=new --screenshot`). Chrome est cherché sous Windows ou dans `/usr/bin/google-chrome` (runner GitHub) ; `CHROME_PATH` force le chemin.
-- Polices Anton et Barlow Condensed (licence OFL, paquets `@fontsource`), intégrées dans la page. Pas d'emoji dans l'image (pas de police emoji sur le runner).
-- 4 variantes par image : fond sombre ou clair × couleur rouge ou bleue. L'administrateur choisit dans l'onglet **Visuels** (réservé), puis **Partager** (Instagram, WhatsApp…) ou **Télécharger**.
-- L'Action relance le script après chaque synchro : les images ne sont régénérées que si les scores de la semaine changent (empreinte dans `data/visuels.json`). Seule la dernière semaine est gardée dans `visuels/`.
-- Les autres utilisateurs voient les images de la semaine en écran d'accueil plein écran, une seule fois par semaine (version sombre, rouge pour la FSGT, bleue pour la FFVB).
-- `node scripts/visuels.mjs --demo` produit des planches de propositions dans `visuels/demo` (non publiées).
+- 4 variantes par image : fond clair ou sombre × rouge ou bleu. **Thème de saison** automatique (octobre rose, Halloween, Noël, nouvel an, fin de saison), ou imposé par un administrateur (`config.visuels.theme`, onglet Visuels, à publier).
+- Rendu : page HTML capturée par Chrome sans interface (`--headless=new --screenshot`) ; `CHROME_PATH` force le chemin. Pas d'emoji dans les images (pas de police emoji sur le runner).
+- L'Action relance le script après chaque synchro ; tout est régénéré quand l'empreinte change (scores, matchs, thème, noms affichés). Les images sont publiées sur la **branche `visuels`**, écrasée à chaque fois (le dépôt ne grossit pas) ; l'index est `data/visuels.json`. L'appli les lit sur raw.githubusercontent.com.
+- Onglet **Visuels** (administrateurs) : Annonces / Résultats, choix du fond, de la couleur et du thème, **Partager** (Instagram, WhatsApp…) ou **Télécharger**.
+- Les autres utilisateurs voient, une fois par semaine, le récapitulatif des matchs et les résultats en écran d'accueil.
+- `node scripts/visuels.mjs --demo [theme]` produit des planches d'essai dans `visuels/demo`.
+
+## Calendrier, reports et conflits
+
+- Le calendrier est une liste compacte (date, équipe, adversaire, heure, salle) ; la fiche complète (adresse, Waze, contact, report, feuille de match) s'ouvre d'un tap.
+- Report : choix **chez nous / chez eux** (un match à domicile peut se jouer chez l'adversaire et inversement) et de la **salle**, proposée selon l'équipe qui reçoit (la nôtre, ou les salles où l'adversaire a déjà reçu), avec la liste complète en secours.
+- Un report saisi dans l'appli que volley34 contredit (match déplacé à une autre date) est signalé « Conflit FSGT » dans la liste, avec la comparaison des deux dates dans la fiche ; « Revenir à volley34 » abandonne le report.
+- La synchro FSGT lit la date retenue après report (`FinalDate` de volley34). Une date antérieure à la saison (faute de frappe d'année sur volley34) est ramenée dans la saison et marquée « Date à confirmer avec la FSGT ».
 
 ## Noms affichés des équipes
 

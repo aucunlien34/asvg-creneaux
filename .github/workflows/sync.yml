@@ -32,16 +32,23 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Interroger volley34.fr et ffvbbeach.org
         run: node scripts/sync.mjs
-      - name: Visuels de la semaine écoulée (régénérés seulement si les scores changent)
+      - name: Visuels réseaux sociaux (résultats et annonces, régénérés seulement si quelque chose change)
         continue-on-error: true
         env:
           VISUELS_FORCE: ${{ inputs.visuels && '1' || '' }}   # case « Régénérer tous les visuels » cochée au lancement manuel
-        run: node scripts/visuels.mjs
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/visuels.mjs
+          # images publiées sur la branche « visuels », écrasée à chaque fois : le dépôt ne grossit pas
+          if [ -f visuels/.nouveau ]; then
+            D=$(mktemp -d) && mkdir -p "$D/visuels" && cp visuels/*.png "$D/visuels/"
+            cd "$D" && git init -q -b visuels && git add .               && git -c user.name=asvg-bot -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Visuels $(date -u +%Y-%m-%d)"               && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" visuels
+          fi
       - name: Publier les changements
         run: |
           git config user.name "asvg-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data ics visuels
+          git add data ics
           if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
           git commit -m "Synchro volley34 + FFVB $(date -u +%Y-%m-%d)"
           git pull --rebase origin main

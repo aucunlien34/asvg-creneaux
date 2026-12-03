@@ -15,5 +15,9 @@
     "@fontsource/anton": "^5.3.0",
     "@fontsource/barlow-condensed": "^5.3.0",
     "pdfjs-dist": "3.11.174"
+  },
+  "devDependencies": {
+    "@fontsource/oswald": "^5.3.0",
+    "@fontsource/sedgwick-ave-display": "^5.3.0"
   }
 }
