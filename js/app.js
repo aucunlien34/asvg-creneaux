@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.9.1';
+const VERSION = '1.9.2';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -358,9 +358,9 @@ function suivreVisuels() {
   suiviVisuels = setInterval(async () => {
     try {
       const v = await lireJson(`data/visuels.json?t=${Date.now()}`);
-      if (v?.empreinte && v.empreinte !== avant) { S.visuels = v; S.visuelsAttente = false; clearInterval(suiviVisuels); toast('Visuels mis à jour ✔'); if (ongletCourant() === 'visuels') rendre(); return; }
+      if (v?.empreinte && v.empreinte !== avant) { S.visuels = v; S.visuelsAttente = false; clearInterval(suiviVisuels); toast('Visuels mis à jour ✔'); if (ongletCourant() === 'com') rendre(); return; }
     } catch { /* réseau : on réessaie */ }
-    if (Date.now() > fin) { S.visuelsAttente = false; clearInterval(suiviVisuels); if (ongletCourant() === 'visuels') rendre(); }
+    if (Date.now() > fin) { S.visuelsAttente = false; clearInterval(suiviVisuels); if (ongletCourant() === 'com') rendre(); }
   }, 20000);
 }
 // Logo d'un club adverse : image réduite (400 px max) en PNG, envoyée dans logos/<clé>.png
@@ -483,13 +483,56 @@ function listeVisuels(onglet) {
     return { img, titre: `${img.fed} · ${img.matchs} match(s)`, nom: `ASVG-resultats-${img.fed}-${V.semaine}${n > 1 ? `-${k[img.fed]}` : ''}.png` };
   });
 }
+// Message WhatsApp du club : matchs de la semaine (FFVB et FSGT), triés par date, jour écrit une seule fois
+//   Mercredi 09/12 :
+//   Club Dorothée - VLM/5A Paf Attack!
+//   Gymnase François Rabelais (Montpellier)
+//   20:00
+function messageWhatsapp(lundi) {
+  const fin = C.addDays(lundi, 6);
+  const an = annules();
+  const vus = new Set();
+  const liste = S.data.matchs.filter(m => m.date >= lundi && m.date <= fin && !an.has(m.code))
+    .filter(m => !m.plateau || !vus.has(`${m.date}|${m.lieu}`) && vus.add(`${m.date}|${m.lieu}`))
+    .sort((a, b) => (a.date + (a.heure || '99')).localeCompare(b.date + (b.heure || '99')));
+  const cote = t => S.codesAsvg.has(t.code) ? nomEq(t) : t.code === 'FFVB-PLATEAU' ? 'Plateau' : t.nom;
+  const salle = m => { const g = S.gymnases.get(m.gym); return g ? `${g.nom} (${g.ville})` : m.lieu; };
+  const blocs = [];
+  let jour = '';
+  for (const m of liste) {
+    const l = [];
+    if (m.date !== jour) {
+      jour = m.date;
+      const j = C.JOURS[C.weekday(m.date)];
+      l.push(`${j[0].toUpperCase() + j.slice(1)} ${m.date.slice(8, 10)}/${m.date.slice(5, 7)} :`);
+    }
+    l.push(`${cote(m.dom)} - ${cote(m.ext)}`, salle(m), m.heure ? m.heure : 'heure à confirmer');
+    blocs.push(l.join('\n'));
+  }
+  return { texte: blocs.join('\n\n'), n: liste.length, fin };
+}
+function carteWhatsapp() {
+  const lundi = C.mondayOf(C.todayParis());
+  const sem = LS.get('waSemaine', 'cette');
+  const debut = sem === 'prochaine' ? C.addDays(lundi, 7) : lundi;
+  const { texte, n, fin } = messageWhatsapp(debut);
+  return `<details class="carte" open><summary>💬 Message WhatsApp du club</summary>
+    <div class="chips" style="margin-top:8px">${[['cette', 'Cette semaine'], ['prochaine', 'Semaine prochaine']].map(([k, l]) => `<button class="chip ${sem === k ? 'actif' : ''}" data-act="waSemaine" data-v="${k}">${l}</button>`).join('')}</div>
+    <p class="muted">Matchs FFVB et FSGT du ${C.fmtDateCourt(debut)} au ${C.fmtDateCourt(fin)} (${n}), matchs annulés exclus.</p>
+    ${n ? `<textarea readonly rows="12" id="msgWhatsapp">${esc(texte)}</textarea>
+    <div class="btns"><button class="btn principal" data-act="copier" data-txt="${esc(texte)}">📋 Copier</button>
+    <a class="btn bleu" href="https://wa.me/?text=${encodeURIComponent(texte)}" target="_blank" rel="noopener">WhatsApp</a></div>` : '<div class="vide">Aucun match cette semaine-là.</div>'}
+  </details>`;
+}
 function vVisuels() {
   const V = visuelsV2();
   const onglet = LS.get('visuelOnglet', 'annonces');
   const p = LS.get('visuelChoix', {}), fond = p.fond || 'clair', couleur = p.couleur || 'rouge';
   const puce = (k, v, lib, actif) => `<button class="chip ${actif ? 'actif' : ''}" data-act="choixVisuel" data-k="${k}" data-v="${v}">${lib}</button>`;
   const themeCfg = S.config.visuels?.theme || 'auto';
-  let h = `<h2>Visuels</h2><p class="graff" style="margin:-8px 0 10px;font-size:20px;color:var(--rouge-t)">pour les réseaux du club</p>
+  let h = `<h2>Com</h2><p class="graff" style="margin:-8px 0 10px;font-size:20px;color:var(--rouge-t)">pour les réseaux du club</p>
+    ${carteWhatsapp()}
+    <h3>Visuels</h3>
     <div class="bascule"><button class="${onglet === 'annonces' ? 'actif' : ''}" data-act="ongletVisuel" data-v="annonces">Annonces de la semaine</button><button class="${onglet === 'resultats' ? 'actif ext' : ''}" data-act="ongletVisuel" data-v="resultats">Résultats</button></div>
     <div class="carte"><div class="ligne"><strong>Fond</strong><span class="chips">${puce('fond', 'clair', '☀️ Clair', fond === 'clair')}${puce('fond', 'sombre', '🌙 Sombre', fond === 'sombre')}</span></div>
     <div class="ligne"><strong>Couleur</strong><span class="chips">${puce('couleur', 'rouge', '🔴 Rouge', couleur === 'rouge')}${puce('couleur', 'bleu', '🔵 Bleu', couleur === 'bleu')}</span></div>
@@ -565,10 +608,10 @@ function splashVisuels() {
 }
 
 // ---------- Rendu ----------
-const vues = { salle: vPlanning, calendrier: vMatchs, resultats: vResultats, reports: vReports, exports: vExports, visuels: vVisuels, reglages: vReglages };
-const ANCIENS = { planning: 'salle', matchs: 'calendrier' };
+const vues = { salle: vPlanning, calendrier: vMatchs, resultats: vResultats, reports: vReports, exports: vExports, com: vVisuels, reglages: vReglages };
+const ANCIENS = { planning: 'salle', matchs: 'calendrier', visuels: 'com' };
 // « Salle » et « Visuels » : réservés aux administrateurs (clé GitHub enregistrée)
-const RESERVES = ['salle', 'visuels'];
+const RESERVES = ['salle', 'com'];
 function ongletCourant() {
   let h = location.hash.slice(1);
   h = ANCIENS[h] || h;
@@ -1406,6 +1449,7 @@ const ACTIONS = {
   partagerVisuel: d => partagerVisuels(d.i),
   telechargerVisuel: d => partagerVisuels(d.i, true),
   ongletVisuel: d => { LS.set('visuelOnglet', d.v); rendre(); },
+  waSemaine: d => { LS.set('waSemaine', d.v); rendre(); },
   themeVisuel: d => enregistrerDirect(c => { c.visuels = { ...(c.visuels || {}), theme: d.v }; if (d.v === 'auto') delete c.visuels.theme; }, `Thème des visuels : ${THEMES_VISUELS[d.v]} ✔ (images refaites dans 3 minutes environ)`, true),
   publier, annulerBrouillon, fermerModal,
   voirCalendrier: () => { hashApres = 'calendrier'; fermerModal(); },
