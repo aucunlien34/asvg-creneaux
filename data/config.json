@@ -99,5 +99,8 @@
    "cree": "2026-12-02",
    "dateInitiale": "2026-12-09"
   }
- ]
+ ],
+ "visuels": {
+  "theme": "fin-saison"
+ }
 }
