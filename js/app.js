@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.9.6';
+const VERSION = '1.9.7';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1311,7 +1311,7 @@ function vReglages() {
     ${S.changements.length ? `<table class="simple">${[...S.changements].reverse().map(c => `<tr><td>${C.fmtDateCourt(c.detecte)}</td><td>${esc(c.match)}<br><span class="muted">${c.type === 'modifie' ? `${C.fmtDateCourt(c.avant.date)} ${C.fmtHeure(c.avant.heure)} ${esc(c.avant.lieu)} → ${C.fmtDateCourt(c.apres.date)} ${C.fmtHeure(c.apres.heure)} ${esc(c.apres.lieu)}` : c.type}</span></td></tr>`).join('')}</table>` : '<p class="muted">Aucun changement depuis la mise en service.</p>'}
   </details>` : ''}
   ${admin ? `<h3>Club</h3>
-  <details class="carte" open><summary>🕗 Créneaux d'entraînement</summary>
+  <details class="carte"><summary>🕗 Créneaux d'entraînement</summary>
     ${(cfg.creneaux || []).map(c => `<div class="carte" data-creneau="${c.id}"><div class="grille2">
       <label class="champ">Nom<input type="text" data-cf="label" value="${esc(c.label || '')}" ${dis}></label>
       <label class="champ">Jour<select data-cf="jour" ${dis}>${[1, 2, 3, 4, 5, 6, 0].map(j => `<option value="${j}" ${Number(c.jour) === j ? 'selected' : ''}>${C.JOURS[j]}</option>`).join('')}</select></label>
