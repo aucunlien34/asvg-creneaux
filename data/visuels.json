@@ -1,28 +1,141 @@
 {
+ "v": 2,
+ "genere": "2026-12-03",
+ "empreinte": "9fab672616552281",
+ "theme": "noel",
+ "themeNom": "Noël",
  "semaine": "2026-11-23",
  "fin": "2026-11-29",
- "genere": "2026-12-03",
- "empreinte": "baf38bf3a6bc07ba",
  "images": [
   {
    "fed": "FSGT",
    "fichiers": {
-    "sombre-rouge": "visuels/2026-11-23-fsgt-sombre-rouge.png",
-    "sombre-bleu": "visuels/2026-11-23-fsgt-sombre-bleu.png",
-    "clair-rouge": "visuels/2026-11-23-fsgt-clair-rouge.png",
-    "clair-bleu": "visuels/2026-11-23-fsgt-clair-bleu.png"
+    "sombre-rouge": "visuels/res-2026-11-23-fsgt-sombre-rouge.png",
+    "sombre-bleu": "visuels/res-2026-11-23-fsgt-sombre-bleu.png",
+    "clair-rouge": "visuels/res-2026-11-23-fsgt-clair-rouge.png",
+    "clair-bleu": "visuels/res-2026-11-23-fsgt-clair-bleu.png"
    },
    "matchs": 4
   },
   {
    "fed": "FFVB",
    "fichiers": {
-    "sombre-rouge": "visuels/2026-11-23-ffvb-sombre-rouge.png",
-    "sombre-bleu": "visuels/2026-11-23-ffvb-sombre-bleu.png",
-    "clair-rouge": "visuels/2026-11-23-ffvb-clair-rouge.png",
-    "clair-bleu": "visuels/2026-11-23-ffvb-clair-bleu.png"
+    "sombre-rouge": "visuels/res-2026-11-23-ffvb-sombre-rouge.png",
+    "sombre-bleu": "visuels/res-2026-11-23-ffvb-sombre-bleu.png",
+    "clair-rouge": "visuels/res-2026-11-23-ffvb-clair-rouge.png",
+    "clair-bleu": "visuels/res-2026-11-23-ffvb-clair-bleu.png"
    },
    "matchs": 3
   }
- ]
+ ],
+ "annonces": {
+  "semaine": "2026-11-30",
+  "fin": "2026-12-06",
+  "recap": [
+   {
+    "fichiers": {
+     "sombre-rouge": "visuels/ann-2026-11-30-recap-1-sombre-rouge.png",
+     "sombre-bleu": "visuels/ann-2026-11-30-recap-1-sombre-bleu.png",
+     "clair-rouge": "visuels/ann-2026-11-30-recap-1-clair-rouge.png",
+     "clair-bleu": "visuels/ann-2026-11-30-recap-1-clair-bleu.png"
+    },
+    "matchs": 4
+   },
+   {
+    "fichiers": {
+     "sombre-rouge": "visuels/ann-2026-11-30-recap-2-sombre-rouge.png",
+     "sombre-bleu": "visuels/ann-2026-11-30-recap-2-sombre-bleu.png",
+     "clair-rouge": "visuels/ann-2026-11-30-recap-2-clair-rouge.png",
+     "clair-bleu": "visuels/ann-2026-11-30-recap-2-clair-bleu.png"
+    },
+    "matchs": 3
+   }
+  ],
+  "affiches": [
+   {
+    "code": "2027-M000201",
+    "date": "2026-12-02",
+    "heure": "20:30",
+    "titre": "FSGT · Vachatak – Barbies Barbues",
+    "fichiers": {
+     "sombre-rouge": "visuels/ann-2026-11-30-2027m000201-sombre-rouge.png",
+     "sombre-bleu": "visuels/ann-2026-11-30-2027m000201-sombre-bleu.png",
+     "clair-rouge": "visuels/ann-2026-11-30-2027m000201-clair-rouge.png",
+     "clair-bleu": "visuels/ann-2026-11-30-2027m000201-clair-bleu.png"
+    }
+   },
+   {
+    "code": "2027-M000522",
+    "date": "2026-12-02",
+    "heure": "20:30",
+    "titre": "FSGT · WASHS – Turlute tutu",
+    "fichiers": {
+     "sombre-rouge": "visuels/ann-2026-11-30-2027m000522-sombre-rouge.png",
+     "sombre-bleu": "visuels/ann-2026-11-30-2027m000522-sombre-bleu.png",
+     "clair-rouge": "visuels/ann-2026-11-30-2027m000522-clair-rouge.png",
+     "clair-bleu": "visuels/ann-2026-11-30-2027m000522-clair-bleu.png"
+    }
+   },
+   {
+    "code": "2027-M000426",
+    "date": "2026-12-03",
+    "heure": "20:15",
+    "titre": "FSGT · Les nouveaux – NEW TEAM ONTHE BLOCK",
+    "fichiers": {
+     "sombre-rouge": "visuels/ann-2026-11-30-2027m000426-sombre-rouge.png",
+     "sombre-bleu": "visuels/ann-2026-11-30-2027m000426-sombre-bleu.png",
+     "clair-rouge": "visuels/ann-2026-11-30-2027m000426-clair-rouge.png",
+     "clair-bleu": "visuels/ann-2026-11-30-2027m000426-clair-bleu.png"
+    }
+   },
+   {
+    "code": "PF1R016-PF-2",
+    "date": "2026-12-05",
+    "heure": "13:30",
+    "titre": "M11 F · ASVG 2 – PLATEAU",
+    "fichiers": {
+     "sombre-rouge": "visuels/ann-2026-11-30-pf1r016pf2-sombre-rouge.png",
+     "sombre-bleu": "visuels/ann-2026-11-30-pf1r016pf2-sombre-bleu.png",
+     "clair-rouge": "visuels/ann-2026-11-30-pf1r016pf2-clair-rouge.png",
+     "clair-bleu": "visuels/ann-2026-11-30-pf1r016pf2-clair-bleu.png"
+    }
+   },
+   {
+    "code": "MFBA015",
+    "date": "2026-12-05",
+    "heure": "17:30",
+    "titre": "M15 F · M15F DEP – ARAGO SETE",
+    "fichiers": {
+     "sombre-rouge": "visuels/ann-2026-11-30-mfba015-sombre-rouge.png",
+     "sombre-bleu": "visuels/ann-2026-11-30-mfba015-sombre-bleu.png",
+     "clair-rouge": "visuels/ann-2026-11-30-mfba015-clair-rouge.png",
+     "clair-bleu": "visuels/ann-2026-11-30-mfba015-clair-bleu.png"
+    }
+   },
+   {
+    "code": "CFCA013",
+    "date": "2026-12-05",
+    "heure": "18:00",
+    "titre": "M18-M21 F · CASTRIES – M18F DEP",
+    "fichiers": {
+     "sombre-rouge": "visuels/ann-2026-11-30-cfca013-sombre-rouge.png",
+     "sombre-bleu": "visuels/ann-2026-11-30-cfca013-sombre-bleu.png",
+     "clair-rouge": "visuels/ann-2026-11-30-cfca013-clair-rouge.png",
+     "clair-bleu": "visuels/ann-2026-11-30-cfca013-clair-bleu.png"
+    }
+   },
+   {
+    "code": "RFB058",
+    "date": "2026-12-05",
+    "heure": "20:00",
+    "titre": "R2 F · BEZIERS VOLLEY 4 – ASVG",
+    "fichiers": {
+     "sombre-rouge": "visuels/ann-2026-11-30-rfb058-sombre-rouge.png",
+     "sombre-bleu": "visuels/ann-2026-11-30-rfb058-sombre-bleu.png",
+     "clair-rouge": "visuels/ann-2026-11-30-rfb058-clair-rouge.png",
+     "clair-bleu": "visuels/ann-2026-11-30-rfb058-clair-bleu.png"
+    }
+   }
+  ]
+ }
 }
