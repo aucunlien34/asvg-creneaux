@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.9.3';
+const VERSION = '1.9.4';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -170,7 +170,7 @@ function verifierChangements() {
 }
 function majTitre() {
   $('#sousTitre').textContent = S.data
-    ? `saison ${C.saisonLabel(S.saison)} · à jour le ${S.meta.derniereVerif ? C.fmtDateCourt(S.meta.derniereVerif).slice(5, 10) : '?'}`
+    ? `Saison ${C.saisonLabel(S.saison)}`
     : (S.erreur ? 'Hors ligne / erreur de chargement' : 'Chargement…');
 }
 
@@ -838,7 +838,7 @@ function vMatchs() {
   const recents = S.changements.filter(c => C.daysBetween(c.detecte, auj) <= 21 && visibles.has(c.code));
   let h = `<h2>Calendrier</h2>${chipsEquipes(S.filtre.equipe)}
     <div class="chips">${[['avenir', 'À venir'], ['passes', 'Historique'], ['tous', 'Toute la saison']].map(([k, n]) => `<button class="chip ${p === k ? 'actif' : ''}" data-act="filtrePeriode" data-v="${k}">${n}</button>`).join('')}</div>`;
-  if (recents.length) h += `<div class="alerte info"><strong>Changements détectés sur volley34.fr</strong>${recents.map(c => `<div>• ${C.fmtDateCourt(c.detecte)} — ${esc(c.match)} : ${c.type === 'modifie' ? `${C.fmtDateCourt(c.avant.date)} ${C.fmtHeure(c.avant.heure)} → <strong>${C.fmtDateCourt(c.apres.date)} ${C.fmtHeure(c.apres.heure)}</strong>${c.avant.lieu !== c.apres.lieu ? ` (${esc(c.apres.lieu)})` : ''}` : c.type === 'nouveau' ? 'nouveau match' : 'match retiré'}</div>`).join('')}</div>`;
+  if (recents.length && estAdmin()) h += `<div class="alerte info"><strong>Changements détectés sur volley34.fr</strong>${recents.map(c => `<div>• ${C.fmtDateCourt(c.detecte)} — ${esc(c.match)} : ${c.type === 'modifie' ? `${C.fmtDateCourt(c.avant.date)} ${C.fmtHeure(c.avant.heure)} → <strong>${C.fmtDateCourt(c.apres.date)} ${C.fmtHeure(c.apres.heure)}</strong>${c.avant.lieu !== c.apres.lieu ? ` (${esc(c.apres.lieu)})` : ''}` : c.type === 'nouveau' ? 'nouveau match' : 'match retiré'}</div>`).join('')}</div>`;
   if (!S.annuaire && S.filtre.fed !== 'FFVB' && fedDe(S.filtre.equipe) !== 'FFVB') h += `<div class="alerte info">📇 Importez l'annuaire PDF (Réglages) pour appeler ou écrire aux responsables adverses.</div>`;
   if (!liste.length) return h + '<div class="vide">Aucun match.</div>';
   let mois = '';
@@ -1291,6 +1291,8 @@ function vReglages() {
   const cfg = S.config;
   const admin = estAdmin();
   const dis = admin ? '' : 'disabled';
+  // non-administrateurs : seulement les fermetures à venir, pour information
+  const fermVues = (cfg.fermetures || []).filter(f => admin || (f.dateFin || f.date) >= C.todayParis());
   let h = `<h2>Réglages</h2>
   <details class="carte" open><summary>👤 Mon profil</summary>
     <div class="champ">Affichage<div class="chips" style="margin-top:4px">${[['clair', '☀️ Clair'], ['sombre', '🌙 Sombre']].map(([k, n]) => `<button class="chip ${LS.get('theme', 'clair') === k ? 'actif' : ''}" data-act="choixTheme" data-v="${k}">${n}</button>`).join('')}</div></div>
@@ -1303,15 +1305,15 @@ function vReglages() {
     ${ann ? `<p>${Object.keys(ann.equipes).length} équipes — importé le ${C.fmtDateCourt(ann.importe)} (${esc(ann.fichier)})</p>` : ''}
     <div class="btns"><label class="btn principal">Importer le PDF<input type="file" accept="application/pdf,.pdf" id="fAnnuaire" hidden></label>${ann ? '<button class="btn petit danger" data-act="supprAnnuaire">Effacer</button>' : ''}</div>
   </details>
-  <details class="carte"><summary>✅ Contrôle du calendrier fédé ${ctrl ? (ctrl.differences ? `<span class="badge b-warn">${ctrl.differences} écart(s)</span>` : '<span class="badge b-ok">conforme</span>') : ''}</summary>
+  ${admin ? `<details class="carte"><summary>✅ Contrôle du calendrier fédé ${ctrl ? (ctrl.differences ? `<span class="badge b-warn">${ctrl.differences} écart(s)</span>` : '<span class="badge b-ok">conforme</span>') : ''}</summary>
     <p class="muted">Importez le PDF « Calendriers Championnat » : chaque match ASVG est comparé à volley34.fr (date, heure, lieu) pour repérer les reports.</p>
     <div class="btns"><label class="btn">Importer le PDF calendrier<input type="file" accept="application/pdf,.pdf" id="fCalendrier" hidden></label></div>
     ${ctrl ? rendreControle(ctrl) : ''}
   </details>
   <details class="carte"><summary>🕘 Changements détectés sur volley34.fr (${S.changements.length})</summary>
     ${S.changements.length ? `<table class="simple">${[...S.changements].reverse().map(c => `<tr><td>${C.fmtDateCourt(c.detecte)}</td><td>${esc(c.match)}<br><span class="muted">${c.type === 'modifie' ? `${C.fmtDateCourt(c.avant.date)} ${C.fmtHeure(c.avant.heure)} ${esc(c.avant.lieu)} → ${C.fmtDateCourt(c.apres.date)} ${C.fmtHeure(c.apres.heure)} ${esc(c.apres.lieu)}` : c.type}</span></td></tr>`).join('')}</table>` : '<p class="muted">Aucun changement depuis la mise en service.</p>'}
-  </details>
-  <h3>Club ${admin ? '' : '<span class="badge b-gris">lecture seule</span>'}</h3>
+  </details>` : ''}
+  ${admin ? `<h3>Club</h3>
   <details class="carte" open><summary>🕗 Créneaux d'entraînement</summary>
     ${(cfg.creneaux || []).map(c => `<div class="carte" data-creneau="${c.id}"><div class="grille2">
       <label class="champ">Nom<input type="text" data-cf="label" value="${esc(c.label || '')}" ${dis}></label>
@@ -1319,21 +1321,21 @@ function vReglages() {
       <label class="champ">Heure<input type="time" data-cf="heure" value="${esc(c.heure)}" ${dis}></label>
       <label class="champ">Terrains<input type="number" min="1" max="6" data-cf="terrains" value="${c.terrains}" ${dis}></label></div>
       <div class="ligne"><label class="ligne"><input type="checkbox" data-cf="actif" ${c.actif !== false ? 'checked' : ''} ${dis}> Actif</label><span class="espace"></span>${admin ? `<button class="btn petit danger" data-act="supprCreneau" data-id="${c.id}">Supprimer</button>` : ''}</div></div>`).join('')}
-    ${admin ? '<button class="btn" data-act="ajoutCreneau">+ Ajouter un créneau</button>' : ''}
-  </details>
-  <details class="carte"><summary>🚫 Fermetures (${(cfg.fermetures || []).length})</summary>
-    ${(cfg.fermetures || []).length ? `<table class="simple">${[...cfg.fermetures].sort((a, b) => a.date.localeCompare(b.date)).map(f => `<tr><td>${C.fmtDateCourt(f.date)}${f.dateFin && f.dateFin !== f.date ? ` → ${C.fmtDateCourt(f.dateFin)}` : ''}</td><td>${esc(f.creneauId ? (cfg.creneaux.find(c => c.id === f.creneauId)?.label || f.creneauId) : 'Tous créneaux')}</td><td>${esc(f.motif || '')}</td><td>${admin ? `<button class="btn petit" data-act="rouvrir" data-id="${f.id}">✖</button>` : ''}</td></tr>`).join('')}</table>` : '<p class="muted">Aucune fermeture.</p>'}
+    <button class="btn" data-act="ajoutCreneau">+ Ajouter un créneau</button>
+  </details>` : ''}
+  <details class="carte"><summary>🚫 ${admin ? 'Fermetures' : 'Fermetures de la salle à venir'} (${fermVues.length})</summary>
+    ${fermVues.length ? `<table class="simple">${[...fermVues].sort((a, b) => a.date.localeCompare(b.date)).map(f => `<tr><td>${C.fmtDateCourt(f.date)}${f.dateFin && f.dateFin !== f.date ? ` → ${C.fmtDateCourt(f.dateFin)}` : ''}</td><td>${esc(f.creneauId ? (cfg.creneaux.find(c => c.id === f.creneauId)?.label || f.creneauId) : 'Tous créneaux')}</td><td>${esc(f.motif || '')}</td><td>${admin ? `<button class="btn petit" data-act="rouvrir" data-id="${f.id}">✖</button>` : ''}</td></tr>`).join('')}</table>` : '<p class="muted">Aucune fermeture.</p>'}
     ${admin ? `<div class="grille2"><label class="champ">Du<input type="date" id="fDu"></label><label class="champ">Au (facultatif)<input type="date" id="fAu"></label>
       <label class="champ">Créneau<select id="fCr"><option value="">Tous</option>${cfg.creneaux.map(c => `<option value="${c.id}">${esc(c.label || c.id)}</option>`).join('')}</select></label>
       <label class="champ">Motif<input type="text" id="fMotif" value="Salle indisponible"></label></div>
       <label class="check"><input type="checkbox" id="fSalle" checked><span><strong>Salle indisponible</strong> : annuler les matchs à domicile prévus sur cette période et les placer « À reporter »</span></label><button class="btn" data-act="ajoutFermeture">+ Ajouter la fermeture</button>` : ''}
   </details>
-  <details class="carte"><summary>🏐 Équipes</summary>
+  ${admin ? `<details class="carte"><summary>🏐 Équipes</summary>
     <p class="muted">Le nom affiché remplace le nom fédéral dans l'appli et sur les visuels des réseaux sociaux (la synchronisation n'est pas touchée). Laisser vide pour le nom d'origine.</p>
     ${S.data.equipes.map(e => `<div class="carte"><div class="muted">${esc(e.nom)}${e.fed === 'FFVB' ? ' · FFVB' : ''}</div>
       <label class="champ">Nom affiché<input type="text" data-nom="${e.code}" value="${esc(S.config?.equipes?.[e.code]?.nom || '')}" ${dis} placeholder="${esc(e.courtOrig || e.court)}"></label>
       <label class="champ">Libellé<input type="text" data-lib="${e.code}" value="${esc(libelleEquipe(e.code))}" ${dis} placeholder="ex. 4x4 Mixte · Niveau 4 · Poule 1"></label></div>`).join('')}
-  </details>
+  </details>` : ''}
   ${admin ? carteLogos() : ''}
   <details class="carte"><summary>📅 Saison</summary>
     <label class="champ">Saison affichée<select id="saison">${S.meta.saisons.map(s => `<option value="${s}" ${s === S.saison ? 'selected' : ''}>${C.saisonLabel(s)}${s === S.meta.saisonCourante ? ' (en cours)' : ''}</option>`).join('')}</select></label>
