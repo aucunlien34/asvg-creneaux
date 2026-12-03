@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.9.2';
+const VERSION = '1.9.3';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -488,11 +488,11 @@ function listeVisuels(onglet) {
 //   Club Dorothée - VLM/5A Paf Attack!
 //   Gymnase François Rabelais (Montpellier)
 //   20:00
-function messageWhatsapp(lundi) {
+function messageWhatsapp(lundi, fed = '') {
   const fin = C.addDays(lundi, 6);
   const an = annules();
   const vus = new Set();
-  const liste = S.data.matchs.filter(m => m.date >= lundi && m.date <= fin && !an.has(m.code))
+  const liste = S.data.matchs.filter(m => m.date >= lundi && m.date <= fin && !an.has(m.code) && (!fed || (m.fed || 'FSGT') === fed))
     .filter(m => !m.plateau || !vus.has(`${m.date}|${m.lieu}`) && vus.add(`${m.date}|${m.lieu}`))
     .sort((a, b) => (a.date + (a.heure || '99')).localeCompare(b.date + (b.heure || '99')));
   const cote = t => S.codesAsvg.has(t.code) ? nomEq(t) : t.code === 'FFVB-PLATEAU' ? 'Plateau' : t.nom;
@@ -515,10 +515,12 @@ function carteWhatsapp() {
   const lundi = C.mondayOf(C.todayParis());
   const sem = LS.get('waSemaine', 'cette');
   const debut = sem === 'prochaine' ? C.addDays(lundi, 7) : lundi;
-  const { texte, n, fin } = messageWhatsapp(debut);
+  const fed = LS.get('waFed', '');
+  const { texte, n, fin } = messageWhatsapp(debut, fed);
   return `<details class="carte" open><summary>💬 Message WhatsApp du club</summary>
-    <div class="chips" style="margin-top:8px">${[['cette', 'Cette semaine'], ['prochaine', 'Semaine prochaine']].map(([k, l]) => `<button class="chip ${sem === k ? 'actif' : ''}" data-act="waSemaine" data-v="${k}">${l}</button>`).join('')}</div>
-    <p class="muted">Matchs FFVB et FSGT du ${C.fmtDateCourt(debut)} au ${C.fmtDateCourt(fin)} (${n}), matchs annulés exclus.</p>
+    <div class="chips" style="margin-top:8px">${[['', 'FFVB + FSGT'], ['FFVB', 'FFVB'], ['FSGT', 'FSGT']].map(([k, l]) => `<button class="chip ${fed === k ? 'actif' : ''}" data-act="waFed" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="chips">${[['cette', 'Cette semaine'], ['prochaine', 'Semaine prochaine']].map(([k, l]) => `<button class="chip ${sem === k ? 'actif' : ''}" data-act="waSemaine" data-v="${k}">${l}</button>`).join('')}</div>
+    <p class="muted">Matchs ${fed || 'FFVB et FSGT'} du ${C.fmtDateCourt(debut)} au ${C.fmtDateCourt(fin)} (${n}), matchs annulés exclus.</p>
     ${n ? `<textarea readonly rows="12" id="msgWhatsapp">${esc(texte)}</textarea>
     <div class="btns"><button class="btn principal" data-act="copier" data-txt="${esc(texte)}">📋 Copier</button>
     <a class="btn bleu" href="https://wa.me/?text=${encodeURIComponent(texte)}" target="_blank" rel="noopener">WhatsApp</a></div>` : '<div class="vide">Aucun match cette semaine-là.</div>'}
@@ -1450,6 +1452,7 @@ const ACTIONS = {
   telechargerVisuel: d => partagerVisuels(d.i, true),
   ongletVisuel: d => { LS.set('visuelOnglet', d.v); rendre(); },
   waSemaine: d => { LS.set('waSemaine', d.v); rendre(); },
+  waFed: d => { LS.set('waFed', d.v); rendre(); },
   themeVisuel: d => enregistrerDirect(c => { c.visuels = { ...(c.visuels || {}), theme: d.v }; if (d.v === 'auto') delete c.visuels.theme; }, `Thème des visuels : ${THEMES_VISUELS[d.v]} ✔ (images refaites dans 3 minutes environ)`, true),
   publier, annulerBrouillon, fermerModal,
   voirCalendrier: () => { hashApres = 'calendrier'; fermerModal(); },
