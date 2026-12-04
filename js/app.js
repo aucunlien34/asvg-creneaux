@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.9.9';
+const VERSION = '1.9.10';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -598,9 +598,11 @@ function splashVisuels() {
   const V = visuelsV2();
   if (estAdmin() || !V || S.saison !== S.meta.saisonCourante) return false;
   const lundi = C.mondayOf(C.todayParis());
-  const ann = V.annonces?.semaine === lundi ? V.annonces.recap.map(img => [img, VAR_DEFAUT.ANNONCE, 'Matchs de la semaine']) : [];
-  const res = V.semaine === C.addDays(lundi, -7) ? (V.images || []).map(img => [img, VAR_DEFAUT[img.fed], `Résultats ${img.fed}`]) : [];
-  const imgs = [...ann, ...res];
+  // non-admin, premier lancement de la semaine : une page de résultats FSGT et une FFVB (la première de chaque),
+  // seulement si les résultats de la semaine écoulée sont nouveaux (jamais montrés)
+  if (V.semaine !== C.addDays(lundi, -7)) return false;
+  const res = ['FSGT', 'FFVB'].map(fed => (V.images || []).find(img => img.fed === fed)).filter(Boolean).map(img => [img, VAR_DEFAUT[img.fed], `Résultats ${img.fed}`]);
+  const imgs = res;
   if (!imgs.length || LS.get('splashVu', '') === lundi) return false;
   LS.set('splashVu', lundi);
   const d = document.createElement('div');
