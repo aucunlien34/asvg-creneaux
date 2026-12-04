@@ -296,3 +296,8 @@ ol.tuto li { margin: 6px 0; }
 /* Installation iPhone */
 .install-ios p { margin: 6px 0; }
 .etapes-ios { margin: 6px 0; padding-left: 22px; line-height: 1.6; }
+/* Splash : croix et boutons seulement à la dernière page */
+#splash:not(.fin) .splash-x, #splash:not(.fin) .splash-btns .btn { display: none; }
+#splash.fin .splash-suite { display: none; }
+.splash-suite { color: #fff; opacity: .75; font-size: 15px; padding: 10px 0; }
+.splash-defile { cursor: pointer; }

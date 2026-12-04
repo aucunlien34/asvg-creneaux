@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.12.4';
+const VERSION = '1.12.5';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -612,6 +612,28 @@ const carteMessage = m => `<div class="msg ${m.important ? 'msg-imp' : ''}">
     <div class="msg-genre">${m.important ? 'Important' : 'Info club'}</div>
     <h2>${esc(m.titre)}</h2>${m.texte ? `<div class="msg-texte">${texteMessage(m.texte)}</div>` : ''}
     <div class="muted msg-fin">Jusqu'au ${C.fmtDateCourt(m.fin)}</div></div>`;
+// Splash à plusieurs pages : un tap passe à la suivante ; la croix et les boutons n'apparaissent
+// qu'une fois la dernière page atteinte (impossible de tout passer sans avoir vu chaque page)
+const SUITE = '<span class="splash-suite">Touchez pour continuer ›</span>';
+function splashPagine(d) {
+  const defile = d.querySelector('.splash-defile');
+  const n = defile.children.length;
+  let loin = 0;
+  const page = () => Math.round(defile.scrollLeft / defile.clientWidth);
+  const maj = () => {
+    const i = page();
+    loin = Math.max(loin, i);
+    d.querySelectorAll('.splash-points i').forEach((p, k) => p.classList.toggle('actif', k === i));
+    d.classList.toggle('fin', loin >= n - 1);
+  };
+  defile.addEventListener('scroll', maj);
+  defile.addEventListener('click', e => {
+    if (e.target.closest('a, button')) return;
+    const i = page();
+    if (i < n - 1) defile.scrollTo({ left: (i + 1) * defile.clientWidth, behavior: 'smooth' });
+  });
+  maj();
+}
 function splashMessages() {
   if (!S.data) return false;
   const vus = new Set(LS.get('messagesVus', []));
@@ -622,13 +644,9 @@ function splashMessages() {
   d.className = 'splash-msg';
   d.innerHTML = `<button class="splash-x" data-splash="lu" aria-label="Fermer">✕</button><div class="splash-defile">${nouveaux.map(m => `<div class="msg-page">${carteMessage(m)}</div>`).join('')}</div>
     ${nouveaux.length > 1 ? `<div class="splash-points">${nouveaux.map((_, i) => `<i class="${i ? '' : 'actif'}"></i>`).join('')}</div>` : ''}
-    <div class="splash-btns"><button class="btn principal" data-splash="lu">${nouveaux.length > 1 ? `J'ai lu les ${nouveaux.length} messages` : "J'ai lu"}</button></div>`;
+    <div class="splash-btns">${SUITE}<button class="btn principal" data-splash="lu">${nouveaux.length > 1 ? `J'ai lu les ${nouveaux.length} messages` : "J'ai lu"}</button></div>`;
   document.body.appendChild(d);
-  const defile = d.querySelector('.splash-defile');
-  defile.addEventListener('scroll', () => {
-    const i = Math.round(defile.scrollLeft / defile.clientWidth);
-    d.querySelectorAll('.splash-points i').forEach((p, k) => p.classList.toggle('actif', k === i));
-  });
+  splashPagine(d);
   d.addEventListener('click', e => {
     if (!e.target.closest('[data-splash]')) return;
     // on ne garde en mémoire que les messages encore affichés
@@ -666,13 +684,9 @@ function splashVisuels() {
   d.id = 'splash';
   d.innerHTML = `<button class="splash-x" data-splash="fermer" aria-label="Fermer">✕</button><div class="splash-defile">${imgs.map(([img, v, alt]) => `<img src="${esc(urlVisuel(img, v))}" alt="${esc(alt)}">`).join('')}</div>
     ${imgs.length > 1 ? `<div class="splash-points">${imgs.map((_, i) => `<i class="${i ? '' : 'actif'}"></i>`).join('')}</div>` : ''}
-    <div class="splash-btns"><button class="btn principal" data-splash="calendrier">🏐 Voir le calendrier</button>${res.length ? '<button class="btn" data-splash="resultats">🏆 Résultats</button>' : ''}<button class="btn" data-splash="fermer">Fermer</button></div>`;
+    <div class="splash-btns">${SUITE}<button class="btn principal" data-splash="calendrier">🏐 Voir le calendrier</button>${res.length ? '<button class="btn" data-splash="resultats">🏆 Résultats</button>' : ''}<button class="btn" data-splash="fermer">Fermer</button></div>`;
   document.body.appendChild(d);
-  const defile = d.querySelector('.splash-defile');
-  defile.addEventListener('scroll', () => {
-    const i = Math.round(defile.scrollLeft / defile.clientWidth);
-    d.querySelectorAll('.splash-points i').forEach((p, k) => p.classList.toggle('actif', k === i));
-  });
+  splashPagine(d);
   d.addEventListener('click', e => {
     const b = e.target.closest('[data-splash]');
     if (!b) return;
