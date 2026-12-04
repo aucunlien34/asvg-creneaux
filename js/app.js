@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.12.2';
+const VERSION = '1.12.3';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -535,7 +535,7 @@ function carteWhatsapp() {
   const fed = LS.get('waFed', '');
   const avecAmis = LS.get('waAmicaux', false);
   const { texte, n, fin, nAmicaux } = messageWhatsapp(debut, fed, avecAmis);
-  return `<details class="carte" open><summary>💬 Message WhatsApp du club</summary>
+  return `<details class="carte"><summary>💬 Message WhatsApp du club</summary>
     <div class="chips" style="margin-top:8px">${[['', 'FFVB + FSGT'], ['FFVB', 'FFVB'], ['FSGT', 'FSGT']].map(([k, l]) => `<button class="chip ${fed === k ? 'actif' : ''}" data-act="waFed" data-v="${k}">${l}</button>`).join('')}</div>
     <div class="chips">${[['cette', 'Cette semaine'], ['prochaine', 'Semaine prochaine']].map(([k, l]) => `<button class="chip ${sem === k ? 'actif' : ''}" data-act="waSemaine" data-v="${k}">${l}</button>`).join('')}</div>
     ${nAmicaux ? `<div class="chips"><button class="chip ${avecAmis ? 'actif' : ''}" data-act="waAmicaux">🤝 Inclure ${nAmicaux > 1 ? `les ${nAmicaux} matchs amicaux` : 'le match amical'}</button></div>` : ''}
@@ -646,7 +646,7 @@ function carteMessages() {
   const ligne = m => `<div class="ligne msg-ligne ${m.fin < auj ? 'passe' : ''}"><span>${m.important ? '⚠️' : '📣'}</span>
     <span class="espace"><strong>${esc(m.titre)}</strong><br><span class="muted">${m.fin < auj ? 'Terminé le' : "Jusqu'au"} ${C.fmtDateCourt(m.fin)}${m.important ? ' · important' : ''}</span></span>
     <button class="btn petit" data-act="editerMessage" data-id="${m.id}">✏️</button><button class="btn petit" data-act="supprimerMessage" data-id="${m.id}">🗑️</button></div>`;
-  return `<details class="carte" ${l.some(m => m.fin >= auj) ? 'open' : ''}><summary>📢 Messages aux membres</summary>
+  return `<details class="carte"><summary>📢 Messages aux membres</summary>
     <p class="muted">Affiché en plein écran à l'ouverture de l'appli, une fois par personne, jusqu'à la date de fin. Un message important reste aussi en bandeau en haut de l'appli.</p>
     ${l.map(ligne).join('') || '<div class="vide">Aucun message.</div>'}
     <div class="btns"><button class="btn principal" data-act="editerMessage">＋ Nouveau message</button></div></details>`;
@@ -714,6 +714,13 @@ function rendre() {
     return;
   }
   v.innerHTML = vues[tab]();
+  // sous-menus repliés par défaut ; ceux ouverts restent ouverts pendant la session (changement d'onglet, actualisation)
+  S.ouverts ??= new Set();
+  v.querySelectorAll('details').forEach(d => {
+    const k = `${tab}|${(d.querySelector('summary')?.textContent || '').trim().slice(0, 24)}`;
+    if (S.ouverts.has(k)) d.open = true;
+    d.addEventListener('toggle', () => { if (d.open) S.ouverts.add(k); else S.ouverts.delete(k); });
+  });
   brancher(tab);
 }
 // Installation sur iPhone / iPad : seul Safari sait ajouter l'appli à l'écran d'accueil.
@@ -1397,7 +1404,7 @@ function carteInstall() {
   const p = plateforme();
   if (estInstallee()) return `<details class="carte"><summary>📲 Installer l'appli <span class="badge b-ok">installée</span></summary><p class="muted">Vous utilisez déjà l'appli installée. Elle se met à jour toute seule.</p></details>`;
   const nom = { ios: p.ipad ? 'iPad' : 'iPhone', android: 'Android', ordi: 'ordinateur' }[p.os];
-  let h = `<details class="carte" open><summary>📲 Installer l'appli <span class="badge b-warn">${nom}</span></summary>
+  let h = `<details class="carte"><summary>📲 Installer l'appli <span class="badge b-warn">${nom}</span></summary>
     <p class="muted">Installée, l'appli s'ouvre en plein écran depuis une icône, comme une vraie appli, et fonctionne même sans réseau.</p>`;
   if (invitInstall) h += '<div class="btns"><button class="btn principal" data-act="installer">📲 Installer maintenant</button></div><p class="muted">Ou à la main :</p>';
   if (p.os === 'ios') h += tutoIos(p) + `<details><summary class="muted">Téléphone Android ?</summary>${tutoAndroid({ navig: 'chrome' })}</details>`;
@@ -1416,13 +1423,13 @@ function vReglages() {
   // non-administrateurs : seulement les fermetures à venir, pour information
   const fermVues = (cfg.fermetures || []).filter(f => admin || (f.dateFin || f.date) >= C.todayParis());
   let h = `<h2>Réglages</h2>
-  <details class="carte" open><summary>👤 Mon profil</summary>
+  <details class="carte"><summary>👤 Mon profil</summary>
     <div class="champ">Affichage<div class="chips" style="margin-top:4px">${[['clair', '☀️ Clair'], ['sombre', '🌙 Sombre']].map(([k, n]) => `<button class="chip ${LS.get('theme', 'sombre') === k ? 'actif' : ''}" data-act="choixTheme" data-v="${k}">${n}</button>`).join('')}</div></div>
     <label class="champ">Signature des messages (prénom, équipe…)<input type="text" id="signature" value="${esc(LS.get('signature', ''))}" placeholder="Matthieu, capitaine Club Dorothée"></label>
     <label class="champ">Mon équipe (filtre par défaut et alertes de changements)<select id="equipeDefaut"><option value="">Toutes</option>${S.data.equipes.map(e => `<option value="${e.code}" ${LS.get('equipe', '') === e.code ? 'selected' : ''}>${esc(e.court)}</option>`).join('')}</select></label>
   </details>
   ${carteInstall()}
-  <details class="carte" ${ann ? '' : 'open'}><summary>📇 Annuaire des responsables ${ann ? '<span class="badge b-ok">importé</span>' : '<span class="badge b-warn">à importer</span>'}</summary>
+  <details class="carte"><summary>📇 Annuaire des responsables ${ann ? '<span class="badge b-ok">importé</span>' : '<span class="badge b-warn">à importer</span>'}</summary>
     <p class="muted">Le PDF « Contacts championnat » de la fédé. Les numéros restent uniquement sur ce téléphone.</p>
     ${ann ? `<p>${Object.keys(ann.equipes).length} équipes — importé le ${C.fmtDateCourt(ann.importe)} (${esc(ann.fichier)})</p>` : ''}
     <div class="btns"><label class="btn principal">Importer le PDF<input type="file" accept="application/pdf,.pdf" id="fAnnuaire" hidden></label>${ann ? '<button class="btn petit danger" data-act="supprAnnuaire">Effacer</button>' : ''}</div>
@@ -1464,7 +1471,7 @@ function vReglages() {
     <p class="muted">La nouvelle saison est récupérée automatiquement sur volley34.fr à partir d'août. Les saisons précédentes restent consultables.</p>
   </details>
   <h3>Administration</h3>
-  <details class="carte" ${admin ? '' : ''}><summary>🔑 Accès administrateur ${admin ? '<span class="badge b-ok">actif</span>' : ''}</summary>
+  <details class="carte"><summary>🔑 Accès administrateur ${admin ? '<span class="badge b-ok">actif</span>' : ''}</summary>
     <p class="muted">Les administrateurs modifient créneaux, fermetures et suivi des reports, puis « Publient » pour tout le monde. Il faut une clé GitHub (« fine-grained token ») limitée au dépôt <span class="code">${GH.owner}/${GH.repo}</span> avec les permissions <em>Contents : Read and write</em> et <em>Actions : Read and write</em> (cette dernière permet au bouton ⟳ du bandeau de lancer la mise à jour FFVB / FSGT).</p>
     <label class="champ">Clé GitHub<input type="password" id="token" value="${esc(S.token)}" autocomplete="off" placeholder="github_pat_…"></label>
     <div class="btns"><button class="btn" data-act="enregToken">Enregistrer et tester</button>${admin ? '<button class="btn petit danger" data-act="supprToken">Retirer</button>' : ''}</div>
