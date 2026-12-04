@@ -1,7 +1,7 @@
 {
  "v": 2,
- "genere": "2026-12-04",
- "empreinte": "81b40d166d224e9e",
+ "genere": "2026-12-05",
+ "empreinte": "8a7e757236c4f02a",
  "theme": "saison",
  "themeNom": "Saison",
  "semaine": "2026-11-23",
@@ -116,7 +116,7 @@
     "code": "RFB058",
     "date": "2026-12-05",
     "heure": "20:00",
-    "titre": "R2 F · BEZIERS VOLLEY 4 – ASVG",
+    "titre": "R2 F · BEZIERS VOLLEY 4 – Régionale 2F",
     "fichiers": {
      "sombre-rouge": "visuels/ann-2026-11-30-rfb058-sombre-rouge.png",
      "sombre-bleu": "visuels/ann-2026-11-30-rfb058-sombre-bleu.png",
