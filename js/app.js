@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.12.1';
+const VERSION = '1.12.2';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -716,9 +716,30 @@ function rendre() {
   v.innerHTML = vues[tab]();
   brancher(tab);
 }
+// Installation sur iPhone / iPad : seul Safari sait ajouter l'appli à l'écran d'accueil.
+// Ouverte ailleurs (WhatsApp, Chrome, Firefox…), un bouton relance la page dans Safari (lien x-safari-https://).
+const IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const INSTALLEE = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const AUTRE_NAV = /CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|FBAN|FBAV|Instagram|WhatsApp|Line\//.test(navigator.userAgent) || !/Safari\//.test(navigator.userAgent);
+function bandeauInstallIos() {
+  if (!IOS || INSTALLEE) return '';
+  const plusTard = LS.get('installIosPlusTard', '');
+  if (plusTard && plusTard >= C.todayParis()) return '';
+  const safari = 'x-safari-' + C.SITE_URL;
+  const etapes = `<ol class="etapes-ios"><li>Touchez <strong>Partager</strong> <span class="ico-partage">⬆️</span> (en bas ; sinon d'abord <strong>•••</strong>)</li><li>Choisissez <strong>Sur l'écran d'accueil</strong> ➕</li><li>Touchez <strong>Ajouter</strong>, puis ouvrez l'appli depuis l'icône ASVG</li></ol>`;
+  return `<div class="alerte info install-ios"><strong>📲 Installer l'appli sur votre iPhone</strong>
+    ${AUTRE_NAV
+      ? `<p>L'installation se fait depuis <strong>Safari</strong>.</p>
+        <div class="btns"><a class="btn principal" href="${safari}">🧭 Ouvrir dans Safari</a><button class="btn" data-act="copier" data-txt="${C.SITE_URL}">📋 Copier le lien</button></div>
+        <p class="muted">Si rien ne s'ouvre : copiez le lien, ouvrez Safari et collez-le dans la barre d'adresse. Ensuite :</p>${etapes}`
+      : `${etapes}<p class="muted">Pas de bouton Partager ? Vous êtes peut-être dans WhatsApp : <a href="${safari}">ouvrir dans Safari</a>.</p>`}
+    <div class="btns"><button class="btn petit" data-act="installIosPlusTard">Plus tard</button></div></div>`;
+}
 function rendreBandeau() {
   const z = $('#bandeau');
   const parts = [];
+  const inst = bandeauInstallIos();
+  if (inst) parts.push(inst);
   const b = brouillon();
   if (b && S.configPub && S.data) {
     const liste = listeChangements(S.configPub, b);
@@ -1590,6 +1611,7 @@ const ACTIONS = {
     enregistrerDirect(c => { c.messages = (c.messages || []).filter(x => x.id !== d.id); if (!c.messages.length) delete c.messages; }, 'Message supprimé');
   },
   voirMessage: d => { const m = messagesActifs().find(x => x.id === d.id); if (m) ouvrirModal(`${carteMessage(m)}<div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`); },
+  installIosPlusTard: () => { LS.set('installIosPlusTard', C.addDays(C.todayParis(), 7)); rendre(); },
   waAmicaux: () => { LS.set('waAmicaux', !LS.get('waAmicaux', false)); rendre(); },
   amicauxVisuels: () => {
     const oui = !S.config.visuels?.amicaux;
