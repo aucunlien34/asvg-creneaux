@@ -284,3 +284,5 @@ ol.tuto li { margin: 6px 0; }
 .logo-ligne { padding: 8px 0; border-top: 1px solid var(--bord); }
 .logo-club { width: 56px; height: 56px; object-fit: contain; flex: none; background: #fff; border-radius: 8px; }
 .vide-logo { display: flex; align-items: center; justify-content: center; font-size: 10px; text-align: center; background: var(--gris-p); }
+.ligne-match.cliquable { cursor: pointer; }
+.ligne-match.cliquable:active { background: var(--gris-p); }

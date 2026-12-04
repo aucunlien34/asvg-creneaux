@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.11.1';
+const VERSION = '1.12.0';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -787,15 +787,17 @@ function vPlanning() {
     for (const m of s.matchs) {
       const v = C.vue(m, S.codesAsvg);
       const nomM = v.derby ? `${nomEq(m.dom)} – ${nomEq(m.ext)}` : `${nomEq(v.nous)} vs ${v.eux.nom}`;
-      if (s.annules.includes(m)) { t.push(`<div class="terrain t-annule"><div class="t">Annulé · à reporter</div><span class="barre">${esc(nomM)}</span></div>`); continue; }
+      const gerer = estAdmin() && s.date >= auj && !m.amical ? ` data-act="gererMatch" data-code="${m.code}"` : '';
+      const tagG = gerer ? 'button' : 'div';
+      if (s.annules.includes(m)) { t.push(`<${tagG} class="terrain t-annule"${gerer}><div class="t">Annulé · à reporter</div><span class="barre">${esc(nomM)}</span></${tagG}>`); continue; }
       const span = m.occupation === 'salle' ? ' style="grid-column:1/-1"' : '';
-      const tag = m.amical ? 'button' : 'div';
-      t.push(`<${tag} class="terrain t-match ${m.amical ? 't-amical' : ''}"${span}${m.amical ? ` data-act="ficheMatch" data-code="${m.code}"` : ''}><div class="t">${v.derby ? 'Derby' : esc(nomEq(v.nous))}${m.amical ? ' · amical' : ''}${m.occupation === 'salle' ? ' · salle entière' : ''}</div>${esc(v.derby ? `${nomEq(m.dom)} – ${nomEq(m.ext)}` : 'vs ' + v.eux.nom)}</${tag}>`);
+      const tag = m.amical || gerer ? 'button' : 'div';
+      t.push(`<${tag} class="terrain t-match ${m.amical ? 't-amical' : ''}"${span}${m.amical ? ` data-act="ficheMatch" data-code="${m.code}"` : gerer}><div class="t">${v.derby ? 'Derby' : esc(nomEq(v.nous))}${m.amical ? ' · amical' : ''}${m.occupation === 'salle' ? ' · salle entière' : ''}</div>${esc(v.derby ? `${nomEq(m.dom)} – ${nomEq(m.ext)}` : 'vs ' + v.eux.nom)}</${tag}>`);
     }
     // une rencontre « salle entière » remplit tous les terrains
     const pleins = s.matchs.filter(m => !s.annules.includes(m)).reduce((n, m) => n + C.poidsMatch(m, s.terrains), 0) + s.reservations.length;
     const restants = Math.max(0, s.terrains - pleins);
-    for (const r of s.reservations) { const m = S.matchsByCode.get(r.code); t.push(`<div class="terrain t-resa"><div class="t">Report accepté</div>${esc(m ? libelleMatch(m) : r.code)}<div class="muted">en attente volley34</div></div>`); }
+    for (const r of s.reservations) { const m = S.matchsByCode.get(r.code); const g = estAdmin() && s.date >= auj && m; t.push(`<${g ? 'button' : 'div'} class="terrain t-resa"${g ? ` data-act="gererMatch" data-code="${m.code}"` : ''}><div class="t">Report accepté</div>${esc(m ? libelleMatch(m) : r.code)}<div class="muted">en attente volley34</div></${g ? 'button' : 'div'}>`); }
     for (let i = 0; i < (s.ferme ? Math.max(0, s.terrains - t.length) : restants); i++) t.push(s.ferme ? `<div class="terrain t-ferme"><div class="t">Fermé</div>${esc(s.ferme.motif || '')}</div>` : estAdmin() && s.date >= auj ? `<button class="terrain t-libre t-ajout" data-act="ajouterAmical" data-date="${s.date}" data-creneau="${s.creneau.id}"><div class="t">Libre</div>entraînement<span class="plus">＋ amical · report</span></button>` : '<div class="terrain t-libre"><div class="t">Libre</div>entraînement</div>');
     h += `<div class="carte soir ${s.date < auj ? 'passe' : ''}"><div class="ligne"><strong>${C.fmtDateCourt(s.date)}</strong><span class="muted">${C.fmtHeure(s.creneau.heure)}${s.creneau.heureHabituelle ? ` <span class="badge b-warn">au lieu de ${C.fmtHeure(s.creneau.heureHabituelle)}</span>` : ''} · ${esc(s.creneau.label || '')}</span><span class="espace"></span>${etat}
       ${estAdmin() && s.date >= auj ? (s.ferme ? `<button class="btn petit" data-act="rouvrir" data-id="${s.ferme.id}">Rouvrir</button>` : `<button class="btn petit" data-act="ajouterAmical" data-mode="horaire" data-date="${s.date}" data-creneau="${s.creneau.id}" title="Horaire du créneau ce jour-là" aria-label="Horaire du créneau">🕗</button> <button class="btn petit" data-act="fermer" data-date="${s.date}" data-creneau="${s.creneau.id}">🚫 ${s.matchs.length ? 'Salle indispo.' : 'Fermer'}</button>`) : ''}</div>
@@ -808,7 +810,8 @@ function carteJourMatch(s, auj) {
   const lignes = s.matchs.map(m => {
     const v = C.vue(m, S.codesAsvg);
     const annule = s.annules.includes(m);
-    return `<div class="ligne-match ${annule ? 'barre' : ''}"><span class="hm">${m.heure ? C.fmtHeure(m.heure) : '?'}</span>
+    const g = estAdmin() && s.date >= auj && !m.amical;
+    return `<div class="ligne-match ${annule ? 'barre' : ''} ${g ? 'cliquable' : ''}"${g ? ` data-act="gererMatch" data-code="${m.code}" role="button" tabindex="0"` : ''}><span class="hm">${m.heure ? C.fmtHeure(m.heure) : '?'}</span>
       <span class="espace"><strong>${esc(nomEq(v.nous))}</strong> ${esc(m.plateau ? '— plateau à domicile' : 'vs ' + v.eux.nom)}</span>
       <span class="badge ${m.occupation === 'salle' ? 'b-dom' : 'b-gris'}">${nomOccupation(m, s.terrains)}</span></div>`;
   }).join('');
@@ -1593,6 +1596,53 @@ const ACTIONS = {
   },
   copierTel: d => copier(d.tel, `Numéro copié : ${d.tel}`),
   copier: d => copier(d.txt),
+  // Planning (admin) : match touché → reporter, confirmer à sa date, ou annuler (à reporter)
+  gererMatch: d => {
+    const m = S.matchsByCode.get(d.code);
+    if (!m) return toast('Match introuvable');
+    const v = C.vue(m, S.codesAsvg);
+    const r = (S.config.reports || []).find(x => x.code === m.code && ['attente', 'valide', 'propose', 'accepte'].includes(x.statut) && !C.reportOfficialise(x, S.matchsByCode));
+    const an = annules().get(m.code);
+    const fsgt = m.fed !== 'FFVB';
+    const etat = an ? `❌ Annulé (${esc(an.motif || 'salle indisponible')}) · ${esc((STATUTS[an.statut] || [an.statut])[0].toLowerCase())}`
+      : r ? `🔁 Report en cours : ${esc((STATUTS[r.statut] || [r.statut])[0].toLowerCase())}${r.dateRetenue ? ' au ' + C.fmtDateCourt(r.dateRetenue) : ''}` : '✅ Prévu à cette date';
+    ouvrirModal(`<h2>${esc(libelleMatch(m))}</h2>
+      <p>${C.fmtDateLong(m.date)}${m.heure ? ' · ' + C.fmtHeure(m.heure) : ''}${m.fed === 'FFVB' ? ' · FFVB' : ''}</p>
+      <div class="alerte ${an ? 'err' : r ? 'warn' : 'info'}">${etat}</div>
+      <div class="fiche-btns">
+        ${fsgt ? `<button class="btn principal" data-act="reporter" data-code="${m.code}" data-equipe="${v.nous.code}">🔁 ${r ? 'Reporter / changer la date' : 'Reporter'}</button>` : ''}
+        ${r ? `<button class="btn" data-act="confirmerMatch" data-id="${r.id}">✅ Confirmer le ${C.fmtDateCourt(m.date)}</button>` : `<button class="btn" data-act="annulerMatch" data-code="${m.code}">❌ Annuler (à reporter)</button>`}
+        <button class="btn noir" data-act="ficheMatch" data-code="${m.code}">Fiche du match</button>
+      </div>
+      <p class="muted">${r ? `« Confirmer » abandonne le report : le match est maintenu le ${C.fmtDateCourt(m.date)}${an?.fermetureId && (S.config.fermetures || []).some(x => x.id === an.fermetureId) ? ' malgré la fermeture de la salle' : ''}.` : '« Annuler » place le match dans l\'onglet Reports, en attente de nouvelles dates.'}${fsgt ? '' : ' Reports FFVB : à voir avec le comité ou la ligue.'}</p>
+      <div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`);
+  },
+  confirmerMatch: async d => {
+    const r = (S.config.reports || []).find(x => x.id === d.id);
+    const m = r && S.matchsByCode.get(r.code);
+    if (!m) return;
+    if (!(await demander(`Maintenir ${libelleMatch(m)} le ${C.fmtDateCourt(m.date)} et abandonner le report ?`, 'Confirmer'))) return;
+    // report pas encore publié : simplement retiré ; sinon marqué abandonné (historique)
+    const publie = (S.configPub.reports || []).some(y => y.id === d.id);
+    if (modifierConfig(c => { if (!publie) { c.reports = (c.reports || []).filter(y => y.id !== d.id); return; } const x = (c.reports || []).find(y => y.id === d.id); if (x) x.statut = 'annule'; }, `Match confirmé le ${C.fmtDateCourt(m.date)} (à publier)`)) fermerModal();
+  },
+  annulerMatch: d => {
+    const m = S.matchsByCode.get(d.code);
+    if (!m) return;
+    ouvrirModal(`<h2>Annuler le match</h2><p>${esc(libelleMatch(m))}<br>${C.fmtDateLong(m.date)}</p>
+      <label class="champ">Motif<input type="text" id="motifAn" value="Salle indisponible"></label>
+      <p class="muted">Le match passe « À reporter » dans l'onglet Reports, en attente de nouvelles dates.</p>
+      <div class="btns"><button class="btn principal" id="okAn">Annuler le match</button><button class="btn" data-act="fermerModal">Retour</button></div>`);
+    $('#okAn').onclick = () => {
+      const motif = $('#motifAn').value.trim() || 'Salle indisponible';
+      const v = C.vue(m, S.codesAsvg);
+      fermerModal();
+      modifierConfig(c => {
+        c.reports = c.reports || [];
+        c.reports.push({ id: uid(), code: m.code, equipe: v.nous.code, statut: 'attente', mode: 'dom', salleIndispo: true, motif, cree: C.todayParis(), dateInitiale: m.date });
+      }, 'Match annulé, à reporter (à publier)');
+    };
+  },
   reporter: d => ouvrirReport(d.code, d.equipe),
   ficheMatch: d => ficheMatch(d.code, d.equipe),
   revenirVolley34: d => { if (modifierConfig(c => { const r = (c.reports || []).find(x => x.id === d.id); if (r) r.statut = 'annule'; }, 'Report abandonné : la date volley34 fait foi (à publier)')) fermerModal(); },
