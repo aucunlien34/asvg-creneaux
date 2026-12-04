@@ -413,6 +413,18 @@
     "classement": [
      {
       "rang": 1,
+      "nom": "VLM/1",
+      "pts": 10,
+      "j": 4,
+      "g": 3,
+      "p": 1,
+      "f": 0,
+      "ds": 6,
+      "dp": 35,
+      "nous": false
+     },
+     {
+      "rang": 2,
       "nom": "OLAP/La Cucaracha",
       "pts": 10,
       "j": 5,
@@ -421,18 +433,6 @@
       "f": 0,
       "ds": 2,
       "dp": -3,
-      "nous": false
-     },
-     {
-      "rang": 2,
-      "nom": "VLM/1",
-      "pts": 9,
-      "j": 3,
-      "g": 3,
-      "p": 0,
-      "f": 0,
-      "ds": 8,
-      "dp": 47,
       "nous": false
      },
      {
@@ -461,6 +461,18 @@
      },
      {
       "rang": 5,
+      "nom": "MHSC/Les Beachers",
+      "pts": 7,
+      "j": 3,
+      "g": 2,
+      "p": 1,
+      "f": 0,
+      "ds": 2,
+      "dp": -3,
+      "nous": false
+     },
+     {
+      "rang": 6,
       "nom": "ASVG/WASHS",
       "pts": 5,
       "j": 3,
@@ -472,7 +484,7 @@
       "nous": true
      },
      {
-      "rang": 6,
+      "rang": 7,
       "nom": "SGVB/2",
       "pts": 5,
       "j": 3,
@@ -481,18 +493,6 @@
       "f": 0,
       "ds": -2,
       "dp": 10,
-      "nous": false
-     },
-     {
-      "rang": 7,
-      "nom": "MHSC/Les Beachers",
-      "pts": 4,
-      "j": 2,
-      "g": 1,
-      "p": 1,
-      "f": 0,
-      "ds": 0,
-      "dp": -15,
       "nous": false
      },
      {

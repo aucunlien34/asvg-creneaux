@@ -807,28 +807,6 @@
    "maj": "2026-09-01"
   },
   {
-   "code": "2027-M000426",
-   "comp": "CH",
-   "date": "2026-12-03",
-   "heure": "20:15",
-   "dom": {
-    "code": "VCCV4",
-    "nom": "VCCV/Les nouveaux"
-   },
-   "ext": {
-    "code": "ASVGX6",
-    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
-   },
-   "lieu": "Halle des Sports (Quissac)",
-   "gym": "QUISSAC",
-   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000426.pdf",
-   "reporte": false,
-   "dateOrigine": "2026-12-03",
-   "fed": "FSGT",
-   "occupation": 1,
-   "maj": "2026-09-01"
-  },
-  {
    "code": "PF1R016-PF-2",
    "comp": "FFVB",
    "fed": "FFVB",
@@ -1588,6 +1566,28 @@
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000426",
+   "comp": "CH",
+   "date": "2027-02-18",
+   "heure": "20:15",
+   "dom": {
+    "code": "VCCV4",
+    "nom": "VCCV/Les nouveaux"
+   },
+   "ext": {
+    "code": "ASVGX6",
+    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
+   },
+   "lieu": "Halle des Sports (Quissac)",
+   "gym": "QUISSAC",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000426.pdf",
+   "reporte": true,
+   "dateOrigine": "2026-12-03",
+   "fed": "FSGT",
+   "occupation": 1,
+   "maj": "2026-12-04"
   },
   {
    "code": "2027-M000494",
@@ -2519,18 +2519,18 @@
    "ext": "CASTRIESM2"
   },
   {
-   "code": "2027-M000167",
-   "date": "2027-02-04",
-   "heure": "20:15",
-   "dom": "V2MX4",
-   "ext": "VCVX3"
-  },
-  {
    "code": "2027-M000393",
    "date": "2027-02-04",
    "heure": "20:15",
    "dom": "VCCV4",
    "ext": "VLMX7"
+  },
+  {
+   "code": "2027-M000167",
+   "date": "2027-02-04",
+   "heure": "20:15",
+   "dom": "V2MX4",
+   "ext": "VCVX3"
   },
   {
    "code": "2027-M000168",

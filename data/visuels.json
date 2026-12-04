@@ -1,7 +1,7 @@
 {
  "v": 2,
- "genere": "2026-12-03",
- "empreinte": "70266d232da92657",
+ "genere": "2026-12-04",
+ "empreinte": "c057df31558d4a9a",
  "theme": "halloween",
  "themeNom": "Halloween",
  "semaine": "2026-11-23",
@@ -39,7 +39,7 @@
      "clair-rouge": "visuels/ann-2026-11-30-recap-1-clair-rouge.png",
      "clair-bleu": "visuels/ann-2026-11-30-recap-1-clair-bleu.png"
     },
-    "matchs": 4
+    "matchs": 3
    },
    {
     "fichiers": {
@@ -74,18 +74,6 @@
      "sombre-bleu": "visuels/ann-2026-11-30-2027m000522-sombre-bleu.png",
      "clair-rouge": "visuels/ann-2026-11-30-2027m000522-clair-rouge.png",
      "clair-bleu": "visuels/ann-2026-11-30-2027m000522-clair-bleu.png"
-    }
-   },
-   {
-    "code": "2027-M000426",
-    "date": "2026-12-03",
-    "heure": "20:15",
-    "titre": "FSGT · Les nouveaux – NEW TEAM ONTHE BLOCK",
-    "fichiers": {
-     "sombre-rouge": "visuels/ann-2026-11-30-2027m000426-sombre-rouge.png",
-     "sombre-bleu": "visuels/ann-2026-11-30-2027m000426-sombre-bleu.png",
-     "clair-rouge": "visuels/ann-2026-11-30-2027m000426-clair-rouge.png",
-     "clair-bleu": "visuels/ann-2026-11-30-2027m000426-clair-bleu.png"
     }
    },
    {

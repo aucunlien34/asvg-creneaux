@@ -52,5 +52,21 @@
    "lieu": "Gymnase François RABELAIS (Alco)"
   },
   "match": "VLM/5A Paf Attack! – ASVG/Club Dorothée"
+ },
+ {
+  "detecte": "2026-12-04",
+  "code": "2027-M000426",
+  "type": "modifie",
+  "avant": {
+   "date": "2026-12-03",
+   "heure": "20:15",
+   "lieu": "Halle des Sports (Quissac)"
+  },
+  "apres": {
+   "date": "2027-02-18",
+   "heure": "20:15",
+   "lieu": "Halle des Sports (Quissac)"
+  },
+  "match": "VCCV/Les nouveaux – ASVG/NEW TEAM ONTHE BLOCK"
  }
 ]

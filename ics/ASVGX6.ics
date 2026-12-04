@@ -71,29 +71,6 @@ TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-M000426@asvg-creneaux
-DTSTAMP:20260901T000000Z
-DTSTART;TZID=Europe/Paris:20261203T201500
-DTEND;TZID=Europe/Paris:20261203T221500
-SUMMARY:🚗 EXT NEW TEAM ONTHE BLOCK vs VCCV/Les nouveaux
-LOCATION:Halle des Sports (Quissac)\, 150 avenue du Maréchal Juin\, 30260 
- Quissac
-GEO:43.913026;3.994319
-DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
- au 4 · Poule 1\nVCCV/Les nouveaux reçoit ASVG/NEW TEAM ONTHE BLOCK\nLieu
-  : Halle des Sports (Quissac)\nAdresse : 150 avenue du Maréchal Juin\, 30
- 260 Quissac\nGoogle Maps : https://www.google.com/maps/search/?api=1&query
- =43.913026\,3.994319\nWaze : https://waze.com/ul?ll=43.913026\,3.994319&na
- vigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M
- 000426.pdf\nCode match : 2027-M000426
-URL:https://www.volley34.fr/data/FDM/FDM_2027-M000426.pdf
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🚗 EXT NEW TEAM ONTHE BLOCK vs VCCV/Les nouveaux
-TRIGGER:-PT24H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:2027-M000429@asvg-creneaux
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261209T203000
@@ -231,6 +208,29 @@ URL:https://www.volley34.fr/data/FDM/FDM_2027-M000394.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT NEW TEAM ONTHE BLOCK vs VCV/Jack'Ass
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000426@asvg-creneaux
+DTSTAMP:20261204T000000Z
+DTSTART;TZID=Europe/Paris:20270218T201500
+DTEND;TZID=Europe/Paris:20270218T221500
+SUMMARY:🚗 EXT NEW TEAM ONTHE BLOCK vs VCCV/Les nouveaux
+LOCATION:Halle des Sports (Quissac)\, 150 avenue du Maréchal Juin\, 30260 
+ Quissac
+GEO:43.913026;3.994319
+DESCRIPTION:Match à l'EXTÉRIEUR — Championnat FSGT · 4x4 Mixte · Nive
+ au 4 · Poule 1\nVCCV/Les nouveaux reçoit ASVG/NEW TEAM ONTHE BLOCK\nLieu
+  : Halle des Sports (Quissac)\nAdresse : 150 avenue du Maréchal Juin\, 30
+ 260 Quissac\nGoogle Maps : https://www.google.com/maps/search/?api=1&query
+ =43.913026\,3.994319\nWaze : https://waze.com/ul?ll=43.913026\,3.994319&na
+ vigate=yes\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M
+ 000426.pdf\nCode match : 2027-M000426
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000426.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT NEW TEAM ONTHE BLOCK vs VCCV/Les nouveaux
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
