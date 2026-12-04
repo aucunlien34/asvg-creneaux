@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.9.10';
+const VERSION = '1.9.11';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1321,7 +1321,7 @@ function vReglages() {
   const fermVues = (cfg.fermetures || []).filter(f => admin || (f.dateFin || f.date) >= C.todayParis());
   let h = `<h2>Réglages</h2>
   <details class="carte" open><summary>👤 Mon profil</summary>
-    <div class="champ">Affichage<div class="chips" style="margin-top:4px">${[['clair', '☀️ Clair'], ['sombre', '🌙 Sombre']].map(([k, n]) => `<button class="chip ${LS.get('theme', 'clair') === k ? 'actif' : ''}" data-act="choixTheme" data-v="${k}">${n}</button>`).join('')}</div></div>
+    <div class="champ">Affichage<div class="chips" style="margin-top:4px">${[['clair', '☀️ Clair'], ['sombre', '🌙 Sombre']].map(([k, n]) => `<button class="chip ${LS.get('theme', 'sombre') === k ? 'actif' : ''}" data-act="choixTheme" data-v="${k}">${n}</button>`).join('')}</div></div>
     <label class="champ">Signature des messages (prénom, équipe…)<input type="text" id="signature" value="${esc(LS.get('signature', ''))}" placeholder="Matthieu, capitaine Club Dorothée"></label>
     <label class="champ">Mon équipe (filtre par défaut et alertes de changements)<select id="equipeDefaut"><option value="">Toutes</option>${S.data.equipes.map(e => `<option value="${e.code}" ${LS.get('equipe', '') === e.code ? 'selected' : ''}>${esc(e.court)}</option>`).join('')}</select></label>
   </details>
