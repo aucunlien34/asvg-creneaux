@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.9.8';
+const VERSION = '1.9.9';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -495,11 +495,14 @@ function listeVisuels(onglet) {
 //   Club Dorothée - VLM/5A Paf Attack!
 //   Gymnase François Rabelais (Montpellier)
 //   20:00
-function messageWhatsapp(lundi, fed = '') {
+// Matchs amicaux exclus des communications du club, sauf option cochée
+function messageWhatsapp(lundi, fed = '', amicaux = false) {
   const fin = C.addDays(lundi, 6);
   const an = annules();
   const vus = new Set();
-  const liste = S.data.matchs.filter(m => m.date >= lundi && m.date <= fin && !an.has(m.code) && (!fed || (m.fed || 'FSGT') === fed))
+  const periode = S.data.matchs.filter(m => m.date >= lundi && m.date <= fin && !an.has(m.code) && (!fed || (m.fed || 'FSGT') === fed));
+  const nAmicaux = periode.filter(m => m.amical).length;
+  const liste = periode.filter(m => amicaux || !m.amical)
     .filter(m => !m.plateau || !vus.has(`${m.date}|${m.lieu}`) && vus.add(`${m.date}|${m.lieu}`))
     .sort((a, b) => (a.date + (a.heure || '99')).localeCompare(b.date + (b.heure || '99')));
   const cote = t => S.codesAsvg.has(t.code) ? nomEq(t) : t.code === 'FFVB-PLATEAU' ? 'Plateau' : t.nom;
@@ -516,18 +519,20 @@ function messageWhatsapp(lundi, fed = '') {
     l.push(`${cote(m.dom)} - ${cote(m.ext)}`, salle(m), m.heure ? m.heure : 'heure à confirmer');
     blocs.push(l.join('\n'));
   }
-  return { texte: blocs.join('\n\n'), n: liste.length, fin };
+  return { texte: blocs.join('\n\n'), n: liste.length, fin, nAmicaux };
 }
 function carteWhatsapp() {
   const lundi = C.mondayOf(C.todayParis());
   const sem = LS.get('waSemaine', 'cette');
   const debut = sem === 'prochaine' ? C.addDays(lundi, 7) : lundi;
   const fed = LS.get('waFed', '');
-  const { texte, n, fin } = messageWhatsapp(debut, fed);
+  const avecAmis = LS.get('waAmicaux', false);
+  const { texte, n, fin, nAmicaux } = messageWhatsapp(debut, fed, avecAmis);
   return `<details class="carte" open><summary>💬 Message WhatsApp du club</summary>
     <div class="chips" style="margin-top:8px">${[['', 'FFVB + FSGT'], ['FFVB', 'FFVB'], ['FSGT', 'FSGT']].map(([k, l]) => `<button class="chip ${fed === k ? 'actif' : ''}" data-act="waFed" data-v="${k}">${l}</button>`).join('')}</div>
     <div class="chips">${[['cette', 'Cette semaine'], ['prochaine', 'Semaine prochaine']].map(([k, l]) => `<button class="chip ${sem === k ? 'actif' : ''}" data-act="waSemaine" data-v="${k}">${l}</button>`).join('')}</div>
-    <p class="muted">Matchs ${fed || 'FFVB et FSGT'} du ${C.fmtDateCourt(debut)} au ${C.fmtDateCourt(fin)} (${n}), matchs annulés exclus.</p>
+    ${nAmicaux ? `<div class="chips"><button class="chip ${avecAmis ? 'actif' : ''}" data-act="waAmicaux">🤝 Inclure ${nAmicaux > 1 ? `les ${nAmicaux} matchs amicaux` : 'le match amical'}</button></div>` : ''}
+    <p class="muted">Matchs ${fed || 'FFVB et FSGT'} du ${C.fmtDateCourt(debut)} au ${C.fmtDateCourt(fin)} (${n}), matchs annulés${nAmicaux && !avecAmis ? ' et amicaux' : ''} exclus.</p>
     ${n ? `<textarea readonly rows="12" id="msgWhatsapp">${esc(texte)}</textarea>
     <div class="btns"><button class="btn principal" data-act="copier" data-txt="${esc(texte)}">📋 Copier</button>
     <a class="btn bleu" href="https://wa.me/?text=${encodeURIComponent(texte)}" target="_blank" rel="noopener">WhatsApp</a></div>` : '<div class="vide">Aucun match cette semaine-là.</div>'}
@@ -552,6 +557,9 @@ function vVisuels() {
   if (!V) return h + '<div class="vide">Les visuels sont en cours de génération : revenez dans quelques minutes.</div>';
   const liste = listeVisuels(onglet);
   const A = V.annonces;
+  // visuels faits à partir de la config publiée : option seulement si un amical publié tombe dans la semaine annoncée
+  const amisSem = onglet === 'annonces' ? (S.configPub.amicaux || []).filter(a => a.date >= A.semaine && a.date <= A.fin).length : 0;
+  if (amisSem) h += `<div class="chips"><button class="chip ${S.config.visuels?.amicaux ? 'actif' : ''}" data-act="amicauxVisuels">🤝 Inclure ${amisSem > 1 ? `les ${amisSem} matchs amicaux` : 'le match amical'} dans les annonces</button></div>`;
   h += `<p class="muted">${onglet === 'annonces' ? `Matchs du ${C.fmtDateCourt(A.semaine)} au ${C.fmtDateCourt(A.fin)} : un récapitulatif et une affiche par match.` : `Résultats du ${C.fmtDateCourt(V.semaine)} au ${C.fmtDateCourt(V.fin)}.`}</p>`;
   if (!liste.length) return h + `<div class="vide">${onglet === 'annonces' ? 'Aucun match cette semaine.' : 'Aucun match joué la semaine dernière.'}</div>`;
   const v = `${fond}-${couleur}`;
@@ -1472,6 +1480,12 @@ const ACTIONS = {
   ongletVisuel: d => { LS.set('visuelOnglet', d.v); rendre(); },
   waSemaine: d => { LS.set('waSemaine', d.v); rendre(); },
   waFed: d => { LS.set('waFed', d.v); rendre(); },
+  waAmicaux: () => { LS.set('waAmicaux', !LS.get('waAmicaux', false)); rendre(); },
+  amicauxVisuels: () => {
+    const oui = !S.config.visuels?.amicaux;
+    enregistrerDirect(c => { c.visuels = { ...(c.visuels || {}) }; if (oui) c.visuels.amicaux = true; else delete c.visuels.amicaux; },
+      `Amicaux ${oui ? 'ajoutés aux' : 'retirés des'} annonces ✔ (images refaites dans 3 minutes environ)`, true);
+  },
   themeVisuel: d => enregistrerDirect(c => { c.visuels = { ...(c.visuels || {}), theme: d.v }; if (d.v === 'auto') delete c.visuels.theme; }, `Thème des visuels : ${THEMES_VISUELS[d.v]} ✔ (images refaites dans 3 minutes environ)`, true),
   publier, annulerBrouillon, fermerModal,
   voirCalendrier: () => { hashApres = 'calendrier'; fermerModal(); },

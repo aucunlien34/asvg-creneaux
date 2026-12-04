@@ -125,9 +125,9 @@ export function lignesResultats({ saisonData, resultats, config = {}, fed, debut
  * (salle indisponible). Plateaux d'un même jour et d'un même lieu regroupés.
  */
 export function lignesAnnonces({ saisonData, config = {}, debut, fin }) {
-  // amicaux : lieu repris d'un match officiel dans la même salle
+  // amicaux : exclus des annonces sauf option cochée dans l'onglet Com (config.visuels.amicaux) ; lieu repris d'un match officiel dans la même salle
   const lieuDe = gym => saisonData.matchs.find(x => x.gym === gym && !x.amical)?.lieu;
-  saisonData = { ...saisonData, matchs: avecAmicaux(saisonData.matchs, config, saisonData.equipes).map(m => m.amical ? { ...m, lieu: lieuDe(m.gym) || m.lieu } : m) };
+  saisonData = { ...saisonData, matchs: avecAmicaux(saisonData.matchs, config.visuels?.amicaux ? config : { ...config, amicaux: [] }, saisonData.equipes).map(m => m.amical ? { ...m, lieu: lieuDe(m.gym) || m.lieu } : m) };
   const eqs = new Map(saisonData.equipes.map(e => [e.code, e]));
   const parCode = new Map(saisonData.matchs.map(m => [m.code, m]));
   const annules = matchsAnnules(config, parCode);
