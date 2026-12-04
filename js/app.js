@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.12.3';
+const VERSION = '1.12.4';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -620,7 +620,7 @@ function splashMessages() {
   const d = document.createElement('div');
   d.id = 'splash';
   d.className = 'splash-msg';
-  d.innerHTML = `<div class="splash-defile">${nouveaux.map(m => `<div class="msg-page">${carteMessage(m)}</div>`).join('')}</div>
+  d.innerHTML = `<button class="splash-x" data-splash="lu" aria-label="Fermer">✕</button><div class="splash-defile">${nouveaux.map(m => `<div class="msg-page">${carteMessage(m)}</div>`).join('')}</div>
     ${nouveaux.length > 1 ? `<div class="splash-points">${nouveaux.map((_, i) => `<i class="${i ? '' : 'actif'}"></i>`).join('')}</div>` : ''}
     <div class="splash-btns"><button class="btn principal" data-splash="lu">${nouveaux.length > 1 ? `J'ai lu les ${nouveaux.length} messages` : "J'ai lu"}</button></div>`;
   document.body.appendChild(d);
@@ -664,7 +664,7 @@ function splashVisuels() {
   LS.set('splashVu', lundi);
   const d = document.createElement('div');
   d.id = 'splash';
-  d.innerHTML = `<div class="splash-defile">${imgs.map(([img, v, alt]) => `<img src="${esc(urlVisuel(img, v))}" alt="${esc(alt)}">`).join('')}</div>
+  d.innerHTML = `<button class="splash-x" data-splash="fermer" aria-label="Fermer">✕</button><div class="splash-defile">${imgs.map(([img, v, alt]) => `<img src="${esc(urlVisuel(img, v))}" alt="${esc(alt)}">`).join('')}</div>
     ${imgs.length > 1 ? `<div class="splash-points">${imgs.map((_, i) => `<i class="${i ? '' : 'actif'}"></i>`).join('')}</div>` : ''}
     <div class="splash-btns"><button class="btn principal" data-splash="calendrier">🏐 Voir le calendrier</button>${res.length ? '<button class="btn" data-splash="resultats">🏆 Résultats</button>' : ''}<button class="btn" data-splash="fermer">Fermer</button></div>`;
   document.body.appendChild(d);

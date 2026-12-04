@@ -211,14 +211,16 @@ ol.tuto li { margin: 6px 0; }
 
 /* Visuels réseaux sociaux */
 .carte.visuel img { display: block; width: 100%; height: auto; border-radius: 10px; margin: 8px 0; }
-#splash { position: fixed; inset: 0; z-index: 70; background: #0b0f17; display: flex; flex-direction: column; padding: env(safe-area-inset-top) 0 calc(12px + env(safe-area-inset-bottom)); }
+#splash { position: fixed; inset: 0; z-index: 70; background: #0b0f17; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; padding: env(safe-area-inset-top) 0 calc(12px + env(safe-area-inset-bottom)); }
 .splash-defile { flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .splash-defile::-webkit-scrollbar { display: none; }
 .splash-defile img { flex: none; width: 100%; height: 100%; object-fit: contain; scroll-snap-align: center; padding: 10px; }
 .splash-points { display: flex; justify-content: center; gap: 8px; padding: 6px; }
 .splash-points i { width: 8px; height: 8px; border-radius: 50%; background: #fff; opacity: .3; }
 .splash-points i.actif { opacity: 1; }
-.splash-btns { display: flex; gap: 10px; justify-content: center; padding: 4px 16px; }
+.splash-btns { display: flex; flex-wrap: wrap; gap: 8px 10px; justify-content: center; padding: 4px 16px; }
+/* croix toujours visible, sans avoir à faire défiler */
+.splash-x { position: absolute; z-index: 2; top: calc(8px + env(safe-area-inset-top)); right: 8px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 20px; line-height: 42px; text-align: center; cursor: pointer; }
 
 /* ⟳ pendant la mise à jour FFVB / FSGT lancée par un admin */
 #btnRefresh.tourne { animation: tourne 1.2s linear infinite; }
