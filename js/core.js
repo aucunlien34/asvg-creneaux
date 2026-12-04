@@ -97,7 +97,24 @@ export function telIntl(tel) {
 }
 
 // ---------- Matchs ----------
-export const COMPETITIONS = { CH: 'Championnat FSGT', CO: 'Coupe Robert Potier', FFVB: 'FFVB' };
+export const COMPETITIONS = { CH: 'Championnat FSGT', CO: 'Coupe Robert Potier', FFVB: 'FFVB', AM: 'Match amical' };
+// Matchs amicaux à domicile saisis par un admin (config.amicaux) : l'adversaire est un simple texte.
+// a = { id, date, heure, creneauId, equipe, adversaire, occupation }
+export function matchsAmicaux(config, equipes = [], gymnases = new Map()) {
+  const gym = config.gymnaseDomicile || 'GIGEAN';
+  const g = gymnases.get?.(gym);
+  return (config.amicaux || []).map(a => {
+    const e = equipes.find(x => x.code === a.equipe);
+    return {
+      code: `AMI-${a.id}`, comp: 'AM', amical: true, fed: e?.fed || 'FSGT', date: a.date, heure: a.heure || '',
+      dom: { code: a.equipe, nom: e?.nom || a.equipe }, ext: { code: `AMI-${a.id}-adv`, nom: cleanSpaces(a.adversaire) || 'Adversaire' },
+      lieu: g ? g.nomComplet || g.nom : gym, gym, fdm: '', reporte: false, occupation: a.occupation || 1, creneauId: a.creneauId || '',
+    };
+  });
+}
+// Matchs officiels (sans amicaux déjà fusionnés) + amicaux de la config, triés par date
+export const avecAmicaux = (matchs, config, equipes, gymnases) =>
+  matchs.filter(m => !m.amical).concat(matchsAmicaux(config, equipes, gymnases)).sort((a, b) => (a.date + (a.heure || '')).localeCompare(b.date + (b.heure || '')));
 // Terrains occupés par un match : une rencontre régionale FFVB (ou un plateau) prend toute la salle
 export const poidsMatch = (m, terrains) => (m.occupation === 'salle' ? terrains : Number(m.occupation) || 1);
 // Point de vue d'une équipe ASVG (ou du club si equipeCode est vide).
@@ -177,7 +194,7 @@ export function calculerCreneaux({ config, matchs, saison }) {
     duJour.forEach((c, i) => {
       // un match est rattaché au créneau du jour dont l'heure est la plus proche
       const proche = x => duJour.reduce((best, cc) => Math.abs(hmin(cc.heure) - hmin(x)) < Math.abs(hmin(best.heure) - hmin(x)) ? cc : best, duJour[0]).id === c.id;
-      const ms = matchsJour.filter(m => proche(m.heure));
+      const ms = matchsJour.filter(m => m.creneauId && duJour.some(cc => cc.id === m.creneauId) ? m.creneauId === c.id : proche(m.heure));
       const rs = resaJour.filter(r => r.creneauId ? r.creneauId === c.id : i === 0);
       const ferme = estFerme(config, d, c.id);
       const n = Number(c.terrains) || 0;
@@ -225,7 +242,7 @@ export function construireICS(opts) {
     const g = gymnases.get(m.gym);
     const fin = hmin(m.heure) + 120;
     const hFin = `${String(Math.floor(fin / 60) % 24).padStart(2, '0')}:${String(fin % 60).padStart(2, '0')}`;
-    const comp = m.comp === 'CO' ? ' (Coupe)' : m.fed === 'FFVB' ? ' (FFVB)' : '';
+    const comp = m.comp === 'CO' ? ' (Coupe)' : m.amical ? ' (Amical)' : m.fed === 'FFVB' ? ' (FFVB)' : '';
     const sansHeure = !m.heure;
     const an = annules.get(m.code);
     const etat = !an ? '' : an.statut === 'accepte' && an.dateRetenue ? `🔁 REPORTÉ au ${fmtDateCourt(an.dateRetenue)} – ` : '❌ ANNULÉ (à reporter) – ';

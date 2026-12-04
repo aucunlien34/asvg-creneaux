@@ -15,7 +15,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { norm, esc, addDays, weekday, todayParis, saisonLabel, matchsAnnules, cleLogo, themeDu, MOIS, JOURS } from '../js/core.js';
+import { norm, esc, addDays, weekday, todayParis, saisonLabel, matchsAnnules, cleLogo, themeDu, MOIS, JOURS, avecAmicaux } from '../js/core.js';
 export { themeDu };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -125,6 +125,9 @@ export function lignesResultats({ saisonData, resultats, config = {}, fed, debut
  * (salle indisponible). Plateaux d'un même jour et d'un même lieu regroupés.
  */
 export function lignesAnnonces({ saisonData, config = {}, debut, fin }) {
+  // amicaux : lieu repris d'un match officiel dans la même salle
+  const lieuDe = gym => saisonData.matchs.find(x => x.gym === gym && !x.amical)?.lieu;
+  saisonData = { ...saisonData, matchs: avecAmicaux(saisonData.matchs, config, saisonData.equipes).map(m => m.amical ? { ...m, lieu: lieuDe(m.gym) || m.lieu } : m) };
   const eqs = new Map(saisonData.equipes.map(e => [e.code, e]));
   const parCode = new Map(saisonData.matchs.map(m => [m.code, m]));
   const annules = matchsAnnules(config, parCode);
@@ -149,7 +152,7 @@ export function lignesAnnonces({ saisonData, config = {}, debut, fin }) {
     lignes.push({
       code: m.code, fed: m.fed, date: m.date, heure: m.heure || '', lieu,
       categorie: categorie(eq, `${m.niveau || ''} ${eq.poule || ''}`),
-      competition: coupe ? (/challenge/i.test(m.ext.nom) ? 'challenge de france' : 'coupe') : m.plateau ? 'plateau' : 'championnat',
+      competition: m.amical ? 'amical' : coupe ? (/challenge/i.test(m.ext.nom) ? 'challenge de france' : 'coupe') : m.plateau ? 'plateau' : 'championnat',
       dom: cote('dom', eqD), ext: cote('ext', eqE), plateau: !!m.plateau,
     });
   }

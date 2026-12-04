@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.9.7';
+const VERSION = '1.9.8';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -88,11 +88,13 @@ async function charger() {
     S.data = data; S.configPub = config; S.changements = chg; S.resultats = res?.equipes || {};
     S.gymnases = new Map(gyms.map(g => [g.code, g]));
     S.codesAsvg = new Set(data.equipes.map(e => e.code));
+    S.matchsBase = data.matchs; S._amiDe = null;
     S.matchsByCode = new Map(data.matchs.map(m => [m.code, m]));
     S.equipesByCode = new Map(data.equipes.map(e => [e.code, e]));
     let b = brouillon();
     if (b && configsEgales(b, config)) { LS.del('brouillon'); b = null; }
     S.config = b || config;
+    fusionnerAmicaux();
     S.erreur = null;
   } catch (e) {
     S.erreur = e.message;
@@ -229,6 +231,11 @@ function listeChangements(pub, br) {
   const fp = parId(pub.fermetures), fb = parId(br.fermetures);
   for (const [id, f] of fb) if (!fp.has(id)) out.push(`🚫 Fermeture : ${libelleFermeture(f, br)}`);
   for (const [id, f] of fp) if (!fb.has(id)) out.push(`✅ Réouverture : ${libelleFermeture(f, pub)}`);
+  // matchs amicaux
+  const libAmi = a => `${S.equipesByCode.get(a.equipe)?.court || a.equipe} vs ${a.adversaire}, ${C.fmtDateCourt(a.date)}${a.heure ? ' ' + C.fmtHeure(a.heure) : ''}`;
+  const ap = parId(pub.amicaux), ab = parId(br.amicaux);
+  for (const [id, a] of ab) { const x = ap.get(id); if (!x) out.push(`🤝 Match amical ajouté : ${libAmi(a)}`); else if (JSON.stringify(canon(x)) !== JSON.stringify(canon(a))) out.push(`✏️ Match amical modifié : ${libAmi(a)}`); }
+  for (const [id, a] of ap) if (!ab.has(id)) out.push(`🗑️ Match amical supprimé : ${libAmi(a)}`);
   // libellés d'équipes
   const codes = new Set([...Object.keys(pub.equipes || {}), ...Object.keys(br.equipes || {})]);
   for (const code of codes) {
@@ -393,7 +400,7 @@ function clubsAdverses() {
     if (k && k !== 'v34-asvg' && !clubs.has(k)) clubs.set(k, { k, nom: nom.includes('/') ? nom.split('/')[0] : nom.replace(/\s+\d+$/, ''), fed });
   };
   for (const m of S.data.matchs) for (const t of [m.dom, m.ext]) {
-    if (S.codesAsvg.has(t.code)) continue;
+    if (S.codesAsvg.has(t.code) || m.amical) continue;
     if (m.plateau || t.code === 'FFVB-PLATEAU') { for (const x of (t.nom.split(':').slice(1).join(':') || '').split(',')) if (x.trim() && !/poussin/i.test(x)) ajout(x.trim(), m.fed); continue; }
     ajout(t.nom, m.fed);
   }
@@ -438,7 +445,7 @@ function ajouterFermeture(c, f, salleIndispo) {
   const auj = C.todayParis();
   let n = 0;
   for (const m of C.matchsTouches(c, S.data.matchs, f)) {
-    if (m.date < auj || c.reports.some(r => r.code === m.code && ['attente', 'valide', 'propose', 'accepte'].includes(r.statut))) continue;
+    if (m.amical || m.date < auj || c.reports.some(r => r.code === m.code && ['attente', 'valide', 'propose', 'accepte'].includes(r.statut))) continue;
     const v = C.vue(m, S.codesAsvg);
     c.reports.push({ id: uid(), code: m.code, equipe: v.nous.code, statut: 'attente', mode: 'dom', salleIndispo: true, fermetureId: f.id, motif: f.motif || 'Salle indisponible', cree: auj, dateInitiale: m.date });
     n++;
@@ -620,7 +627,15 @@ function ongletCourant() {
   if (RESERVES.includes(h) && !estAdmin()) h = 'calendrier';
   return vues[h] ? h : (estAdmin() ? 'salle' : 'calendrier');
 }
+// Matchs amicaux (config.amicaux, brouillon compris) ajoutés aux matchs officiels
+function fusionnerAmicaux() {
+  if (!S.data || S._amiDe === S.config) return;
+  S.data.matchs = C.avecAmicaux(S.matchsBase, S.config, S.data.equipes, S.gymnases);
+  S.matchsByCode = new Map(S.data.matchs.map(m => [m.code, m]));
+  S._amiDe = S.config;
+}
 function rendre() {
+  fusionnerAmicaux();
   const tab = ongletCourant();
   appliquerNoms();
   document.querySelectorAll('#onglets a').forEach(a => { a.classList.toggle('actif', a.dataset.tab === tab); if (RESERVES.includes(a.dataset.tab)) a.hidden = !estAdmin(); });
@@ -708,13 +723,14 @@ function vPlanning() {
       const nomM = v.derby ? `${nomEq(m.dom)} – ${nomEq(m.ext)}` : `${nomEq(v.nous)} vs ${v.eux.nom}`;
       if (s.annules.includes(m)) { t.push(`<div class="terrain t-annule"><div class="t">Annulé · à reporter</div><span class="barre">${esc(nomM)}</span></div>`); continue; }
       const span = m.occupation === 'salle' ? ' style="grid-column:1/-1"' : '';
-      t.push(`<div class="terrain t-match"${span}><div class="t">${v.derby ? 'Derby' : esc(nomEq(v.nous))}${m.occupation === 'salle' ? ' · salle entière' : ''}</div>${esc(v.derby ? `${nomEq(m.dom)} – ${nomEq(m.ext)}` : 'vs ' + v.eux.nom)}</div>`);
+      const tag = m.amical ? 'button' : 'div';
+      t.push(`<${tag} class="terrain t-match ${m.amical ? 't-amical' : ''}"${span}${m.amical ? ` data-act="ficheMatch" data-code="${m.code}"` : ''}><div class="t">${v.derby ? 'Derby' : esc(nomEq(v.nous))}${m.amical ? ' · amical' : ''}${m.occupation === 'salle' ? ' · salle entière' : ''}</div>${esc(v.derby ? `${nomEq(m.dom)} – ${nomEq(m.ext)}` : 'vs ' + v.eux.nom)}</${tag}>`);
     }
     // une rencontre « salle entière » remplit tous les terrains
     const pleins = s.matchs.filter(m => !s.annules.includes(m)).reduce((n, m) => n + C.poidsMatch(m, s.terrains), 0) + s.reservations.length;
     const restants = Math.max(0, s.terrains - pleins);
     for (const r of s.reservations) { const m = S.matchsByCode.get(r.code); t.push(`<div class="terrain t-resa"><div class="t">Report accepté</div>${esc(m ? libelleMatch(m) : r.code)}<div class="muted">en attente volley34</div></div>`); }
-    for (let i = 0; i < (s.ferme ? Math.max(0, s.terrains - t.length) : restants); i++) t.push(s.ferme ? `<div class="terrain t-ferme"><div class="t">Fermé</div>${esc(s.ferme.motif || '')}</div>` : '<div class="terrain t-libre"><div class="t">Libre</div>entraînement</div>');
+    for (let i = 0; i < (s.ferme ? Math.max(0, s.terrains - t.length) : restants); i++) t.push(s.ferme ? `<div class="terrain t-ferme"><div class="t">Fermé</div>${esc(s.ferme.motif || '')}</div>` : estAdmin() && s.date >= auj ? `<button class="terrain t-libre t-ajout" data-act="ajouterAmical" data-date="${s.date}" data-creneau="${s.creneau.id}"><div class="t">Libre</div>entraînement<span class="plus">＋ amical</span></button>` : '<div class="terrain t-libre"><div class="t">Libre</div>entraînement</div>');
     h += `<div class="carte soir ${s.date < auj ? 'passe' : ''}"><div class="ligne"><strong>${C.fmtDateCourt(s.date)}</strong><span class="muted">${C.fmtHeure(s.creneau.heure)} · ${esc(s.creneau.label || '')}</span><span class="espace"></span>${etat}
       ${estAdmin() && s.date >= auj ? (s.ferme ? `<button class="btn petit" data-act="rouvrir" data-id="${s.ferme.id}">Rouvrir</button>` : `<button class="btn petit" data-act="fermer" data-date="${s.date}" data-creneau="${s.creneau.id}">🚫 ${s.matchs.length ? 'Salle indispo.' : 'Fermer'}</button>`) : ''}</div>
       <div class="terrains" style="--n:${s.terrains}">${t.join('')}</div></div>`;
@@ -752,6 +768,7 @@ function badgesMatch(m, equipe) {
   return [
     v.derby && !equipe ? '<span class="badge b-derby">DERBY</span>' : v.dom ? '<span class="badge b-dom">DOMICILE</span>' : '<span class="badge b-ext">EXTÉRIEUR</span>',
     m.comp === 'CO' ? '<span class="badge b-coupe">Coupe</span>' : '',
+    m.amical ? '<span class="badge b-gris">Amical</span>' : '',
     m.fed === 'FFVB' ? `<span class="badge b-coupe">FFVB · ${esc(m.niveau || '')}</span>` : '',
     m.plateau ? '<span class="badge b-gris">Plateau</span>' : '',
     !m.heure ? '<span class="badge b-warn">Heure à confirmer</span>' : '',
@@ -776,6 +793,7 @@ function carteMatch(m, equipe) {
   const salle = g ? `${g.nom}, ${g.ville}` : m.lieu;
   const tags = [
     `<span class="mc-cat">${esc(derby ? 'Derby' : nomEq(v.nous))}</span>`,
+    m.amical ? '<span class="mc-cat">Amical</span>' : '',
     derby ? '' : v.dom ? '<span class="mc-lieu-dom">Domicile</span>' : '<span class="mc-lieu-ext">Extérieur</span>',
     er?.conflit ? '<span class="tag-conflit">! Conflit FSGT</span>' : er ? '<span class="tag-attente">Report en attente volley34</span>' : '',
     an ? '<span class="tag-conflit">Annulé</span>' : m.reporte ? '<span class="tag-attente">Reporté</span>' : '',
@@ -800,9 +818,9 @@ function ficheMatch(code, equipe = '') {
   const er = etatReport(m);
   const derby = v.derby && !equipe;
   // FSGT : « VLM/5A Paf Attack! » → titre « 5A Paf Attack! », sous-titre « VLM »
-  const [clubEux, eqEux] = v.eux.nom.includes('/') ? v.eux.nom.split('/') : ['', v.eux.nom];
+  const [clubEux, eqEux] = v.eux.nom.includes('/') && !m.amical ? v.eux.nom.split('/') : ['', v.eux.nom];
   const titre = derby ? `${nomEq(m.dom)} vs ${nomEq(m.ext)}` : v.dom ? `ASVG vs ${eqEux}` : `${eqEux} vs ASVG`;
-  const sous = derby ? 'derby' : clubEux.trim();
+  const sous = derby ? 'derby' : m.amical ? 'match amical' : clubEux.trim();
   let conflit = '';
   if (er) {
     const r = er.r;
@@ -823,7 +841,8 @@ function ficheMatch(code, equipe = '') {
     ${c?.resp?.tel ? `<div class="tel-ligne"><button class="btn-tel" data-act="copierTel" data-tel="${esc(c.resp.tel)}" title="Copier le numéro" aria-label="Copier le numéro">📞</button><span class="muted">${esc(c.resp.nom)} · <strong>${esc(c.resp.tel)}</strong></span></div>` : ''}
     <div class="fiche-btns">
       ${g ? `<a class="btn bleu" href="${C.gymLien(g, 'waze')}" target="_blank" rel="noopener">🚗 Waze</a><a class="btn" href="${C.gymLien(g, 'maps')}" target="_blank" rel="noopener">🗺️ Maps</a>` : ''}
-      ${futur && m.fed !== 'FFVB' ? `<button class="btn principal" data-act="reporter" data-code="${m.code}" data-equipe="${v.nous.code}">🔁 Reporter</button>` : ''}
+      ${m.amical && estAdmin() ? `<button class="btn principal" data-act="ajouterAmical" data-id="${m.code.slice(4)}">✏️ Modifier</button><button class="btn" data-act="supprimerAmical" data-id="${m.code.slice(4)}">🗑️ Supprimer</button>` : ''}
+      ${futur && m.fed !== 'FFVB' && !m.amical ? `<button class="btn principal" data-act="reporter" data-code="${m.code}" data-equipe="${v.nous.code}">🔁 Reporter</button>` : ''}
       ${c ? `<button class="btn noir" data-act="contact" data-nom="${esc(v.eux.nom)}">👤 Contacter l'adversaire</button>` : ''}
       ${m.fdm ? `<a class="btn" href="${esc(m.fdm)}" target="_blank" rel="noopener">📄 Feuille de match</a>` : ''}
     </div>
@@ -1090,7 +1109,7 @@ function rendreReport() {
   if (!W.code) {
     const auj = C.todayParis();
     const eq = fedDe(S.filtre.equipe) === 'FSGT' ? S.filtre.equipe : '';
-    const liste = matchsFiltres(eq).filter(m => m.date >= auj && m.fed !== 'FFVB');
+    const liste = matchsFiltres(eq).filter(m => m.date >= auj && m.fed !== 'FFVB' && !m.amical);
     ouvrirModal(`<h2>Quel match reporter ?</h2><p class="muted">Matchs FSGT (les reports FFVB se gèrent hors de l'appli).</p>${chipsEquipes(eq, true)}
       <div class="carte">${liste.map(m => `<label class="check" data-act="choisirMatch" data-code="${m.code}" data-equipe="${C.vue(m, S.codesAsvg, eq).nous.code}"><span><strong>${C.fmtDateCourt(m.date)} ${C.fmtHeure(m.heure)}</strong> — ${esc(libelleMatch(m, eq))}<br><span class="muted">${esc(m.lieu)}</span></span></label>`).join('') || '<div class="vide">Aucun match à venir.</div>'}</div>
       <div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`);
@@ -1549,6 +1568,54 @@ const ACTIONS = {
   },
   statutReport: d => modifierConfig(c => { c.reports.find(r => r.id === d.id).statut = d.v; }, 'Statut modifié (à publier)'),
   supprimerReport: async d => { if (await demander('Supprimer ce report du suivi ?', 'Supprimer')) modifierConfig(c => { c.reports = c.reports.filter(r => r.id !== d.id); }); },
+  // Match amical à domicile sur un créneau libre (admin) : ajout (date + créneau) ou modification (id)
+  ajouterAmical: d => {
+    const a = d.id ? (S.config.amicaux || []).find(x => x.id === d.id) : null;
+    if (d.id && !a) return toast('Match amical introuvable');
+    const date = a?.date || d.date;
+    const crId = a ? a.creneauId : d.creneau;
+    const cr = (S.config.creneaux || []).find(c => c.id === crId);
+    const suivie = LS.get('equipe', '');
+    const eqSel = a?.equipe || (S.equipesByCode.has(suivie) ? suivie : S.data.equipes[0]?.code);
+    // adversaires FSGT déjà rencontrés + adversaires d'amicaux précédents (simple suggestion)
+    const noms = new Set();
+    for (const m of S.matchsBase) if ((m.fed || 'FSGT') === 'FSGT') for (const t of [m.dom, m.ext]) if (!S.codesAsvg.has(t.code)) noms.add(t.nom);
+    for (const x of S.config.amicaux || []) noms.add(x.adversaire);
+    ouvrirModal(`<h2>${a ? 'Modifier le match amical' : 'Ajouter un match amical'}</h2>
+      <p>${a ? '' : `${C.fmtDateLong(date)}${cr ? ` · ${esc(cr.label || '')}` : ''} · à domicile`}</p>
+      ${a ? `<label class="champ">Date<input type="date" id="amiDate" value="${date}"></label>` : ''}
+      <label class="champ">Équipe ASVG<select id="amiEq">${S.data.equipes.map(e => `<option value="${e.code}" ${e.code === eqSel ? 'selected' : ''}>${esc(e.court)}${e.fed === 'FFVB' ? ' (FFVB)' : ''}</option>`).join('')}</select></label>
+      <label class="champ">Adversaire<input type="text" id="amiAdv" list="amiNoms" autocomplete="off" placeholder="Nom de l'équipe adverse" value="${esc(a?.adversaire || '')}"></label>
+      <datalist id="amiNoms">${[...noms].sort((x, y) => x.localeCompare(y, 'fr')).map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+      <label class="champ">Heure<input type="time" id="amiHeure" value="${a?.heure || cr?.heure || '20:30'}"></label>
+      <div class="chips"><label class="chip"><input type="radio" name="amiOcc" value="1" ${(a?.occupation || 1) !== 'salle' ? 'checked' : ''}> 1 terrain</label><label class="chip"><input type="radio" name="amiOcc" value="salle" ${a?.occupation === 'salle' ? 'checked' : ''}> Salle entière</label></div>
+      <div class="btns"><button class="btn principal" id="okAmi">${a ? 'Enregistrer' : 'Ajouter'}</button><button class="btn" data-act="fermerModal">Annuler</button></div>`);
+    $('#amiAdv').focus();
+    $('#okAmi').onclick = () => {
+      const adversaire = C.cleanSpaces($('#amiAdv').value);
+      if (!adversaire) { toast('Indiquez l\'adversaire'); $('#amiAdv').focus(); return; }
+      const occ = document.querySelector('input[name=amiOcc]:checked')?.value === 'salle' ? 'salle' : 1;
+      const val = { date: a ? $('#amiDate').value || date : date, heure: $('#amiHeure').value, creneauId: crId || '', equipe: $('#amiEq').value, adversaire, occupation: occ };
+      if (a && val.date !== a.date) {
+        // nouvelle date : créneau du jour le plus proche de l'heure, sinon aucun
+        const duJour = (S.config.creneaux || []).filter(c => c.actif !== false && Number(c.jour) === C.weekday(val.date));
+        val.creneauId = duJour.find(c => c.heure === val.heure)?.id || duJour[0]?.id || '';
+      }
+      fermerModal();
+      modifierConfig(c => {
+        c.amicaux = c.amicaux || [];
+        if (a) Object.assign(c.amicaux.find(x => x.id === a.id), val);
+        else c.amicaux.push({ id: uid(), ...val, cree: C.todayParis() });
+      }, a ? 'Match amical modifié (à publier)' : 'Match amical ajouté (à publier)');
+    };
+  },
+  supprimerAmical: async d => {
+    const a = (S.config.amicaux || []).find(x => x.id === d.id);
+    if (!a) return;
+    if (!(await demander(`Supprimer le match amical contre ${a.adversaire} (${C.fmtDateCourt(a.date)}) ?`, 'Supprimer'))) return;
+    fermerModal();
+    modifierConfig(c => { c.amicaux = (c.amicaux || []).filter(x => x.id !== d.id); if (!c.amicaux.length) delete c.amicaux; }, 'Match amical supprimé (à publier)');
+  },
   fermer: d => {
     const touches = C.matchsTouches(S.config, S.data.matchs, { date: d.date, creneauId: d.creneau });
     const n0 = touches.length;

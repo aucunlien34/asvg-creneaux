@@ -84,10 +84,11 @@ Couleurs du club : rouge vif `#E00411` (majoritaire), bleu cyan `#009FE3`, bleu 
 - Report : choix **chez nous / chez eux** (un match à domicile peut se jouer chez l'adversaire et inversement) et de la **salle**, proposée selon l'équipe qui reçoit (la nôtre, ou les salles où l'adversaire a déjà reçu), avec la liste complète en secours.
 - Un report saisi dans l'appli que volley34 contredit (match déplacé à une autre date) est signalé « Conflit FSGT » dans la liste, avec la comparaison des deux dates dans la fiche ; « Revenir à volley34 » abandonne le report.
 - La synchro FSGT lit la date retenue après report (`FinalDate` de volley34). Une date antérieure à la saison (faute de frappe d'année sur volley34) est ramenée dans la saison et marquée « Date à confirmer avec la FSGT ».
+- Match amical (admin) : onglet Salle, toucher un terrain « Libre » d'un créneau à venir. L'adversaire est saisi librement (suggestions : adversaires FSGT déjà rencontrés). Enregistré dans `config.amicaux`, à publier comme le reste du planning ; il apparaît dans le calendrier, le message WhatsApp, les annonces et les agendas de l'appli (pas sur volley34). Modifier / supprimer depuis sa fiche.
 
 ## Publier ou enregistrer directement
 
-« Publier » ne concerne que le planning (créneaux, fermetures, reports). Le thème des visuels, les noms affichés, les libellés et les logos sont enregistrés tout de suite dans le dépôt ; l'appli suit ensuite la fabrication des visuels et les affiche dès qu'ils sont prêts.
+« Publier » ne concerne que le planning (créneaux, fermetures, reports, matchs amicaux). Le thème des visuels, les noms affichés, les libellés et les logos sont enregistrés tout de suite dans le dépôt ; l'appli suit ensuite la fabrication des visuels et les affiche dès qu'ils sont prêts.
 
 ## Noms affichés des équipes
 

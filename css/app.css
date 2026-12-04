@@ -114,6 +114,12 @@ h3 { font: 600 14px/1.3 var(--f-titre); margin: 18px 0 8px; color: var(--doux); 
 .t-match { background: var(--rouge-p); border: 1px solid var(--rouge); }
 .t-resa { background: var(--orange-p); border: 1px dashed var(--orange); }
 .t-libre { background: var(--vert-p); border: 1px solid var(--vert); color: var(--vert); font-weight: 600; }
+button.terrain { font: inherit; text-align: left; cursor: pointer; width: 100%; }
+.t-ajout .plus { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 700; opacity: .9; }
+.t-ajout:active { filter: brightness(.95); }
+.t-amical { border-style: dashed; color: inherit; }
+.chip:has(input:checked) { background: var(--texte); color: var(--carte); border-color: var(--texte); }
+.chip input[type=radio] { display: none; }
 .t-annule { background: var(--gris-p); border: 1px dashed var(--rouge); color: var(--doux); }
 .t-annule .t { color: var(--rouge); }
 .barre, .match.annule .qui { text-decoration: line-through; text-decoration-color: var(--rouge); }

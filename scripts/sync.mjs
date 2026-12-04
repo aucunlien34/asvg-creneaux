@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   VOLLEY34, SITE_URL, norm, cleanSpaces, courtNom, parseNetDate, parisParts, todayParis, saisonCourante,
-  construireICS, saisonLabel, matchsAnnules, cleLogo,
+  construireICS, saisonLabel, matchsAnnules, cleLogo, matchsAmicaux,
 } from '../js/core.js';
 import { decouvrirPoules, chargerFfvb } from './ffvb.mjs';
 import { resultatsVolley34 } from './volley34-resultats.mjs';
@@ -234,12 +234,14 @@ console.log(`Résultats : ${Object.keys(resultats).length} équipes, ${nbRes} ma
 const config = readJson(path.join(DATA, 'config.json'), {});
 const libelles = new Map(Object.entries(config.equipes || {}));
 const gymMap = new Map(gymnases.map(g => [g.code, g]));
-const annules = matchsAnnules(config, new Map(club.map(m => [m.code, m])));
+// matchs amicaux saisis dans l'appli (config.amicaux) : seulement dans les agendas, pas dans saison-XXXX.json
+const avecAmis = [...club, ...matchsAmicaux(config, equipes, gymMap)];
+const annules = matchsAnnules(config, new Map(avecAmis.map(m => [m.code, m])));
 const base = { gymnases: gymMap, codesAsvg, equipes: libelles, annules };
 for (const e of equipes) {
-  writeIfChanged(path.join(ICS, `${e.code}.ics`), construireICS({ ...base, equipe: e.code, nom: `ASVG ${e.court}`, matchs: club.filter(m => m.dom.code === e.code || m.ext.code === e.code) }));
+  writeIfChanged(path.join(ICS, `${e.code}.ics`), construireICS({ ...base, equipe: e.code, nom: `ASVG ${e.court}`, matchs: avecAmis.filter(m => m.dom.code === e.code || m.ext.code === e.code) }));
 }
-writeIfChanged(path.join(ICS, 'ASVG.ics'), construireICS({ ...base, nom: 'ASVG – tous les matchs', matchs: club }));
+writeIfChanged(path.join(ICS, 'ASVG.ics'), construireICS({ ...base, nom: 'ASVG – tous les matchs', matchs: avecAmis }));
 
 // --- Vacances scolaires (académie de Montpellier, zone C) : alertes dans les reports ---
 try {
