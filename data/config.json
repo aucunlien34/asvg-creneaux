@@ -1,6 +1,6 @@
 {
  "version": 1,
- "maj": "2026-12-04",
+ "maj": "2026-12-05",
  "gymnaseDomicile": "GIGEAN",
  "creneaux": [
   {
@@ -48,7 +48,8 @@
    "libelle": "4x4 Mixte · Niveau 4 · Poule 1"
   },
   "FFVB-RF": {
-   "libelle": "FFVB · Régionale 2 Féminine · Occitanie Est"
+   "libelle": "FFVB · Régionale 2 Féminine · Occitanie Est",
+   "nom": "Régionale 2F"
   },
   "FFVB-CF": {
    "libelle": "FFVB · Juniors/Cadettes · Hérault",
