@@ -86,6 +86,10 @@ Couleurs du club : rouge vif `#E00411` (majoritaire), bleu cyan `#009FE3`, bleu 
 - La synchro FSGT lit la date retenue après report (`FinalDate` de volley34). Une date antérieure à la saison (faute de frappe d'année sur volley34) est ramenée dans la saison et marquée « Date à confirmer avec la FSGT ».
 - Match amical (admin) : onglet Salle, toucher un terrain « Libre » d'un créneau à venir. L'adversaire est saisi librement (suggestions : adversaires FSGT déjà rencontrés). Enregistré dans `config.amicaux`, à publier comme le reste du planning ; il apparaît dans le calendrier et les agendas de l'appli (pas sur volley34). Il est exclu des communications du club (message WhatsApp, annonces) : l'onglet Com propose « Inclure les amicaux » quand la période en contient. Modifier / supprimer depuis sa fiche.
 
+## Messages aux membres
+
+Onglet Com (admin) : message plein écran affiché à l'ouverture de l'appli, une fois par personne, jusqu'à sa date de fin (`config.messages`). Mode **normal** (📣) ou **important** (⚠️, reste aussi en bandeau rouge en haut de l'appli jusqu'à la fin). Enregistré directement, sans « Publier ».
+
 ## Publier ou enregistrer directement
 
 « Publier » ne concerne que le planning (créneaux, fermetures, reports, matchs amicaux). Le thème des visuels, les noms affichés, les libellés et les logos sont enregistrés tout de suite dans le dépôt ; l'appli suit ensuite la fabrication des visuels et les affiche dès qu'ils sont prêts.

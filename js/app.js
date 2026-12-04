@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.9.11';
+const VERSION = '1.10.0';
 const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -101,7 +101,7 @@ async function charger() {
   }
   majTitre();
   rendre();
-  if (S.data && !traiterLienDemande() && !splashVisuels()) verifierChangements();
+  if (S.data && !traiterLienDemande() && !splashMessages() && !splashVisuels()) verifierChangements();
 }
 
 // ---------- Changements depuis la dernière ouverture (popup) ----------
@@ -545,6 +545,7 @@ function vVisuels() {
   const puce = (k, v, lib, actif) => `<button class="chip ${actif ? 'actif' : ''}" data-act="choixVisuel" data-k="${k}" data-v="${v}">${lib}</button>`;
   const themeCfg = S.config.visuels?.theme || 'auto';
   let h = `<h2>Com</h2><p class="graff" style="margin:-8px 0 10px;font-size:20px;color:var(--rouge-t)">pour les réseaux du club</p>
+    ${carteMessages()}
     ${carteWhatsapp()}
     <h3>Visuels</h3>
     <div class="bascule"><button class="${onglet === 'annonces' ? 'actif' : ''}" data-act="ongletVisuel" data-v="annonces">Annonces de la semaine</button><button class="${onglet === 'resultats' ? 'actif ext' : ''}" data-act="ongletVisuel" data-v="resultats">Résultats</button></div>
@@ -594,6 +595,55 @@ async function partagerVisuels(quoi, telecharger = false) {
 }
 
 // Écran d'accueil : annonces de la semaine et résultats de la semaine écoulée, une fois par semaine, aux non-administrateurs
+// ---------- Messages du club (admin → tous) ----------
+// config.messages : [{ id, titre, texte, important, fin (dernier jour d'affichage), cree }]
+// Affichés en plein écran au lancement, une fois par personne ; « important » reste aussi en bandeau jusqu'à la fin.
+const messagesActifs = () => (S.configPub?.messages || []).filter(m => m.fin >= C.todayParis() && (m.cree || '') <= C.todayParis());
+const texteMessage = t => esc(t || '').replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(/\n/g, '<br>');
+const carteMessage = m => `<div class="msg ${m.important ? 'msg-imp' : ''}">
+    <div class="msg-icone" aria-hidden="true">${m.important ? '⚠️' : '📣'}</div>
+    <div class="msg-genre">${m.important ? 'Important' : 'Info club'}</div>
+    <h2>${esc(m.titre)}</h2>${m.texte ? `<div class="msg-texte">${texteMessage(m.texte)}</div>` : ''}
+    <div class="muted msg-fin">Jusqu'au ${C.fmtDateCourt(m.fin)}</div></div>`;
+function splashMessages() {
+  if (!S.data) return false;
+  const vus = new Set(LS.get('messagesVus', []));
+  const nouveaux = messagesActifs().filter(m => !vus.has(m.id)).sort((a, b) => (b.important ? 1 : 0) - (a.important ? 1 : 0));
+  if (!nouveaux.length) return false;
+  const d = document.createElement('div');
+  d.id = 'splash';
+  d.className = 'splash-msg';
+  d.innerHTML = `<div class="splash-defile">${nouveaux.map(m => `<div class="msg-page">${carteMessage(m)}</div>`).join('')}</div>
+    ${nouveaux.length > 1 ? `<div class="splash-points">${nouveaux.map((_, i) => `<i class="${i ? '' : 'actif'}"></i>`).join('')}</div>` : ''}
+    <div class="splash-btns"><button class="btn principal" data-splash="lu">${nouveaux.length > 1 ? `J'ai lu les ${nouveaux.length} messages` : "J'ai lu"}</button></div>`;
+  document.body.appendChild(d);
+  const defile = d.querySelector('.splash-defile');
+  defile.addEventListener('scroll', () => {
+    const i = Math.round(defile.scrollLeft / defile.clientWidth);
+    d.querySelectorAll('.splash-points i').forEach((p, k) => p.classList.toggle('actif', k === i));
+  });
+  d.addEventListener('click', e => {
+    if (!e.target.closest('[data-splash]')) return;
+    // on ne garde en mémoire que les messages encore affichés
+    const actifs = new Set(messagesActifs().map(m => m.id));
+    LS.set('messagesVus', [...new Set([...vus, ...nouveaux.map(m => m.id)])].filter(id => actifs.has(id)));
+    d.remove();
+    if (!splashVisuels()) verifierChangements();
+  });
+  return true;
+}
+// Onglet Com (admin) : messages en cours et passés, création / modification / suppression
+function carteMessages() {
+  const auj = C.todayParis();
+  const l = [...(S.configPub?.messages || [])].sort((a, b) => b.fin.localeCompare(a.fin));
+  const ligne = m => `<div class="ligne msg-ligne ${m.fin < auj ? 'passe' : ''}"><span>${m.important ? '⚠️' : '📣'}</span>
+    <span class="espace"><strong>${esc(m.titre)}</strong><br><span class="muted">${m.fin < auj ? 'Terminé le' : "Jusqu'au"} ${C.fmtDateCourt(m.fin)}${m.important ? ' · important' : ''}</span></span>
+    <button class="btn petit" data-act="editerMessage" data-id="${m.id}">✏️</button><button class="btn petit" data-act="supprimerMessage" data-id="${m.id}">🗑️</button></div>`;
+  return `<details class="carte" ${l.some(m => m.fin >= auj) ? 'open' : ''}><summary>📢 Messages aux membres</summary>
+    <p class="muted">Affiché en plein écran à l'ouverture de l'appli, une fois par personne, jusqu'à la date de fin. Un message important reste aussi en bandeau en haut de l'appli.</p>
+    ${l.map(ligne).join('') || '<div class="vide">Aucun message.</div>'}
+    <div class="btns"><button class="btn principal" data-act="editerMessage">＋ Nouveau message</button></div></details>`;
+}
 function splashVisuels() {
   const V = visuelsV2();
   if (estAdmin() || !V || S.saison !== S.meta.saisonCourante) return false;
@@ -670,6 +720,7 @@ function rendreBandeau() {
         <ul class="liste-chg">${liste.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>
       <div class="btns"><button class="btn petit principal" data-act="publier">Publier</button><button class="btn petit" data-act="annulerBrouillon">Abandonner</button></div></div>`);
   }
+  for (const m of messagesActifs().filter(x => x.important)) parts.push(`<button class="alerte err msg-bandeau" data-act="voirMessage" data-id="${m.id}">⚠️ <strong>${esc(m.titre)}</strong> <span class="lien-detail">lire</span></button>`);
   if (S.meta?.derniereVerif && C.daysBetween(S.meta.derniereVerif, C.todayParis()) > 2) parts.push(`<div class="alerte warn">⚠️ La synchronisation avec volley34.fr n'a pas tourné depuis le ${C.fmtDateCourt(S.meta.derniereVerif)}.</div>`);
   z.innerHTML = parts.join('');
   const det = $('#detBrouillon');
@@ -1482,6 +1533,39 @@ const ACTIONS = {
   ongletVisuel: d => { LS.set('visuelOnglet', d.v); rendre(); },
   waSemaine: d => { LS.set('waSemaine', d.v); rendre(); },
   waFed: d => { LS.set('waFed', d.v); rendre(); },
+  editerMessage: d => {
+    const m = d.id ? (S.configPub.messages || []).find(x => x.id === d.id) : null;
+    const fin = m?.fin || C.addDays(C.todayParis(), 7);
+    ouvrirModal(`<h2>${m ? 'Modifier le message' : 'Nouveau message'}</h2>
+      <div class="chips"><label class="chip"><input type="radio" name="msgMode" value="normal" ${m?.important ? '' : 'checked'}> 📣 Normal</label><label class="chip"><input type="radio" name="msgMode" value="important" ${m?.important ? 'checked' : ''}> ⚠️ Important</label></div>
+      <label class="champ">Titre<input type="text" id="msgTitre" maxlength="80" value="${esc(m?.titre || '')}" placeholder="Ex. : Assemblée générale vendredi"></label>
+      <label class="champ">Texte<textarea id="msgTexte" rows="6" placeholder="Détails (facultatif). Les liens sont cliquables.">${esc(m?.texte || '')}</textarea></label>
+      <label class="champ">Affiché jusqu'au (inclus)<input type="date" id="msgFin" value="${fin}" min="${C.todayParis()}"></label>
+      <p class="muted">${m ? 'Les personnes qui ont déjà lu ce message ne le reverront pas.' : "Enregistré tout de suite, visible par tous à leur prochaine ouverture de l'appli (une minute environ)."}</p>
+      <div class="btns"><button class="btn principal" id="okMsg">${m ? 'Enregistrer' : 'Envoyer'}</button><button class="btn" id="apercuMsg">Aperçu</button><button class="btn" data-act="fermerModal">Annuler</button></div>`);
+    const lire = () => ({ titre: C.cleanSpaces($('#msgTitre').value), texte: $('#msgTexte').value.trim(), important: document.querySelector('input[name=msgMode]:checked')?.value === 'important', fin: $('#msgFin').value });
+    $('#apercuMsg').onclick = () => { const v = lire(); const a = document.createElement('div'); a.id = 'splash'; a.className = 'splash-msg'; a.innerHTML = `<div class="splash-defile"><div class="msg-page">${carteMessage({ ...v, titre: v.titre || 'Titre', fin: v.fin || C.todayParis() })}</div></div><div class="splash-btns"><button class="btn principal">Fermer l'aperçu</button></div>`; a.onclick = e => { if (e.target.closest('button')) a.remove(); }; document.body.appendChild(a); };
+    $('#okMsg').onclick = async () => {
+      const v = lire();
+      if (!v.titre) { toast('Indiquez un titre'); return; }
+      if (!v.fin || v.fin < C.todayParis()) { toast('Date de fin à venir requise'); return; }
+      const id = m?.id || uid();
+      const ok = await enregistrerDirect(c => {
+        const auj = C.todayParis();
+        // ménage : messages terminés depuis plus de 30 jours
+        c.messages = (c.messages || []).filter(x => x.fin >= C.addDays(auj, -30));
+        const x = c.messages.find(y => y.id === id);
+        if (x) Object.assign(x, v); else c.messages.push({ id, ...v, cree: auj });
+      }, m ? 'Message modifié ✔' : 'Message envoyé ✔ (visible par tous dans une minute environ)');
+      if (ok) { LS.set('messagesVus', [...new Set([...LS.get('messagesVus', []), id])]); fermerModal(); }
+    };
+  },
+  supprimerMessage: async d => {
+    const m = (S.configPub.messages || []).find(x => x.id === d.id);
+    if (!m || !(await demander(`Supprimer le message « ${m.titre} » ? Il ne sera plus affiché.`, 'Supprimer'))) return;
+    enregistrerDirect(c => { c.messages = (c.messages || []).filter(x => x.id !== d.id); if (!c.messages.length) delete c.messages; }, 'Message supprimé');
+  },
+  voirMessage: d => { const m = messagesActifs().find(x => x.id === d.id); if (m) ouvrirModal(`${carteMessage(m)}<div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`); },
   waAmicaux: () => { LS.set('waAmicaux', !LS.get('waAmicaux', false)); rendre(); },
   amicauxVisuels: () => {
     const oui = !S.config.visuels?.amicaux;
