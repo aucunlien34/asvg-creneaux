@@ -158,6 +158,11 @@ export function matchsAnnules(config, matchsByCode) {
   return out;
 }
 
+// Horaire d'un créneau à une date : exception (config.horaires) ou horaire habituel
+export function horaireDu(config, date, creneauId) {
+  const o = (config.horaires || []).find(x => x.date === date && x.creneauId === creneauId);
+  return o ? o.heure : (config.creneaux || []).find(c => c.id === creneauId)?.heure || '';
+}
 export function calculerCreneaux({ config, matchs, saison }) {
   const { debut, fin } = saisonBornes(saison);
   const dom = config.gymnaseDomicile || 'GIGEAN';
@@ -175,7 +180,9 @@ export function calculerCreneaux({ config, matchs, saison }) {
   const terrainsSalle = Number(config.terrainsSalle) || Math.max(3, ...(config.creneaux || []).map(c => Number(c.terrains) || 0));
   for (let d = debut; d <= fin; d = addDays(d, 1)) {
     const wd = weekday(d);
-    const duJour = actifs.filter(c => Number(c.jour) === wd).sort((a, b) => a.heure.localeCompare(b.heure));
+    const duJour = actifs.filter(c => Number(c.jour) === wd)
+      .map(c => { const h = horaireDu(config, d, c.id); return h && h !== c.heure ? { ...c, heure: h, heureHabituelle: c.heure } : c; })
+      .sort((a, b) => a.heure.localeCompare(b.heure));
     if (!duJour.length) {
       // jour sans créneau d'entraînement mais avec des matchs à domicile (FFVB le week-end…)
       const ms = (homeParDate.get(d) || []).slice().sort((a, b) => (a.heure || '99').localeCompare(b.heure || '99'));

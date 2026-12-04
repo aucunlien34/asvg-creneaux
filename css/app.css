@@ -278,6 +278,7 @@ ol.tuto li { margin: 6px 0; }
 .bascule { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; margin-bottom: 8px; }
 .bascule button { min-height: 44px; border: 0; border-radius: 9px; background: transparent; font-weight: 600; cursor: pointer; }
 .bascule button.actif { background: var(--rouge); color: #fff; }
+#modesCr { grid-template-columns: repeat(3, 1fr); }
 .bascule button.actif.ext { background: var(--texte); color: var(--carte); }
 /* Logos des adversaires (Réglages) */
 .logo-ligne { padding: 8px 0; border-top: 1px solid var(--bord); }
