@@ -1,7 +1,7 @@
 {
- "name": "ASVG Créneaux",
+ "name": "ASVG Volley Gigean",
  "short_name": "ASVG",
- "description": "Créneaux, calendrier, résultats et reports des équipes ASVG (FSGT 34 et FFVB)",
+ "description": "Calendrier, résultats, reports et salle des équipes ASVG (FSGT 34 et FFVB)",
  "lang": "fr",
  "start_url": "./",
  "launch_handler": { "client_mode": "navigate-existing" },

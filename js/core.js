@@ -1,7 +1,14 @@
 // Module partagé entre l'appli (navigateur) et le robot de synchro (Node).
 // Aucune dépendance, aucun accès au DOM.
 
-export const SITE_URL = 'https://aucunlien34.github.io/asvg-creneaux/';
+// Adresse du site : déduite de la page (navigateur) ou du dépôt GitHub (robot, GITHUB_REPOSITORY).
+// Renommer le dépôt ne demande donc aucune modification ici (voir README, « Changer l'adresse de l'appli »).
+const DEPOT = (typeof process !== 'undefined' && process.env?.GITHUB_REPOSITORY) || '';
+const PAGE = typeof location !== 'undefined' && location.hostname?.endsWith('.github.io') ? location : null;
+export const SITE_URL = PAGE ? `${PAGE.origin}/${PAGE.pathname.split('/')[1]}/`
+  : DEPOT ? `https://${DEPOT.split('/')[0].toLowerCase()}.github.io/${DEPOT.split('/')[1]}/`
+  : 'https://aucunlien34.github.io/asvg-creneaux/';
+export const DEPOT_NOM = SITE_URL.split('/')[3];
 export const VOLLEY34 = 'https://www.volley34.fr';
 export const TZ = 'Europe/Paris';
 
@@ -242,7 +249,7 @@ const icsLocal = (date, heure) => `${date.replace(/-/g, '')}T${(heure || '00:00'
 // opts : { nom, matchs, gymnases(Map code→g), codesAsvg(Set), equipes(Map code→{libelle}), contacts?(fn adversaireNom → texte|null), alarme? }
 export function construireICS(opts) {
   const { nom, matchs, gymnases, codesAsvg, equipes = new Map(), contacts = null, equipe = '', annules = new Map() } = opts;
-  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ASVG//Creneaux//FR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ASVG//Appli//FR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     `X-WR-CALNAME:${icsEsc(nom)}`, 'X-WR-TIMEZONE:Europe/Paris', 'REFRESH-INTERVAL;VALUE=DURATION:PT6H', 'X-PUBLISHED-TTL:PT6H', ...VTIMEZONE];
   for (const m of [...matchs].sort((a, b) => (a.date + (a.heure || '')).localeCompare(b.date + (b.heure || '')))) {
     const { dom, nous, eux, derby } = vue(m, codesAsvg, equipe);

@@ -2,7 +2,7 @@
 import { norm, cleanSpaces } from '../js/core.js';
 
 const BASE = 'https://www.ffvbbeach.org/ffvbapp';
-const UA = 'asvg-creneaux/1.0 (+https://github.com/aucunlien34/asvg-creneaux)';
+const UA = `asvg-app/1.0 (+https://github.com/${process.env.GITHUB_REPOSITORY || 'aucunlien34/asvg-creneaux'})`;
 const latin1 = new TextDecoder('latin1');
 const pause = ms => new Promise(r => setTimeout(r, ms));
 

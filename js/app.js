@@ -1,8 +1,8 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.12.5';
-const GH = { owner: 'aucunlien34', repo: 'asvg-creneaux', fichier: 'data/config.json' };
+const VERSION = '1.13.0';
+const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
 // ---------- Stockage local (protégé : navigation privée, quotas…) ----------
@@ -98,6 +98,7 @@ async function charger() {
     S.erreur = null;
   } catch (e) {
     S.erreur = e.message;
+    if (/HTTP 404/.test(e.message)) verifierDemenagement();
   }
   majTitre();
   rendre();
@@ -281,7 +282,7 @@ async function gh(path, opts = {}) {
   if (!r.ok) {
     if (r.status === 401) throw new Error('clé invalide ou expirée');
     if ((r.status === 403 || r.status === 404) && path.startsWith('actions/')) throw new Error('la clé ne peut pas lancer la mise à jour (ajoutez la permission « Actions : Read and write »)');
-    if (r.status === 403 || r.status === 404) throw new Error('la clé n\'a pas accès au dépôt asvg-creneaux (vérifiez « Only select repositories » et « Contents : Read and write »)');
+    if (r.status === 403 || r.status === 404) throw new Error('la clé n\'a pas accès au dépôt ${GH.repo} (vérifiez « Only select repositories » et « Contents : Read and write »)');
     if (r.status === 409) throw new Error('conflit : rechargez l\'appli (⟳) puis republiez');
     const t = await r.text();
     throw new Error(`GitHub ${r.status} : ${t.slice(0, 160)}`);
@@ -759,6 +760,8 @@ function bandeauInstallIos() {
 function rendreBandeau() {
   const z = $('#bandeau');
   const parts = [];
+  const dem = bandeauDemenagement();
+  if (dem) parts.push(dem);
   const inst = bandeauInstallIos();
   if (inst) parts.push(inst);
   const b = brouillon();
@@ -1496,7 +1499,7 @@ function vReglages() {
   </details>
   <details class="carte"><summary>ℹ️ À propos</summary>
     <div class="btns"><button class="btn petit" data-act="verifierVersion">🔄 Rechercher une mise à jour de l'appli</button></div>
-    <p class="muted">ASVG Créneaux v${VERSION}. Données : volley34.fr (vérifié le ${S.meta.derniereVerif ? C.fmtDateCourt(S.meta.derniereVerif) : '?'}, dernier changement le ${S.meta.derniereMaj ? C.fmtDateCourt(S.meta.derniereMaj) : '?'}). Adresses des salles : base gymnases volley34, contrôlée avec OpenStreetMap.</p>
+    <p class="muted">Appli ASVG v${VERSION}. Données : volley34.fr (vérifié le ${S.meta.derniereVerif ? C.fmtDateCourt(S.meta.derniereVerif) : '?'}, dernier changement le ${S.meta.derniereMaj ? C.fmtDateCourt(S.meta.derniereMaj) : '?'}). Adresses des salles : base gymnases volley34, contrôlée avec OpenStreetMap.</p>
     <details><summary class="muted">Vérification des adresses</summary><table class="simple">${[...new Set(S.data.matchs.map(m => m.gym))].map(c => S.gymnases.get(c)).filter(Boolean).map(g => `<tr><td><strong>${esc(g.nomComplet)}</strong><br>${esc(C.gymAdresse(g))}<br><span class="muted">${esc(g.verification || 'non vérifiée')}</span></td></tr>`).join('')}</table></details>
   </details>`;
   return h;
@@ -1578,7 +1581,7 @@ async function importerSauvegarde(f) {
   if (!f) return;
   try {
     const o = JSON.parse(await f.text());
-    if (o.app !== 'asvg-creneaux') throw new Error('fichier non reconnu');
+    if (!['asvg-creneaux', 'asvg'].includes(o.app)) throw new Error('fichier non reconnu');
     for (const k of ['annuaire', 'signature', 'equipe', 'controle', 'brouillon', 'icsContacts']) if (k in o.donnees) LS.set(k, o.donnees[k]);
     toast('Sauvegarde restaurée'); setTimeout(() => location.reload(), 600);
   } catch (e) { toast('Import impossible : ' + e.message); }
@@ -1632,6 +1635,7 @@ const ACTIONS = {
     enregistrerDirect(c => { c.messages = (c.messages || []).filter(x => x.id !== d.id); if (!c.messages.length) delete c.messages; }, 'Message supprimé');
   },
   voirMessage: d => { const m = messagesActifs().find(x => x.id === d.id); if (m) ouvrirModal(`${carteMessage(m)}<div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`); },
+  demenageVu: () => { LS.set('demenage', 2); history.replaceState(null, '', location.pathname + location.hash); rendre(); },
   installIosPlusTard: () => { LS.set('installIosPlusTard', C.addDays(C.todayParis(), 7)); rendre(); },
   waAmicaux: () => { LS.set('waAmicaux', !LS.get('waAmicaux', false)); rendre(); },
   amicauxVisuels: () => {
@@ -1949,7 +1953,7 @@ const ACTIONS = {
   exportSauvegarde: () => {
     const donnees = {};
     for (const k of ['annuaire', 'signature', 'equipe', 'controle', 'brouillon', 'icsContacts']) { const v = LS.get(k, undefined); if (v !== undefined) donnees[k] = v; }
-    partagerFichier(new Blob([JSON.stringify({ app: 'asvg-creneaux', version: VERSION, date: C.todayParis(), donnees }, null, 1)], { type: 'application/json' }), `asvg-creneaux-sauvegarde-${C.todayParis()}.json`);
+    partagerFichier(new Blob([JSON.stringify({ app: 'asvg-creneaux', version: VERSION, date: C.todayParis(), donnees }, null, 1)], { type: 'application/json' }), `asvg-sauvegarde-${C.todayParis()}.json`);
   },
   icsLocal: d => icsLocal(d.code),
   pdfEquipe: async d => {
@@ -1973,6 +1977,30 @@ const ACTIONS = {
 
 // ---------- Mise à jour de l'appli (sans désinstaller) ----------
 // La version en ligne se lit dans sw.js ; si elle diffère, un bandeau propose de mettre à jour.
+// ---------- Changement d'adresse (dépôt GitHub renommé) ----------
+// L'ancienne adresse ne répond plus (404) : l'API GitHub suit le renommage et donne le nouveau nom du dépôt.
+async function verifierDemenagement() {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`, { cache: 'no-store' });
+    if (!r.ok) return;
+    const nom = (await r.json()).name;
+    if (!nom || nom === GH.repo) return;
+    const url = `${new URL(C.SITE_URL).origin}/${nom}/?demenage=1${location.hash}`;
+    ouvrirModal(`<h2>📦 L'appli a changé d'adresse</h2>
+      <p>Elle se trouve maintenant ici : <span class="code">${esc(url.split('?')[0])}</span></p>
+      <p>Vos réglages (équipe, annuaire, clé administrateur) sont conservés.</p>
+      <p class="muted">Si l'appli est installée sur l'écran d'accueil : ouvrez la nouvelle adresse, réinstallez-la, puis supprimez l'ancienne icône.</p>
+      <div class="btns"><a class="btn principal" href="${esc(url)}">Ouvrir la nouvelle adresse</a></div>`);
+  } catch { /* hors ligne : rien à faire */ }
+}
+// Arrivée depuis l'ancienne adresse : rappel pour réinstaller l'appli et refaire les abonnements agenda
+function bandeauDemenagement() {
+  if (new URLSearchParams(location.search).get('demenage') === '1') LS.set('demenage', 1);
+  if (LS.get('demenage', 0) !== 1) return '';
+  return `<div class="alerte info"><strong>📦 Nouvelle adresse de l'appli</strong>
+    <p>Si elle était installée : ajoutez-la de nouveau à l'écran d'accueil depuis cette page, puis supprimez l'ancienne icône. Les abonnements agenda (webcal) sont à refaire depuis Exports.</p>
+    <div class="btns"><button class="btn petit" data-act="demenageVu">J'ai compris</button></div></div>`;
+}
 async function versionEnLigne() {
   const r = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' });
   return (await r.text()).match(/asvg-v([0-9.]+)/)?.[1] || null;

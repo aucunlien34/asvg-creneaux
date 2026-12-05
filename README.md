@@ -1,4 +1,4 @@
-# ASVG Créneaux
+# Appli ASVG
 
 Appli web installable (Android / iPhone) pour gérer les créneaux d'entraînement, les matchs et les reports des équipes de l'ASVG (championnat FSGT 34 et compétitions FFVB : comité de l'Hérault et Ligue Occitanie).
 
@@ -99,3 +99,25 @@ Onglet Com (admin) : message plein écran affiché à l'ouverture de l'appli, un
 ## Noms affichés des équipes
 
 Réglages › Équipes : un administrateur peut donner à chaque équipe un **nom affiché** (`config.equipes[code].nom`). Il remplace le nom fédéral dans l'appli et sur les visuels ; codes, synchro, agendas et messages aux adversaires gardent le nom officiel.
+
+## Changer l'adresse de l'appli (renommer le dépôt)
+
+L'appli ne contient plus son adresse en dur : elle la déduit de la page, et le robot de synchro du nom du dépôt.
+Les réglages des téléphones (équipe, annuaire, clé) sont conservés, car le domaine aucunlien34.github.io ne change pas.
+
+1. **Attendre** que tout le monde ait ouvert l'appli au moins une fois en version 1.13 ou plus.
+   Cette version sait détecter le changement d'adresse.
+2. GitHub › Settings › General › *Repository name*.
+   La nouvelle adresse sera https://aucunlien34.github.io/NOUVEAU-NOM/ (majuscules comprises).
+3. Vérifier que Settings › Pages est toujours actif, puis lancer l'Action « sync » une fois.
+4. Pour l'ancienne adresse :
+   - créer un **nouveau** dépôt public `asvg-creneaux` ;
+   - y copier le contenu de `outils/ancienne-adresse/`, après avoir vérifié la constante `NOUVEAU` (dans `index.html` et `sw.js`) ;
+   - activer Pages.
+
+   Les anciens liens et les applis installées sont alors renvoyés vers la nouvelle adresse.
+5. Prévenir les membres :
+   - réinstaller l'appli depuis la nouvelle adresse ;
+   - refaire les abonnements agenda (webcal), car les anciens ne se mettent plus à jour.
+   - L'appli affiche elle-même ces consignes.
+6. Mettre à jour les adresses de ce README (tableau des agendas). La clé admin suit le dépôt renommé : rien à refaire.
