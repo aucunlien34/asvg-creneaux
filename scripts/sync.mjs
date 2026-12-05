@@ -47,7 +47,7 @@ const gymnases = gymsRaw.map(g => {
   return {
     code: g.GymnaseCode, nom: cleanSpaces(g.Nom), nomComplet: cleanSpaces(g.NomComplet),
     adresse: cleanSpaces(v.adresse ?? g.Adresse).replace(/,+$/, ''), cp: g.CP, ville: cleanSpaces(g.Ville),
-    lat: lat || null, lon: lon || null, plan: g.PlanAcces || '', terrains: g.Terrains || null,
+    lat: v.lat ?? (lat || null), lon: v.lon ?? (lon || null), plan: g.PlanAcces || '', terrains: g.Terrains || null,
     verification: v.verification || null,
   };
 }).sort((a, b) => a.code.localeCompare(b.code));

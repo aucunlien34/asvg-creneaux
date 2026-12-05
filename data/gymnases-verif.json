@@ -61,7 +61,9 @@
  },
  "CASTRIES": {
   "adresse": "Avenue de Sommières",
-  "verification": "Adresse absente chez la fédé : complétée via OpenStreetMap (point GPS fédé)"
+  "verification": "GPS corrigé à la main (plus code MXJQ+7QG Castries)",
+  "lat": 43.680688,
+  "lon": 3.989453
  },
  "LOUPIAN_GOUGE": {
   "verification": "Adresse et GPS cohérents (OpenStreetMap)"
@@ -80,5 +82,10 @@
   "lat": 43.395586,
   "lon": 3.664962,
   "verification": "Absent de l'annuaire FFVB : complexe sportif du Lido localisé avec OpenStreetMap (bd Joliot-Curie)"
+ },
+ "FFVB-0347228-gymnasebertaud": {
+  "lat": 43.680688,
+  "lon": 3.989453,
+  "verification": "GPS corrigé à la main (plus code MXJQ+7QG Castries)"
  }
 }

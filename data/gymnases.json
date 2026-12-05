@@ -45,11 +45,11 @@
   "adresse": "Avenue de Sommières",
   "cp": "34160",
   "ville": "Castries",
-  "lat": 43.6800581,
-  "lon": 3.9881606,
+  "lat": 43.680688,
+  "lon": 3.989453,
   "plan": "https://goo.gl/6GoQbm",
   "terrains": 3,
-  "verification": "Adresse absente chez la fédé : complétée via OpenStreetMap (point GPS fédé)"
+  "verification": "GPS corrigé à la main (plus code MXJQ+7QG Castries)"
  },
  {
   "code": "CLAPIERS",
@@ -395,9 +395,9 @@
   "adresse": "ROUTE DE SOMMIERES",
   "cp": "34160",
   "ville": "CASTRIES",
-  "lat": 43.6800581,
-  "lon": 3.9881606,
-  "verification": "Adresse de l'annuaire FFVB ; GPS de la base volley34 (Gymnase Babeth BERTAUD (Castries))"
+  "lat": 43.680688,
+  "lon": 3.989453,
+  "verification": "GPS corrigé à la main (plus code MXJQ+7QG Castries)"
  },
  {
   "code": "FFVB-0347482-gymnasedulido",
