@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche ASVG</title>
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+  /* Fiches à remplir sur le téléphone ou à imprimer (A4). Toujours sur fond blanc : c'est une feuille. */
+  :root { --encre: #111; --doux: #666; --trait: #999; --rouge: #c9474f; --fond-case: #f4f4f4; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--encre); }
+  body { font: 14px/1.35 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; padding: 12px 16px 40px; max-width: 820px; margin: 0 auto; }
+  .barre { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .barre button, .barre a { font: inherit; font-weight: 600; padding: 10px 14px; border-radius: 10px; border: 1px solid #ccc; background: #fff; color: var(--encre); text-decoration: none; cursor: pointer; }
+  .barre .principal { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+  header { display: flex; align-items: center; gap: 10px; border-bottom: 3px solid var(--rouge); padding-bottom: 6px; margin-bottom: 10px; }
+  header img { width: 44px; height: 44px; }
+  h1 { font-size: 20px; margin: 0; text-transform: uppercase; letter-spacing: .02em; }
+  h1 small { display: block; font-size: 12px; font-weight: 400; color: var(--doux); text-transform: none; letter-spacing: 0; }
+  h2 { font-size: 15px; margin: 14px 0 6px; text-transform: uppercase; }
+  input, textarea { font: inherit; color: inherit; width: 100%; border: 0; border-bottom: 1px solid var(--trait); background: transparent; padding: 4px 2px; min-width: 0; }
+  textarea { border: 1px solid var(--trait); border-radius: 4px; min-height: 70px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid #38B6FF; outline-offset: 1px; }
+  .champs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 14px; }
+  .champs label, .champ { font-size: 11px; color: var(--doux); text-transform: uppercase; display: block; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid var(--trait); padding: 0; text-align: center; }
+  th { font-size: 11px; text-transform: uppercase; background: var(--fond-case); padding: 4px 2px; }
+  td input { border: 0; text-align: center; padding: 6px 2px; }
+  td.g input { text-align: left; }
+  .num { width: 44px; } .court { width: 56px; } .coche { width: 30px; }
+  td.coche input { width: 18px; height: 18px; margin: 4px; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .set { border: 1.5px solid var(--encre); border-radius: 6px; padding: 8px; break-inside: avoid; }
+  .set h3 { margin: 0 0 6px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .set h3 input { width: 60%; font-weight: 400; }
+  .terrain { display: grid; gap: 4px; margin: 6px 0; }
+  .t6 { grid-template-columns: repeat(3, 1fr); }
+  .t4 { grid-template-columns: repeat(2, 1fr); }
+  .filet { grid-column: 1 / -1; text-align: center; font-size: 10px; letter-spacing: .3em; border-top: 3px double var(--encre); padding-top: 1px; color: var(--doux); }
+  .pos { border: 1.5px solid var(--encre); border-radius: 4px; text-align: center; padding: 2px 2px 4px; }
+  .pos span { display: block; font-size: 11px; font-weight: 700; color: var(--rouge); }
+  .pos small { display: block; font-size: 9px; color: var(--doux); }
+  .pos input { text-align: center; font-size: 22px; font-weight: 700; border: 0; padding: 2px 0; }
+  .note { font-size: 12px; color: var(--doux); margin: 6px 0; }
+  .signatures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+  .signatures div { border: 1px solid var(--trait); border-radius: 4px; height: 70px; padding: 4px; font-size: 11px; color: var(--doux); text-transform: uppercase; }
+  @media (max-width: 560px) { .deux { grid-template-columns: 1fr; } body { padding: 10px 12px 30px; } }
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    .barre { display: none; }
+    body { padding: 0; max-width: none; font-size: 12px; }
+    .deux { grid-template-columns: 1fr 1fr; }
+    .sets { grid-template-columns: repeat(3, 1fr); }
+    input:focus, textarea:focus { outline: none; }
+  }
+</style>
+</head>
+<body>
+<div class="barre">
+  <a href="../#exports">← Retour à l'appli</a>
+  <button class="principal" id="btnPdf" disabled>📄 PDF</button>
+  <button onclick="if (confirm('Effacer tout ce qui a été saisi sur cette fiche ?')) effacer()">🧽 Effacer</button>
+</div>
+<main id="fiche"></main>
+<script src="../vendor/jspdf.umd.min.js"></script>
+<script src="../vendor/jspdf.plugin.autotable.min.js"></script>
+<script>
+// Fiches ASVG : ?type=composition | rotation6 | rotation4 | match-ffvb
+// La saisie reste sur ce téléphone (stockage local), rien n'est envoyé.
+const type = new URLSearchParams(location.search).get('type') || 'composition';
+const cle = 'asvg-fiche-' + type;
+const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1)).join('');
+const champ = (lib, larg = '') => `<label${larg ? ` style="grid-column:span ${larg}"` : ''}>${lib}<input></label>`;
+const entete = (titre, sous) => `<header><img src="../icons/logo-asvg.png" alt=""><h1>${titre}<small>${sous}</small></h1></header>`;
+
+const FICHES = {
+  composition: () => entete('Composition d\'équipe', 'ASVG Volley Gigean') + `
+    <div class="champs">${champ('Équipe')}${champ('Adversaire')}${champ('Compétition')}${champ('Date')}${champ('Heure')}${champ('Gymnase')}</div>
+    <h2>Joueurs</h2>
+    <table><tr><th class="num">N°</th><th>Nom Prénom</th><th class="court">Poste</th><th>Licence</th><th class="coche">C</th><th class="coche">L</th></tr>
+    ${rep(14, () => '<tr><td><input inputmode="numeric"></td><td class="g"><input></td><td><input></td><td><input></td><td class="coche"><input type="checkbox"></td><td class="coche"><input type="checkbox"></td></tr>')}</table>
+    <p class="note">C : capitaine · L : libéro · Postes : P passeur, R réceptionneur-attaquant, C central, O pointu (opposé), L libéro.</p>
+    <div class="champs">${champ('Entraîneur / responsable')}${champ('Entraîneur adjoint')}${champ('Rendez-vous (lieu, heure)')}${champ('Covoiturage')}</div>
+    <h2>Notes</h2><textarea></textarea>`,
+
+  rotation6: () => entete('Fiche de position · 6×6', 'Ordre de service : I serveur, puis rotation dans le sens des aiguilles d\'une montre') + `
+    <div class="champs">${champ('Équipe')}${champ('Adversaire')}${champ('Date')}</div>
+    <div class="sets" style="margin-top:10px">${rep(5, s => `<div class="set"><h3>Set ${s}<input placeholder="score"></h3>
+      <div class="terrain t6"><div class="filet">FILET</div>
+        ${[['IV', 'avant gauche'], ['III', 'avant centre'], ['II', 'avant droit'], ['V', 'arrière gauche'], ['VI', 'arrière centre'], ['I', 'arrière droit · serveur']].map(([p, l]) => `<div class="pos"><span>${p}</span><input inputmode="numeric"><small>${l}</small></div>`).join('')}
+      </div>
+      <table><tr><th>Entre</th><th>Sort</th><th>Score</th></tr>${rep(6, () => '<tr><td><input inputmode="numeric"></td><td><input inputmode="numeric"></td><td><input></td></tr>')}</table>
+      <div class="champ" style="margin-top:4px">Libéro<input inputmode="numeric"></div></div>`)}</div>
+    <p class="note">Remplissez les numéros de maillot. Remettez la fiche au marqueur (ou au 2ᵉ arbitre) avant chaque set.</p>`,
+
+  rotation4: () => entete('Fiche de position · 4×4', 'Ordre de service : 1 serveur, puis rotation dans le sens des aiguilles d\'une montre') + `
+    <div class="champs">${champ('Équipe')}${champ('Adversaire')}${champ('Date')}</div>
+    <div class="sets" style="margin-top:10px">${rep(5, s => `<div class="set"><h3>Set ${s}<input placeholder="score"></h3>
+      <div class="terrain t4"><div class="filet">FILET</div>
+        ${[['3', 'avant gauche'], ['2', 'avant droit'], ['4', 'arrière gauche'], ['1', 'arrière droit · serveur']].map(([p, l]) => `<div class="pos"><span>${p}</span><input inputmode="numeric"><small>${l}</small></div>`).join('')}
+      </div>
+      <table><tr><th>Entre</th><th>Sort</th><th>Score</th></tr>${rep(4, () => '<tr><td><input inputmode="numeric"></td><td><input inputmode="numeric"></td><td><input></td></tr>')}</table></div>`)}</div>
+    <p class="note">Mixte : respectez la parité imposée par le règlement de la compétition.</p>`,
+
+  'match-ffvb': () => {
+    const equipe = c => `<div><h2>Équipe ${c}</h2><div class="champs">${champ('Nom de l\'équipe')}</div>
+      <table style="margin-top:6px"><tr><th class="num">N°</th><th>Nom Prénom</th><th>Licence</th><th class="coche">C</th><th class="coche">L</th></tr>
+      ${rep(14, () => '<tr><td><input inputmode="numeric"></td><td class="g"><input></td><td><input></td><td class="coche"><input type="checkbox"></td><td class="coche"><input type="checkbox"></td></tr>')}</table>
+      <div class="champs" style="margin-top:6px">${champ('Entraîneur · licence')}${champ('Entraîneur adjoint · licence')}</div></div>`;
+    return entete('Feuille de match · FFVB', 'Version simplifiée de secours (la feuille officielle est la e-marque)') + `
+    <div class="champs">${champ('Compétition / division')}${champ('Poule')}${champ('N° de match')}${champ('Date')}${champ('Heure prévue')}${champ('Heure de début')}${champ('Gymnase')}${champ('Ville')}</div>
+    <div class="deux">${equipe('A')}${equipe('B')}</div>
+    <h2>Score</h2>
+    <table><tr><th>Set</th><th>Points A</th><th>Points B</th><th>Temps morts A</th><th>Temps morts B</th><th>Début</th><th>Fin</th></tr>
+    ${rep(5, s => `<tr><th>${s}</th>${rep(6, () => '<td><input></td>')}</tr>`)}
+    <tr><th>Total</th>${rep(2, () => '<td><input></td>')}<td colspan="4" class="g"><input placeholder="Vainqueur et score en sets (ex. 3-1)"></td></tr></table>
+    <h2>Sanctions, réserves, observations</h2><textarea></textarea>
+    <div class="champs" style="margin-top:8px">${champ('1ᵉʳ arbitre · licence')}${champ('2ᵉ arbitre · licence')}${champ('Marqueur · licence')}</div>
+    <div class="signatures"><div>Capitaine A</div><div>Capitaine B</div><div>Entraîneur A</div><div>Entraîneur B</div><div>Marqueur</div><div>1ᵉʳ arbitre</div></div>`;
+  },
+};
+
+document.getElementById('fiche').innerHTML = (FICHES[type] || FICHES.composition)();
+document.title = (document.querySelector('h1')?.firstChild?.textContent || 'Fiche') + ' · ASVG';
+const champs = () => [...document.querySelectorAll('#fiche input, #fiche textarea')];
+function sauver() {
+  try { localStorage.setItem(cle, JSON.stringify(champs().map(e => e.type === 'checkbox' ? e.checked : e.value))); } catch {}
+}
+function effacer() {
+  champs().forEach(e => { if (e.type === 'checkbox') e.checked = false; else e.value = ''; });
+  try { localStorage.removeItem(cle); } catch {}
+}
+try {
+  const v = JSON.parse(localStorage.getItem(cle) || 'null');
+  if (Array.isArray(v)) champs().forEach((e, i) => { if (v[i] == null) return; if (e.type === 'checkbox') e.checked = !!v[i]; else e.value = v[i]; });
+} catch {}
+document.getElementById('fiche').addEventListener('input', sauver);
+
+// ---------- PDF (jsPDF, comme les autres exports de l'appli) ----------
+// Tout est prêt avant le tap (scripts + logo) : le PDF est construit sans attente et le partage part
+// dans le geste de l'utilisateur, ce qu'exige Safari sur iPhone/iPad.
+let logo = '';
+fetch('../icons/logo-asvg.png').then(r => r.blob()).then(b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }))
+  .then(d => { logo = d; }).catch(() => {}).finally(() => { document.getElementById('btnPdf').disabled = !window.jspdf; });
+// police standard (WinAnsi) : remplacer ce qu'elle ne sait pas afficher
+const t = x => String(x ?? '').replace(/ᵉʳ/g, 'er').replace(/ᵉ/g, 'e').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/[^\x20-\x7E\u00A0-\u00FF\n]/g, '');
+const valeur = e => !e ? '' : e.type === 'checkbox' ? (e.checked ? 'X' : '') : e.value.trim();
+
+function construirePdf() {
+  const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+  const M = 10, L = 190, BAS = 287;
+  let y = M;
+  const place = h => { if (y + h > BAS) { doc.addPage(); y = M; } };
+  const etiquette = (txt, x, yy) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(110); doc.text(t(txt).toUpperCase(), x, yy); doc.setTextColor(0); };
+  const champs = (bloc, x, w) => {
+    const ls = [...bloc.querySelectorAll(':scope > label')];
+    const n = Math.min(ls.length, w > 120 ? 3 : 2), cw = w / n;
+    ls.forEach((l, i) => {
+      const cx = x + (i % n) * cw, cy = y + Math.floor(i / n) * 10;
+      etiquette(l.firstChild.textContent, cx, cy + 3);
+      doc.setFontSize(10); doc.text(t(valeur(l.querySelector('input'))), cx, cy + 7.6, { maxWidth: cw - 4 });
+      doc.setDrawColor(150); doc.line(cx, cy + 8.5, cx + cw - 4, cy + 8.5);
+    });
+    return Math.ceil(ls.length / n) * 10 + 1;
+  };
+  const tableau = (tb, x, w) => {
+    const lignes = [...tb.rows];
+    const tete = [...lignes[0].cells].map(c => t(c.textContent));
+    const corps = lignes.slice(1).map(r => [...r.cells].map(c => {
+      const i = c.querySelector('input'); const v = i ? valeur(i) || (i.placeholder && !i.value ? '' : '') : t(c.textContent);
+      return c.colSpan > 1 ? { content: t(v), colSpan: c.colSpan } : t(v);
+    }));
+    doc.autoTable({ head: [tete], body: corps, startY: y, margin: { left: x }, tableWidth: w, theme: 'grid',
+      styles: { fontSize: 8.5, cellPadding: 1.2, minCellHeight: 5.6, halign: 'center', valign: 'middle', lineColor: 120, lineWidth: .2, textColor: 0 },
+      headStyles: { fillColor: 235, textColor: 0, fontStyle: 'bold', fontSize: 7.5 },
+      columnStyles: Object.fromEntries(tete.map((h, i) => [i, /nom/i.test(h) ? { halign: 'left', cellWidth: 'auto' } : {}])),
+      didParseCell: d => { if (d.section === 'body' && d.column.index === 0 && lignes[d.row.index + 1]?.cells[0]?.tagName === 'TH') d.cell.styles.fontStyle = 'bold'; },
+    });
+    return doc.lastAutoTable.finalY - y + 2;
+  };
+  const zoneTexte = (ta, x, w, titre = '') => {
+    doc.setDrawColor(120); doc.rect(x, y, w, 20);
+    if (titre) etiquette(titre, x + 1.5, y + 3.5);
+    doc.setFontSize(9.5); doc.text(doc.splitTextToSize(t(ta.value), w - 4).slice(0, 6), x + 2, y + (titre ? 8 : 5));
+    return 22;
+  };
+  const set = (el, x, w) => {
+    const y0 = y;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.text(t(el.querySelector('h3').firstChild.textContent), x + 2, y + 5);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text(t(valeur(el.querySelector('h3 input'))), x + w - 2, y + 5, { align: 'right' });
+    y += 8;
+    doc.setLineWidth(.8); doc.line(x + 2, y, x + w - 2, y); doc.setLineWidth(.2);
+    y += 3.4; etiquette('filet', x + w / 2 - 3.5, y - .6); y += .6;
+    const pos = [...el.querySelectorAll('.pos')], nc = el.querySelector('.t6') ? 3 : 2, pw = (w - 4) / nc, ph = 15;
+    pos.forEach((p, i) => {
+      const px = x + 2 + (i % nc) * pw, py = y + Math.floor(i / nc) * (ph + 1);
+      doc.setDrawColor(0); doc.rect(px + .5, py, pw - 1, ph);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(201, 71, 79); doc.text(t(p.querySelector('span').textContent), px + 2, py + 3.5); doc.setTextColor(0);
+      doc.setFontSize(15); doc.text(t(valeur(p.querySelector('input'))), px + pw / 2, py + 10, { align: 'center' });
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(6); doc.setTextColor(110); const sl = doc.splitTextToSize(t(p.querySelector('small').textContent), pw - 3); doc.text(sl, px + pw / 2, py + ph - 1.2 - (sl.length - 1) * 2.3, { align: 'center' }); doc.setTextColor(0);
+    });
+    y += Math.ceil(pos.length / nc) * (ph + 1) + 1;
+    y += tableau(el.querySelector('table'), x + 2, w - 4);
+    const lib = el.querySelector('.champ');
+    if (lib) { etiquette('Libéro', x + 2, y + 3); doc.setFontSize(10); doc.text(t(valeur(lib.querySelector('input'))), x + 16, y + 3.2); y += 5; }
+    doc.setDrawColor(0); doc.setLineWidth(.4); doc.roundedRect(x, y0, w, y - y0 + 1, 1.5, 1.5); doc.setLineWidth(.2);
+    return y - y0 + 3;
+  };
+  // parcours des blocs de la fiche, dans l'ordre de la page
+  const bloc = (el, x, w) => {
+    const y0 = y;
+    if (el.matches('header')) {
+      if (logo) doc.addImage(logo, 'PNG', x, y, 22, 22 * 167 / 264);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.text(t(el.querySelector('h1').firstChild.textContent).toUpperCase(), x + 26, y + 6);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(90); doc.text(t(el.querySelector('small').textContent), x + 26, y + 11.5, { maxWidth: w - 26 }); doc.setTextColor(0);
+      doc.setDrawColor(201, 71, 79); doc.setLineWidth(.8); doc.line(x, y + 15.5, x + w, y + 15.5); doc.setLineWidth(.2); doc.setDrawColor(0);
+      y += 19;
+    } else if (el.matches('h2')) { place(14); doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.text(t(el.textContent).toUpperCase(), x, y + 5); doc.setFont('helvetica', 'normal'); y += 7; }
+    else if (el.matches('.champs')) { place(12); y += champs(el, x, w); }
+    else if (el.matches('table')) { y += tableau(el, x, w); }
+    else if (el.matches('textarea')) { place(22); y += zoneTexte(el, x, w); }
+    else if (el.matches('p.note')) { place(6); doc.setFontSize(7.5); doc.setTextColor(90); const l = doc.splitTextToSize(t(el.textContent), w); doc.text(l, x, y + 3); doc.setTextColor(0); y += l.length * 3.3 + 2; }
+    else if (el.matches('.signatures')) {
+      const cs = [...el.children], n = Math.min(cs.length, 6), cw = w / n; place(Math.ceil(cs.length / n) * 16);
+      cs.forEach((c, i) => { const cx = x + (i % n) * cw, cy = y + Math.floor(i / n) * 16; doc.setDrawColor(120); doc.rect(cx, cy, cw - 3, 15); etiquette(c.textContent, cx + 1.5, cy + 3.5); });
+      y += Math.ceil(cs.length / n) * 16;
+    } else if (el.matches('.deux')) {
+      const cols = [...el.children], cw = (w - 6) / 2; let fin = y;
+      cols.forEach((c, i) => { y = y0; [...c.children].forEach(e => bloc(e, x + i * (cw + 6), cw)); fin = Math.max(fin, y); });
+      y = fin;
+    } else if (el.matches('.sets')) {
+      const n = 3, cw = (w - 2 * 4) / n; let ligne = y, haut = 0;
+      [...el.children].forEach((s, i) => {
+        if (i % n === 0) { ligne += haut; haut = 0; if (ligne + 95 > BAS) { doc.addPage(); ligne = M; } }
+        y = ligne; haut = Math.max(haut, set(s, x + (i % n) * (cw + 4), cw));
+      });
+      y = ligne + haut;
+    }
+  };
+  [...document.getElementById('fiche').children].forEach(el => bloc(el, M, L));
+  return doc.output('blob');
+}
+const nomPdf = () => { const eq = valeur(document.querySelector('#fiche .champs input')); return `ASVG-${type}${eq ? '-' + eq.normalize('NFD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') : ''}.pdf`; };
+async function partager(fichier) {
+  // téléphone : feuille de partage (Enregistrer dans Fichiers, WhatsApp, Imprimer…)
+  if (navigator.canShare && navigator.canShare({ files: [fichier] }) && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ files: [fichier], title: fichier.name }); return; }
+    catch (e) {
+      if (e.name === 'AbortError') return;
+      // iOS peut refuser si le geste est jugé trop ancien : un nouveau tap relance le partage
+      const b = document.getElementById('btnPartage') || document.querySelector('.barre').appendChild(Object.assign(document.createElement('button'), { id: 'btnPartage', className: 'principal', textContent: '📤 Partager le PDF' }));
+      b.onclick = () => partager(fichier);
+      return;
+    }
+  }
+  const url = URL.createObjectURL(fichier);
+  const a = Object.assign(document.createElement('a'), { href: url, download: fichier.name });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+document.getElementById('btnPdf').onclick = () => {
+  try { partager(new File([construirePdf()], nomPdf(), { type: 'application/pdf' })); }
+  catch (e) { alert('PDF impossible : ' + e.message); }
+};
+</script>
+</body>
+</html>

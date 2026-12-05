@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.14.1';
+const VERSION = '1.15.0';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -54,7 +54,15 @@ function demander(question, oui = 'Confirmer', non = 'Annuler') {
 async function partagerFichier(blob, nom) {
   const f = new File([blob], nom, { type: blob.type });
   if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia('(pointer: coarse)').matches) {
-    try { await navigator.share({ files: [f], title: nom }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.share({ files: [f], title: nom }); return; } catch (e) {
+      if (e.name === 'AbortError') return;
+      // iPhone/iPad : Safari refuse le partage si la création du fichier a pris trop de temps après le tap → un nouveau tap le relance
+      if (e.name === 'NotAllowedError') {
+        S.aPartager = f;
+        ouvrirModal(`<h2>📄 Fichier prêt</h2><p>${esc(nom)}</p><div class="btns"><button class="btn principal" data-act="partagerPret">📤 Partager / Enregistrer</button><button class="btn" data-act="fermerModal">Fermer</button></div>`);
+        return;
+      }
+    }
   }
   const url = URL.createObjectURL(blob);
   const a = Object.assign(document.createElement('a'), { href: url, download: nom });
@@ -1419,8 +1427,41 @@ function vExports() {
     h += `<h3>Équipes ${fed}</h3>` + S.data.equipes.filter(e => (e.fed || 'FSGT') === fed).map(e => carte(e.code, `ASVG · ${e.court}`, `${libelleEquipe(e.code)} — ${matchsFiltres(e.code).length} matchs`, false)).join('');
   }
   h += '<h3>Club</h3>' + carte('ASVG', 'ASVG · tout le club', `${S.data.matchs.length} matchs, mois par mois + occupation des créneaux à domicile (plusieurs pages)`, true);
+  h += carteRessources();
   if (avecContacts) h += `<label class="check carte"><input type="checkbox" id="icsContacts" ${LS.get('icsContacts', false) ? 'checked' : ''}><span>Inclure les contacts des responsables adverses dans les fichiers .ics téléchargés<br><span class="muted">Jamais dans les liens d'abonnement publics.</span></span></label>`;
   return h;
+}
+// Ressources : documents officiels (liens vers la source, toujours à jour) et fiches à remplir (ressources/fiche.html)
+const V34_DOC = n => `${C.VOLLEY34}/Data/Downloads/${encodeURIComponent(n)}`;
+const RESSOURCES = {
+  FSGT: [
+    ['📝', 'Feuille de match FSGT (vierge)', V34_DOC('Feuille de Match.pdf')],
+    ['📘', 'Règlement des compétitions FSGT Hérault', V34_DOC('Reglement Competition.pdf')],
+    ['📙', 'Adaptations des règles du jeu (FSGT Hérault)', V34_DOC('Adaptations des règles du jeu pour les compétitions locales FSGT Hérault.pdf')],
+    ['🔄', 'Fautes de position', V34_DOC('Fautes de position.pdf')],
+    ['🙋', 'Gestuelle des arbitres', V34_DOC('Gestuelle arbitres.pdf')],
+    ['🩹', "Déclaration d'accident", V34_DOC('DeclarationAccident.pdf')],
+    ['👥', "Fiche de composition d'équipe", 'ressources/fiche.html?type=composition'],
+    ['🔢', 'Fiche de rotation 4×4', 'ressources/fiche.html?type=rotation4'],
+    ['🔢', 'Fiche de rotation 6×6', 'ressources/fiche.html?type=rotation6'],
+  ],
+  FFVB: [
+    ['📘', 'Règles officielles du volley-ball 2025-2028', 'https://www.fivb.com/wp-content/uploads/2025/06/FIVB-Volleyball_Rules2025_2028-FR-v04.pdf'],
+    ['📗', 'Règlement général des épreuves sportives 2026-27', 'https://extranet.ffvb.org/data/Files/manuel_juridique/2026-2027/FFvolley_RGES_2026-27.pdf'],
+    ['📗', 'Règlement général des activités 2026-27 (licences, catégories)', 'https://extranet.ffvb.org/data/Files/manuel_juridique/2026-2027/FFvolley_RGA_2026-27.pdf'],
+    ['📝', 'Feuille de match FFVB (simplifiée, de secours)', 'ressources/fiche.html?type=match-ffvb'],
+    ['👥', "Fiche de composition d'équipe", 'ressources/fiche.html?type=composition'],
+    ['🔢', 'Fiche de rotation 6×6', 'ressources/fiche.html?type=rotation6'],
+  ],
+};
+function carteRessources() {
+  const lien = ([ic, lib, url]) => {
+    const fiche = url.startsWith('ressources/');
+    return `<a class="ressource" href="${esc(url)}"${fiche ? '' : ' target="_blank" rel="noopener"'}><span>${ic}</span><span>${esc(lib)}${fiche ? '<br><span class="muted">À remplir sur le téléphone, puis PDF</span>' : ''}</span></a>`;
+  };
+  return `<h3>Ressources</h3><details class="carte"><summary>📚 Ressources</summary>
+    ${Object.entries(RESSOURCES).map(([fed, l]) => `<details class="sous"><summary>${fed}</summary><div class="ressources">${l.map(lien).join('')}</div></details>`).join('')}
+  </details>`;
 }
 function icsLocal(code) {
   const avec = S.annuaire && LS.get('icsContacts', false);
@@ -1636,6 +1677,7 @@ async function importerSauvegarde(f) {
 
 // ---------- Actions ----------
 const ACTIONS = {
+  partagerPret: () => { const f = S.aPartager; fermerModal(); if (f) navigator.share({ files: [f], title: f.name }).catch(() => {}); },
   ouvrirNav: d => {
     const t = setTimeout(() => { if (!document.hidden) location.href = d.secours; }, 1500);
     document.addEventListener('visibilitychange', () => clearTimeout(t), { once: true });

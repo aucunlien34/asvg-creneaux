@@ -1,7 +1,7 @@
 // Coquille de l'appli en cache (hors ligne) ; données toujours re-demandées au réseau en priorité.
-const VERSION = 'asvg-v1.14.1';
+const VERSION = 'asvg-v1.15.0';
 const COQUILLE = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/pdf.js', 'manifest.webmanifest',
-  'icons/logo-asvg.png', 'fonts/anton.woff2', 'fonts/oswald-400.woff2', 'fonts/oswald-600.woff2', 'fonts/sedgwick.woff2', 'icons/icon-192.png', 'icons/icon-512.png',
+  'icons/logo-asvg.png', 'ressources/fiche.html', 'fonts/anton.woff2', 'fonts/oswald-400.woff2', 'fonts/oswald-600.woff2', 'fonts/sedgwick.woff2', 'icons/icon-192.png', 'icons/icon-512.png',
   'vendor/jspdf.umd.min.js', 'vendor/jspdf.plugin.autotable.min.js', 'vendor/pdf.min.js', 'vendor/pdf.worker.min.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(COQUILLE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

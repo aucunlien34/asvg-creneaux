@@ -304,3 +304,9 @@ ol.tuto li { margin: 6px 0; }
 /* Aide à la saisie sur volley34 */
 .aide-v34 { margin: 10px 0; padding: 10px 12px; border-radius: 10px; background: var(--gris-p); font-size: 14px; line-height: 1.5; }
 .aide-v34 .btn { display: block; margin-top: 8px; text-align: center; }
+/* Ressources (onglet Export) */
+details.sous { margin-top: 8px; border-top: 1px solid var(--bord); padding-top: 8px; }
+details.sous summary { cursor: pointer; font-weight: 600; }
+.ressources { display: grid; gap: 6px; margin-top: 8px; }
+.ressource { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--gris-p); color: var(--texte); text-decoration: none; line-height: 1.35; }
+.ressource > span:first-child { font-size: 18px; line-height: 1.2; }
