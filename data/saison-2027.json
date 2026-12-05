@@ -1701,29 +1701,6 @@
    "maj": "2026-09-01"
   },
   {
-   "code": "2027-M000427",
-   "comp": "CH",
-   "date": "2027-03-03",
-   "heure": "20:30",
-   "dom": {
-    "code": "ASVGX2",
-    "nom": "ASVG/Club Dorothée"
-   },
-   "ext": {
-    "code": "VLMX7",
-    "nom": "VLM/5A Paf Attack!"
-   },
-   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
-   "gym": "GIGEAN",
-   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000427.pdf",
-   "reporte": true,
-   "dateOrigine": "2026-12-09",
-   "dateDouteuse": true,
-   "fed": "FSGT",
-   "occupation": 1,
-   "maj": "2026-12-03"
-  },
-  {
    "code": "2027-M000176",
    "comp": "CH",
    "date": "2027-03-03",
@@ -1744,6 +1721,28 @@
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000427",
+   "comp": "CH",
+   "date": "2027-03-03",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX2",
+    "nom": "ASVG/Club Dorothée"
+   },
+   "ext": {
+    "code": "VLMX7",
+    "nom": "VLM/5A Paf Attack!"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000427.pdf",
+   "reporte": true,
+   "dateOrigine": "2026-12-09",
+   "fed": "FSGT",
+   "occupation": 1,
+   "maj": "2026-12-03"
   },
   {
    "code": "2027-M000499",
@@ -2617,18 +2616,18 @@
    "ext": "OLAP3"
   },
   {
-   "code": "2027-M000500",
-   "date": "2027-03-02",
-   "heure": "20:00",
-   "dom": "SMDT6",
-   "ext": "VLM1"
-  },
-  {
    "code": "2027-M000178",
    "date": "2027-03-02",
    "heure": "20:00",
    "dom": "SMDT1",
    "ext": "AVGMX5"
+  },
+  {
+   "code": "2027-M000500",
+   "date": "2027-03-02",
+   "heure": "20:00",
+   "dom": "SMDT6",
+   "ext": "VLM1"
   },
   {
    "code": "2027-M000175",
