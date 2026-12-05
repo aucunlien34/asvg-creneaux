@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fiche ASVG</title>
+<title>Fiche</title>
 <link rel="icon" href="../icons/icon-192.png">
 <style>
   /* Fiches à remplir sur le téléphone ou à imprimer (A4). Toujours sur fond blanc : c'est une feuille. */
@@ -15,7 +15,6 @@
   .barre button, .barre a { font: inherit; font-weight: 600; padding: 10px 14px; border-radius: 10px; border: 1px solid #ccc; background: #fff; color: var(--encre); text-decoration: none; cursor: pointer; }
   .barre .principal { background: var(--rouge); border-color: var(--rouge); color: #fff; }
   header { display: flex; align-items: center; gap: 10px; border-bottom: 3px solid var(--rouge); padding-bottom: 6px; margin-bottom: 10px; }
-  header img { width: 44px; height: 44px; }
   h1 { font-size: 20px; margin: 0; text-transform: uppercase; letter-spacing: .02em; }
   h1 small { display: block; font-size: 12px; font-weight: 400; color: var(--doux); text-transform: none; letter-spacing: 0; }
   h2 { font-size: 15px; margin: 14px 0 6px; text-transform: uppercase; }
@@ -68,16 +67,16 @@
 <script src="../vendor/jspdf.umd.min.js"></script>
 <script src="../vendor/jspdf.plugin.autotable.min.js"></script>
 <script>
-// Fiches ASVG : ?type=composition | rotation6 | rotation4 | match-ffvb
+// Fiches vierges, non personnalisées : ?type=composition | rotation6 | rotation4 | match-ffvb
 // La saisie reste sur ce téléphone (stockage local), rien n'est envoyé.
 const type = new URLSearchParams(location.search).get('type') || 'composition';
 const cle = 'asvg-fiche-' + type;
 const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1)).join('');
 const champ = (lib, larg = '') => `<label${larg ? ` style="grid-column:span ${larg}"` : ''}>${lib}<input></label>`;
-const entete = (titre, sous) => `<header><img src="../icons/logo-asvg.png" alt=""><h1>${titre}<small>${sous}</small></h1></header>`;
+const entete = (titre, sous) => `<header><h1>${titre}<small>${sous}</small></h1></header>`;
 
 const FICHES = {
-  composition: () => entete('Composition d\'équipe', 'ASVG Volley Gigean') + `
+  composition: () => entete('Composition d\'équipe', 'À remplir avant le match') + `
     <div class="champs">${champ('Équipe')}${champ('Adversaire')}${champ('Compétition')}${champ('Date')}${champ('Heure')}${champ('Gymnase')}</div>
     <h2>Joueurs</h2>
     <table><tr><th class="num">N°</th><th>Nom Prénom</th><th class="court">Poste</th><th>Licence</th><th class="coche">C</th><th class="coche">L</th></tr>
@@ -124,7 +123,7 @@ const FICHES = {
 };
 
 document.getElementById('fiche').innerHTML = (FICHES[type] || FICHES.composition)();
-document.title = (document.querySelector('h1')?.firstChild?.textContent || 'Fiche') + ' · ASVG';
+document.title = (document.querySelector('h1')?.firstChild?.textContent || 'Fiche');
 const champs = () => [...document.querySelectorAll('#fiche input, #fiche textarea')];
 function sauver() {
   try { localStorage.setItem(cle, JSON.stringify(champs().map(e => e.type === 'checkbox' ? e.checked : e.value))); } catch {}
@@ -140,11 +139,9 @@ try {
 document.getElementById('fiche').addEventListener('input', sauver);
 
 // ---------- PDF (jsPDF, comme les autres exports de l'appli) ----------
-// Tout est prêt avant le tap (scripts + logo) : le PDF est construit sans attente et le partage part
+// Tout est prêt avant le tap (scripts chargés) : le PDF est construit sans attente et le partage part
 // dans le geste de l'utilisateur, ce qu'exige Safari sur iPhone/iPad.
-let logo = '';
-fetch('../icons/logo-asvg.png').then(r => r.blob()).then(b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }))
-  .then(d => { logo = d; }).catch(() => {}).finally(() => { document.getElementById('btnPdf').disabled = !window.jspdf; });
+document.getElementById('btnPdf').disabled = !window.jspdf;
 // police standard (WinAnsi) : remplacer ce qu'elle ne sait pas afficher
 const t = x => String(x ?? '').replace(/ᵉʳ/g, 'er').replace(/ᵉ/g, 'e').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/[^\x20-\x7E\u00A0-\u00FF\n]/g, '');
 const valeur = e => !e ? '' : e.type === 'checkbox' ? (e.checked ? 'X' : '') : e.value.trim();
@@ -213,9 +210,8 @@ function construirePdf() {
   const bloc = (el, x, w) => {
     const y0 = y;
     if (el.matches('header')) {
-      if (logo) doc.addImage(logo, 'PNG', x, y, 22, 22 * 167 / 264);
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.text(t(el.querySelector('h1').firstChild.textContent).toUpperCase(), x + 26, y + 6);
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(90); doc.text(t(el.querySelector('small').textContent), x + 26, y + 11.5, { maxWidth: w - 26 }); doc.setTextColor(0);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.text(t(el.querySelector('h1').firstChild.textContent).toUpperCase(), x, y + 6);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(90); doc.text(t(el.querySelector('small').textContent), x, y + 11.5, { maxWidth: w }); doc.setTextColor(0);
       doc.setDrawColor(201, 71, 79); doc.setLineWidth(.8); doc.line(x, y + 15.5, x + w, y + 15.5); doc.setLineWidth(.2); doc.setDrawColor(0);
       y += 19;
     } else if (el.matches('h2')) { place(14); doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.text(t(el.textContent).toUpperCase(), x, y + 5); doc.setFont('helvetica', 'normal'); y += 7; }
@@ -243,7 +239,7 @@ function construirePdf() {
   [...document.getElementById('fiche').children].forEach(el => bloc(el, M, L));
   return doc.output('blob');
 }
-const nomPdf = () => { const eq = valeur(document.querySelector('#fiche .champs input')); return `ASVG-${type}${eq ? '-' + eq.normalize('NFD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') : ''}.pdf`; };
+const nomPdf = () => { const eq = valeur(document.querySelector('#fiche .champs input')); return `${type}${eq ? '-' + eq.normalize('NFD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') : ''}.pdf`; };
 async function partager(fichier) {
   // téléphone : feuille de partage (Enregistrer dans Fichiers, WhatsApp, Imprimer…)
   if (navigator.canShare && navigator.canShare({ files: [fichier] }) && matchMedia('(pointer: coarse)').matches) {
