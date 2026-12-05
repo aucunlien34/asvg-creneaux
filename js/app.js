@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.13.0';
+const VERSION = '1.13.1';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1081,20 +1081,29 @@ function vReports() {
   if (!reps.length) return h + '<div class="vide">Aucun report en cours.</div>';
   for (const r of reps) {
     const m = S.matchsByCode.get(r.code);
-    const [lib, cls] = STATUTS[r.statut] || [r.statut, 'b-gris'];
     const offic = C.reportOfficialise(r, S.matchsByCode);
-    h += `<div class="carte"><div class="ligne"><span class="badge ${cls}">${lib}</span>${offic ? '<span class="badge b-ok">Officialisé sur volley34</span>' : ''}<span class="espace"></span><span class="muted">${r.cree ? 'créé le ' + C.fmtDateCourt(r.cree) : ''}</span></div>
+    // volley34 a déplacé le match : le report a abouti, quel que soit le statut saisi dans l'appli
+    // (sauf conflit : date retenue dans l'appli différente de celle de volley34)
+    const dep = !offic && C.reportDeplace(r, S.matchsByCode) && !(r.dateRetenue && r.dateRetenue !== m.date);
+    const [lib, cls] = offic || dep ? (m.dateDouteuse ? ['Reporté · date à confirmer', 'b-warn'] : ['Reporté', 'b-ok']) : STATUTS[r.statut] || [r.statut, 'b-gris'];
+    const ligneDep = dep || offic ? (m.dateDouteuse
+      ? `<div class="alerte warn" style="margin:6px 0">⚠️ volley34 a déplacé le match au <strong>${C.fmtDateCourt(m.date)}</strong>, mais l'affiche avec une année erronée (${Number(m.date.slice(0, 4)) - 1}) : il n'apparaît donc pas dans le calendrier de la saison sur volley34.fr. À faire corriger par la FSGT.</div>`
+      : `<div><strong>✅ Reporté au ${C.fmtDateCourt(m.date)}${m.heure ? ' · ' + C.fmtHeure(m.heure) : ''} (volley34)</strong></div>`) : '';
+    const clos = offic || dep;
+    h += `<div class="carte"><div class="ligne"><span class="badge ${cls}">${lib}</span><span class="espace"></span><span class="muted">${r.cree ? 'créé le ' + C.fmtDateCourt(r.cree) : ''}</span></div>
       <div class="qui" style="font-weight:600;margin-top:6px">${m ? esc(libelleMatch(m, r.equipe)) : esc(r.code)}</div>
       <div class="muted">Date initiale : ${r.dateInitiale ? C.fmtDateCourt(r.dateInitiale) : '?'}${m && m.date !== r.dateInitiale ? ` · date volley34 actuelle : ${C.fmtDateCourt(m.date)}` : ''}</div>
       ${r.demandePar ? `<div class="muted">Demandé par ${esc(r.demandePar)}${r.valideLe ? `, validé le ${C.fmtDateCourt(r.valideLe)}` : ''}${r.rejeteLe ? `, refusé le ${C.fmtDateCourt(r.rejeteLe)}` : ''}</div>` : ''}
       ${r.statut === 'rejete' && r.motifRefus ? `<div class="muted">🚫 Motif : ${esc(r.motifRefus)}</div>` : ''}
       ${r.datesProposees?.length ? `<div class="muted">${{ valide: 'Dates validées', rejete: 'Dates demandées' }[r.statut] || 'Proposé'} : ${r.datesProposees.map(libDateProp).join(', ')}</div>` : ''}
       ${r.salle && S.gymnases.get(r.salle) ? `<div class="muted">📍 ${chezNous(r.mode) ? 'Chez nous' : 'Chez l\'adversaire'} : ${esc(nomSalle(S.gymnases.get(r.salle)))}</div>` : ''}
-      ${r.dateRetenue ? `<div><strong>Retenu : ${C.fmtDateCourt(r.dateRetenue)}</strong>${r.reserveTerrain ? ' (terrain réservé chez nous)' : ''}</div>` : ''}
-      ${r.salleIndispo ? `<div class="muted">❌ Match annulé : ${esc(r.motif || 'salle indisponible')}</div>` : ''}
+      ${r.dateRetenue && !clos ? `<div><strong>Retenu : ${C.fmtDateCourt(r.dateRetenue)}</strong>${r.reserveTerrain ? ' (terrain réservé chez nous)' : ''}</div>` : ''}
+      ${ligneDep}
+      ${r.salleIndispo && !clos && r.statut !== 'annule' ? `<div class="muted">❌ Match annulé : ${esc(r.motif || 'salle indisponible')}</div>` : ''}
       ${r.notes ? `<div class="muted">📝 ${esc(r.notes)}</div>` : ''}
-      ${['attente', 'valide', 'propose'].includes(r.statut) && m && m.fed !== 'FFVB' && m.date >= C.todayParis() ? `<div class="btns"><button class="btn petit principal" data-act="reporter" data-code="${r.code}" data-equipe="${r.equipe}">📨 ${{ attente: 'Proposer des dates', valide: 'Envoyer à l\'adversaire' }[r.statut] || 'Relancer / autres dates'}</button></div>` : ''}
-      ${estAdmin() ? `<div class="btns">
+      ${!clos && ['attente', 'valide', 'propose'].includes(r.statut) && m && m.fed !== 'FFVB' && m.date >= C.todayParis() ? `<div class="btns"><button class="btn petit principal" data-act="reporter" data-code="${r.code}" data-equipe="${r.equipe}">📨 ${{ attente: 'Proposer des dates', valide: 'Envoyer à l\'adversaire' }[r.statut] || 'Relancer / autres dates'}</button></div>` : ''}
+      ${estAdmin() && clos ? `<div class="btns"><button class="btn petit danger" data-act="supprimerReport" data-id="${r.id}">Supprimer</button></div>` : ''}
+      ${estAdmin() && !clos ? `<div class="btns">
         ${r.statut === 'valide' ? `<button class="btn petit" data-act="statutReport" data-id="${r.id}" data-v="propose" title="Le capitaine a envoyé le message à l'adversaire">📨 Envoyé</button>` : ''}
         ${!['accepte', 'rejete'].includes(r.statut) ? `<button class="btn petit" data-act="accepterReport" data-id="${r.id}">✔ Accepté</button>` : ''}
         ${r.statut === 'propose' ? `<button class="btn petit" data-act="statutReport" data-id="${r.id}" data-v="refuse">✖ Refusé</button>` : ''}

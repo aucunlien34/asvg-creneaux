@@ -157,10 +157,15 @@ export function matchsTouches(config, matchs, f) {
   return matchs.filter(m => m.gym === dom && m.date >= f.date && m.date <= fin && (!cr || Number(cr.jour) === weekday(m.date)));
 }
 // Matchs annulés (salle indisponible) tant que leur report n'est pas officialisé sur volley34 : Map code → report
+// volley34 a fixé une nouvelle date pour ce match (différente de la date initiale du report) : le report a abouti
+export function reportDeplace(r, matchsByCode) {
+  const m = matchsByCode.get(r.code);
+  return !!(m && r.dateInitiale && m.date !== r.dateInitiale);
+}
 export function matchsAnnules(config, matchsByCode) {
   const out = new Map();
   for (const r of config.reports || []) {
-    if (r.salleIndispo && ['attente', 'valide', 'propose', 'accepte'].includes(r.statut) && !reportOfficialise(r, matchsByCode)) out.set(r.code, r);
+    if (r.salleIndispo && ['attente', 'valide', 'propose', 'accepte'].includes(r.statut) && !reportOfficialise(r, matchsByCode) && !reportDeplace(r, matchsByCode)) out.set(r.code, r);
   }
   return out;
 }
