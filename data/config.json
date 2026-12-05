@@ -71,24 +71,6 @@
  },
  "reports": [
   {
-   "id": "gi5beyf",
-   "code": "2027-M000427",
-   "equipe": "ASVGX2",
-   "statut": "annule",
-   "mode": "dom",
-   "salleIndispo": true,
-   "fermetureId": "55a7q7j",
-   "motif": "Salle indisponible",
-   "cree": "2026-12-02",
-   "dateInitiale": "2026-12-09",
-   "datesProposees": [
-    {
-     "date": "2027-03-03",
-     "creneauId": "mer"
-    }
-   ]
-  },
-  {
    "id": "sekzk1t",
    "code": "2027-M000429",
    "equipe": "ASVGX6",
