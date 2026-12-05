@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.15.0';
+const VERSION = '1.15.1';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1408,7 +1408,7 @@ function modalAccepter(id) {
 // ===== Exports =====
 function vExports() {
   const avecContacts = !!S.annuaire;
-  let h = `<h2>Exports</h2><p class="muted">PDF A4 noir & blanc (domicile = ligne grisée + pavé noir, extérieur = ligne blanche + cadre pointillé) et agendas .ics à transmettre aux joueurs.</p>
+  let h = `<h2>Exports</h2>${carteRessources()}
   <div class="alerte info">📅 <strong>Abonnement (recommandé)</strong> : l'agenda se met à jour tout seul en cas de report. iPhone : touchez « S'abonner ». Android / Google Agenda : « Google Agenda » (depuis un ordinateur si besoin), ou copiez le lien dans « Ajouter un agenda › À partir de l'URL ».</div>`;
   // FSGT : abonnement officiel volley34 (pas de calendrier en double). Notre .ics reste généré en secours (ics/<code>.ics).
   const carte = (code, titre, sous, estClub) => {
@@ -1427,7 +1427,6 @@ function vExports() {
     h += `<h3>Équipes ${fed}</h3>` + S.data.equipes.filter(e => (e.fed || 'FSGT') === fed).map(e => carte(e.code, `ASVG · ${e.court}`, `${libelleEquipe(e.code)} — ${matchsFiltres(e.code).length} matchs`, false)).join('');
   }
   h += '<h3>Club</h3>' + carte('ASVG', 'ASVG · tout le club', `${S.data.matchs.length} matchs, mois par mois + occupation des créneaux à domicile (plusieurs pages)`, true);
-  h += carteRessources();
   if (avecContacts) h += `<label class="check carte"><input type="checkbox" id="icsContacts" ${LS.get('icsContacts', false) ? 'checked' : ''}><span>Inclure les contacts des responsables adverses dans les fichiers .ics téléchargés<br><span class="muted">Jamais dans les liens d'abonnement publics.</span></span></label>`;
   return h;
 }
@@ -1459,7 +1458,7 @@ function carteRessources() {
     const fiche = url.startsWith('ressources/');
     return `<a class="ressource" href="${esc(url)}"${fiche ? '' : ' target="_blank" rel="noopener"'}><span>${ic}</span><span>${esc(lib)}${fiche ? '<br><span class="muted">À remplir sur le téléphone, puis PDF</span>' : ''}</span></a>`;
   };
-  return `<h3>Ressources</h3><details class="carte"><summary>📚 Ressources</summary>
+  return `<details class="carte"><summary>📚 Ressources</summary>
     ${Object.entries(RESSOURCES).map(([fed, l]) => `<details class="sous"><summary>${fed}</summary><div class="ressources">${l.map(lien).join('')}</div></details>`).join('')}
   </details>`;
 }
