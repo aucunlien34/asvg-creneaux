@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.14.0';
+const VERSION = '1.14.1';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -940,6 +940,25 @@ function aideSaisieV34(m, nous, r = null) {
   } else l += '<div class="muted">Puis « Un résultat » et le score de chaque set.</div>';
   return `<div class="aide-v34">${l}<a class="btn ${r ? 'noir' : 'principal'}" href="${saisieV34(m)}" target="_blank" rel="noopener">${r ? '📤 Déclarer le report sur volley34' : '📝 Saisir le résultat sur volley34'}</a></div>`;
 }
+// Waze / Maps : ouverture directe de l'application (lien web en secours si elle n'est pas installée)
+const ANDROID = /Android/i.test(navigator.userAgent);
+function boutonNav(g, type) {
+  const web = C.gymLien(g, type);
+  const ll = g.lat && g.lon ? `${g.lat},${g.lon}` : '';
+  const q = encodeURIComponent(C.gymAdresse(g) || `${g.nom}, ${g.ville || ''}`);
+  const lib = type === 'waze' ? '🚗 Waze' : '🗺️ Maps', cls = type === 'waze' ? 'btn bleu' : 'btn';
+  if (ANDROID) {
+    const chemin = type === 'waze' ? web.replace(/^https:\/\//, '') : `maps.google.com/maps?daddr=${ll || q}`;
+    const pkg = type === 'waze' ? 'com.waze' : 'com.google.android.apps.maps';
+    return `<a class="${cls}" href="intent://${chemin}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${encodeURIComponent(web)};end">${lib}</a>`;
+  }
+  if (IOS) {
+    const appli = type === 'waze' ? `waze://?${ll ? 'll=' + ll : 'q=' + q}&navigate=yes` : `comgooglemaps://?daddr=${ll || q}&directionsmode=driving`;
+    const secours = type === 'waze' ? web : `maps://?daddr=${ll || q}`; // sans Google Maps : Plans d'Apple
+    return `<button class="${cls}" data-act="ouvrirNav" data-appli="${esc(appli)}" data-secours="${esc(secours)}">${lib}</button>`;
+  }
+  return `<a class="${cls}" href="${web}" target="_blank" rel="noopener">${lib}</a>`;
+}
 // Fiche complète d'un match (au tap sur la ligne)
 function ficheMatch(code, equipe = '') {
   const m = S.matchsByCode.get(code);
@@ -975,7 +994,7 @@ function ficheMatch(code, equipe = '') {
     ${m.poule || m.niveau ? `<div class="fiche-ligne">🏆 <span>${esc([m.niveau, m.poule && 'poule ' + m.poule].filter(Boolean).join(' · '))}</span></div>` : ''}
     ${c?.resp?.tel ? `<div class="tel-ligne"><button class="btn-tel" data-act="copierTel" data-tel="${esc(c.resp.tel)}" title="Copier le numéro" aria-label="Copier le numéro">📞</button><span class="muted">${esc(c.resp.nom)} · <strong>${esc(c.resp.tel)}</strong></span></div>` : ''}
     <div class="fiche-btns">
-      ${g ? `<a class="btn bleu" href="${C.gymLien(g, 'waze')}" target="_blank" rel="noopener">🚗 Waze</a><a class="btn" href="${C.gymLien(g, 'maps')}" target="_blank" rel="noopener">🗺️ Maps</a>` : ''}
+      ${g ? boutonNav(g, 'waze') + boutonNav(g, 'maps') : ''}
       ${m.amical && estAdmin() ? `<button class="btn principal" data-act="ajouterAmical" data-id="${m.code.slice(4)}">✏️ Modifier</button><button class="btn" data-act="supprimerAmical" data-id="${m.code.slice(4)}">🗑️ Supprimer</button>` : ''}
       ${futur && m.fed !== 'FFVB' && !m.amical ? `<button class="btn principal" data-act="reporter" data-code="${m.code}" data-equipe="${v.nous.code}">🔁 Reporter</button>` : ''}
       ${c ? `<button class="btn noir" data-act="contact" data-nom="${esc(v.eux.nom)}">👤 Contacter l'adversaire</button>` : ''}
@@ -1617,6 +1636,11 @@ async function importerSauvegarde(f) {
 
 // ---------- Actions ----------
 const ACTIONS = {
+  ouvrirNav: d => {
+    const t = setTimeout(() => { if (!document.hidden) location.href = d.secours; }, 1500);
+    document.addEventListener('visibilitychange', () => clearTimeout(t), { once: true });
+    location.href = d.appli;
+  },
   verifierVersion: () => verifierVersion(true),
   choixTheme: d => {
     LS.set('theme', d.v);
