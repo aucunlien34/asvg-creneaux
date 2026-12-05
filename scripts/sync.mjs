@@ -74,9 +74,10 @@ const estClub = (code, nom) => (code || '').startsWith(CLUB) || /^ASVG\//i.test(
 function versMatch(e) {
   // FinalDate = date retenue après report ; CalendarEventStartDate = date d'origine
   const origine = parseNetDate(e.CalendarEventStartDate);
-  let debut = parseNetDate(e.FinalDate || e.CalendarEventStartDate), douteux = false;
+  const debut = parseNetDate(e.FinalDate || e.CalendarEventStartDate);
   // date antérieure à la saison = faute de frappe d'année sur volley34 : ramenée dans la saison et signalée
-  if (parisParts(debut).date < `${saison - 1}-08-01`) { debut = new Date(debut); debut.setFullYear(debut.getFullYear() + 1); douteux = true; }
+  // date hors de la saison (faute de saisie sur volley34) : reprise telle quelle, signalée dans le Calendrier
+  const douteux = parisParts(debut).date < `${saison - 1}-08-01` || parisParts(debut).date > `${saison}-07-31`;
   const { date, heure } = parisParts(debut);
   const lieu = cleanSpaces(e.CalendarEventPlace);
   return {

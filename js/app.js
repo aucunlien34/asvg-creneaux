@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.13.1';
+const VERSION = '1.13.2';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -891,7 +891,7 @@ function badgesMatch(m, equipe) {
     m.plateau ? '<span class="badge b-gris">Plateau</span>' : '',
     !m.heure ? '<span class="badge b-warn">Heure à confirmer</span>' : '',
     m.reporte ? `<span class="badge b-warn">Reporté${m.dateOrigine && m.dateOrigine !== m.date ? ` (prévu le ${C.fmtDateCourt(m.dateOrigine)})` : ''}</span>` : '',
-    m.dateDouteuse ? '<span class="badge b-warn">Date à confirmer avec la FSGT</span>' : '',
+    m.dateDouteuse ? '<span class="badge b-warn">Date incohérente sur volley34</span>' : '',
     an ? `<span class="badge b-dom">❌ Annulé · ${esc(an.motif || 'salle indisponible')}</span>` : '',
     etatRep ? `<span class="badge b-warn">${etatRep}</span>` : '',
   ].filter(Boolean).join(' ');
@@ -918,7 +918,7 @@ function carteMatch(m, equipe, fantome = null) {
     derby ? '' : v.dom ? '<span class="mc-lieu-dom">Domicile</span>' : '<span class="mc-lieu-ext">Extérieur</span>',
     fantome ? '<span class="tag-conflit">! Conflit FSGT · report convenu ce jour</span>' : er?.conflit ? '<span class="tag-conflit">! Conflit FSGT</span>' : er ? '<span class="tag-attente">Report en attente volley34</span>' : '',
     an ? '<span class="tag-conflit">Annulé</span>' : m.reporte ? '<span class="tag-attente">Reporté</span>' : '',
-    m.dateDouteuse ? '<span class="tag-conflit">Date à confirmer</span>' : '',
+    m.dateDouteuse ? '<span class="tag-conflit">Date incohérente sur volley34</span>' : '',
   ].join('');
   const ligneConflit = fantome ? `<span class="mc-conflit">⚠️ volley34 le place le ${C.fmtDateCourt(m.date)}</span>` : er?.conflit ? `<span class="mc-conflit">⚠️ Report convenu le ${C.fmtDateCourt(er.r.dateRetenue)} dans l'appli</span>` : '';
   return `<button class="mc ${derby ? 'derby' : v.dom ? 'dom' : 'ext'} ${dAff >= auj ? '' : 'passe'} ${an && !fantome ? 'annule' : ''} ${fantome || er?.conflit ? 'conflit-mc' : ''}" data-act="ficheMatch" data-code="${m.code}" data-equipe="${equipe || ''}">
@@ -986,6 +986,8 @@ function vMatchs() {
   let h = `<h2>Calendrier</h2>${chipsEquipes(S.filtre.equipe)}
     <div class="chips">${[['avenir', 'À venir'], ['passes', 'Historique'], ['tous', 'Toute la saison']].map(([k, n]) => `<button class="chip ${p === k ? 'actif' : ''}" data-act="filtrePeriode" data-v="${k}">${n}</button>`).join('')}</div>`;
   if (!S.annuaire && S.filtre.fed !== 'FFVB' && fedDe(S.filtre.equipe) !== 'FFVB') h += `<div class="alerte info">📇 Importez l'annuaire PDF (Réglages) pour appeler ou écrire aux responsables adverses.</div>`;
+  const horsSaison = matchsVisibles().filter(m => m.dateDouteuse);
+  if (horsSaison.length) h += `<div class="alerte warn">⚠️ Date incohérente sur volley34 (hors saison) : ${horsSaison.map(m => `<strong>${esc(libelleMatch(m))}</strong> le ${C.fmtDateCourt(m.date)}`).join(', ')}. À signaler à la FSGT pour correction.</div>`;
   if (!liste.length) return h + '<div class="vide">Aucun match.</div>';
   let mois = '';
   for (const { d, m, f } of liste) {
@@ -1085,10 +1087,8 @@ function vReports() {
     // volley34 a déplacé le match : le report a abouti, quel que soit le statut saisi dans l'appli
     // (sauf conflit : date retenue dans l'appli différente de celle de volley34)
     const dep = !offic && C.reportDeplace(r, S.matchsByCode) && !(r.dateRetenue && r.dateRetenue !== m.date);
-    const [lib, cls] = offic || dep ? (m.dateDouteuse ? ['Reporté · date à confirmer', 'b-warn'] : ['Reporté', 'b-ok']) : STATUTS[r.statut] || [r.statut, 'b-gris'];
-    const ligneDep = dep || offic ? (m.dateDouteuse
-      ? `<div class="alerte warn" style="margin:6px 0">⚠️ volley34 a déplacé le match au <strong>${C.fmtDateCourt(m.date)}</strong>, mais l'affiche avec une année erronée (${Number(m.date.slice(0, 4)) - 1}) : il n'apparaît donc pas dans le calendrier de la saison sur volley34.fr. À faire corriger par la FSGT.</div>`
-      : `<div><strong>✅ Reporté au ${C.fmtDateCourt(m.date)}${m.heure ? ' · ' + C.fmtHeure(m.heure) : ''} (volley34)</strong></div>`) : '';
+    const [lib, cls] = offic || dep ? ['Reporté', 'b-ok'] : STATUTS[r.statut] || [r.statut, 'b-gris'];
+    const ligneDep = dep || offic ? `<div><strong>✅ Reporté au ${C.fmtDateCourt(m.date)}${m.heure ? ' · ' + C.fmtHeure(m.heure) : ''} (volley34)</strong></div>` : '';
     const clos = offic || dep;
     h += `<div class="carte"><div class="ligne"><span class="badge ${cls}">${lib}</span><span class="espace"></span><span class="muted">${r.cree ? 'créé le ' + C.fmtDateCourt(r.cree) : ''}</span></div>
       <div class="qui" style="font-weight:600;margin-top:6px">${m ? esc(libelleMatch(m, r.equipe)) : esc(r.code)}</div>
