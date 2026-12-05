@@ -1184,6 +1184,17 @@
     "classement": [
      {
       "rang": 1,
+      "nom": "VOLLEY BALL GENERAC",
+      "pts": 20,
+      "j": 7,
+      "g": 7,
+      "p": 0,
+      "f": 0,
+      "ds": 15,
+      "nous": false
+     },
+     {
+      "rang": 2,
       "nom": "VOLLEY BALL ST ESTEVE",
       "pts": 18,
       "j": 6,
@@ -1194,23 +1205,12 @@
       "nous": false
      },
      {
-      "rang": 2,
+      "rang": 3,
       "nom": "NIMES VOLLEY-BALL 2",
       "pts": 18,
       "j": 7,
       "g": 6,
       "p": 1,
-      "f": 0,
-      "ds": 12,
-      "nous": false
-     },
-     {
-      "rang": 3,
-      "nom": "VOLLEY BALL GENERAC",
-      "pts": 17,
-      "j": 6,
-      "g": 6,
-      "p": 0,
       "f": 0,
       "ds": 12,
       "nous": false
@@ -1296,11 +1296,11 @@
       "rang": 11,
       "nom": "SETE VOLLEY-BALL CLUB",
       "pts": 5,
-      "j": 5,
+      "j": 6,
       "g": 1,
-      "p": 4,
+      "p": 5,
       "f": 0,
-      "ds": -5,
+      "ds": -8,
       "nous": false
      },
      {
