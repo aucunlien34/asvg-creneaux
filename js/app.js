@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.15.4';
+const VERSION = '1.15.5';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1405,10 +1405,10 @@ function modalAccepter(id) {
     <div class="btns"><button class="btn principal" data-act="validerAccept" data-id="${id}">Valider</button><button class="btn" data-act="fermerModal">Annuler</button></div>`);
 }
 
-// ===== Exports =====
+// ===== Ressources (ex-Exports ; la route reste #exports) =====
 function vExports() {
   const avecContacts = !!S.annuaire;
-  let h = `<h2>Exports</h2>${carteRessources()}
+  let h = `<h2>Ressources</h2>${carteRessources()}
   <div class="alerte info">📅 <strong>Abonnement (recommandé)</strong> : l'agenda se met à jour tout seul en cas de report. iPhone : touchez « S'abonner ». Android / Google Agenda : « Google Agenda » (depuis un ordinateur si besoin), ou copiez le lien dans « Ajouter un agenda › À partir de l'URL ».</div>`;
   // FSGT : abonnement officiel volley34 (pas de calendrier en double). Notre .ics reste généré en secours (ics/<code>.ics).
   const carte = (code, titre, sous, estClub) => {
@@ -1455,7 +1455,7 @@ const RESSOURCES = {
 };
 function carteRessources() {
   const lien = ([ic, lib, url]) => `<a class="ressource" href="${esc(url)}" target="_blank" rel="noopener"><span>${ic}</span><span>${esc(lib)}<br><span class="muted">${esc(new URL(url).hostname.replace(/^www\./, ''))}</span></span></a>`;
-  return `<details class="carte"><summary>📚 Ressources</summary>
+  return `<details class="carte"><summary>📄 Documents</summary>
     ${Object.entries(RESSOURCES).map(([fed, l]) => `<details class="sous"><summary>${fed}</summary><div class="ressources">${l.map(lien).join('')}</div></details>`).join('')}
   </details>`;
 }
@@ -2088,7 +2088,7 @@ function bandeauDemenagement() {
   if (new URLSearchParams(location.search).get('demenage') === '1') LS.set('demenage', 1);
   if (LS.get('demenage', 0) !== 1) return '';
   return `<div class="alerte info"><strong>📦 Nouvelle adresse de l'appli</strong>
-    <p>Si elle était installée : ajoutez-la de nouveau à l'écran d'accueil depuis cette page, puis supprimez l'ancienne icône. Les abonnements agenda (webcal) sont à refaire depuis Exports.</p>
+    <p>Si elle était installée : ajoutez-la de nouveau à l'écran d'accueil depuis cette page, puis supprimez l'ancienne icône. Les abonnements agenda (webcal) sont à refaire depuis Ressources.</p>
     <div class="btns"><button class="btn petit" data-act="demenageVu">J'ai compris</button></div></div>`;
 }
 async function versionEnLigne() {
