@@ -109,13 +109,13 @@ DTSTART;TZID=Europe/Paris:20261205T180000
 DTEND;TZID=Europe/Paris:20261205T200000
 SUMMARY:🚗 EXT Juniors Cadettes vs CASTRIES (FFVB)
 LOCATION:GYMNASE BERTAUD (CASTRIES)\, ROUTE DE SOMMIERES\, 34160 CASTRIES
-GEO:43.6800581;3.9881606
+GEO:43.680688;3.989453
 DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Juniors/Cadettes · H
  érault\nCASTRIES reçoit ASVG/Juniors Cadettes\nLieu : GYMNASE BERTAUD (C
  ASTRIES)\nAdresse : ROUTE DE SOMMIERES\, 34160 CASTRIES\nGoogle Maps : htt
- ps://www.google.com/maps/search/?api=1&query=43.6800581\,3.9881606\nWaze :
-  https://waze.com/ul?ll=43.6800581\,3.9881606&navigate=yes\nCode match : C
- FCA013
+ ps://www.google.com/maps/search/?api=1&query=43.680688\,3.989453\nWaze : h
+ ttps://waze.com/ul?ll=43.680688\,3.989453&navigate=yes\nCode match : CFCA0
+ 13
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Juniors Cadettes vs CASTRIES (FFVB)
