@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.15.3';
+const VERSION = '1.15.4';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1432,6 +1432,7 @@ function vExports() {
 }
 // Ressources : uniquement des documents officiels, liés à l'identique sur le site d'origine (volley34 / FSGT Hérault, FFVB, FIVB)
 const V34_DOC = n => `${C.VOLLEY34}/Data/Downloads/${encodeURIComponent(n)}`;
+const FFVB_DOC = n => `https://extranet.ffvb.org/data/Files/documents/sportive/Saison%202021%202022/${encodeURIComponent(n)}`;
 const RESSOURCES = {
   FSGT: [
     ['📝', 'Feuille de match FSGT (vierge)', V34_DOC('Feuille de Match.pdf')],
@@ -1446,6 +1447,10 @@ const RESSOURCES = {
     ['📗', 'Règlement général des épreuves sportives 2026-27', 'https://extranet.ffvb.org/data/Files/manuel_juridique/2026-2027/FFvolley_RGES_2026-27.pdf'],
     ['📗', 'Règlement général des activités 2026-27 (licences, catégories)', 'https://extranet.ffvb.org/data/Files/manuel_juridique/2026-2027/FFvolley_RGA_2026-27.pdf'],
     ['👥', "Fiche de composition d'équipe", 'https://extranet.ffvb.org/data/Files/documents/arbitrage/feuille_composition_equipe.pdf'],
+    ['🔢', 'Fiche de position 6×6 (5 sets, arbitre + entraîneur)', FFVB_DOC('Feuille de position 6x6.pdf')],
+    ['🔢', 'Fiche de position 4×4 (5 sets, arbitre + entraîneur)', FFVB_DOC('Feuille de position 4x4.pdf')],
+    ['📝', 'Feuille de match 6×6 (vierge)', FFVB_DOC('Feuille de Match 6x6.pdf')],
+    ['📝', 'Feuille de match 4×4 (vierge)', FFVB_DOC('Feuille de match 4x4.pdf')],
   ],
 };
 function carteRessources() {
