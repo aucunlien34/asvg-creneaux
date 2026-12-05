@@ -1063,6 +1063,17 @@
     "classement": [
      {
       "rang": 1,
+      "nom": "VOLLEY BALL ST ESTEVE",
+      "pts": 18,
+      "j": 6,
+      "g": 6,
+      "p": 0,
+      "f": 0,
+      "ds": 17,
+      "nous": false
+     },
+     {
+      "rang": 2,
       "nom": "VOLLEY BALL GENERAC",
       "pts": 17,
       "j": 6,
@@ -1070,17 +1081,6 @@
       "p": 0,
       "f": 0,
       "ds": 12,
-      "nous": false
-     },
-     {
-      "rang": 2,
-      "nom": "VOLLEY BALL ST ESTEVE",
-      "pts": 15,
-      "j": 5,
-      "g": 5,
-      "p": 0,
-      "f": 0,
-      "ds": 14,
       "nous": false
      },
      {
@@ -1218,12 +1218,12 @@
      {
       "rang": 15,
       "nom": "MENDE LOZERE VOLLEY-BALL",
-      "pts": 3,
-      "j": 6,
+      "pts": 0,
+      "j": 7,
       "g": 1,
       "p": 5,
-      "f": 0,
-      "ds": -9,
+      "f": 1,
+      "ds": -12,
       "nous": false
      },
      {
