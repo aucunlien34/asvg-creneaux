@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.15.2';
+const VERSION = '1.15.3';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1430,7 +1430,7 @@ function vExports() {
   if (avecContacts) h += `<label class="check carte"><input type="checkbox" id="icsContacts" ${LS.get('icsContacts', false) ? 'checked' : ''}><span>Inclure les contacts des responsables adverses dans les fichiers .ics téléchargés<br><span class="muted">Jamais dans les liens d'abonnement publics.</span></span></label>`;
   return h;
 }
-// Ressources : documents officiels (liens vers la source, toujours à jour) et fiches à remplir (ressources/fiche.html)
+// Ressources : uniquement des documents officiels, liés à l'identique sur le site d'origine (volley34 / FSGT Hérault, FFVB, FIVB)
 const V34_DOC = n => `${C.VOLLEY34}/Data/Downloads/${encodeURIComponent(n)}`;
 const RESSOURCES = {
   FSGT: [
@@ -1440,24 +1440,16 @@ const RESSOURCES = {
     ['🔄', 'Fautes de position', V34_DOC('Fautes de position.pdf')],
     ['🙋', 'Gestuelle des arbitres', V34_DOC('Gestuelle arbitres.pdf')],
     ['🩹', "Déclaration d'accident", V34_DOC('DeclarationAccident.pdf')],
-    ['👥', "Fiche de composition d'équipe", 'ressources/fiche.html?type=composition'],
-    ['🔢', 'Fiche de rotation 4×4', 'ressources/fiche.html?type=rotation4'],
-    ['🔢', 'Fiche de rotation 6×6', 'ressources/fiche.html?type=rotation6'],
   ],
   FFVB: [
     ['📘', 'Règles officielles du volley-ball 2025-2028', 'https://www.fivb.com/wp-content/uploads/2025/06/FIVB-Volleyball_Rules2025_2028-FR-v04.pdf'],
     ['📗', 'Règlement général des épreuves sportives 2026-27', 'https://extranet.ffvb.org/data/Files/manuel_juridique/2026-2027/FFvolley_RGES_2026-27.pdf'],
     ['📗', 'Règlement général des activités 2026-27 (licences, catégories)', 'https://extranet.ffvb.org/data/Files/manuel_juridique/2026-2027/FFvolley_RGA_2026-27.pdf'],
-    ['📝', 'Feuille de match FFVB (simplifiée, de secours)', 'ressources/fiche.html?type=match-ffvb'],
-    ['👥', "Fiche de composition d'équipe", 'ressources/fiche.html?type=composition'],
-    ['🔢', 'Fiche de rotation 6×6', 'ressources/fiche.html?type=rotation6'],
+    ['👥', "Fiche de composition d'équipe", 'https://extranet.ffvb.org/data/Files/documents/arbitrage/feuille_composition_equipe.pdf'],
   ],
 };
 function carteRessources() {
-  const lien = ([ic, lib, url]) => {
-    const fiche = url.startsWith('ressources/');
-    return `<a class="ressource" href="${esc(url)}"${fiche ? '' : ' target="_blank" rel="noopener"'}><span>${ic}</span><span>${esc(lib)}${fiche ? '<br><span class="muted">À remplir sur le téléphone, puis PDF</span>' : ''}</span></a>`;
-  };
+  const lien = ([ic, lib, url]) => `<a class="ressource" href="${esc(url)}" target="_blank" rel="noopener"><span>${ic}</span><span>${esc(lib)}<br><span class="muted">${esc(new URL(url).hostname.replace(/^www\./, ''))}</span></span></a>`;
   return `<details class="carte"><summary>📚 Ressources</summary>
     ${Object.entries(RESSOURCES).map(([fed, l]) => `<details class="sous"><summary>${fed}</summary><div class="ressources">${l.map(lien).join('')}</div></details>`).join('')}
   </details>`;
