@@ -105,7 +105,8 @@ export function lignesResultats({ saisonData, resultats, config = {}, fed, debut
         const nousDom = nd || (!ne && m?.dom?.code === eq.code), nousExt = ne || !nousDom;
         const eqDe = c => (m && eqs.get(m[c]?.code)) || eq;   // derby : chaque côté son équipe
         const cote = (c, brut, nous) => nous ? { nom: nomNous(eqDe(c), brut, config), nous: true } : { nom: court(brut), nous: false, logo: logoClub(m?.[c]?.nom && !m[c].nom.startsWith('ASVG/') ? m[c].nom : brut) };
-        const competition = /coupe|challenge/i.test(en.titre) ? en.titre.replace(/\s*\(.*\)$/, '')
+        const competition = /potier/i.test(en.titre) ? `Coupe Robert Potier${/consolante/i.test(en.titre) ? ' · consolante' : ''}`
+          : /coupe|challenge/i.test(en.titre) ? en.titre.replace(/\s*\(.*\)$/, '')
           : fed === 'FSGT' ? (/Poule\s*\w+/i.exec(en.titre)?.[0] || '') : titreLieu(en.titre.replace(/\s*1ère phase|\s*2e(me)? phase/i, ''));
         lignes.push({
           date: r.date, heure: r.heure || m?.heure || '', competition, lieu: titreLieu(m?.lieu || ''),

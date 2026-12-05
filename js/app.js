@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.13.2';
+const VERSION = '1.13.3';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -524,7 +524,7 @@ function messageWhatsapp(lundi, fed = '', amicaux = false) {
     }
     const vu = C.vue(m, S.codesAsvg);
     const ic = m.plateau ? '🏐' : vu.dom || vu.derby ? '🏠' : '🚘';
-    l.push(`${ic} ${cote(m.dom)} ➡️ ${cote(m.ext)}`, `📍 ${salle(m)}`, `⏰ ${m.heure ? m.heure.replace(':', 'h') : 'heure à confirmer'}`);
+    l.push(`${ic} ${cote(m.dom)} ➡️ ${cote(m.ext)}`, ...(m.comp === 'CO' ? ['🏆 Coupe Robert Potier'] : []), `📍 ${salle(m)}`, `⏰ ${m.heure ? m.heure.replace(':', 'h') : 'heure à confirmer'}`);
     blocs.push(l.join('\n'));
   }
   return { texte: blocs.join('\n\n'), n: liste.length, fin, nAmicaux };
@@ -1021,12 +1021,16 @@ function vResultats() {
       const ens = entreesResultats(e.code);
       const tous = ens.flatMap(en => en.matchs.map(m => ({ m, en }))).filter(x => x.m.sd != null).sort((a, b) => (a.m.date || '').localeCompare(b.m.date || ''));
       const der = tous[tous.length - 1];
-      const enCl = [...ens].reverse().find(en => en.classement.some(r => r.nous));
+      const estCoupe = en => /coupe|potier/i.test(en.titre);
+      const enCl = [...ens].reverse().find(en => !estCoupe(en) && en.classement.some(r => r.nous)) || [...ens].reverse().find(en => en.classement.some(r => r.nous));
       const r = enCl?.classement.find(x => x.nous);
+      const enCp = estCoupe(enCl || {}) ? null : [...ens].reverse().find(en => estCoupe(en) && en.classement.some(x => x.nous));
+      const rCp = enCp?.classement.find(x => x.nous);
       const bilan = tous.reduce((b, x) => { const i = issue(x.m, x.en, e); if (i.v) b[i.v]++; return b; }, { V: 0, D: 0 });
       h += `<button class="carte res-equipe" data-act="filtreEquipe" data-code="${e.code}">
         <div class="ligne"><strong>${esc(e.court)}</strong>${e.fed === 'FFVB' ? '<span class="badge b-coupe">FFVB</span>' : ''}<span class="espace"></span>${r ? `<span class="rang">${r.rang}<sup>${r.rang === 1 ? 'er' : 'e'}</sup><small>/${enCl.classement.length}</small></span>` : ''}</div>
         <div class="muted">${r ? `${r.pts} pts · ` : ''}${bilan.V} victoire${bilan.V > 1 ? 's' : ''}, ${bilan.D} défaite${bilan.D > 1 ? 's' : ''}${enCl ? ' · ' + esc(enCl.titre) : ''}</div>
+        ${rCp ? `<div class="muted">🏆 Coupe : ${rCp.rang}<sup>${rCp.rang === 1 ? 'er' : 'e'}</sup>/${enCp.classement.length} · ${esc(enCp.titre.replace(/^Coupe Robert Potier \d{4}\s*-\s*/i, ''))}</div>` : ''}
         ${der ? `<div class="muted">Dernier : ${der.m.date ? C.fmtDateCourt(der.m.date) + ' · ' : ''}${esc(der.m.dom)} – ${esc(der.m.ext)} <span class="badge ${issue(der.m, der.en, e).cls}">${issue(der.m, der.en, e).txt}</span></div>` : '<div class="muted">Pas encore de match joué.</div>'}
       </button>`;
     }
