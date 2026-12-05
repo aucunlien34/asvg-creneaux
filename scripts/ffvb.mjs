@@ -220,7 +220,7 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
             const heures = csv.filter(x => x.Date === l.Date && hotePlateau.has(x.Match) && x.Heure && x.Heure !== '00:00').map(x => x.Heure).sort();
             plateaux.set(cle, {
               code: `${l.Match}-${t.code.replace('FFVB-', '')}`, comp: 'FFVB', fed: 'FFVB', niveau: regional ? 'Régional' : 'Départemental', occupation: 'salle',
-              date: l.Date, heure: heures[0] || '', plateau: true, adversairesPlateau: [],
+              date: l.Date, heure: heures[0] || '', plateau: true, adversairesPlateau: [], codent, numeros: [],
               dom: recevant === clubNo ? { code: t.code, nom: t.nom } : { code: `FFVB-HOTE-${norm(hote)}`, nom: `Plateau à ${hote}` },
               ext: recevant === clubNo ? { code: `FFVB-PLATEAU`, nom: 'Plateau' } : { code: t.code, nom: t.nom },
               lieu: l.Salle ? `${l.Salle}${recevant === clubNo ? ' (Gigean)' : ` (${hote})`}` : `Plateau à ${hote}`,
@@ -230,6 +230,7 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
           const pl = plateaux.get(cle);
           const nomAutre = autre.nom.replace(/^ASVG\//, '');
           if (!pl.adversairesPlateau.includes(nomAutre)) pl.adversairesPlateau.push(nomAutre);
+          if (!pl.numeros.includes(l.Match)) pl.numeros.push(l.Match);
         }
         continue;
       }
@@ -239,7 +240,7 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
         code: l.Match, comp: 'FFVB', fed: 'FFVB', niveau: regional ? 'Régional' : 'Départemental', occupation: regional ? 'salle' : 1,
         date: l.Date, heure: l.Heure && l.Heure !== '00:00' ? l.Heure : '',
         dom, ext, lieu: l.Salle ? `${l.Salle}${gym === gymDomicile ? ' (Gigean)' : s ? ` (${s.ville})` : ''}` : 'Salle à confirmer',
-        gym, fdm: '', reporte: false, poule,
+        gym, fdm: '', reporte: false, poule, codent,
       });
     }
     for (const pl of plateaux.values()) {
@@ -294,7 +295,7 @@ async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDo
     const domicile = recevant === clubNo;
     const ville = domicile ? 'Gigean' : (salles.get(gym)?.ville || nomClub(recevant));
     matchs.push({
-      code: `${ls[0].Match}-CDF`, comp: 'FFVB', fed: 'FFVB', niveau: competition, occupation: 'salle', plateau: ls.length > 1, tour,
+      code: `${ls[0].Match}-CDF`, comp: 'FFVB', fed: 'FFVB', niveau: competition, occupation: 'salle', plateau: ls.length > 1, tour, codent, numeros: ls.map(l => l.Match),
       date, heure: ls.map(l => l.Heure).filter(h => h && h !== '00:00').sort()[0] || '',
       dom: domicile ? nous : { code: `FFVB-HOTE-${recevant}`, nom: `${libelle} à ${nomClub(recevant)} : ${adversaires.join(', ')}` },
       ext: domicile ? { code: 'FFVB-PLATEAU', nom: `${libelle} : ${adversaires.join(', ')}` } : nous,

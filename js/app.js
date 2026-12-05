@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.15.5';
+const VERSION = '1.16.0';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -967,6 +967,15 @@ function boutonNav(g, type) {
   }
   return `<a class="${cls}" href="${web}" target="_blank" rel="noopener">${lib}</a>`;
 }
+// Saisie du résultat FFVB (ffvbbeach.org) : le comité se présélectionne par l'adresse, le n° de match et le mot de passe
+// (code équipe, Espace Clubs › « Saisie des Résultats - Les Mots de passe du Club ») restent à taper
+function aideSaisieFfvb(m) {
+  const nums = m.numeros?.length ? m.numeros : [m.code.replace(/-.*$/, '')];
+  const url = `https://www.ffvbbeach.org/ffvbapp/resu/saisie_resu.php${m.codent ? `?sel_entites=${encodeURIComponent(m.codent)}` : ''}`;
+  return `<div class="aide-v34"><div>N° de match : ${nums.map(n => `<strong>${esc(n)}</strong> <button class="btn petit" data-act="copier" data-txt="${esc(n)}">Copier</button>`).join(' ')}</div>
+    <div class="muted">Mot de passe : code équipe (Espace Clubs › « Saisie des Résultats - Les Mots de passe du Club »).</div>
+    <a class="btn principal" href="${url}" target="_blank" rel="noopener">📝 Saisir le résultat sur la FFVB</a></div>`;
+}
 // Fiche complète d'un match (au tap sur la ligne)
 function ficheMatch(code, equipe = '') {
   const m = S.matchsByCode.get(code);
@@ -1008,7 +1017,7 @@ function ficheMatch(code, equipe = '') {
       ${c ? `<button class="btn noir" data-act="contact" data-nom="${esc(v.eux.nom)}">👤 Contacter l'adversaire</button>` : ''}
       ${m.fdm ? `<a class="btn" href="${esc(m.fdm)}" target="_blank" rel="noopener">📄 Feuille de match</a>` : ''}
     </div>
-    ${m.date <= auj && m.fed !== 'FFVB' && !m.amical && !annules().has(m.code) ? aideSaisieV34(m, derby ? m.dom : v.nous) : ''}
+    ${m.date <= auj && !m.amical && !annules().has(m.code) ? (m.fed === 'FFVB' ? aideSaisieFfvb(m) : aideSaisieV34(m, derby ? m.dom : v.nous)) : ''}
     <div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`);
 }
 function vMatchs() {
