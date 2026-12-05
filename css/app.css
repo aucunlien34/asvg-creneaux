@@ -301,3 +301,6 @@ ol.tuto li { margin: 6px 0; }
 #splash.fin .splash-suite { display: none; }
 .splash-suite { color: #fff; opacity: .75; font-size: 15px; padding: 10px 0; }
 .splash-defile { cursor: pointer; }
+/* Aide à la saisie sur volley34 */
+.aide-v34 { margin: 10px 0; padding: 10px 12px; border-radius: 10px; background: var(--gris-p); font-size: 14px; line-height: 1.5; }
+.aide-v34 .btn { display: block; margin-top: 8px; text-align: center; }

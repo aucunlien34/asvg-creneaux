@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.13.3';
+const VERSION = '1.14.0';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -928,6 +928,18 @@ function carteMatch(m, equipe, fantome = null) {
       <span class="mc-info">${hAff ? C.fmtHeure(hAff) : 'heure ?'} · ${esc(salle)}</span>${ligneConflit}</span>
     <span class="mc-fl" aria-hidden="true">›</span></button>`;
 }
+// Saisie sur volley34 (résultat ou report) : la page ne se pré-remplit pas (étude du 2026-12-05),
+// on ouvre la bonne compétition et on indique quoi choisir dans ses listes
+const saisieV34 = m => `${C.VOLLEY34}/Pages/SaisieResultat.aspx?C=${m.comp === 'CO' ? 'CO' : 'CH'}`;
+function aideSaisieV34(m, nous, r = null) {
+  let l = `<div>Équipe : <strong>${esc(nous.nom)}</strong></div><div>Match : <strong>${esc(`${m.dom.nom} reçoit ${m.ext.nom}`)}</strong></div>`;
+  if (r) {
+    const g = S.gymnases.get(chezNous(r.mode) ? S.config.gymnaseDomicile || 'GIGEAN' : r.salle || m.gym);
+    const h = (r.creneauId && C.horaireDu(S.config, r.dateRetenue, r.creneauId)) || m.heure;
+    l += `<div>Puis « Un report » : demandé par <strong>${esc(nous.nom)}</strong>, le <strong>${C.fmtDateCourt(r.dateRetenue)}</strong>${h ? ` à <strong>${C.fmtHeure(h)}</strong>` : ''}${g ? `, gymnase <strong>${esc(g.nom)}</strong> (${esc(g.ville)})` : ''}</div>`;
+  } else l += '<div class="muted">Puis « Un résultat » et le score de chaque set.</div>';
+  return `<div class="aide-v34">${l}<a class="btn ${r ? 'noir' : 'principal'}" href="${saisieV34(m)}" target="_blank" rel="noopener">${r ? '📤 Déclarer le report sur volley34' : '📝 Saisir le résultat sur volley34'}</a></div>`;
+}
 // Fiche complète d'un match (au tap sur la ligne)
 function ficheMatch(code, equipe = '') {
   const m = S.matchsByCode.get(code);
@@ -949,7 +961,8 @@ function ficheMatch(code, equipe = '') {
     conflit = `<div class="conflit"><strong>${er.conflit ? 'Conflit avec volley34 (FSGT)' : 'Report pas encore enregistré sur volley34'}</strong>
       <div class="grille2"><div><span class="petit-titre">Report saisi dans l'appli</span><strong>${C.fmtDateCourt(r.dateRetenue)}</strong></div>
       <div><span class="petit-titre">Site volley34</span><strong>${C.fmtDateCourt(m.date)}${m.heure ? ' · ' + C.fmtHeure(m.heure) : ''}</strong></div></div>
-      <div style="font-size:13px">${er.conflit ? 'volley34 a déplacé le match à une autre date que celle convenue. Vérifiez avec l\'adversaire et la commission FSGT.' : 'volley34 affiche encore la date initiale. Pensez à prévenir la commission FSGT.'}</div>
+      <div style="font-size:13px">${er.conflit ? 'volley34 a déplacé le match à une autre date que celle convenue. Vérifiez avec l\'adversaire et la commission FSGT.' : 'volley34 affiche encore la date initiale : déclarez le report sur volley34.'}</div>
+      ${!er.conflit && r.dateRetenue ? aideSaisieV34(m, v.nous, r) : ''}
       ${estAdmin() ? `<div class="btns"><button class="btn petit noir" data-act="fermerModal">Garder mon report</button><button class="btn petit" data-act="revenirVolley34" data-id="${r.id}">Revenir à volley34</button></div>` : ''}</div>`;
   }
   ouvrirModal(`<div class="fiche-tete ${v.dom || derby ? '' : 'ext'}">
@@ -968,6 +981,7 @@ function ficheMatch(code, equipe = '') {
       ${c ? `<button class="btn noir" data-act="contact" data-nom="${esc(v.eux.nom)}">👤 Contacter l'adversaire</button>` : ''}
       ${m.fdm ? `<a class="btn" href="${esc(m.fdm)}" target="_blank" rel="noopener">📄 Feuille de match</a>` : ''}
     </div>
+    ${m.date <= auj && m.fed !== 'FFVB' && !m.amical && !annules().has(m.code) ? aideSaisieV34(m, derby ? m.dom : v.nous) : ''}
     <div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`);
 }
 function vMatchs() {
@@ -1105,6 +1119,7 @@ function vReports() {
       ${ligneDep}
       ${r.salleIndispo && !clos && r.statut !== 'annule' ? `<div class="muted">❌ Match annulé : ${esc(r.motif || 'salle indisponible')}</div>` : ''}
       ${r.notes ? `<div class="muted">📝 ${esc(r.notes)}</div>` : ''}
+      ${!clos && r.statut === 'accepte' && r.dateRetenue && m && m.fed !== 'FFVB' ? aideSaisieV34(m, m.dom.code === r.equipe ? m.dom : m.ext, r) : ''}
       ${!clos && ['attente', 'valide', 'propose'].includes(r.statut) && m && m.fed !== 'FFVB' && m.date >= C.todayParis() ? `<div class="btns"><button class="btn petit principal" data-act="reporter" data-code="${r.code}" data-equipe="${r.equipe}">📨 ${{ attente: 'Proposer des dates', valide: 'Envoyer à l\'adversaire' }[r.statut] || 'Relancer / autres dates'}</button></div>` : ''}
       ${estAdmin() && clos ? `<div class="btns"><button class="btn petit danger" data-act="supprimerReport" data-id="${r.id}">Supprimer</button></div>` : ''}
       ${estAdmin() && !clos ? `<div class="btns">
