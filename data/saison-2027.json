@@ -96,6 +96,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   },
   {
@@ -106,6 +107,11 @@
    "occupation": "salle",
    "plateau": true,
    "tour": 1,
+   "codent": "ACJEUNES",
+   "numeros": [
+    "CHQ001",
+    "CHQ003"
+   ],
    "date": "2026-09-27",
    "heure": "11:00",
    "dom": {
@@ -144,6 +150,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   },
   {
@@ -167,6 +174,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "CFC",
+   "codent": "PTLR34",
    "maj": "2026-11-30"
   },
   {
@@ -190,6 +198,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "MFB",
+   "codent": "PTLR34",
    "maj": "2026-11-30"
   },
   {
@@ -213,6 +222,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   },
   {
@@ -223,6 +233,11 @@
    "occupation": "salle",
    "plateau": true,
    "tour": 1,
+   "codent": "ACJEUNES",
+   "numeros": [
+    "RFT001",
+    "RFT002"
+   ],
    "date": "2026-10-17",
    "heure": "11:00",
    "dom": {
@@ -327,6 +342,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "MFB",
+   "codent": "PTLR34",
    "maj": "2026-11-30"
   },
   {
@@ -350,6 +366,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   },
   {
@@ -373,6 +390,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "CFC",
+   "codent": "PTLR34",
    "maj": "2026-11-30"
   },
   {
@@ -406,6 +424,14 @@
    "date": "2026-11-14",
    "heure": "14:00",
    "plateau": true,
+   "codent": "PTLR34",
+   "numeros": [
+    "PF1A001",
+    "PF1A006",
+    "PF1A008",
+    "PF1A011",
+    "PF1A015"
+   ],
    "dom": {
     "code": "FFVB-HOTE-mauguio",
     "nom": "Plateau à MAUGUIO : Poussines/Mixtes 2, ARAGO SETE mixte, MAUGUIO, BEZIERS MARAUSSAN, ARAGO SETE 1"
@@ -430,6 +456,14 @@
    "date": "2026-11-14",
    "heure": "14:00",
    "plateau": true,
+   "codent": "PTLR34",
+   "numeros": [
+    "PF1A001",
+    "PF1A004",
+    "PF1A007",
+    "PF1A010",
+    "PF1A013"
+   ],
    "dom": {
     "code": "FFVB-HOTE-mauguio",
     "nom": "Plateau à MAUGUIO : Poussines/Mixtes 1, BEZIERS MARAUSSAN, ARAGO SETE mixte, ARAGO SETE 1, MAUGUIO"
@@ -466,6 +500,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "CFC",
+   "codent": "PTLR34",
    "maj": "2026-11-30"
   },
   {
@@ -476,6 +511,11 @@
    "occupation": "salle",
    "plateau": true,
    "tour": 2,
+   "codent": "ACJEUNES",
+   "numeros": [
+    "RG4002",
+    "RG4003"
+   ],
    "date": "2026-11-15",
    "heure": "",
    "dom": {
@@ -580,6 +620,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "MFB",
+   "codent": "PTLR34",
    "maj": "2026-11-30"
   },
   {
@@ -603,6 +644,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   },
   {
@@ -714,6 +756,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "MFB",
+   "codent": "PTLR34",
    "maj": "2026-11-30"
   },
   {
@@ -737,6 +780,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "CFC",
+   "codent": "PTLR34",
    "maj": "2026-11-30"
   },
   {
@@ -760,6 +804,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   },
   {
@@ -815,6 +860,14 @@
    "date": "2026-12-05",
    "heure": "13:30",
    "plateau": true,
+   "codent": "PTLR34",
+   "numeros": [
+    "PF1R016",
+    "PF1R019",
+    "PF1R022",
+    "PF1R025",
+    "PF1R028"
+   ],
    "dom": {
     "code": "FFVB-PF-2",
     "nom": "ASVG/Poussines/Mixtes 2"
@@ -839,6 +892,14 @@
    "date": "2026-12-05",
    "heure": "13:30",
    "plateau": true,
+   "codent": "PTLR34",
+   "numeros": [
+    "PF1R016",
+    "PF1R021",
+    "PF1R023",
+    "PF1R026",
+    "PF1R030"
+   ],
    "dom": {
     "code": "FFVB-PF-1",
     "nom": "ASVG/Poussines/Mixtes 1"
@@ -875,6 +936,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "MFB",
+   "codent": "PTLR34",
    "maj": "2026-11-30"
   },
   {
@@ -898,6 +960,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "CFC",
+   "codent": "PTLR34",
    "maj": "2026-11-30"
   },
   {
@@ -921,6 +984,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   },
   {
@@ -1019,6 +1083,11 @@
    "occupation": "salle",
    "plateau": true,
    "tour": 3,
+   "codent": "ACJEUNES",
+   "numeros": [
+    "RFU007",
+    "RFU009"
+   ],
    "date": "2026-12-13",
    "heure": "11:00",
    "dom": {
@@ -1211,6 +1280,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   },
   {
@@ -1300,6 +1370,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   },
   {
@@ -1477,6 +1548,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   },
   {
@@ -1676,6 +1748,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   },
   {
@@ -1875,6 +1948,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   },
   {
@@ -1898,6 +1972,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   },
   {
@@ -1921,6 +1996,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   },
   {
@@ -1944,6 +2020,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   },
   {
@@ -1967,6 +2044,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "RFB",
+   "codent": "LILR",
    "maj": "2026-11-30"
   }
  ],

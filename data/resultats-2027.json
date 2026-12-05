@@ -932,23 +932,23 @@
      {
       "rang": 1,
       "nom": "ARAGO SETE",
-      "pts": 12,
-      "j": 4,
+      "pts": 13,
+      "j": 5,
       "g": 4,
-      "p": 0,
+      "p": 1,
       "f": 0,
-      "ds": 11,
+      "ds": 10,
       "nous": false
      },
      {
       "rang": 2,
       "nom": "GIGEAN",
-      "pts": 8,
-      "j": 4,
-      "g": 3,
+      "pts": 10,
+      "j": 5,
+      "g": 4,
       "p": 1,
       "f": 0,
-      "ds": 4,
+      "ds": 5,
       "nous": true
      },
      {
@@ -1040,6 +1040,17 @@
       "sd": 1,
       "se": 3,
       "detail": "19-25 22-25 25-22 20-25"
+     },
+     {
+      "code": "MFBA015",
+      "journee": "J5",
+      "date": "2026-12-05",
+      "heure": "17:30",
+      "dom": "GIGEAN",
+      "ext": "ARAGO SETE",
+      "sd": 3,
+      "se": 2,
+      "detail": "25-11 14-25 25-13 23-25 15-10"
      }
     ]
    }
@@ -1206,6 +1217,17 @@
      },
      {
       "rang": 4,
+      "nom": "BEZIERS VOLLEY 4",
+      "pts": 15,
+      "j": 6,
+      "g": 5,
+      "p": 1,
+      "f": 0,
+      "ds": 10,
+      "nous": false
+     },
+     {
+      "rang": 5,
       "nom": "MONTPELLIER CASTELNAU VOLLEY-BALL 1",
       "pts": 14,
       "j": 6,
@@ -1213,17 +1235,6 @@
       "p": 1,
       "f": 0,
       "ds": 11,
-      "nous": false
-     },
-     {
-      "rang": 5,
-      "nom": "BEZIERS VOLLEY 4",
-      "pts": 12,
-      "j": 5,
-      "g": 4,
-      "p": 1,
-      "f": 0,
-      "ds": 7,
       "nous": false
      },
      {
@@ -1296,11 +1307,11 @@
       "rang": 12,
       "nom": "AS VOLLEY GIGEANAIS",
       "pts": 4,
-      "j": 6,
+      "j": 7,
       "g": 2,
-      "p": 4,
+      "p": 5,
       "f": 0,
-      "ds": -8,
+      "ds": -11,
       "nous": true
      },
      {
@@ -1425,6 +1436,17 @@
       "sd": 3,
       "se": 2,
       "detail": "23-25 14-25 25-14 27-25 15-10"
+     },
+     {
+      "code": "RFB058",
+      "journee": "J7",
+      "date": "2026-12-05",
+      "heure": "20:00",
+      "dom": "BEZIERS VOLLEY 4",
+      "ext": "AS VOLLEY GIGEANAIS",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-17 25-15 25-15"
      }
     ]
    }
