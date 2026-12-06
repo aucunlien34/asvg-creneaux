@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.16.2';
+const VERSION = '1.16.3';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1474,10 +1474,12 @@ const RESSOURCES = {
     ['🔢', 'Fiche de position 4×4 (5 sets, arbitre + entraîneur)', FFVB_DOC('Feuille de position 4x4.pdf')],
     ['📝', 'Feuille de match 6×6 (vierge)', FFVB_DOC('Feuille de Match 6x6.pdf')],
     ['📝', 'Feuille de match 4×4 (vierge)', FFVB_DOC('Feuille de match 4x4.pdf')],
+    // non publiée en ligne par le comité : fichier officiel hébergé tel quel dans l'appli
+    ['📝', "Feuille de match simplifiée (Comité de l'Hérault)", 'ressources/feuille-de-match-simplifiee-cd34.pdf', "Comité de l'Hérault de volley-ball (FFVB)"],
   ],
 };
 function carteRessources() {
-  const lien = ([ic, lib, url]) => `<a class="ressource" href="${esc(url)}" target="_blank" rel="noopener"><span>${ic}</span><span>${esc(lib)}<br><span class="muted">${esc(new URL(url).hostname.replace(/^www\./, ''))}</span></span></a>`;
+  const lien = ([ic, lib, url, source]) => `<a class="ressource" href="${esc(url)}" target="_blank" rel="noopener"><span>${ic}</span><span>${esc(lib)}<br><span class="muted">${esc(source || new URL(url).hostname.replace(/^www\./, ''))}</span></span></a>`;
   return `<details class="carte"><summary>📄 Documents</summary>
     ${Object.entries(RESSOURCES).map(([fed, l]) => `<details class="sous"><summary>${fed}</summary><div class="ressources">${l.map(lien).join('')}</div></details>`).join('')}
   </details>`;
