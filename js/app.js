@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.16.0';
+const VERSION = '1.16.1';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -299,14 +299,14 @@ async function gh(path, opts = {}) {
 }
 // Admin : ⟳ lance le robot de synchro FFVB + volley34 (FSGT), suit son avancement puis recharge les données
 let majEnCours = false;
-async function lancerMaj() {
+async function lancerMaj(auto = false) {
   if (majEnCours) return toast('Mise à jour FFVB / FSGT déjà en cours…');
   majEnCours = true;
   const btn = $('#btnRefresh'); btn.classList.add('tourne');
   const depuis = Date.now() - 60000;
   try {
     await gh('actions/workflows/sync.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main' }) });
-    toast('Mise à jour FFVB / FSGT lancée (2 à 4 min)…');
+    toast(auto ? 'Mise à jour automatique FFVB / FSGT lancée (2 à 4 min)…' : 'Mise à jour FFVB / FSGT lancée (2 à 4 min)…');
     const fin = Date.now() + 10 * 60000;
     let run = null;
     while (Date.now() < fin) {
@@ -327,6 +327,19 @@ async function lancerMaj() {
   } finally {
     majEnCours = false; btn.classList.remove('tourne');
   }
+}
+// Admin : à l'ouverture de l'appli (ou à son retour au premier plan), la synchro est lancée automatiquement,
+// en plus des passages programmés, si le robot n'a pas tourné depuis 30 min (au plus un lancement auto par 30 min)
+const MAJ_AUTO = 30 * 60000;
+async function majAuto() {
+  if (!estAdmin() || majEnCours || !navigator.onLine) return;
+  if (Date.now() - LS.get('majAuto', 0) < MAJ_AUTO) return;
+  LS.set('majAuto', Date.now());
+  try {
+    const r = (await gh('actions/workflows/sync.yml/runs?per_page=1'))?.workflow_runs?.[0];
+    if (r && (r.status !== 'completed' || Date.now() - Date.parse(r.created_at) < MAJ_AUTO)) return; // en cours ou récent
+  } catch { return; }
+  lancerMaj(true);
 }
 async function publier() {
   const b = brouillon();
@@ -1582,7 +1595,7 @@ function vReglages() {
   </details>
   <h3>Administration</h3>
   <details class="carte"><summary>🔑 Accès administrateur ${admin ? '<span class="badge b-ok">actif</span>' : ''}</summary>
-    <p class="muted">Les administrateurs modifient créneaux, fermetures et suivi des reports, puis « Publient » pour tout le monde. Il faut une clé GitHub (« fine-grained token ») limitée au dépôt <span class="code">${GH.owner}/${GH.repo}</span> avec les permissions <em>Contents : Read and write</em> et <em>Actions : Read and write</em> (cette dernière permet au bouton ⟳ du bandeau de lancer la mise à jour FFVB / FSGT).</p>
+    <p class="muted">Les administrateurs modifient créneaux, fermetures et suivi des reports, puis « Publient » pour tout le monde. Il faut une clé GitHub (« fine-grained token ») limitée au dépôt <span class="code">${GH.owner}/${GH.repo}</span> avec les permissions <em>Contents : Read and write</em> et <em>Actions : Read and write</em> (cette dernière lance la mise à jour FFVB / FSGT : automatiquement à l'ouverture de l'appli si elle n'a pas tourné depuis 30 min, ou par le bouton ⟳ du bandeau).</p>
     <label class="champ">Clé GitHub<input type="password" id="token" value="${esc(S.token)}" autocomplete="off" placeholder="github_pat_…"></label>
     <div class="btns"><button class="btn" data-act="enregToken">Enregistrer et tester</button>${admin ? '<button class="btn petit danger" data-act="supprToken">Retirer</button>' : ''}</div>
   </details>
@@ -2126,10 +2139,11 @@ async function verifierVersion(manuel = false) {
     document.body.appendChild(b);
   } catch { if (manuel) toast('Vérification impossible (connexion internet ?)'); }
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') verifierVersion(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { verifierVersion(); majAuto(); } });
 
 // ---------- Démarrage ----------
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 setTimeout(verifierVersion, 3000);
+setTimeout(majAuto, 2000);
 rendre();
 charger();
