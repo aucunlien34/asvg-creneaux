@@ -1250,6 +1250,17 @@
      },
      {
       "rang": 6,
+      "nom": "ASLJCROIX ARGENT MONTPELLIER 3",
+      "pts": 14,
+      "j": 7,
+      "g": 5,
+      "p": 2,
+      "f": 0,
+      "ds": 6,
+      "nous": false
+     },
+     {
+      "rang": 7,
       "nom": "AGDE VOLLEY BALL 2",
       "pts": 12,
       "j": 6,
@@ -1260,7 +1271,7 @@
       "nous": false
      },
      {
-      "rang": 7,
+      "rang": 8,
       "nom": "ENTENTE CASTRIES VOLLEY BALL 2",
       "pts": 11,
       "j": 6,
@@ -1268,17 +1279,6 @@
       "p": 2,
       "f": 0,
       "ds": 5,
-      "nous": false
-     },
-     {
-      "rang": 8,
-      "nom": "ASLJCROIX ARGENT MONTPELLIER 3",
-      "pts": 11,
-      "j": 6,
-      "g": 4,
-      "p": 2,
-      "f": 0,
-      "ds": 3,
       "nous": false
      },
      {
@@ -1362,11 +1362,11 @@
       "rang": 16,
       "nom": "LE CRES VOLLEY-BALL 3",
       "pts": 0,
-      "j": 5,
+      "j": 6,
       "g": 0,
-      "p": 5,
+      "p": 6,
       "f": 0,
-      "ds": -13,
+      "ds": -16,
       "nous": false
      },
      {
