@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.16.3';
+const VERSION = '1.16.4';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -523,12 +523,13 @@ function listeVisuels(onglet) {
 //   Club Dorothée - VLM/5A Paf Attack!
 //   Gymnase François Rabelais (Montpellier)
 //   20:00
-// Matchs amicaux exclus des communications du club, sauf option cochée
-function messageWhatsapp(lundi, fed = '', amicaux = false) {
+// Matchs amicaux exclus des communications du club, sauf option cochée ; option « À Gigean » : seulement les matchs joués à Gigean
+const aGigean = m => /gigean/i.test(S.gymnases.get(m.gym)?.ville || m.lieu || '');
+function messageWhatsapp(lundi, fed = '', amicaux = false, gigean = false) {
   const fin = C.addDays(lundi, 6);
   const an = annules();
   const vus = new Set();
-  const periode = S.data.matchs.filter(m => m.date >= lundi && m.date <= fin && !an.has(m.code) && (!fed || (m.fed || 'FSGT') === fed));
+  const periode = S.data.matchs.filter(m => m.date >= lundi && m.date <= fin && !an.has(m.code) && (!fed || (m.fed || 'FSGT') === fed) && (!gigean || aGigean(m)));
   const nAmicaux = periode.filter(m => m.amical).length;
   const liste = periode.filter(m => amicaux || !m.amical)
     .filter(m => !m.plateau || !vus.has(`${m.date}|${m.lieu}`) && vus.add(`${m.date}|${m.lieu}`))
@@ -546,7 +547,7 @@ function messageWhatsapp(lundi, fed = '', amicaux = false) {
     }
     const vu = C.vue(m, S.codesAsvg);
     const ic = m.plateau ? '🏐' : vu.dom || vu.derby ? '🏠' : '🚘';
-    l.push(`${ic} ${cote(m.dom)} ➡️ ${cote(m.ext)}`, ...(m.comp === 'CO' ? ['🏆 Coupe Robert Potier'] : []), `📍 ${salle(m)}`, `⏰ ${m.heure ? m.heure.replace(':', 'h') : 'heure à confirmer'}`);
+    l.push(`${ic} ${cote(m.dom)} 🆚 ${cote(m.ext)}`, ...(m.comp === 'CO' ? ['🏆 Coupe Robert Potier'] : []), `📍 ${salle(m)}`, `⏰ ${m.heure ? m.heure.replace(':', 'h') : 'heure à confirmer'}`);
     blocs.push(l.join('\n'));
   }
   return { texte: blocs.join('\n\n'), n: liste.length, fin, nAmicaux };
@@ -557,12 +558,14 @@ function carteWhatsapp() {
   const debut = sem === 'prochaine' ? C.addDays(lundi, 7) : lundi;
   const fed = LS.get('waFed', '');
   const avecAmis = LS.get('waAmicaux', false);
-  const { texte, n, fin, nAmicaux } = messageWhatsapp(debut, fed, avecAmis);
+  const gigean = LS.get('waGigean', false);
+  const { texte, n, fin, nAmicaux } = messageWhatsapp(debut, fed, avecAmis, gigean);
   return `<details class="carte"><summary>💬 Message WhatsApp du club</summary>
     <div class="chips" style="margin-top:8px">${[['', 'FFVB + FSGT'], ['FFVB', 'FFVB'], ['FSGT', 'FSGT']].map(([k, l]) => `<button class="chip ${fed === k ? 'actif' : ''}" data-act="waFed" data-v="${k}">${l}</button>`).join('')}</div>
     <div class="chips">${[['cette', 'Cette semaine'], ['prochaine', 'Semaine prochaine']].map(([k, l]) => `<button class="chip ${sem === k ? 'actif' : ''}" data-act="waSemaine" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="chips"><button class="chip ${gigean ? 'actif' : ''}" data-act="waGigean">🏠 À Gigean</button></div>
     ${nAmicaux ? `<div class="chips"><button class="chip ${avecAmis ? 'actif' : ''}" data-act="waAmicaux">🤝 Inclure ${nAmicaux > 1 ? `les ${nAmicaux} matchs amicaux` : 'le match amical'}</button></div>` : ''}
-    <p class="muted">Matchs ${fed || 'FFVB et FSGT'} du ${C.fmtDateCourt(debut)} au ${C.fmtDateCourt(fin)} (${n}), matchs annulés${nAmicaux && !avecAmis ? ' et amicaux' : ''} exclus.</p>
+    <p class="muted">Matchs ${fed || 'FFVB et FSGT'}${gigean ? ' à Gigean' : ''} du ${C.fmtDateCourt(debut)} au ${C.fmtDateCourt(fin)} (${n}), matchs annulés${nAmicaux && !avecAmis ? ' et amicaux' : ''} exclus.</p>
     ${n ? `<textarea readonly rows="12" id="msgWhatsapp">${esc(texte)}</textarea>
     <div class="btns"><button class="btn principal" data-act="copier" data-txt="${esc(texte)}">📋 Copier</button>
     <a class="btn bleu" href="https://wa.me/?text=${encodeURIComponent(texte)}" target="_blank" rel="noopener">WhatsApp</a></div>` : '<div class="vide">Aucun match cette semaine-là.</div>'}
@@ -1753,6 +1756,7 @@ const ACTIONS = {
   demenageVu: () => { LS.set('demenage', 2); history.replaceState(null, '', location.pathname + location.hash); rendre(); },
   installIosPlusTard: () => { LS.set('installIosPlusTard', C.addDays(C.todayParis(), 7)); rendre(); },
   waAmicaux: () => { LS.set('waAmicaux', !LS.get('waAmicaux', false)); rendre(); },
+  waGigean: () => { LS.set('waGigean', !LS.get('waGigean', false)); rendre(); },
   amicauxVisuels: () => {
     const oui = !S.config.visuels?.amicaux;
     enregistrerDirect(c => { c.visuels = { ...(c.visuels || {}) }; if (oui) c.visuels.amicaux = true; else delete c.visuels.amicaux; },
