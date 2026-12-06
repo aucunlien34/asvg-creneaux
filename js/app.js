@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.16.1';
+const VERSION = '1.16.2';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -82,6 +82,7 @@ async function lireJson(url) {
   return r.json();
 }
 async function charger() {
+  S.charge = Date.now();
   try {
     S.meta = await lireJson('data/meta.json');
     S.saison = LS.get('saison', null) || S.meta.saisonCourante;
@@ -2139,7 +2140,14 @@ async function verifierVersion(manuel = false) {
     document.body.appendChild(b);
   } catch { if (manuel) toast('Vérification impossible (connexion internet ?)'); }
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { verifierVersion(); majAuto(); } });
+// Retour au premier plan : une appli restée ouverte en arrière-plan (souvent des heures sur téléphone) recharge ses données
+// si elles datent de plus de 5 min — sauf fenêtre ou saisie en cours, pour ne rien effacer
+function rechargerSiAncien() {
+  if (Date.now() - (S.charge || 0) < 5 * 60000 || !$('#modal').hidden || document.activeElement?.matches('input, textarea, select')) return;
+  charger();
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { verifierVersion(); rechargerSiAncien(); majAuto(); } });
+window.addEventListener('pageshow', e => { if (e.persisted) rechargerSiAncien(); });
 
 // ---------- Démarrage ----------
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
