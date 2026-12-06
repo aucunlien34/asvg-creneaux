@@ -1294,6 +1294,17 @@
      },
      {
       "rang": 10,
+      "nom": "PERPIGNAN ROUSSILLON V.B 2",
+      "pts": 7,
+      "j": 6,
+      "g": 2,
+      "p": 4,
+      "f": 0,
+      "ds": -1,
+      "nous": false
+     },
+     {
+      "rang": 11,
       "nom": "MHSCVB ACADEMY LATTES 4",
       "pts": 5,
       "j": 7,
@@ -1304,7 +1315,7 @@
       "nous": false
      },
      {
-      "rang": 11,
+      "rang": 12,
       "nom": "SETE VOLLEY-BALL CLUB",
       "pts": 5,
       "j": 6,
@@ -1315,7 +1326,7 @@
       "nous": false
      },
      {
-      "rang": 12,
+      "rang": 13,
       "nom": "AS VOLLEY GIGEANAIS",
       "pts": 4,
       "j": 7,
@@ -1326,25 +1337,14 @@
       "nous": true
      },
      {
-      "rang": 13,
-      "nom": "PERPIGNAN ROUSSILLON V.B 2",
-      "pts": 4,
-      "j": 5,
-      "g": 1,
-      "p": 4,
-      "f": 0,
-      "ds": -4,
-      "nous": false
-     },
-     {
       "rang": 14,
       "nom": "NARBONNE VOLLEY",
       "pts": 4,
-      "j": 5,
+      "j": 6,
       "g": 1,
-      "p": 4,
+      "p": 5,
       "f": 0,
-      "ds": -8,
+      "ds": -11,
       "nous": false
      },
      {
