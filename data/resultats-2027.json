@@ -1075,45 +1075,45 @@
      {
       "rang": 2,
       "nom": "GIGEAN",
-      "pts": 9,
-      "j": 4,
-      "g": 3,
+      "pts": 11,
+      "j": 5,
+      "g": 4,
       "p": 1,
       "f": 0,
-      "ds": 6,
+      "ds": 7,
       "nous": true
      },
      {
       "rang": 3,
-      "nom": "CASTRIES",
-      "pts": 8,
-      "j": 4,
+      "nom": "GIGNAC",
+      "pts": 10,
+      "j": 5,
       "g": 3,
-      "p": 1,
+      "p": 2,
       "f": 0,
-      "ds": 3,
+      "ds": 4,
       "nous": false
      },
      {
       "rang": 4,
-      "nom": "GIGNAC",
-      "pts": 7,
-      "j": 4,
-      "g": 2,
+      "nom": "CASTRIES",
+      "pts": 9,
+      "j": 5,
+      "g": 3,
       "p": 2,
       "f": 0,
-      "ds": 1,
+      "ds": 2,
       "nous": false
      },
      {
       "rang": 5,
       "nom": "LE CRES",
       "pts": 4,
-      "j": 5,
+      "j": 6,
       "g": 1,
-      "p": 4,
+      "p": 5,
       "f": 0,
-      "ds": -6,
+      "ds": -9,
       "nous": false
      },
      {
@@ -1172,6 +1172,17 @@
       "sd": 3,
       "se": 2,
       "detail": "15-25 25-18 15-25 25-20 16-14"
+     },
+     {
+      "code": "CFCA013",
+      "journee": "J5",
+      "date": "2026-12-05",
+      "heure": "18:00",
+      "dom": "CASTRIES",
+      "ext": "GIGEAN",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-12 21-25 23-25 25-18 13-15"
      }
     ]
    }
@@ -1217,6 +1228,17 @@
      },
      {
       "rang": 4,
+      "nom": "MONTPELLIER CASTELNAU VOLLEY-BALL 1",
+      "pts": 17,
+      "j": 7,
+      "g": 6,
+      "p": 1,
+      "f": 0,
+      "ds": 13,
+      "nous": false
+     },
+     {
+      "rang": 5,
       "nom": "BEZIERS VOLLEY 4",
       "pts": 15,
       "j": 6,
@@ -1224,17 +1246,6 @@
       "p": 1,
       "f": 0,
       "ds": 10,
-      "nous": false
-     },
-     {
-      "rang": 5,
-      "nom": "MONTPELLIER CASTELNAU VOLLEY-BALL 1",
-      "pts": 14,
-      "j": 6,
-      "g": 5,
-      "p": 1,
-      "f": 0,
-      "ds": 11,
       "nous": false
      },
      {
@@ -1252,11 +1263,11 @@
       "rang": 7,
       "nom": "ENTENTE CASTRIES VOLLEY BALL 2",
       "pts": 11,
-      "j": 5,
+      "j": 6,
       "g": 4,
-      "p": 1,
+      "p": 2,
       "f": 0,
-      "ds": 7,
+      "ds": 5,
       "nous": false
      },
      {
