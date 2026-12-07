@@ -105,16 +105,15 @@ DTSTART;TZID=Europe/Paris:20261213T110000
 DTEND;TZID=Europe/Paris:20261213T130000
 SUMMARY:🏠 DOM Coupe/Challenge M18 F vs Challenge de France · tour 3 (tr
  iangulaire) : NARBONNE VOLLEY\, U.S. PONTET VOLLEY AVENIR (FFVB)
-LOCATION:COMPLEXE SPORTIF LOUIS BOUDOU (Gigean)\, Avenue de Béziers\, 3477
- 0 Gigean
-GEO:43.494141;3.708543
+LOCATION:COMPLEXE SPORTIF LOUIS BOUDOU (Gigean)\, 34770 Gigean
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Coupe puis Challenge de F
  rance M18 féminin\nPlateau à domicile — Challenge de France · tour 3 
  (triangulaire) : NARBONNE VOLLEY\, U.S. PONTET VOLLEY AVENIR\nLieu : COMPL
- EXE SPORTIF LOUIS BOUDOU (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gi
- gean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.494
- 141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=
- yes\nCode match : RFU007-CDF
+ EXE SPORTIF LOUIS BOUDOU (Gigean)\nAdresse : 34770 Gigean\nGoogle Maps : h
+ ttps://www.google.com/maps/search/?api=1&query=Complexe%20Sportif%20Louis%
+ 20Boudou%2C%2034770%20Gigean\nWaze : https://waze.com/ul?q=Complexe%20Spor
+ tif%20Louis%20Boudou%2C%2034770%20Gigean&navigate=yes\nCode match : RFU007
+ -CDF
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🏠 DOM Coupe/Challenge M18 F vs Challenge de France · tour 3

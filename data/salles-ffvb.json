@@ -55,6 +55,17 @@
   "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
  },
  {
+  "code": "FFVB-0340040-complexesportiflouisboudou",
+  "nom": "Complexe Sportif Louis Boudou",
+  "nomComplet": "Complexe Sportif Louis Boudou (Gigean)",
+  "adresse": "",
+  "cp": "34770",
+  "ville": "Gigean",
+  "lat": null,
+  "lon": null,
+  "verification": "Adresse de l'annuaire FFVB (non localisée : lien Maps sur l'adresse)"
+ },
+ {
   "code": "FFVB-0344410-gymnasealaincolas",
   "nom": "GYMNASE ALAIN COLAS",
   "nomComplet": "GYMNASE ALAIN COLAS (MONTPELLIER)",
