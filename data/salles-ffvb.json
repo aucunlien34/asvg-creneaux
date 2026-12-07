@@ -56,14 +56,14 @@
  },
  {
   "code": "FFVB-0340040-complexesportiflouisboudou",
-  "nom": "Complexe Sportif Louis Boudou",
-  "nomComplet": "Complexe Sportif Louis Boudou (Gigean)",
-  "adresse": "",
-  "cp": "34770",
-  "ville": "Gigean",
-  "lat": null,
-  "lon": null,
-  "verification": "Adresse de l'annuaire FFVB (non localisée : lien Maps sur l'adresse)"
+  "nom": "Complexe sportif Louis Boudou",
+  "nomComplet": "Complexe sportif Louis Boudou (Marseillan)",
+  "adresse": "Chemin de Trinquat",
+  "cp": "34340",
+  "ville": "Marseillan",
+  "lat": 43.363294,
+  "lon": 3.522303,
+  "verification": "Salle de Marseillan prêtée (Halle des sports de Gigean indisponible) ; adresse et GPS OpenStreetMap"
  },
  {
   "code": "FFVB-0344410-gymnasealaincolas",

@@ -156,18 +156,19 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
   const matchs = [];
   const salles = new Map(anciennesSalles);
   const resultats = new Map();
-  // salle d'un match reçu par le club : la Halle des sports (gymnase du club), ou une autre salle de Gigean
-  // annoncée par la FFVB (ex. complexe sportif Louis Boudou), enregistrée à part et localisée
-  const salleGigean = (nomSalle, adrClub) => {
+  // salle d'un match reçu par le club : la Halle des sports de Gigean (gymnase du club), ou une autre salle annoncée
+  // par la FFVB (ex. complexe sportif Louis Boudou à Marseillan, prêté quand la Halle n'est pas disponible).
+  // Ville : annuaire du club, sinon salle déjà connue (corrigée dans data/gymnases-verif.json), sinon localisation par le nom.
+  const salleRecue = (nomSalle, adrClub) => {
     if (!nomSalle || /\bhalles?\b/i.test(nomSalle)) return gymDomicile;
     const a = (adrClub || []).find(x => cleSalle(x.nom) === cleSalle(nomSalle));
     const nom = a?.nom || cleanSpaces(nomSalle).toLowerCase().replace(/(^|[\s'-])\p{L}/gu, c => c.toUpperCase()).replace(/\b(De|Du|Des|La|Le|Les)\b/g, w => w.toLowerCase());
     const code = `FFVB-${clubNo}-${norm(nom)}`.slice(0, 60);
-    if (!salles.has(code)) salles.set(code, { code, nom, nomComplet: `${nom} (Gigean)`, adresse: a?.adresse || '', cp: a?.cp || '34770', ville: 'Gigean', lat: null, lon: null, aLocaliser: true });
+    if (!salles.has(code)) salles.set(code, { code, nom, nomComplet: a ? `${nom} (${a.ville})` : nom, adresse: a?.adresse || '', cp: a?.cp || '', ville: a?.ville || '', lat: null, lon: null, aLocaliser: true });
     return code;
   };
   for (const entree of poules) {
-    if (entree.division) { await chargerCoupe({ ...entree, saisonFfvb, clubNo, gymDomicile, salleGigean, pdfjs, equipes, matchs, salles, resultats }); continue; }
+    if (entree.division) { await chargerCoupe({ ...entree, saisonFfvb, clubNo, gymDomicile, salleRecue, pdfjs, equipes, matchs, salles, resultats }); continue; }
     const { codent, poule } = entree;
     const urlPage = `${BASE}/resu/vbspo_calendrier.php?saison=${saisonFfvb}&codent=${codent}&poule=${poule}`;
     const page = await texte(urlPage);
@@ -206,7 +207,7 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
 
     // salle d'un match : salle du club recevant dans l'annuaire, sinon nom brut
     const salleDe = (clubRecevant, nomSalle) => {
-      if (clubRecevant === clubNo) return salleGigean(nomSalle, adr?.get(clubNo));
+      if (clubRecevant === clubNo) return salleRecue(nomSalle, adr?.get(clubNo));
       const liste = adr?.get(clubRecevant) || [];
       const s = liste.find(x => cleSalle(x.nom) === cleSalle(nomSalle)) || liste.find(x => cleSalle(x.nom).includes(cleSalle(nomSalle)) || cleSalle(nomSalle).includes(cleSalle(x.nom)));
       if (!s) return null;
@@ -249,7 +250,7 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
       matchs.push({
         code: l.Match, comp: 'FFVB', fed: 'FFVB', niveau: regional ? 'Régional' : 'Départemental', occupation: regional ? 'salle' : 1,
         date: l.Date, heure: l.Heure && l.Heure !== '00:00' ? l.Heure : '',
-        dom, ext, lieu: l.Salle ? `${l.Salle}${gym === gymDomicile ? ' (Gigean)' : s ? ` (${s.ville})` : ''}` : 'Salle à confirmer',
+        dom, ext, lieu: l.Salle ? `${l.Salle}${gym === gymDomicile ? ' (Gigean)' : s?.ville ? ` (${s.ville})` : ''}` : 'Salle à confirmer',
         gym, fdm: '', reporte: false, poule, codent,
       });
     }
@@ -268,7 +269,7 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
 
 // ---------- Coupe / Challenge de France jeunes : tours en triangulaires ----------
 // Une seule équipe par catégorie (ex. « M18 FEMININ ») : l'élimination en Coupe mène au Challenge, même groupe.
-async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDomicile, salleGigean, pdfjs, equipes, matchs, salles, resultats }) {
+async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDomicile, salleRecue, pdfjs, equipes, matchs, salles, resultats }) {
   const categorie = (/M\d{2}\s+(FEMININ|MASCULIN)/i.exec(titre) || [])[0] || division;
   const court = `Coupe/Challenge ${categorie.replace(/FEMININ/i, 'F').replace(/MASCULIN/i, 'M')}`;
   const code = `FFVB-CDF-${norm(categorie).toUpperCase()}`;
@@ -290,7 +291,7 @@ async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDo
     const recevant = (nomSalle && aLaSalle(clubNo) && clubNo) || clubs.find(no => no !== clubNo && nomSalle && aLaSalle(no)) || ls[0].EQA_no;
     const nomClub = no => { const l = ls.find(x => x.EQA_no === no || x.EQB_no === no); return l ? cleanSpaces(l.EQA_no === no ? l.EQA_nom : l.EQB_nom) : no; };
     let gym = null;
-    if (recevant === clubNo) gym = salleGigean(nomSalle, adr?.get(clubNo));
+    if (recevant === clubNo) gym = salleRecue(nomSalle, adr?.get(clubNo));
     else if (nomSalle) {
       const s = (adr?.get(recevant) || []).find(x => cleSalle(x.nom) === cleSalle(nomSalle)) || (adr?.get(recevant) || []).find(x => cleSalle(x.nom).includes(cleSalle(nomSalle)) || cleSalle(nomSalle).includes(cleSalle(x.nom)));
       if (s) {
@@ -303,13 +304,13 @@ async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDo
     const nous = { code, nom: `ASVG/${court}` };
     const libelle = `${competition}${tour ? ` · tour ${tour}` : ''}${ls.length > 1 ? ' (triangulaire)' : ''}`;
     const domicile = recevant === clubNo;
-    const ville = domicile ? 'Gigean' : (salles.get(gym)?.ville || nomClub(recevant));
+    const ville = gym === gymDomicile ? 'Gigean' : (salles.get(gym)?.ville || (domicile ? '' : nomClub(recevant)));
     matchs.push({
       code: `${ls[0].Match}-CDF`, comp: 'FFVB', fed: 'FFVB', niveau: competition, occupation: 'salle', plateau: ls.length > 1, tour, codent, numeros: ls.map(l => l.Match),
       date, heure: ls.map(l => l.Heure).filter(h => h && h !== '00:00').sort()[0] || '',
       dom: domicile ? nous : { code: `FFVB-HOTE-${recevant}`, nom: `${libelle} à ${nomClub(recevant)} : ${adversaires.join(', ')}` },
       ext: domicile ? { code: 'FFVB-PLATEAU', nom: `${libelle} : ${adversaires.join(', ')}` } : nous,
-      lieu: nomSalle ? `${nomSalle} (${ville})` : 'Salle à confirmer', gym, fdm: '', reporte: false, poule,
+      lieu: nomSalle ? `${nomSalle}${ville ? ` (${ville})` : ''}` : 'Salle à confirmer', gym, fdm: '', reporte: false, poule,
     });
     // résultats du tour : classement de notre triangulaire
     const nomNous = nomClub(clubNo);
