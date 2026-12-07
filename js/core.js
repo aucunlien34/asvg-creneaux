@@ -79,13 +79,18 @@ export function saisonCourante(ds = todayParis()) { const [y, m] = ds.split('-')
 export function saisonBornes(s) { return { debut: `${s - 1}-09-01`, fin: `${s}-07-31` }; }
 
 // ---------- Gymnases ----------
+// GPS calculé automatiquement par OpenStreetMap : souvent imprécis (rue voisine, entrée du complexe). La navigation
+// passe alors par une recherche « nom de la salle, adresse, ville », mieux résolue par Google Maps et Waze.
+// GPS de volley34, de la FFVB ou corrigé à la main : coordonnées utilisées telles quelles.
+export const gpsFiable = g => !!(g?.lat && g?.lon) && !/localis\S* avec OpenStreetMap|GPS OpenStreetMap/i.test(g.verification || '');
+export const gymRecherche = g => cleanSpaces([g.nom, gymAdresse(g)].filter(Boolean).join(', '));
 export function gymLien(g, type) {
   if (!g) return null;
-  if (g.lat && g.lon) {
+  if (gpsFiable(g)) {
     if (type === 'waze') return `https://waze.com/ul?ll=${g.lat},${g.lon}&navigate=yes`;
     return `https://www.google.com/maps/search/?api=1&query=${g.lat},${g.lon}`;
   }
-  const q = encodeURIComponent(g.adresse ? gymAdresse(g) : `${g.nom}, ${g.cp || ''} ${g.ville || ''}`);
+  const q = encodeURIComponent(gymRecherche(g));
   return type === 'waze' ? `https://waze.com/ul?q=${q}&navigate=yes` : `https://www.google.com/maps/search/?api=1&query=${q}`;
 }
 export function gymAdresse(g) {

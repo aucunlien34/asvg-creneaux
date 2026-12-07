@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.18.6';
+const VERSION = '1.18.7';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1051,8 +1051,8 @@ function aideSaisieV34(m, nous, r = null) {
 const ANDROID = /Android/i.test(navigator.userAgent);
 function boutonNav(g, type) {
   const web = C.gymLien(g, type);
-  const ll = g.lat && g.lon ? `${g.lat},${g.lon}` : '';
-  const q = encodeURIComponent(C.gymAdresse(g) || `${g.nom}, ${g.ville || ''}`);
+  const ll = C.gpsFiable(g) ? `${g.lat},${g.lon}` : '';
+  const q = encodeURIComponent(C.gymRecherche(g));
   const lib = type === 'waze' ? '🚗 Waze' : '🗺️ Maps', cls = type === 'waze' ? 'btn bleu' : 'btn';
   if (ANDROID) {
     const chemin = type === 'waze' ? web.replace(/^https:\/\//, '') : `maps.google.com/maps?daddr=${ll || q}`;
