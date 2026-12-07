@@ -100,6 +100,30 @@ function salleDepuisLignes(lignes) {
 // « HALLES DES SPORTS » = « HALLE DES SPORTS », « GYMNASE N°2 » = « GYMNASE N 2 »…
 const cleSalle = s => norm(s).replace(/s(?=des|du|de)/g, '').replace(/gymnase|salle|halle|palais/g, m => m[0]);
 
+// ---------- Annuaire des salles de l'Hérault (data/salles-herault.json, repris de Garby Volley) ----------
+// Sans menu : sert quand la FFVB annonce une salle absente de l'annuaire du club (salle prêtée, match déplacé…).
+// Rapprochement par les mots distinctifs du nom (« COMPLEXE SPORTIF LOUIS BOUDOU » ↔ « Gymnase Boudou ») ;
+// en cas d'hésitation entre plusieurs salles, aucune n'est retenue.
+const GENERIQUES = new Set(['gymnase', 'gymnases', 'salle', 'salles', 'halle', 'halles', 'sport', 'sports', 'sportif', 'sportive', 'complexe', 'palais',
+  'municipal', 'municipale', 'omnisport', 'omnisports', 'espace', 'centre', 'polyvalent', 'polyvalente', 'stade', 'ecole', 'college', 'lycee',
+  'route', 'avenue', 'chemin', 'boulevard', 'rue', 'place', 'saint', 'sainte', 'volley', 'ball']);
+const motsSalle = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !GENERIQUES.has(w));
+export function salleAnnuaire(nomSalle, annuaire = [], ville = '') {
+  const m = motsSalle(nomSalle);
+  if (!m.length || !annuaire.length) return null;
+  // un mot rare (« boudou ») compte plus qu'un mot courant (« louis », « jean »)
+  const motsDe = annuaire.map(a => new Set([a.nom, ...(a.autresNoms || [])].flatMap(motsSalle)));
+  const poids = x => 1 / motsDe.filter(w => w.has(x)).length;
+  const notes = annuaire.map((a, i) => {
+    const w = motsDe[i];
+    // mots du candidat absents du nom annoncé (« marty » pour « Louis Boudou ») : léger malus
+    const n = m.filter(x => w.has(x)).reduce((t, x) => t + poids(x), 0) - 0.25 * [...w].filter(x => !m.includes(x)).length;
+    return { a, n: n > 0 ? n + (ville && norm(a.ville) === norm(ville) ? 1 : 0) : 0 };
+  }).filter(x => x.n).sort((x, y) => y.n - x.n);
+  if (!notes.length || (notes[1] && notes[1].n === notes[0].n)) return null;
+  return notes[0].a;
+}
+
 // ---------- Géocodage (OpenStreetMap), une seule fois par salle ----------
 async function geocoder(s) {
   try {
@@ -150,7 +174,7 @@ function resultatCsv(l, journee) {
 }
 const ajouterResultat = (resultats, code, entree) => (resultats.get(code) || resultats.set(code, []).get(code)).push(entree);
 
-export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gymDomicile, pdfjs }) {
+export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gymDomicile, pdfjs, annuaire = [] }) {
   const saisonFfvb = `${saison - 1}/${saison}`;
   const equipes = new Map();
   const matchs = [];
@@ -158,17 +182,29 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
   const resultats = new Map();
   // salle d'un match reçu par le club : la Halle des sports de Gigean (gymnase du club), ou une autre salle annoncée
   // par la FFVB (ex. complexe sportif Louis Boudou à Marseillan, prêté quand la Halle n'est pas disponible).
-  // Ville : annuaire du club, sinon salle déjà connue (corrigée dans data/gymnases-verif.json), sinon localisation par le nom.
+  // Adresse : annuaire du club, sinon annuaire des salles de l'Hérault, sinon localisation par le nom
+  // (une correction de data/gymnases-verif.json reste prioritaire).
   const salleRecue = (nomSalle, adrClub) => {
     if (!nomSalle || /\bhalles?\b/i.test(nomSalle)) return gymDomicile;
     const a = (adrClub || []).find(x => cleSalle(x.nom) === cleSalle(nomSalle));
-    const nom = a?.nom || cleanSpaces(nomSalle).toLowerCase().replace(/(^|[\s'-])\p{L}/gu, c => c.toUpperCase()).replace(/\b(De|Du|Des|La|Le|Les)\b/g, w => w.toLowerCase());
-    const code = `FFVB-${clubNo}-${norm(nom)}`.slice(0, 60);
-    if (!salles.has(code)) salles.set(code, { code, nom, nomComplet: a ? `${nom} (${a.ville})` : nom, adresse: a?.adresse || '', cp: a?.cp || '', ville: a?.ville || '', lat: null, lon: null, aLocaliser: true });
-    return code;
+    if (a) return salleConnue(clubNo, a.nom, a);
+    return salleHerault(clubNo, nomSalle) || salleConnue(clubNo, nomSalle, {});
   };
+  // fiche d'une salle (code tiré du nom) ; GPS repris s'il est connu, sinon localisation à la fin du chargement
+  function salleConnue(club, nomSalle, a) {
+    const nom = cleanSpaces(nomSalle).toLowerCase().replace(/(^|[\s'-])\p{L}/gu, c => c.toUpperCase()).replace(/\b(De|Du|Des|La|Le|Les)\b/g, w => w.toLowerCase());
+    const code = `FFVB-${club}-${norm(nomSalle)}`.slice(0, 60);
+    if (!salles.has(code)) salles.set(code, { code, nom, nomComplet: a.ville ? `${nom} (${a.ville})` : nom, adresse: a.adresse || '', cp: a.cp || '', ville: a.ville || '',
+      lat: a.lat ?? null, lon: a.lon ?? null, ...(a.lat ? { verification: a.verification || '' } : { aLocaliser: true }) });
+    return code;
+  }
+  // salle absente de l'annuaire du club : annuaire des salles de l'Hérault (repris de Garby Volley)
+  function salleHerault(club, nomSalle, ville = '') {
+    const h = salleAnnuaire(nomSalle, annuaire, ville);
+    return h ? salleConnue(club, nomSalle, { ...h, verification: `Annuaire des salles de l'Hérault (${h.nom}, ${h.ville})${h.verification ? ' ; ' + h.verification : ''}` }) : null;
+  }
   for (const entree of poules) {
-    if (entree.division) { await chargerCoupe({ ...entree, saisonFfvb, clubNo, gymDomicile, salleRecue, pdfjs, equipes, matchs, salles, resultats }); continue; }
+    if (entree.division) { await chargerCoupe({ ...entree, saisonFfvb, clubNo, gymDomicile, salleRecue, salleHerault, pdfjs, equipes, matchs, salles, resultats }); continue; }
     const { codent, poule } = entree;
     const urlPage = `${BASE}/resu/vbspo_calendrier.php?saison=${saisonFfvb}&codent=${codent}&poule=${poule}`;
     const page = await texte(urlPage);
@@ -210,7 +246,7 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
       if (clubRecevant === clubNo) return salleRecue(nomSalle, adr?.get(clubNo));
       const liste = adr?.get(clubRecevant) || [];
       const s = liste.find(x => cleSalle(x.nom) === cleSalle(nomSalle)) || liste.find(x => cleSalle(x.nom).includes(cleSalle(nomSalle)) || cleSalle(nomSalle).includes(cleSalle(x.nom)));
-      if (!s) return null;
+      if (!s) return salleHerault(clubRecevant, nomSalle, liste[0]?.ville);
       const code = `FFVB-${clubRecevant}-${norm(s.nom)}`.slice(0, 60);
       if (!salles.has(code)) salles.set(code, { code, nom: s.nom, nomComplet: `${s.nom} (${s.ville})`, adresse: s.adresse, cp: s.cp, ville: s.ville, lat: null, lon: null, aLocaliser: true });
       return code;
@@ -269,7 +305,7 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
 
 // ---------- Coupe / Challenge de France jeunes : tours en triangulaires ----------
 // Une seule équipe par catégorie (ex. « M18 FEMININ ») : l'élimination en Coupe mène au Challenge, même groupe.
-async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDomicile, salleRecue, pdfjs, equipes, matchs, salles, resultats }) {
+async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDomicile, salleRecue, salleHerault, pdfjs, equipes, matchs, salles, resultats }) {
   const categorie = (/M\d{2}\s+(FEMININ|MASCULIN)/i.exec(titre) || [])[0] || division;
   const court = `Coupe/Challenge ${categorie.replace(/FEMININ/i, 'F').replace(/MASCULIN/i, 'M')}`;
   const code = `FFVB-CDF-${norm(categorie).toUpperCase()}`;
@@ -297,7 +333,7 @@ async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDo
       if (s) {
         gym = `FFVB-${recevant}-${norm(s.nom)}`.slice(0, 60);
         if (!salles.has(gym)) salles.set(gym, { code: gym, nom: s.nom, nomComplet: `${s.nom} (${s.ville})`, adresse: s.adresse, cp: s.cp, ville: s.ville, lat: null, lon: null, aLocaliser: true });
-      }
+      } else gym = salleHerault(recevant, nomSalle, (adr?.get(recevant) || [])[0]?.ville);
     }
     const adversaires = [...new Set(ls.map(l => (l.EQA_no === clubNo ? l.EQB_nom : l.EQA_nom)).map(cleanSpaces))];
     const tour = Number(ls[0].Jo) || '';

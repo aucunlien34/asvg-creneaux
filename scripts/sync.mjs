@@ -145,7 +145,7 @@ try {
     poules = { saison, verifie: todayParis(), poules: trouvees.length ? trouvees : (poules?.saison === saison ? poules.poules : []) };
     writeJson(fPoules, poules);
   }
-  const r = await chargerFfvb({ saison, clubNo: FFVB.clubNo, poules: poules.poules, anciennesSalles: sallesFfvb, gymDomicile: 'GIGEAN', pdfjs });
+  const r = await chargerFfvb({ saison, clubNo: FFVB.clubNo, poules: poules.poules, anciennesSalles: sallesFfvb, gymDomicile: 'GIGEAN', pdfjs, annuaire: readJson(path.join(DATA, 'salles-herault.json'), []) });
   if (r.matchs.length || !matchsFfvb.length) { equipesFfvb = r.equipes; matchsFfvb = r.matchs; sallesFfvb = r.salles; resultatsFfvb = r.resultats; }
   console.log(`FFVB : ${poules.poules.map(p => p.poule || p.division).join(', ')} → ${equipesFfvb.length} équipes, ${matchsFfvb.length} matchs`);
 } catch (e) {
