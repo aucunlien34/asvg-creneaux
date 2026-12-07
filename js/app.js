@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.18.3';
+const VERSION = '1.18.4';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -571,33 +571,39 @@ function carteWhatsapp() {
     <a class="btn bleu" href="https://wa.me/?text=${encodeURIComponent(texte)}" target="_blank" rel="noopener">WhatsApp</a></div>` : '<div class="vide">Aucun match cette semaine-là.</div>'}
   </details>`;
 }
-// Visuels limités à certaines équipes : choix local puis « Générer » (config.visuels.equipes, absent = tout le club)
-function equipesVisuelsPub() { return S.configPub.visuels?.equipes || []; }
-function carteEquipesVisuels() {
-  const pub = equipesVisuelsPub();
-  const sel = S.selVisuels || pub;
-  const change = [...sel].sort().join() !== [...pub].sort().join();
-  const nom = c => S.equipesByCode.get(c)?.court || c;
-  const resume = pub.length ? pub.map(nom).join(', ') : 'tout le club';
-  const feds = ['FSGT', 'FFVB'].filter(f => S.data.equipes.some(e => (e.fed || 'FSGT') === f));
-  return `<details class="carte"${S.selVisuels ? ' open' : ''}><summary>🎯 Équipes des visuels automatiques : ${esc(resume)}</summary>
-    <p class="muted">Images refaites par le robot GitHub (3 minutes environ) et reprises chaque semaine. Cochez les équipes, puis « Générer ». Aucune cochée = tout le club.</p>
-    ${feds.map(f => `<div class="chips"><span class="muted" style="align-self:center">${f}</span>${S.data.equipes.filter(e => (e.fed || 'FSGT') === f).map(e => `<button class="chip ${sel.includes(e.code) ? 'actif' : ''}" data-act="selEquipeVisuel" data-code="${e.code}">${esc(e.court)}</button>`).join('')}</div>`).join('')}
-    <div class="btns"><button class="btn principal" data-act="genererVisuels"${change ? '' : ' disabled'}>🎨 Générer les visuels</button>${sel.length ? '<button class="btn" data-act="selEquipeVisuel" data-code="">Tout le club</button>' : ''}</div>
-  </details>`;
+// Choix d'équipes en deux colonnes FSGT / FFVB, cases à cocher (aucune cochée = tout le club)
+function choixEquipes(sel, act) {
+  const col = f => {
+    const eqs = S.data.equipes.filter(e => (e.fed || 'FSGT') === f);
+    return eqs.length ? `<fieldset class="col-eq"><legend>${f}</legend>${eqs.map(e => `<label class="case"><input type="checkbox" data-act="${act}" data-code="${e.code}"${sel.includes(e.code) ? ' checked' : ''}><span>${esc(e.court)}</span></label>`).join('')}</fieldset>` : '';
+  };
+  return `<div class="choix-eq">${col('FSGT')}${col('FFVB')}</div>`;
 }
+const resumeEquipes = sel => sel.length ? sel.map(c => S.equipesByCode.get(c)?.court || c).join(', ') : 'tout le club';
+
+// Apparence commune aux visuels : fond et couleur (préférence de ce téléphone), thème (réglage du club)
+function carteApparence() {
+  const p = LS.get('visuelChoix', {}), fond = p.fond || 'clair', couleur = p.couleur || 'rouge';
+  const puce = (k, v, lib, actif) => `<button class="chip ${actif ? 'actif' : ''}" data-act="choixVisuel" data-k="${k}" data-v="${v}">${lib}</button>`;
+  const themeCfg = S.config.visuels?.theme || 'auto';
+  return `<details class="carte"><summary>🎨 Apparence des visuels</summary>
+    <div class="ligne"><strong>Fond</strong><span class="chips">${puce('fond', 'clair', '☀️ Clair', fond === 'clair')}${puce('fond', 'sombre', '🌙 Sombre', fond === 'sombre')}</span></div>
+    <div class="ligne"><strong>Couleur</strong><span class="chips">${puce('couleur', 'rouge', '🔴 Rouge', couleur === 'rouge')}${puce('couleur', 'bleu', '🔵 Bleu', couleur === 'bleu')}</span></div>
+    <div class="ligne"><strong>Thème</strong><span class="chips">${Object.entries(THEMES_VISUELS).map(([k, n]) => `<button class="chip ${themeCfg === k ? 'actif' : ''}" data-act="themeVisuel" data-v="${k}">${k === 'auto' && themeCfg === 'auto' ? `Automatique (${esc(C.THEMES_NOMS[C.themeDu(C.addDays(C.mondayOf(C.todayParis()), 3), {})])})` : n}</button>`).join('')}</span></div>
+    <p class="muted">Le thème suit le calendrier (octobre rose, Halloween, Noël, nouvel an, fin de saison). Un choix de thème est enregistré pour le club et passe avant la date ; les visuels automatiques sont refaits en 3 minutes environ.</p></details>`;
+}
+
 // Visuels créés sur le téléphone, en quelques secondes (Chrome ; pas sur iPhone) : type, semaine et équipes au choix,
-// avec le fond et la couleur choisis ; rien n'est publié, les images sont partagées depuis le téléphone
+// avec l'apparence choisie ; rien n'est publié, les images sont partagées depuis le téléphone
 const VL_TYPES = [['annonces', 'Annonces · cette semaine'], ['prochaine', 'Annonces · semaine prochaine'], ['resultats', 'Résultats · semaine dernière']];
-function carteVisuelsLocaux(fond, couleur) {
+function carteVisuelsLocaux() {
   const type = LS.get('vlType', 'annonces');
   const sel = LS.get('vlEquipes', []);
-  const feds = ['FSGT', 'FFVB'].filter(f => S.data.equipes.some(e => (e.fed || 'FSGT') === f));
   const l = S.visuelsLocaux;
-  let h = `<div class="carte" id="carteVl"><strong>📱 Créer des visuels sur le téléphone</strong>
-    <p class="muted">En quelques secondes, avec le fond et la couleur choisis ci-dessus. Aucune équipe cochée = tout le club.</p>
+  let h = `<details class="carte" id="carteVl"><summary>📱 Créer des visuels sur le téléphone</summary>
+    <p class="muted">En quelques secondes, avec l'apparence choisie ci-dessus. Aucune équipe cochée = tout le club.</p>
     <div class="chips">${VL_TYPES.map(([k, n]) => `<button class="chip ${type === k ? 'actif' : ''}" data-act="vlType" data-v="${k}">${n}</button>`).join('')}</div>
-    ${feds.map(f => `<div class="chips"><span class="muted" style="align-self:center">${f}</span>${S.data.equipes.filter(e => (e.fed || 'FSGT') === f).map(e => `<button class="chip ${sel.includes(e.code) ? 'actif' : ''}" data-act="vlEquipe" data-code="${e.code}">${esc(e.court)}</button>`).join('')}</div>`).join('')}
+    ${choixEquipes(sel, 'vlEquipe')}
     <div class="btns"><button class="btn principal" data-act="creerVisuelsLocaux" id="btnVl"${S.vlEnCours ? ' disabled' : ''}>${S.vlEnCours ? '⏳ Création…' : '🎨 Créer les visuels'}</button>${sel.length ? '<button class="btn" data-act="vlEquipe" data-code="">Tout le club</button>' : ''}</div>`;
   if (l && !l.length) h += '<div class="vide">Aucun match pour ce choix.</div>';
   if (l?.length) {
@@ -605,7 +611,7 @@ function carteVisuelsLocaux(fond, couleur) {
       <div class="btns"><button class="btn principal" data-act="partagerLocal" data-i="${i}">📤 Partager</button><button class="btn" data-act="telechargerLocal" data-i="${i}">⬇️ Télécharger</button></div></div>`).join('');
     if (l.length > 1) h += `<div class="btns"><button class="btn noir" data-act="partagerLocal" data-i="tous">📤 Tout partager (${l.length} images)</button></div>`;
   }
-  return h + '</div>';
+  return h + '</details>';
 }
 function viderVisuelsLocaux() { (S.visuelsLocaux || []).forEach(x => URL.revokeObjectURL(x.url)); S.visuelsLocaux = null; }
 async function creerVisuelsLocaux() {
@@ -637,35 +643,34 @@ function partagerLocaux(quoi, telecharger = false) {
   if (!telecharger && navigator.canShare?.({ files: fichiers })) { navigator.share({ files: fichiers, title: 'ASVG' }).catch(() => {}); return; }
   for (const x of choix) { const a = Object.assign(document.createElement('a'), { href: x.url, download: x.nom }); document.body.appendChild(a); a.click(); a.remove(); }
 }
-function vVisuels() {
+
+// Visuels automatiques (robot GitHub, chaque semaine) : équipes choisies pour le club (config.visuels.equipes, absent = tout le club)
+function equipesVisuelsPub() { return S.configPub.visuels?.equipes || []; }
+function carteVisuelsAuto() {
   const V = visuelsV2();
   const onglet = LS.get('visuelOnglet', 'annonces');
-  const p = LS.get('visuelChoix', {}), fond = p.fond || 'clair', couleur = p.couleur || 'rouge';
-  const puce = (k, v, lib, actif) => `<button class="chip ${actif ? 'actif' : ''}" data-act="choixVisuel" data-k="${k}" data-v="${v}">${lib}</button>`;
-  const themeCfg = S.config.visuels?.theme || 'auto';
-  let h = `<h2>Com</h2><p class="graff" style="margin:-8px 0 10px;font-size:20px;color:var(--rouge-t)">pour les réseaux du club</p>
-    ${carteMessages()}
-    ${carteWhatsapp()}
-    <h3>Visuels</h3>
-    <div class="carte"><div class="ligne"><strong>Fond</strong><span class="chips">${puce('fond', 'clair', '☀️ Clair', fond === 'clair')}${puce('fond', 'sombre', '🌙 Sombre', fond === 'sombre')}</span></div>
-    <div class="ligne"><strong>Couleur</strong><span class="chips">${puce('couleur', 'rouge', '🔴 Rouge', couleur === 'rouge')}${puce('couleur', 'bleu', '🔵 Bleu', couleur === 'bleu')}</span></div>
-    <div class="ligne"><strong>Thème</strong><span class="chips">${Object.entries(THEMES_VISUELS).map(([k, n]) => `<button class="chip ${themeCfg === k ? 'actif' : ''}" data-act="themeVisuel" data-v="${k}">${k === 'auto' && themeCfg === 'auto' ? `Automatique (${esc(C.THEMES_NOMS[C.themeDu(C.addDays(C.mondayOf(C.todayParis()), 3), {})])})` : n}</button>`).join('')}</span></div>
-    <p class="muted">Le thème suit le calendrier (octobre rose, Halloween, Noël, nouvel an, fin de saison). Un choix de thème est enregistré tout de suite et passe avant la date ; les images sont refaites en 3 minutes environ.</p></div>
-    ${IOS ? '' : carteVisuelsLocaux(fond, couleur)}
-    ${carteEquipesVisuels()}
-    <h3>Visuels automatiques de la semaine</h3>
-    <div class="bascule"><button class="${onglet === 'annonces' ? 'actif' : ''}" data-act="ongletVisuel" data-v="annonces">Annonces de la semaine</button><button class="${onglet === 'resultats' ? 'actif ext' : ''}" data-act="ongletVisuel" data-v="resultats">Résultats</button></div>`;
+  const p = LS.get('visuelChoix', {}), v = `${p.fond || 'clair'}-${p.couleur || 'rouge'}`;
+  const pub = equipesVisuelsPub();
+  const sel = S.selVisuels || pub;
+  const change = [...sel].sort().join() !== [...pub].sort().join();
+  let h = `<details class="carte"><summary>🤖 Visuels automatiques de la semaine</summary>
+    <p class="muted">Faits chaque semaine par le robot GitHub, pour tous les administrateurs. Équipes : <strong>${esc(resumeEquipes(pub))}</strong>.</p>
+    <details class="sous"><summary>🎯 Changer les équipes</summary>
+      <p class="muted">Cochez les équipes, puis « Générer » : images refaites en 3 minutes environ, et gardées les semaines suivantes. Aucune cochée = tout le club.</p>
+      ${choixEquipes(sel, 'selEquipeVisuel')}
+      <div class="btns"><button class="btn principal" data-act="genererVisuels"${change ? '' : ' disabled'}>🎨 Générer les visuels</button>${sel.length ? '<button class="btn" data-act="selEquipeVisuel" data-code="">Tout le club</button>' : ''}</div>
+    </details>
+    <div class="bascule" style="margin-top:10px"><button class="${onglet === 'annonces' ? 'actif' : ''}" data-act="ongletVisuel" data-v="annonces">Annonces de la semaine</button><button class="${onglet === 'resultats' ? 'actif ext' : ''}" data-act="ongletVisuel" data-v="resultats">Résultats</button></div>`;
   const attendu = C.themeDu(C.addDays(C.mondayOf(C.todayParis()), 3), S.config);
   if (S.visuelsAttente || (V && V.theme !== attendu)) h += `<div class="alerte info">⏳ Images en cours de fabrication avec le thème <strong>${esc(C.THEMES_NOMS[attendu] || attendu)}</strong> (3 minutes environ) : elles s'afficheront ici toutes seules.</div>`;
-  if (!V) return h + '<div class="vide">Les visuels sont en cours de génération : revenez dans quelques minutes.</div>';
+  if (!V) return h + '<div class="vide">Les visuels sont en cours de génération : revenez dans quelques minutes.</div></details>';
   const liste = listeVisuels(onglet);
   const A = V.annonces;
   // visuels faits à partir de la config publiée : option seulement si un amical publié tombe dans la semaine annoncée
   const amisSem = onglet === 'annonces' ? (S.configPub.amicaux || []).filter(a => a.date >= A.semaine && a.date <= A.fin).length : 0;
   if (amisSem) h += `<div class="chips"><button class="chip ${S.config.visuels?.amicaux ? 'actif' : ''}" data-act="amicauxVisuels">🤝 Inclure ${amisSem > 1 ? `les ${amisSem} matchs amicaux` : 'le match amical'} dans les annonces</button></div>`;
   h += `<p class="muted">${onglet === 'annonces' ? `Matchs du ${C.fmtDateCourt(A.semaine)} au ${C.fmtDateCourt(A.fin)} : un récapitulatif et une affiche par match.` : `Résultats du ${C.fmtDateCourt(V.semaine)} au ${C.fmtDateCourt(V.fin)}.`}</p>`;
-  if (!liste.length) return h + `<div class="vide">${onglet === 'annonces' ? 'Aucun match cette semaine.' : 'Aucun match joué la semaine dernière.'}</div>`;
-  const v = `${fond}-${couleur}`;
+  if (!liste.length) return h + `<div class="vide">${onglet === 'annonces' ? 'Aucun match cette semaine.' : 'Aucun match joué la semaine dernière.'}</div></details>`;
   liste.forEach(({ img, titre }, i) => {
     h += `<div class="carte visuel"><strong>${esc(titre)}</strong>
       <img src="${esc(urlVisuel(img, v))}" alt="${esc(titre)}" loading="lazy">
@@ -673,7 +678,15 @@ function vVisuels() {
       <button class="btn" data-act="telechargerVisuel" data-i="${i}">⬇️ Télécharger</button></div></div>`;
   });
   if (liste.length > 1) h += `<div class="btns"><button class="btn noir" data-act="partagerVisuel" data-i="tous">📤 Tout partager (${liste.length} images)</button></div>`;
-  return h;
+  return h + '</details>';
+}
+function vVisuels() {
+  return `<h2>Com</h2><p class="graff" style="margin:-8px 0 10px;font-size:20px;color:var(--rouge-t)">pour les réseaux du club</p>
+    ${carteMessages()}
+    ${carteWhatsapp()}
+    ${carteApparence()}
+    ${IOS ? '' : carteVisuelsLocaux()}
+    ${carteVisuelsAuto()}`;
 }
 async function fichierVisuel({ img, nom }, v) {
   const r = await fetch(urlVisuel(img, v));
