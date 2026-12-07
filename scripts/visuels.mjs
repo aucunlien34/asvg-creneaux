@@ -16,7 +16,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { norm, addDays, weekday, todayParis, cleLogo } from '../js/core.js';
-import { configurerRessources, themeDu, MAX, LARGEUR, HAUTEUR, THEMES, VARIANTES, lignesResultats, lignesAnnonces, htmlResultats, htmlRecap, htmlAffiche, paquets } from '../js/visuels-gabarits.js';
+import { configurerRessources, themeDu, nbMatchs, MAX, LARGEUR, HAUTEUR, THEMES, VARIANTES, lignesResultats, lignesAnnonces, htmlResultats, htmlRecap, htmlAffiche, paquets } from '../js/visuels-gabarits.js';
 export { themeDu, categorie, lignesResultats, lignesAnnonces, THEMES, COULEUR_DEFAUT, VARIANTES, htmlResultats, htmlRecap, htmlAffiche, paquets } from '../js/visuels-gabarits.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -97,7 +97,7 @@ export function generer({ lundiRes, lundiAnn, saisonData, resultats, config = {}
     pq.forEach((p, i) => {
       const pg = pq.length > 1 ? `${i + 1}/${pq.length}` : '';
       const fichiers = quatre(`visuels/res-${lundiRes}-${fed.toLowerCase()}${pq.length > 1 ? `-${i + 1}` : ''}`, (style, couleur) => htmlResultats({ fed, lignes: p, saison, style, couleur, theme, page: pg }));
-      images.push({ fed, fichiers, matchs: p.length });
+      images.push({ fed, fichiers, matchs: nbMatchs(p) });
     });
   }
   // annonces : récapitulatif puis une affiche par match

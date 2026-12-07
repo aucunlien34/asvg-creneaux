@@ -78,8 +78,12 @@ export function lignesResultats({ saisonData, resultats, config = {}, fed, debut
         const competition = /potier/i.test(en.titre) ? `Coupe Robert Potier${/consolante/i.test(en.titre) ? ' · consolante' : ''}`
           : /coupe|challenge/i.test(en.titre) ? en.titre.replace(/\s*\(.*\)$/, '')
           : fed === 'FSGT' ? (/Poule\s*\w+/i.exec(en.titre)?.[0] || '') : titreLieu(en.titre.replace(/\s*1ère phase|\s*2e(me)? phase/i, ''));
+        // plateau ou tour de coupe : tous ses matchs ensemble (même date, même compétition), salle reprise du calendrier
+        const groupe = /plateau|coupe|challenge|potier/i.test(en.titre) ? `${fed}|${r.date}|${norm(en.titre)}` : '';
+        const lieuPlateau = !m?.lieu && groupe ? saisonData.matchs.find(x => x.date === r.date && x.plateau && [x.dom.code, x.ext.code].includes(eq.code))?.lieu : '';
         lignes.push({
-          date: r.date, heure: r.heure || m?.heure || '', competition, lieu: titreLieu(m?.lieu || ''),
+          groupe,
+          date: r.date, heure: r.heure || m?.heure || '', competition, lieu: titreLieu(m?.lieu || lieuPlateau || ''),
           categorie: categorie(eq, en.titre),
           dom: cote('dom', r.dom, nousDom), ext: cote('ext', r.ext, nousExt),
           sd: r.sd, se: r.se, forfait: /forfait/i.test(r.brut || ''), detail: r.detail || '',
@@ -88,8 +92,22 @@ export function lignesResultats({ saisonData, resultats, config = {}, fed, debut
       }
     }
   }
-  return lignes.sort((a, b) => (a.date + (a.heure || '')).localeCompare(b.date + (b.heure || '')));
+  lignes.sort((a, b) => (a.date + (a.heure || '')).localeCompare(b.date + (b.heure || '')));
+  // un bloc par plateau / tour de coupe de 2 matchs ou plus : jamais coupé entre deux images
+  const parGroupe = new Map();
+  for (const l of lignes) if (l.groupe) (parGroupe.get(l.groupe) || parGroupe.set(l.groupe, []).get(l.groupe)).push(l);
+  const sortie = [];
+  for (const l of lignes) {
+    const g = l.groupe && parGroupe.get(l.groupe);
+    if (!g || g.length < 2) { sortie.push(l); continue; }
+    if (g[0] !== l) continue;
+    sortie.push({ bloc: true, date: l.date, heure: g.map(x => x.heure).filter(Boolean).sort()[0] || '', lieu: g.find(x => x.lieu)?.lieu || '',
+      competition: l.competition, categorie: l.categorie, matchs: g });
+  }
+  return sortie;
 }
+// Nombre de matchs d'une liste de lignes de résultats (un bloc de plateau compte tous ses matchs)
+export const nbMatchs = lignes => lignes.reduce((n, l) => n + (l.bloc ? l.matchs.length : 1), 0);
 
 /**
  * Matchs à venir d'une période (annonces), FSGT et FFVB ensemble, sans les matchs annulés
@@ -199,20 +217,32 @@ document.fonts.ready.then(() => { for (const el of document.querySelectorAll('.a
 }
 
 // Lignes « bandeau noir (date · lieu) + équipes de part et d'autre d'un pavé central » (résultats et récapitulatif)
-function cartesLignes(lignes, { style, couleur, centre, slogan }) {
+// Bloc (plateau, tour de coupe) : un bandeau puis une rangée compacte par match.
+const BANDEAU = 44, RANG_MAX = 84, RANG_MIN = 46, LIGNE_MIN = 150, ECART = 26;
+const zoneLignes = slogan => HAUTEUR - 540 - (slogan ? 120 : 60);
+function cartesLignes(lignes, { style, couleur, centre, classe = () => '', slogan }) {
   const c = ACCENT[couleur] || ACCENT.rouge;
   const sombre = style === 'sombre';
+  const haut = 540;
+  const zone = zoneLignes(slogan);
+  const blocs = lignes.filter(l => l.bloc), nn = lignes.length - blocs.length;
+  const rangs = blocs.reduce((t, b) => t + b.matchs.length, 0);
+  const libre = zone - (lignes.length - 1) * ECART - blocs.length * BANDEAU;
+  const hR = rangs ? Math.max(30, Math.min(RANG_MAX, Math.floor((libre - nn * LIGNE_MIN) / rangs))) : 0;
+  const hL = nn ? Math.min(190, Math.floor((libre - rangs * hR) / nn)) : 190;
   const n = lignes.length;
-  const haut = 540, bas = slogan ? 120 : 60;
-  const zone = HAUTEUR - haut - bas;
-  const hL = Math.min(190, Math.floor((zone - (n - 1) * 26) / n));
   const rangee = Math.floor((hL - 92) / 2);   // hauteur d'un adversaire quand ils sont deux (triangulaire)
   const adv = (a, i, t) => `<div class="adv">${a.logo ? `<img src="${a.logo}" alt="">` : t.some(x => x.logo) ? '<span class="sans-logo"></span>' : ''}<div class="nom ajuste">${esc(a.nom.toUpperCase())}</div></div>`;
   const equipe = (e, cote) => e.adverses?.length > 1 ? `<div class="eq multi ${cote}">${e.adverses.map(adv).join('')}</div>`
     : `<div class="eq ${cote}">${logoDe(e) ? `<img src="${logoDe(e)}" alt="">` : ''}<div class="nom ajuste">${esc(e.nom.toUpperCase())}</div></div>`;
-  const cartes = lignes.map(l => `<div class="ligne" style="height:${hL}px">
+  const simple = (e, cote) => `<div class="eq ${cote}">${logoDe(e) ? `<img src="${logoDe(e)}" alt="">` : '<span class="sans-logo"></span>'}<div class="nom ajuste">${esc(e.nom.toUpperCase())}</div></div>`;
+  const libBloc = b => /plateau/i.test(b.competition) ? `PLATEAU ${b.categorie}` : `${b.competition} · ${b.categorie}`;
+  const bloc = b => `<div class="ligne bloc">
+    <div class="bandeau"><span class="lib">${esc(`${dateCourte(b.date)}${b.heure ? ' · ' + heureTxt(b.heure) : ''} · ${libBloc(b)}`.toUpperCase())}</span><span class="lieu">${esc(b.lieu.toUpperCase())}</span></div>
+    <div class="rangs">${b.matchs.map(l => `<div class="rang" style="height:${hR}px">${simple(l.dom, 'g')}<div class="pave mini${classe(l)}">${centre(l)}</div>${simple(l.ext, 'd')}</div>`).join('')}</div></div>`;
+  const cartes = lignes.map(l => l.bloc ? bloc(l) : `<div class="ligne" style="height:${hL}px">
     <div class="bandeau"><span>${esc(dateCourte(l.date).toUpperCase())}${l.heure ? ` · ${esc(heureTxt(l.heure).toUpperCase())}` : ''}</span><span class="lieu">${esc(l.lieu.toUpperCase())}</span></div>
-    <div class="corps">${equipe(l.dom, 'g')}<div class="pave">${centre(l)}</div>${equipe(l.ext, 'd')}</div></div>`).join('');
+    <div class="corps">${equipe(l.dom, 'g')}<div class="pave${classe(l)}">${centre(l)}</div>${equipe(l.ext, 'd')}</div></div>`).join('');
   const cssL = `
 main{position:absolute;z-index:1;left:60px;right:60px;top:${haut}px;height:${zone}px;display:flex;flex-direction:column;justify-content:flex-start;gap:26px}
 .ligne{display:flex;flex-direction:column;filter:drop-shadow(0 8px 14px rgba(0,0,0,${sombre ? .5 : .16}))}
@@ -233,20 +263,30 @@ main{position:absolute;z-index:1;left:60px;right:60px;top:${haut}px;height:${zon
 .pave .score{font-family:Anton;font-size:${hL > 160 ? 70 : 58}px;letter-spacing:2px}
 .pave .vs{font-family:Graffiti;font-size:${hL > 160 ? 64 : 52}px}
 .pave .cat{font-family:Oswald;font-size:${hL > 160 ? 22 : 19}px;letter-spacing:1px;margin-top:2px}
-.pave.perdu{background:${sombre ? '#555' : '#777'};color:#fff}`;
+.pave.perdu{background:${sombre ? '#555' : '#777'};color:#fff}
+.bloc .bandeau{font-size:24px;height:${BANDEAU}px;align-items:center}
+.bloc .bandeau .lib{white-space:nowrap;flex:none;max-width:70%;overflow:hidden;text-overflow:ellipsis}
+.rangs{display:flex;flex-direction:column;background:${sombre ? '#222' : '#fff'}}
+.rang{display:flex;align-items:stretch}
+.rang + .rang{border-top:2px solid ${sombre ? '#333' : '#e6e6e6'}}
+.rang .eq{padding:0 16px;gap:12px}
+.rang .eq img{height:${Math.max(20, hR - 14)}px;width:${Math.round(hR * 1.3)}px;max-width:none;object-fit:contain}
+.rang .nom{font-size:${Math.round(hR * .56)}px;line-height:1.2}
+.rang .sans-logo{width:${Math.round(hR * 1.3)}px;flex:none}
+.pave.mini{width:150px}
+.pave.mini .score{font-size:${Math.round(hR * .66)}px}
+.pave.mini .cat{display:none}`;
   return { html: `<main>${cartes}</main>`, css: cssL };
 }
 
 export function htmlResultats({ fed, lignes, saison, style = 'clair', couleur = COULEUR_DEFAUT[fed], theme = 'saison', page: pg = '' }) {
   const dates = [...new Set(lignes.map(l => l.date))].sort();
-  const { html, css: cssL } = cartesLignes(lignes, {
+  const { html: corps2, css: cssL } = cartesLignes(lignes, {
     style, couleur, slogan: THEMES[theme]?.slogan,
     centre: l => `<span class="score">${l.sd}-${l.se}</span><span class="cat">${esc(l.categorie)}</span>`,
+    classe: l => l.gagne ? '' : ' perdu',   // pavé gris pour une défaite
   });
-  // pavé gris pour une défaite
-  let i = 0;
-  const corps2 = html.replace(/<div class="pave">/g, () => `<div class="pave${lignes[i++].gagne ? '' : ' perdu'}">`);
-  return page({ style, couleur, theme, saison, petit: 'RÉSULTATS', grand: lignes.length > 1 ? 'MATCHS' : 'MATCH',
+  return page({ style, couleur, theme, saison, petit: 'RÉSULTATS', grand: nbMatchs(lignes) > 1 ? 'MATCHS' : 'MATCH',
     graff: fed === 'FFVB' ? 'championnats ffvb' : 'championnat fsgt', periode: `${periodeTexte(dates)}${pg ? ` · ${pg}` : ''}`, corps: corps2, cssEnPlus: cssL });
 }
 
@@ -295,6 +335,18 @@ export function htmlAffiche({ ligne: l, saison, style = 'clair', couleur = 'roug
 
 // Découpe en images de MAX matchs au plus (5 → 3 + 2, plutôt que 4 + 1)
 export function paquets(lignes) {
+  if (lignes.some(l => l.bloc)) {
+    // place prise : ligne simple (hauteur minimale) ou bloc (bandeau + rangées) ; 4 lignes simples au plus par image
+    const cap = zoneLignes(true) + ECART;
+    const cout = l => (l.bloc ? BANDEAU + l.matchs.length * RANG_MIN : LIGNE_MIN) + ECART;
+    const pages = [[]]; let pris = 0;
+    for (const l of lignes) {
+      const p = pages[pages.length - 1];
+      if (p.length && (pris + cout(l) > cap || (!l.bloc && p.filter(x => !x.bloc).length >= MAX))) { pages.push([l]); pris = cout(l); }
+      else { p.push(l); pris += cout(l); }
+    }
+    return pages;
+  }
   const nb = Math.ceil(lignes.length / MAX);
   const t = Math.ceil(lignes.length / nb);
   return Array.from({ length: nb }, (_, i) => lignes.slice(i * t, (i + 1) * t)).filter(p => p.length);

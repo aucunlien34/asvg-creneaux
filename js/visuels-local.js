@@ -3,7 +3,7 @@
 // réduits), puis dessinée dans un canevas via une image SVG <foreignObject> et exportée en PNG.
 // Fonctionne avec Chrome (Android, ordinateur) ; Safari (iPhone) rend mal ce procédé : l'appli y garde le robot GitHub.
 import * as C from './core.js';
-import { configurerRessources, LARGEUR, HAUTEUR, lignesResultats, lignesAnnonces, htmlResultats, htmlRecap, htmlAffiche, paquets, themeDu } from './visuels-gabarits.js';
+import { configurerRessources, LARGEUR, HAUTEUR, nbMatchs, lignesResultats, lignesAnnonces, htmlResultats, htmlRecap, htmlAffiche, paquets, themeDu } from './visuels-gabarits.js';
 
 const enDataUri = async url => {
   try {
@@ -111,7 +111,7 @@ export async function creerVisuels({ type, lundi, equipes = [], saisonData, resu
       const lignes = await avecLogos(() => lignesResultats({ saisonData, resultats, config: cfg, fed, debut: lundi, fin }));
       const pq = paquets(lignes);
       pq.forEach((p, i) => aFaire.push({
-        titre: `${fed} · ${p.length} match(s)${pq.length > 1 ? ` · ${i + 1}/${pq.length}` : ''}`,
+        titre: `${fed} · ${nbMatchs(p)} match(s)${pq.length > 1 ? ` · ${i + 1}/${pq.length}` : ''}`,
         nom: `ASVG-resultats-${fed}-${lundi}${suffixe}${pq.length > 1 ? `-${i + 1}` : ''}.png`,
         html: () => htmlResultats({ fed, lignes: p, saison, style, couleur, theme, page: pq.length > 1 ? `${i + 1}/${pq.length}` : '' }),
       }));
