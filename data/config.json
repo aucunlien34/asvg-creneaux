@@ -1,6 +1,6 @@
 {
  "version": 1,
- "maj": "2026-12-05",
+ "maj": "2026-12-07",
  "gymnaseDomicile": "GIGEAN",
  "creneaux": [
   {
@@ -84,6 +84,11 @@
   }
  ],
  "visuels": {
-  "theme": "saison"
+  "theme": "saison",
+  "equipes": [
+   "FFVB-CF",
+   "FFVB-MF",
+   "FFVB-RF"
+  ]
  }
 }
