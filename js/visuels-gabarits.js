@@ -117,11 +117,14 @@ export function lignesAnnonces({ saisonData, config = {}, debut, fin }) {
       vus.add(cle);
     }
     const coupe = /coupe|challenge/i.test(`${eq.court} ${m.niveau || ''} ${m.ext.nom}`) || m.comp === 'CO';
-    const adverses = m.plateau
-      ? (m.ext.nom.split(':').slice(1).join(':') || '').split(',').map(x => court(x.replace(/^.*Poussin\w*\/Mixtes \d.*$/i, ''))).filter(Boolean)
+    const bruts = m.plateau
+      ? ((eqD ? m.ext : m.dom).nom.split(':').slice(1).join(':') || '').split(',').map(x => x.replace(/^.*Poussin\w*\/Mixtes \d.*$/i, '').trim()).filter(x => court(x))
       : [];
+    const adverses = bruts.map(court);
+    // tour de coupe en triangulaire : les deux adversaires l'un sous l'autre, chacun avec son logo
     const cote = (c, e) => e ? { nom: nomNous(e, m[c].nom, config), nous: true }
-      : { nom: m.plateau ? (adverses.length > 2 ? 'PLATEAU' : adverses.join(' / ') || 'PLATEAU') : court(m[c].nom), nous: false, logo: m.plateau ? '' : R.logoClub(m[c].nom) };
+      : m.plateau && bruts.length && bruts.length <= 2 ? { nom: adverses.join(' / '), nous: false, logo: '', adverses: bruts.map(b => ({ nom: court(b), logo: R.logoClub(b) })) }
+      : { nom: m.plateau ? 'PLATEAU' : court(m[c].nom), nous: false, logo: m.plateau ? '' : R.logoClub(m[c].nom) };
     lignes.push({
       code: m.code, fed: m.fed, date: m.date, heure: m.heure || '', lieu,
       categorie: categorie(eq, `${m.niveau || ''} ${eq.poule || ''}`),
@@ -203,7 +206,10 @@ function cartesLignes(lignes, { style, couleur, centre, slogan }) {
   const haut = 540, bas = slogan ? 120 : 60;
   const zone = HAUTEUR - haut - bas;
   const hL = Math.min(190, Math.floor((zone - (n - 1) * 26) / n));
-  const equipe = (e, cote) => `<div class="eq ${cote}">${logoDe(e) ? `<img src="${logoDe(e)}" alt="">` : ''}<div class="nom ajuste">${esc(e.nom.toUpperCase())}</div></div>`;
+  const rangee = Math.floor((hL - 92) / 2);   // hauteur d'un adversaire quand ils sont deux (triangulaire)
+  const adv = (a, i, t) => `<div class="adv">${a.logo ? `<img src="${a.logo}" alt="">` : t.some(x => x.logo) ? '<span class="sans-logo"></span>' : ''}<div class="nom ajuste">${esc(a.nom.toUpperCase())}</div></div>`;
+  const equipe = (e, cote) => e.adverses?.length > 1 ? `<div class="eq multi ${cote}">${e.adverses.map(adv).join('')}</div>`
+    : `<div class="eq ${cote}">${logoDe(e) ? `<img src="${logoDe(e)}" alt="">` : ''}<div class="nom ajuste">${esc(e.nom.toUpperCase())}</div></div>`;
   const cartes = lignes.map(l => `<div class="ligne" style="height:${hL}px">
     <div class="bandeau"><span>${esc(dateCourte(l.date).toUpperCase())}${l.heure ? ` · ${esc(heureTxt(l.heure).toUpperCase())}` : ''}</span><span class="lieu">${esc(l.lieu.toUpperCase())}</span></div>
     <div class="corps">${equipe(l.dom, 'g')}<div class="pave">${centre(l)}</div>${equipe(l.ext, 'd')}</div></div>`).join('');
@@ -217,6 +223,12 @@ main{position:absolute;z-index:1;left:60px;right:60px;top:${haut}px;height:${zon
 .eq.d{flex-direction:row-reverse}
 .eq img{height:${Math.min(84, hL - 60)}px;max-width:130px;object-fit:contain;flex:none}
 .nom{flex:1;font-family:Anton;font-size:${hL > 160 ? 50 : 42}px;line-height:1.25;text-align:center;white-space:nowrap;overflow:hidden}
+.eq.multi{flex-direction:column;align-items:stretch;justify-content:center;gap:22px;padding:8px 18px}
+.adv{display:flex;align-items:center;gap:12px;height:${rangee}px;min-width:0}
+.eq.d .adv{flex-direction:row-reverse}
+.adv img{height:${rangee}px;width:90px;object-fit:contain;flex:none}
+.adv .sans-logo{width:90px;flex:none}
+.adv .nom{font-size:${Math.round(rangee * .72)}px;line-height:1.2}
 .pave{flex:none;width:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:${c.pave};color:${c.paveTxt};clip-path:polygon(0 0,100% 0,84% 100%,16% 100%);line-height:1}
 .pave .score{font-family:Anton;font-size:${hL > 160 ? 70 : 58}px;letter-spacing:2px}
 .pave .vs{font-family:Graffiti;font-size:${hL > 160 ? 64 : 52}px}
@@ -254,7 +266,8 @@ export function htmlAffiche({ ligne: l, saison, style = 'clair', couleur = 'roug
   const c = ACCENT[couleur] || ACCENT.rouge;
   const sombre = style === 'sombre';
   const weekend = [0, 6].includes(weekday(l.date));
-  const cote = e => logoDe(e) ? `<div class="cote"><img src="${logoDe(e)}" alt=""><div class="nom ajuste-h">${esc(e.nom.toUpperCase())}</div></div>`
+  const cote = e => e.adverses?.length > 1 ? `<div class="cote multi">${e.adverses.map(a => `<div class="adv">${a.logo ? `<img src="${a.logo}" alt="">` : ''}<div class="nom ajuste">${esc(a.nom.toUpperCase())}</div></div>`).join('')}</div>`
+    : logoDe(e) ? `<div class="cote"><img src="${logoDe(e)}" alt=""><div class="nom ajuste-h">${esc(e.nom.toUpperCase())}</div></div>`
     : `<div class="cote"><div class="nom grand-nom ajuste-h">${esc(e.nom.toUpperCase())}</div></div>`;
   const corps = `<section class="face">${cote(l.dom)}<div class="milieu"><span class="vs">vs</span><span class="cat">${esc(l.categorie)}</span></div>${cote(l.ext)}</section>
 <div class="ruban r1"><span>${esc(`${dateLongue(l.date)}${l.heure ? ' ' + heureTxt(l.heure) : ''}`.toUpperCase())}</span></div>
@@ -265,6 +278,10 @@ export function htmlAffiche({ ligne: l, saison, style = 'clair', couleur = 'roug
 .cote img{height:170px;max-width:300px;object-fit:contain}
 .cote .grand-nom{height:308px;font-size:84px;line-height:1.05}
 .cote .nom{width:100%;height:120px;font-family:Anton;font-size:62px;line-height:1.05;text-align:center;overflow:hidden;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.cote.multi{gap:48px}
+.cote.multi .adv{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.cote.multi img{height:95px;max-width:220px}
+.cote.multi .nom{height:auto;font-size:44px;line-height:1.15;white-space:nowrap;display:block}
 .milieu{flex:none;width:200px;display:flex;flex-direction:column;align-items:center}
 .milieu .vs{font-family:Graffiti;font-size:150px;line-height:.9;color:${sombre ? '#fff' : '#111'}}
 .milieu .cat{font-family:Anton;font-size:40px;letter-spacing:1px}
