@@ -14,8 +14,9 @@ const logoDe = e => e.nous ? R.logoAsvg : e.logo || '';
 // ---------- Noms ----------
 const NOUS = /^ASVG\b|VOLLEY GIGEANAIS|^ASV GIGEAN|^GIGEAN\b/i;
 const court = n => String(n || '')
-  // FSGT : « CLAPIERS/What's the FOX » → « What's the FOX » ; équipe désignée par un simple numéro : club gardé (« MJCCV/5 » → « MJCCV 5 »)
-  .replace(/^([^/]+)\/(.*)$/, (t, club, eq) => /^\s*\d+\s*$/.test(eq) ? `${club.trim()} ${eq.trim()}` : eq)
+  // FSGT : « CLAPIERS/What's the FOX » → « What's the FOX » ; nom commençant par un numéro : club gardé
+  // (« MJCCV/5 » → « MJCCV 5 », « VLM/5A Paf Attack! » → « VLM 5A Paf Attack! »)
+  .replace(/^([^/]+)\/(.*)$/, (t, club, eq) => /^\s*\d/.test(eq) ? `${club.trim()} ${eq.trim()}` : eq)
   .replace(/\bVolley[- ]?Ball Club\b/gi, 'VBC').replace(/\bVolley[- ]?Ball\b/gi, 'VB').replace(/\bV\.\s?B\b\.?/gi, 'VB')
   .replace(/\bUnion Sportive\b/gi, 'US').replace(/\bAssociation Sportive\b/gi, 'AS')
   .replace(/\s+/g, ' ').trim();
