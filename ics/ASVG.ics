@@ -935,20 +935,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:RFU007-CDF@asvg-creneaux
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;TZID=Europe/Paris:20261213T110000
 DTEND;TZID=Europe/Paris:20261213T130000
 SUMMARY:🏠 DOM Coupe/Challenge M18 F vs Challenge de France · tour 3 (tr
  iangulaire) : NARBONNE VOLLEY\, U.S. PONTET VOLLEY AVENIR (FFVB)
-LOCATION:HALLES DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+LOCATION:COMPLEXE SPORTIF LOUIS BOUDOU (Gigean)\, Avenue de Béziers\, 3477
+ 0 Gigean
 GEO:43.494141;3.708543
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Coupe puis Challenge de F
  rance M18 féminin\nPlateau à domicile — Challenge de France · tour 3 
- (triangulaire) : NARBONNE VOLLEY\, U.S. PONTET VOLLEY AVENIR\nLieu : HALLE
- S DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle
-  Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.70854
- 3\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode ma
- tch : RFU007-CDF
+ (triangulaire) : NARBONNE VOLLEY\, U.S. PONTET VOLLEY AVENIR\nLieu : COMPL
+ EXE SPORTIF LOUIS BOUDOU (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gi
+ gean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.494
+ 141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=
+ yes\nCode match : RFU007-CDF
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🏠 DOM Coupe/Challenge M18 F vs Challenge de France · tour 3
