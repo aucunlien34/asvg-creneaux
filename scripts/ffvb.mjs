@@ -156,8 +156,18 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
   const matchs = [];
   const salles = new Map(anciennesSalles);
   const resultats = new Map();
+  // salle d'un match reçu par le club : la Halle des sports (gymnase du club), ou une autre salle de Gigean
+  // annoncée par la FFVB (ex. complexe sportif Louis Boudou), enregistrée à part et localisée
+  const salleGigean = (nomSalle, adrClub) => {
+    if (!nomSalle || /\bhalles?\b/i.test(nomSalle)) return gymDomicile;
+    const a = (adrClub || []).find(x => cleSalle(x.nom) === cleSalle(nomSalle));
+    const nom = a?.nom || cleanSpaces(nomSalle).toLowerCase().replace(/(^|[\s'-])\p{L}/gu, c => c.toUpperCase()).replace(/\b(De|Du|Des|La|Le|Les)\b/g, w => w.toLowerCase());
+    const code = `FFVB-${clubNo}-${norm(nom)}`.slice(0, 60);
+    if (!salles.has(code)) salles.set(code, { code, nom, nomComplet: `${nom} (Gigean)`, adresse: a?.adresse || '', cp: a?.cp || '34770', ville: 'Gigean', lat: null, lon: null, aLocaliser: true });
+    return code;
+  };
   for (const entree of poules) {
-    if (entree.division) { await chargerCoupe({ ...entree, saisonFfvb, clubNo, gymDomicile, pdfjs, equipes, matchs, salles, resultats }); continue; }
+    if (entree.division) { await chargerCoupe({ ...entree, saisonFfvb, clubNo, gymDomicile, salleGigean, pdfjs, equipes, matchs, salles, resultats }); continue; }
     const { codent, poule } = entree;
     const urlPage = `${BASE}/resu/vbspo_calendrier.php?saison=${saisonFfvb}&codent=${codent}&poule=${poule}`;
     const page = await texte(urlPage);
@@ -196,7 +206,7 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
 
     // salle d'un match : salle du club recevant dans l'annuaire, sinon nom brut
     const salleDe = (clubRecevant, nomSalle) => {
-      if (clubRecevant === clubNo) return gymDomicile;
+      if (clubRecevant === clubNo) return salleGigean(nomSalle, adr?.get(clubNo));
       const liste = adr?.get(clubRecevant) || [];
       const s = liste.find(x => cleSalle(x.nom) === cleSalle(nomSalle)) || liste.find(x => cleSalle(x.nom).includes(cleSalle(nomSalle)) || cleSalle(nomSalle).includes(cleSalle(x.nom)));
       if (!s) return null;
@@ -258,7 +268,7 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
 
 // ---------- Coupe / Challenge de France jeunes : tours en triangulaires ----------
 // Une seule équipe par catégorie (ex. « M18 FEMININ ») : l'élimination en Coupe mène au Challenge, même groupe.
-async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDomicile, pdfjs, equipes, matchs, salles, resultats }) {
+async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDomicile, salleGigean, pdfjs, equipes, matchs, salles, resultats }) {
   const categorie = (/M\d{2}\s+(FEMININ|MASCULIN)/i.exec(titre) || [])[0] || division;
   const court = `Coupe/Challenge ${categorie.replace(/FEMININ/i, 'F').replace(/MASCULIN/i, 'M')}`;
   const code = `FFVB-CDF-${norm(categorie).toUpperCase()}`;
@@ -280,7 +290,7 @@ async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDo
     const recevant = (nomSalle && aLaSalle(clubNo) && clubNo) || clubs.find(no => no !== clubNo && nomSalle && aLaSalle(no)) || ls[0].EQA_no;
     const nomClub = no => { const l = ls.find(x => x.EQA_no === no || x.EQB_no === no); return l ? cleanSpaces(l.EQA_no === no ? l.EQA_nom : l.EQB_nom) : no; };
     let gym = null;
-    if (recevant === clubNo) gym = gymDomicile;
+    if (recevant === clubNo) gym = salleGigean(nomSalle, adr?.get(clubNo));
     else if (nomSalle) {
       const s = (adr?.get(recevant) || []).find(x => cleSalle(x.nom) === cleSalle(nomSalle)) || (adr?.get(recevant) || []).find(x => cleSalle(x.nom).includes(cleSalle(nomSalle)) || cleSalle(nomSalle).includes(cleSalle(x.nom)));
       if (s) {
