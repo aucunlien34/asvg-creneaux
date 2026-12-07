@@ -11,7 +11,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ['data/config.json', 'data/gymnases-verif.json', 'js/core.js', 'scripts/**', 'package.json', 'logos/**']
+    paths: ['data/config.json', 'data/gymnases-verif.json', 'js/core.js', 'js/visuels-gabarits.js', 'scripts/**', 'package.json', 'logos/**']
 
 permissions:
   contents: write
