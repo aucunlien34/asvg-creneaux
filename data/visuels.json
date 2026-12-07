@@ -1,7 +1,7 @@
 {
  "v": 2,
  "genere": "2026-12-07",
- "empreinte": "f7c41c74e1fdcfd9",
+ "empreinte": "754dd4bfde271148",
  "theme": "saison",
  "themeNom": "Saison",
  "semaine": "2026-11-30",
@@ -10,12 +10,22 @@
   {
    "fed": "FFVB",
    "fichiers": {
-    "sombre-rouge": "visuels/res-2026-11-30-ffvb-sombre-rouge.png",
-    "sombre-bleu": "visuels/res-2026-11-30-ffvb-sombre-bleu.png",
-    "clair-rouge": "visuels/res-2026-11-30-ffvb-clair-rouge.png",
-    "clair-bleu": "visuels/res-2026-11-30-ffvb-clair-bleu.png"
+    "sombre-rouge": "visuels/res-2026-11-30-ffvb-1-sombre-rouge.png",
+    "sombre-bleu": "visuels/res-2026-11-30-ffvb-1-sombre-bleu.png",
+    "clair-rouge": "visuels/res-2026-11-30-ffvb-1-clair-rouge.png",
+    "clair-bleu": "visuels/res-2026-11-30-ffvb-1-clair-bleu.png"
    },
    "matchs": 3
+  },
+  {
+   "fed": "FFVB",
+   "fichiers": {
+    "sombre-rouge": "visuels/res-2026-11-30-ffvb-2-sombre-rouge.png",
+    "sombre-bleu": "visuels/res-2026-11-30-ffvb-2-sombre-bleu.png",
+    "clair-rouge": "visuels/res-2026-11-30-ffvb-2-clair-rouge.png",
+    "clair-bleu": "visuels/res-2026-11-30-ffvb-2-clair-bleu.png"
+   },
+   "matchs": 2
   }
  ],
  "annonces": {
