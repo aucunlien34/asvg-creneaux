@@ -82,7 +82,13 @@ export function saisonBornes(s) { return { debut: `${s - 1}-09-01`, fin: `${s}-0
 // GPS calculé automatiquement par OpenStreetMap : souvent imprécis (rue voisine, entrée du complexe). La navigation
 // passe alors par une recherche « nom de la salle, adresse, ville », mieux résolue par Google Maps et Waze.
 // GPS de volley34, de la FFVB ou corrigé à la main : coordonnées utilisées telles quelles.
-export const gpsFiable = g => !!(g?.lat && g?.lon) && !/localis\S* avec OpenStreetMap|GPS OpenStreetMap/i.test(g.verification || '');
+// Salles reprises de l'annuaire de l'Hérault (Garby Volley) : recherche Google Maps aussi, sauf position vérifiée à la main.
+export const gpsFiable = g => {
+  if (!(g?.lat && g?.lon)) return false;
+  const v = g.verification || '';
+  if (/à la main|donnée par/i.test(v)) return true;
+  return !/localis\S* avec OpenStreetMap|GPS OpenStreetMap|Annuaire des salles de l'Hérault/i.test(v);
+};
 export const gymRecherche = g => cleanSpaces([g.nom, gymAdresse(g)].filter(Boolean).join(', '));
 export function gymLien(g, type) {
   if (!g) return null;
