@@ -1,116 +1,27 @@
 {
  "v": 2,
  "genere": "2026-12-07",
- "empreinte": "c46e5d4ad6d8e4ec",
+ "empreinte": "f7c41c74e1fdcfd9",
  "theme": "saison",
  "themeNom": "Saison",
  "semaine": "2026-11-30",
  "fin": "2026-12-06",
  "images": [
   {
-   "fed": "FSGT",
-   "fichiers": {
-    "sombre-rouge": "visuels/res-2026-11-30-fsgt-sombre-rouge.png",
-    "sombre-bleu": "visuels/res-2026-11-30-fsgt-sombre-bleu.png",
-    "clair-rouge": "visuels/res-2026-11-30-fsgt-clair-rouge.png",
-    "clair-bleu": "visuels/res-2026-11-30-fsgt-clair-bleu.png"
-   },
-   "matchs": 1
-  },
-  {
    "fed": "FFVB",
    "fichiers": {
-    "sombre-rouge": "visuels/res-2026-11-30-ffvb-1-sombre-rouge.png",
-    "sombre-bleu": "visuels/res-2026-11-30-ffvb-1-sombre-bleu.png",
-    "clair-rouge": "visuels/res-2026-11-30-ffvb-1-clair-rouge.png",
-    "clair-bleu": "visuels/res-2026-11-30-ffvb-1-clair-bleu.png"
+    "sombre-rouge": "visuels/res-2026-11-30-ffvb-sombre-rouge.png",
+    "sombre-bleu": "visuels/res-2026-11-30-ffvb-sombre-bleu.png",
+    "clair-rouge": "visuels/res-2026-11-30-ffvb-clair-rouge.png",
+    "clair-bleu": "visuels/res-2026-11-30-ffvb-clair-bleu.png"
    },
-   "matchs": 4
-  },
-  {
-   "fed": "FFVB",
-   "fichiers": {
-    "sombre-rouge": "visuels/res-2026-11-30-ffvb-2-sombre-rouge.png",
-    "sombre-bleu": "visuels/res-2026-11-30-ffvb-2-sombre-bleu.png",
-    "clair-rouge": "visuels/res-2026-11-30-ffvb-2-clair-rouge.png",
-    "clair-bleu": "visuels/res-2026-11-30-ffvb-2-clair-bleu.png"
-   },
-   "matchs": 4
-  },
-  {
-   "fed": "FFVB",
-   "fichiers": {
-    "sombre-rouge": "visuels/res-2026-11-30-ffvb-3-sombre-rouge.png",
-    "sombre-bleu": "visuels/res-2026-11-30-ffvb-3-sombre-bleu.png",
-    "clair-rouge": "visuels/res-2026-11-30-ffvb-3-clair-rouge.png",
-    "clair-bleu": "visuels/res-2026-11-30-ffvb-3-clair-bleu.png"
-   },
-   "matchs": 4
+   "matchs": 3
   }
  ],
  "annonces": {
   "semaine": "2026-12-07",
   "fin": "2026-12-13",
-  "recap": [
-   {
-    "fichiers": {
-     "sombre-rouge": "visuels/ann-2026-12-07-recap-sombre-rouge.png",
-     "sombre-bleu": "visuels/ann-2026-12-07-recap-sombre-bleu.png",
-     "clair-rouge": "visuels/ann-2026-12-07-recap-clair-rouge.png",
-     "clair-bleu": "visuels/ann-2026-12-07-recap-clair-bleu.png"
-    },
-    "matchs": 4
-   }
-  ],
-  "affiches": [
-   {
-    "code": "2027-M000399",
-    "date": "2026-12-08",
-    "heure": "20:00",
-    "titre": "FSGT · 5A Paf Attack! – Club Dorothée",
-    "fichiers": {
-     "sombre-rouge": "visuels/ann-2026-12-07-2027m000399-sombre-rouge.png",
-     "sombre-bleu": "visuels/ann-2026-12-07-2027m000399-sombre-bleu.png",
-     "clair-rouge": "visuels/ann-2026-12-07-2027m000399-clair-rouge.png",
-     "clair-bleu": "visuels/ann-2026-12-07-2027m000399-clair-bleu.png"
-    }
-   },
-   {
-    "code": "2027-M000204",
-    "date": "2026-12-10",
-    "heure": "20:30",
-    "titre": "FSGT · 5 – Vachatak",
-    "fichiers": {
-     "sombre-rouge": "visuels/ann-2026-12-07-2027m000204-sombre-rouge.png",
-     "sombre-bleu": "visuels/ann-2026-12-07-2027m000204-sombre-bleu.png",
-     "clair-rouge": "visuels/ann-2026-12-07-2027m000204-clair-rouge.png",
-     "clair-bleu": "visuels/ann-2026-12-07-2027m000204-clair-bleu.png"
-    }
-   },
-   {
-    "code": "2027-M000527",
-    "date": "2026-12-10",
-    "heure": "21:00",
-    "titre": "FSGT · 2 – WASHS",
-    "fichiers": {
-     "sombre-rouge": "visuels/ann-2026-12-07-2027m000527-sombre-rouge.png",
-     "sombre-bleu": "visuels/ann-2026-12-07-2027m000527-sombre-bleu.png",
-     "clair-rouge": "visuels/ann-2026-12-07-2027m000527-clair-rouge.png",
-     "clair-bleu": "visuels/ann-2026-12-07-2027m000527-clair-bleu.png"
-    }
-   },
-   {
-    "code": "RFU007-CDF",
-    "date": "2026-12-13",
-    "heure": "11:00",
-    "titre": "M18 F · ASVG – NARBONNE VOLLEY / U.S. PONTET VOLLEY AVENIR",
-    "fichiers": {
-     "sombre-rouge": "visuels/ann-2026-12-07-rfu007cdf-sombre-rouge.png",
-     "sombre-bleu": "visuels/ann-2026-12-07-rfu007cdf-sombre-bleu.png",
-     "clair-rouge": "visuels/ann-2026-12-07-rfu007cdf-clair-rouge.png",
-     "clair-bleu": "visuels/ann-2026-12-07-rfu007cdf-clair-bleu.png"
-    }
-   }
-  ]
+  "recap": [],
+  "affiches": []
  }
 }
