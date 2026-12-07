@@ -270,6 +270,18 @@
      },
      {
       "rang": 2,
+      "nom": "AVGM/Barbies Barbues",
+      "pts": 14,
+      "j": 5,
+      "g": 4,
+      "p": 1,
+      "f": 0,
+      "ds": 7,
+      "dp": 39,
+      "nous": false
+     },
+     {
+      "rang": 3,
       "nom": "VCCV/Kiss Cool",
       "pts": 12,
       "j": 5,
@@ -278,18 +290,6 @@
       "f": 0,
       "ds": 7,
       "dp": 76,
-      "nous": false
-     },
-     {
-      "rang": 3,
-      "nom": "AVGM/Barbies Barbues",
-      "pts": 11,
-      "j": 4,
-      "g": 3,
-      "p": 1,
-      "f": 0,
-      "ds": 6,
-      "dp": 33,
       "nous": false
      },
      {
@@ -343,13 +343,13 @@
      {
       "rang": 8,
       "nom": "ASVG/Vachatak",
-      "pts": 0,
-      "j": 4,
+      "pts": 2,
+      "j": 5,
       "g": 0,
-      "p": 4,
+      "p": 5,
       "f": 0,
-      "ds": -12,
-      "dp": -91,
+      "ds": -13,
+      "dp": -97,
       "nous": true
      }
     ],
@@ -401,6 +401,18 @@
       "code": "2027-M000198",
       "date": "2026-11-26",
       "heure": "20:15"
+     },
+     {
+      "journee": "J5",
+      "dom": "ASVG/Vachatak",
+      "ext": "AVGM/Barbies Barbues",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-27 26-24 25-21 23-25 07-15",
+      "brut": "",
+      "code": "2027-M000201",
+      "date": "2026-12-02",
+      "heure": "20:30"
      }
     ],
     "nomClassement": "ASVG/Vachatak"

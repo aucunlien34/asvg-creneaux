@@ -1,12 +1,22 @@
 {
  "v": 2,
  "genere": "2026-12-07",
- "empreinte": "8abb781ed61dc09a",
+ "empreinte": "c46e5d4ad6d8e4ec",
  "theme": "saison",
  "themeNom": "Saison",
  "semaine": "2026-11-30",
  "fin": "2026-12-06",
  "images": [
+  {
+   "fed": "FSGT",
+   "fichiers": {
+    "sombre-rouge": "visuels/res-2026-11-30-fsgt-sombre-rouge.png",
+    "sombre-bleu": "visuels/res-2026-11-30-fsgt-sombre-bleu.png",
+    "clair-rouge": "visuels/res-2026-11-30-fsgt-clair-rouge.png",
+    "clair-bleu": "visuels/res-2026-11-30-fsgt-clair-bleu.png"
+   },
+   "matchs": 1
+  },
   {
    "fed": "FFVB",
    "fichiers": {
