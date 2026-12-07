@@ -82,8 +82,10 @@ DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
  e · Occitanie Est\nASLJCROIX ARGENT MONTPELLIER 3 reçoit ASVG/Régionale
   2 Féminine\nLieu : GYMNASE ALAIN COLAS (MONTPELLIER)\nAdresse : 222 RUE 
  DE L'ARNEL\, 34070 MONTPELLIER\nGoogle Maps : https://www.google.com/maps/
- search/?api=1&query=43.590153\,3.868275\nWaze : https://waze.com/ul?ll=43.
- 590153\,3.868275&navigate=yes\nCode match : RFB024
+ search/?api=1&query=GYMNASE%20ALAIN%20COLAS%2C%20222%20RUE%20DE%20L'ARNEL%
+ 2C%2034070%20MONTPELLIER\nWaze : https://waze.com/ul?q=GYMNASE%20ALAIN%20C
+ OLAS%2C%20222%20RUE%20DE%20L'ARNEL%2C%2034070%20MONTPELLIER&navigate=yes\n
+ Code match : RFB024
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Régionale 2 Féminine vs ASLJCROIX ARGENT MONTPELLIER
@@ -122,9 +124,10 @@ GEO:43.815696;4.330324
 DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
  e · Occitanie Est\nNIMES VOLLEY-BALL 2 reçoit ASVG/Régionale 2 Féminin
  e\nLieu : GYMNASE GASTON LESSUT (NIMES)\nAdresse : 102 RUE MASCARD\, 30900
-  NIMES\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.8
- 15696\,4.330324\nWaze : https://waze.com/ul?ll=43.815696\,4.330324&navigat
- e=yes\nCode match : RFB041
+  NIMES\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=GYMN
+ ASE%20GASTON%20LESSUT%2C%20102%20RUE%20MASCARD%2C%2030900%20NIMES\nWaze : 
+ https://waze.com/ul?q=GYMNASE%20GASTON%20LESSUT%2C%20102%20RUE%20MASCARD%2
+ C%2030900%20NIMES&navigate=yes\nCode match : RFB041
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Régionale 2 Féminine vs NIMES VOLLEY-BALL 2 (FFVB)
@@ -164,8 +167,10 @@ DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
  e · Occitanie Est\nBEZIERS VOLLEY 4 reçoit ASVG/Régionale 2 Féminine\n
  Lieu : GYMNASE LA PRESIDENTE (BEZIERS)\nAdresse : AVENUE PIERRE DE COUBERT
  IN\, 34500 BEZIERS\nGoogle Maps : https://www.google.com/maps/search/?api=
- 1&query=43.337698\,3.193918\nWaze : https://waze.com/ul?ll=43.337698\,3.19
- 3918&navigate=yes\nCode match : RFB058
+ 1&query=GYMNASE%20LA%20PRESIDENTE%2C%20AVENUE%20PIERRE%20DE%20COUBERTIN%2C
+ %2034500%20BEZIERS\nWaze : https://waze.com/ul?q=GYMNASE%20LA%20PRESIDENTE
+ %2C%20AVENUE%20PIERRE%20DE%20COUBERTIN%2C%2034500%20BEZIERS&navigate=yes\n
+ Code match : RFB058
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Régionale 2 Féminine vs BEZIERS VOLLEY 4 (FFVB)
@@ -206,8 +211,10 @@ DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
  e · Occitanie Est\nPERPIGNAN ROUSSILLON V.B 2 reçoit ASVG/Régionale 2 F
  éminine\nLieu : GYMNASE ALSINA (PERPIGNAN)\nAdresse : 20 AVENUE DU PRESID
  ENT DOUMER\, 66000 PERPIGNAN\nGoogle Maps : https://www.google.com/maps/se
- arch/?api=1&query=42.693629\,2.885336\nWaze : https://waze.com/ul?ll=42.69
- 3629\,2.885336&navigate=yes\nCode match : RFB075
+ arch/?api=1&query=GYMNASE%20ALSINA%2C%2020%20AVENUE%20DU%20PRESIDENT%20DOU
+ MER%2C%2066000%20PERPIGNAN\nWaze : https://waze.com/ul?q=GYMNASE%20ALSINA%
+ 2C%2020%20AVENUE%20DU%20PRESIDENT%20DOUMER%2C%2066000%20PERPIGNAN&navigate
+ =yes\nCode match : RFB075
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Régionale 2 Féminine vs PERPIGNAN ROUSSILLON V.B 2 (
@@ -250,8 +257,10 @@ DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
  e · Occitanie Est\nNARBONNE VOLLEY reçoit ASVG/Régionale 2 Féminine\nL
  ieu : PALAIS DU TRAVAIL (NARBONNE)\nAdresse : 1 BOULEVARD FREDERIC MISTRAL
  \, 11100 NARBONNE\nGoogle Maps : https://www.google.com/maps/search/?api=1
- &query=43.190164\,3.0055\nWaze : https://waze.com/ul?ll=43.190164\,3.0055&
- navigate=yes\nCode match : RFB092
+ &query=PALAIS%20DU%20TRAVAIL%2C%201%20BOULEVARD%20FREDERIC%20MISTRAL%2C%20
+ 11100%20NARBONNE\nWaze : https://waze.com/ul?q=PALAIS%20DU%20TRAVAIL%2C%20
+ 1%20BOULEVARD%20FREDERIC%20MISTRAL%2C%2011100%20NARBONNE&navigate=yes\nCod
+ e match : RFB092
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Régionale 2 Féminine vs NARBONNE VOLLEY (FFVB)
@@ -291,8 +300,10 @@ DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
  e · Occitanie Est\nALES AGGLO VOLLEY BALL reçoit ASVG/Régionale 2 Fémi
  nine\nLieu : GYMNASE DE LA PRAIRIE (ALES)\nAdresse : 177 CHEMIN DES SPORTS
  \, 30100 ALES\nGoogle Maps : https://www.google.com/maps/search/?api=1&que
- ry=44.119603\,4.088748\nWaze : https://waze.com/ul?ll=44.119603\,4.088748&
- navigate=yes\nCode match : RFB126
+ ry=GYMNASE%20DE%20LA%20PRAIRIE%2C%20177%20CHEMIN%20DES%20SPORTS%2C%2030100
+ %20ALES\nWaze : https://waze.com/ul?q=GYMNASE%20DE%20LA%20PRAIRIE%2C%20177
+ %20CHEMIN%20DES%20SPORTS%2C%2030100%20ALES&navigate=yes\nCode match : RFB1
+ 26
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Régionale 2 Féminine vs ALES AGGLO VOLLEY BALL (FFVB
@@ -332,9 +343,10 @@ GEO:43.409352;3.699162
 DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Régionale 2 Féminin
  e · Occitanie Est\nSETE VOLLEY-BALL CLUB reçoit ASVG/Régionale 2 Fémin
  ine\nLieu : GYMNASE FERRARI (SETE)\nAdresse : 2 RUE BAUDIN\, 34200 SETE\nG
- oogle Maps : https://www.google.com/maps/search/?api=1&query=43.409352\,3.
- 699162\nWaze : https://waze.com/ul?ll=43.409352\,3.699162&navigate=yes\nCo
- de match : RFB143
+ oogle Maps : https://www.google.com/maps/search/?api=1&query=GYMNASE%20FER
+ RARI%2C%202%20RUE%20BAUDIN%2C%2034200%20SETE\nWaze : https://waze.com/ul?q
+ =GYMNASE%20FERRARI%2C%202%20RUE%20BAUDIN%2C%2034200%20SETE&navigate=yes\nC
+ ode match : RFB143
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Régionale 2 Féminine vs SETE VOLLEY-BALL CLUB (FFVB)

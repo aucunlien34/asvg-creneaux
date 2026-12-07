@@ -55,9 +55,10 @@ GEO:43.190164;3.0055
 DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Minimes féminines ·
   Hérault\nNARBONNE reçoit ASVG/Minimes Féminines\nLieu : PALAIS DU TRAV
  AIL (NARBONNE)\nAdresse : 1 BOULEVARD FREDERIC MISTRAL\, 11100 NARBONNE\nG
- oogle Maps : https://www.google.com/maps/search/?api=1&query=43.190164\,3.
- 0055\nWaze : https://waze.com/ul?ll=43.190164\,3.0055&navigate=yes\nCode m
- atch : MFBA006
+ oogle Maps : https://www.google.com/maps/search/?api=1&query=PALAIS%20DU%2
+ 0TRAVAIL%2C%201%20BOULEVARD%20FREDERIC%20MISTRAL%2C%2011100%20NARBONNE\nWa
+ ze : https://waze.com/ul?q=PALAIS%20DU%20TRAVAIL%2C%201%20BOULEVARD%20FRED
+ ERIC%20MISTRAL%2C%2011100%20NARBONNE&navigate=yes\nCode match : MFBA006
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Minimes Féminines vs NARBONNE (FFVB)

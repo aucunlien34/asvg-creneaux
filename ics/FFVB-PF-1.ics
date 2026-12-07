@@ -38,9 +38,10 @@ DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Poussin(e)s · platea
  ux Hérault\nPlateau à MAUGUIO : Poussines/Mixtes 2\, ARAGO SETE mixte\, 
  MAUGUIO\, BEZIERS MARAUSSAN\, ARAGO SETE 1\nLieu : GYMNASE ETANG DE L'OR (
  MAUGUIO)\nAdresse : RUE ALEXANDRE DUMAS\, 34130 MAUGUIO\nGoogle Maps : htt
- ps://www.google.com/maps/search/?api=1&query=43.611268\,4.008909\nWaze : h
- ttps://waze.com/ul?ll=43.611268\,4.008909&navigate=yes\nCode match : PF1A0
- 01-PF-1
+ ps://www.google.com/maps/search/?api=1&query=GYMNASE%20ETANG%20DE%20L'OR%2
+ C%20RUE%20ALEXANDRE%20DUMAS%2C%2034130%20MAUGUIO\nWaze : https://waze.com/
+ ul?q=GYMNASE%20ETANG%20DE%20L'OR%2C%20RUE%20ALEXANDRE%20DUMAS%2C%2034130%2
+ 0MAUGUIO&navigate=yes\nCode match : PF1A001-PF-1
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Poussines/Mixtes 1 vs Plateau à MAUGUIO : Poussines/M

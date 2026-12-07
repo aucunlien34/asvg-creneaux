@@ -63,8 +63,10 @@ DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Coupe puis Challenge
  TE VOLLEY-BALL CLUB : SETE VOLLEY-BALL CLUB\, M.J.C. COURSAN\nLieu : GYMNA
  SE DU LIDO (SETE)\nAdresse : Complexe sportif du Lido\, Boulevard Joliot-C
  urie\, 34200 SETE\nGoogle Maps : https://www.google.com/maps/search/?api=1
- &query=43.395586\,3.664962\nWaze : https://waze.com/ul?ll=43.395586\,3.664
- 962&navigate=yes\nCode match : RFT001-CDF
+ &query=GYMNASE%20DU%20LIDO%2C%20Complexe%20sportif%20du%20Lido%2C%20Boulev
+ ard%20Joliot-Curie%2C%2034200%20SETE\nWaze : https://waze.com/ul?q=GYMNASE
+ %20DU%20LIDO%2C%20Complexe%20sportif%20du%20Lido%2C%20Boulevard%20Joliot-C
+ urie%2C%2034200%20SETE&navigate=yes\nCode match : RFT001-CDF
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Coupe/Challenge M18 F vs Challenge de France · tour 1
@@ -88,8 +90,10 @@ DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Coupe puis Challenge
  (triangulaire) à UNION SPORTIVE ROUBIANAISE : CASTRES MASSAGUEL VOLLEY BA
  LL CLUB\, UNION SPORTIVE ROUBIANAISE\nLieu : SALLE MUNICIPALE (ROUBIA)\nAd
  resse : AVENUE DES LOISIRS\, 11200 ROUBIA\nGoogle Maps : https://www.googl
- e.com/maps/search/?api=1&query=43.246057\,2.794862\nWaze : https://waze.co
- m/ul?ll=43.246057\,2.794862&navigate=yes\nCode match : RG4002-CDF
+ e.com/maps/search/?api=1&query=SALLE%20MUNICIPALE%2C%20AVENUE%20DES%20LOIS
+ IRS%2C%2011200%20ROUBIA\nWaze : https://waze.com/ul?q=SALLE%20MUNICIPALE%2
+ C%20AVENUE%20DES%20LOISIRS%2C%2011200%20ROUBIA&navigate=yes\nCode match : 
+ RG4002-CDF
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏰? 🚗 EXT Coupe/Challenge M18 F vs Challenge de France · t
@@ -113,8 +117,10 @@ DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Coupe puis Challenge de F
  (triangulaire) : NARBONNE VOLLEY\, U.S. PONTET VOLLEY AVENIR\nLieu : COMPL
  EXE SPORTIF LOUIS BOUDOU (Marseillan)\nAdresse : Chemin de Trinquat\, 3434
  0 Marseillan\nGoogle Maps : https://www.google.com/maps/search/?api=1&quer
- y=43.363294\,3.522303\nWaze : https://waze.com/ul?ll=43.363294\,3.522303&n
- avigate=yes\nCode match : RFU007-CDF
+ y=Complexe%20sportif%20Louis%20Boudou%2C%20Chemin%20de%20Trinquat%2C%20343
+ 40%20Marseillan\nWaze : https://waze.com/ul?q=Complexe%20sportif%20Louis%2
+ 0Boudou%2C%20Chemin%20de%20Trinquat%2C%2034340%20Marseillan&navigate=yes\n
+ Code match : RFU007-CDF
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🏠 DOM Coupe/Challenge M18 F vs Challenge de France · tour 3

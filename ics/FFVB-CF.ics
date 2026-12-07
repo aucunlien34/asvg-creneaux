@@ -35,8 +35,9 @@ GEO:43.648161;3.942075
 DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Juniors/Cadettes · H
  érault\nLE CRES reçoit ASVG/Juniors Cadettes\nLieu : GYMNASE JEAN MOULIN
   (LE CRES)\nAdresse : 34920 LE CRES\nGoogle Maps : https://www.google.com/
- maps/search/?api=1&query=43.648161\,3.942075\nWaze : https://waze.com/ul?l
- l=43.648161\,3.942075&navigate=yes\nCode match : CFCA003
+ maps/search/?api=1&query=GYMNASE%20JEAN%20MOULIN%2C%2034920%20LE%20CRES\nW
+ aze : https://waze.com/ul?q=GYMNASE%20JEAN%20MOULIN%2C%2034920%20LE%20CRES
+ &navigate=yes\nCode match : CFCA003
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Juniors Cadettes vs LE CRES (FFVB)
@@ -54,8 +55,9 @@ GEO:43.409352;3.699162
 DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Juniors/Cadettes · H
  érault\nSETE VBC junior reçoit ASVG/Juniors Cadettes\nLieu : GYMNASE FER
  RARI (SETE)\nAdresse : 2 RUE BAUDIN\, 34200 SETE\nGoogle Maps : https://ww
- w.google.com/maps/search/?api=1&query=43.409352\,3.699162\nWaze : https://
- waze.com/ul?ll=43.409352\,3.699162&navigate=yes\nCode match : CFCA005
+ w.google.com/maps/search/?api=1&query=GYMNASE%20FERRARI%2C%202%20RUE%20BAU
+ DIN%2C%2034200%20SETE\nWaze : https://waze.com/ul?q=GYMNASE%20FERRARI%2C%2
+ 02%20RUE%20BAUDIN%2C%2034200%20SETE&navigate=yes\nCode match : CFCA005
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Juniors Cadettes vs SETE VBC junior (FFVB)
@@ -75,8 +77,10 @@ DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Juniors/Cadettes · H
  érault\nMONTPELLIER CASTELNAU VB 1 reçoit ASVG/Juniors Cadettes\nLieu : 
  SALLE MARIE AMELIE LE FUR (CASTELNAU LE LEZ)\nAdresse : 515 AV. DE LA MONN
  AIE\, 34170 CASTELNAU LE LEZ\nGoogle Maps : https://www.google.com/maps/se
- arch/?api=1&query=43.645527\,3.91535\nWaze : https://waze.com/ul?ll=43.645
- 527\,3.91535&navigate=yes\nCode match : CFCA008
+ arch/?api=1&query=SALLE%20MARIE%20AMELIE%20LE%20FUR%2C%20515%20AV.%20DE%20
+ LA%20MONNAIE%2C%2034170%20CASTELNAU%20LE%20LEZ\nWaze : https://waze.com/ul
+ ?q=SALLE%20MARIE%20AMELIE%20LE%20FUR%2C%20515%20AV.%20DE%20LA%20MONNAIE%2C
+ %2034170%20CASTELNAU%20LE%20LEZ&navigate=yes\nCode match : CFCA008
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚗 EXT Juniors Cadettes vs MONTPELLIER CASTELNAU VB 1 (FFVB)
