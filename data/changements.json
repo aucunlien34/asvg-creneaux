@@ -81,22 +81,6 @@
   "apres": {
    "date": "2026-12-13",
    "heure": "11:00",
-   "lieu": "COMPLEXE SPORTIF LOUIS BOUDOU (Gigean)"
-  },
-  "match": "ASVG/Coupe/Challenge M18 F – Challenge de France · tour 3 (triangulaire) : NARBONNE VOLLEY, U.S. PONTET VOLLEY AVENIR"
- },
- {
-  "detecte": "2026-12-07",
-  "code": "RFU007-CDF",
-  "type": "modifie",
-  "avant": {
-   "date": "2026-12-13",
-   "heure": "11:00",
-   "lieu": "COMPLEXE SPORTIF LOUIS BOUDOU (Gigean)"
-  },
-  "apres": {
-   "date": "2026-12-13",
-   "heure": "11:00",
    "lieu": "COMPLEXE SPORTIF LOUIS BOUDOU (Marseillan)"
   },
   "match": "ASVG/Coupe/Challenge M18 F – Challenge de France · tour 3 (triangulaire) : NARBONNE VOLLEY, U.S. PONTET VOLLEY AVENIR"
