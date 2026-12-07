@@ -87,7 +87,9 @@ const heureTxt = h => h ? h.replace(':', 'h') : '';
  * Une ligne par score (une triangulaire de coupe donne deux lignes) ; doublons retirés
  * (derby entre deux équipes ASVG, plateau commun à deux équipes).
  */
+const choisies = config => config.visuels?.equipes?.length ? new Set(config.visuels.equipes) : null;
 export function lignesResultats({ saisonData, resultats, config = {}, fed, debut, fin }) {
+  const sel = choisies(config);
   const eqs = new Map(saisonData.equipes.map(e => [e.code, e]));
   const parCode = new Map(saisonData.matchs.map(m => [m.code, m]));
   const vus = new Set(), lignes = [];
@@ -98,6 +100,7 @@ export function lignesResultats({ saisonData, resultats, config = {}, fed, debut
         const m = parCode.get(r.code);
         const eq = (m && [m.dom?.code, m.ext?.code].map(c => eqs.get(c)).find(Boolean)) || eqs.get(codeEq);
         if (!eq || eq.fed !== fed) continue;
+        if (sel && !sel.has(eq.code) && !(m && (sel.has(m.dom?.code) || sel.has(m.ext?.code)))) continue;
         const cle = [r.code, r.date, norm(r.dom), norm(r.ext), r.sd, r.se].join('|');
         if (vus.has(cle)) continue;
         vus.add(cle);
@@ -132,9 +135,11 @@ export function lignesAnnonces({ saisonData, config = {}, debut, fin }) {
   const eqs = new Map(saisonData.equipes.map(e => [e.code, e]));
   const parCode = new Map(saisonData.matchs.map(m => [m.code, m]));
   const annules = matchsAnnules(config, parCode);
+  const sel = choisies(config);
   const vus = new Set(), lignes = [];
   for (const m of saisonData.matchs) {
     if (m.date < debut || m.date > fin || annules.has(m.code)) continue;
+    if (sel && !sel.has(m.dom.code) && !sel.has(m.ext.code)) continue;
     const eqD = eqs.get(m.dom.code), eqE = eqs.get(m.ext.code);
     const eq = eqD || eqE;
     if (!eq) continue;

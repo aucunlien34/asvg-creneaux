@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.16.4';
+const VERSION = '1.17.0';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -571,6 +571,21 @@ function carteWhatsapp() {
     <a class="btn bleu" href="https://wa.me/?text=${encodeURIComponent(texte)}" target="_blank" rel="noopener">WhatsApp</a></div>` : '<div class="vide">Aucun match cette semaine-là.</div>'}
   </details>`;
 }
+// Visuels limités à certaines équipes : choix local puis « Générer » (config.visuels.equipes, absent = tout le club)
+function equipesVisuelsPub() { return S.configPub.visuels?.equipes || []; }
+function carteEquipesVisuels() {
+  const pub = equipesVisuelsPub();
+  const sel = S.selVisuels || pub;
+  const change = [...sel].sort().join() !== [...pub].sort().join();
+  const nom = c => S.equipesByCode.get(c)?.court || c;
+  const resume = pub.length ? pub.map(nom).join(', ') : 'tout le club';
+  const feds = ['FSGT', 'FFVB'].filter(f => S.data.equipes.some(e => (e.fed || 'FSGT') === f));
+  return `<details class="carte"${S.selVisuels ? ' open' : ''}><summary>🎯 Équipes des visuels : ${esc(resume)}</summary>
+    <p class="muted">Cochez les équipes à mettre dans les images (annonces et résultats), puis « Générer ». Aucune cochée = tout le club.</p>
+    ${feds.map(f => `<div class="chips"><span class="muted" style="align-self:center">${f}</span>${S.data.equipes.filter(e => (e.fed || 'FSGT') === f).map(e => `<button class="chip ${sel.includes(e.code) ? 'actif' : ''}" data-act="selEquipeVisuel" data-code="${e.code}">${esc(e.court)}</button>`).join('')}</div>`).join('')}
+    <div class="btns"><button class="btn principal" data-act="genererVisuels"${change ? '' : ' disabled'}>🎨 Générer les visuels</button>${sel.length ? '<button class="btn" data-act="selEquipeVisuel" data-code="">Tout le club</button>' : ''}</div>
+  </details>`;
+}
 function vVisuels() {
   const V = visuelsV2();
   const onglet = LS.get('visuelOnglet', 'annonces');
@@ -581,6 +596,7 @@ function vVisuels() {
     ${carteMessages()}
     ${carteWhatsapp()}
     <h3>Visuels</h3>
+    ${carteEquipesVisuels()}
     <div class="bascule"><button class="${onglet === 'annonces' ? 'actif' : ''}" data-act="ongletVisuel" data-v="annonces">Annonces de la semaine</button><button class="${onglet === 'resultats' ? 'actif ext' : ''}" data-act="ongletVisuel" data-v="resultats">Résultats</button></div>
     <div class="carte"><div class="ligne"><strong>Fond</strong><span class="chips">${puce('fond', 'clair', '☀️ Clair', fond === 'clair')}${puce('fond', 'sombre', '🌙 Sombre', fond === 'sombre')}</span></div>
     <div class="ligne"><strong>Couleur</strong><span class="chips">${puce('couleur', 'rouge', '🔴 Rouge', couleur === 'rouge')}${puce('couleur', 'bleu', '🔵 Bleu', couleur === 'bleu')}</span></div>
@@ -1761,6 +1777,17 @@ const ACTIONS = {
     const oui = !S.config.visuels?.amicaux;
     enregistrerDirect(c => { c.visuels = { ...(c.visuels || {}) }; if (oui) c.visuels.amicaux = true; else delete c.visuels.amicaux; },
       `Amicaux ${oui ? 'ajoutés aux' : 'retirés des'} annonces ✔ (images refaites dans 3 minutes environ)`, true);
+  },
+  selEquipeVisuel: d => {
+    const sel = [...(S.selVisuels || equipesVisuelsPub())];
+    S.selVisuels = !d.code ? [] : sel.includes(d.code) ? sel.filter(c => c !== d.code) : [...sel, d.code];
+    rendre();
+  },
+  genererVisuels: async () => {
+    const sel = S.selVisuels || [];
+    const ok = await enregistrerDirect(c => { c.visuels = { ...(c.visuels || {}) }; if (sel.length) c.visuels.equipes = sel; else delete c.visuels.equipes; },
+      `Visuels ${sel.length ? `de ${sel.length} équipe${sel.length > 1 ? 's' : ''}` : 'du club'} en cours de fabrication ✔ (3 minutes environ)`, true);
+    if (ok) { S.selVisuels = null; rendre(); }
   },
   themeVisuel: d => enregistrerDirect(c => { c.visuels = { ...(c.visuels || {}), theme: d.v }; if (d.v === 'auto') delete c.visuels.theme; }, `Thème des visuels : ${THEMES_VISUELS[d.v]} ✔ (images refaites dans 3 minutes environ)`, true),
   publier, annulerBrouillon, fermerModal,
