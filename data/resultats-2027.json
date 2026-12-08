@@ -129,6 +129,96 @@
       "heure": "20:30"
      }
     ],
+    "autres": [
+     {
+      "journee": "J2",
+      "dom": "CLAPIERS/What’s the FOX",
+      "ext": "VCV/Jack'Ass",
+      "sd": 0,
+      "se": 3,
+      "detail": "05-25 18-25 17-25",
+      "brut": "",
+      "date": "2026-11-09",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J1",
+      "dom": "VCV/Jack'Ass",
+      "ext": "VCCV/Les nouveaux",
+      "sd": 2,
+      "se": 3,
+      "detail": "16-25 14-25 25-19 25-23 13-15",
+      "brut": "",
+      "date": "2026-11-10",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J3",
+      "dom": "VCCV/Les nouveaux",
+      "ext": "CLAPIERS/What’s the FOX",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-09 25-12 25-19",
+      "brut": "",
+      "date": "2026-11-19",
+      "heure": "20:15"
+     },
+     {
+      "journee": "J3",
+      "dom": "VCV/Jack'Ass",
+      "ext": "VLM/5A Paf Attack!",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-09 25-14 25-12",
+      "brut": "",
+      "date": "2026-11-19",
+      "heure": "20:45"
+     },
+     {
+      "journee": "J4",
+      "dom": "VLM/5A Paf Attack!",
+      "ext": "VCCV/Les nouveaux",
+      "sd": 0,
+      "se": 3,
+      "detail": "08-25 24-26 18-25",
+      "brut": "",
+      "date": "2026-11-24",
+      "heure": "20:00"
+     },
+     {
+      "journee": "J4",
+      "dom": "ASVG/NEW TEAM ONTHE BLOCK",
+      "ext": "VCV/Jack'Ass",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-15 22-25 25-14 25-07",
+      "brut": "",
+      "date": "2026-11-25",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J5",
+      "dom": "CLAPIERS/What’s the FOX",
+      "ext": "VLM/5A Paf Attack!",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-22 25-20 23-25 25-23",
+      "brut": "",
+      "date": "2026-11-30",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J5",
+      "dom": "VCV/Jack'Ass",
+      "ext": "ASV2M/Money Time",
+      "sd": 1,
+      "se": 3,
+      "detail": "26-24 16-25 22-25 14-25",
+      "brut": "",
+      "date": "2026-12-03",
+      "heure": "20:45"
+     }
+    ],
     "nomClassement": "ASVG/Club Dorothée"
    }
   ],
@@ -246,6 +336,107 @@
       "code": "2027-M000422",
       "date": "2026-11-25",
       "heure": "20:30"
+     }
+    ],
+    "autres": [
+     {
+      "journee": "J2",
+      "dom": "CLAPIERS/What’s the FOX",
+      "ext": "VCV/Jack'Ass",
+      "sd": 0,
+      "se": 3,
+      "detail": "05-25 18-25 17-25",
+      "brut": "",
+      "date": "2026-11-09",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J1",
+      "dom": "VCV/Jack'Ass",
+      "ext": "VCCV/Les nouveaux",
+      "sd": 2,
+      "se": 3,
+      "detail": "16-25 14-25 25-19 25-23 13-15",
+      "brut": "",
+      "date": "2026-11-10",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J3",
+      "dom": "ASV2M/Money Time",
+      "ext": "ASVG/Club Dorothée",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-18 26-24 21-25 16-25 09-15",
+      "brut": "",
+      "date": "2026-11-19",
+      "heure": "20:15"
+     },
+     {
+      "journee": "J3",
+      "dom": "VCCV/Les nouveaux",
+      "ext": "CLAPIERS/What’s the FOX",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-09 25-12 25-19",
+      "brut": "",
+      "date": "2026-11-19",
+      "heure": "20:15"
+     },
+     {
+      "journee": "J3",
+      "dom": "VCV/Jack'Ass",
+      "ext": "VLM/5A Paf Attack!",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-09 25-14 25-12",
+      "brut": "",
+      "date": "2026-11-19",
+      "heure": "20:45"
+     },
+     {
+      "journee": "J4",
+      "dom": "VLM/5A Paf Attack!",
+      "ext": "VCCV/Les nouveaux",
+      "sd": 0,
+      "se": 3,
+      "detail": "08-25 24-26 18-25",
+      "brut": "",
+      "date": "2026-11-24",
+      "heure": "20:00"
+     },
+     {
+      "journee": "J4",
+      "dom": "ASVG/Club Dorothée",
+      "ext": "CLAPIERS/What’s the FOX",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-12 25-16 25-11",
+      "brut": "",
+      "date": "2026-11-25",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J5",
+      "dom": "CLAPIERS/What’s the FOX",
+      "ext": "VLM/5A Paf Attack!",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-22 25-20 23-25 25-23",
+      "brut": "",
+      "date": "2026-11-30",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J5",
+      "dom": "VCV/Jack'Ass",
+      "ext": "ASV2M/Money Time",
+      "sd": 1,
+      "se": 3,
+      "detail": "26-24 16-25 22-25 14-25",
+      "brut": "",
+      "date": "2026-12-03",
+      "heure": "20:45"
      }
     ],
     "nomClassement": "ASVG/NEW TEAM ONTHE BLOCK"
@@ -415,6 +606,162 @@
       "heure": "20:30"
      }
     ],
+    "autres": [
+     {
+      "journee": "J1",
+      "dom": "AVGM/Barbies Barbues",
+      "ext": "VCV/Récep' à l'Ouest",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-23 19-25 21-25 25-22 11-15",
+      "brut": "",
+      "date": "2026-11-05",
+      "heure": "20:00"
+     },
+     {
+      "journee": "J1",
+      "dom": "MJCCV/5",
+      "ext": "ASV2M/Sock Touch",
+      "sd": 3,
+      "se": 2,
+      "detail": "25-23 19-25 17-25 25-22 16-14",
+      "brut": "",
+      "date": "2026-11-05",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J1",
+      "dom": "VCCV/Kiss Cool",
+      "ext": "VCV/les volleyrieurs",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-17 25-11 20-25 25-10",
+      "brut": "",
+      "date": "2026-11-09",
+      "heure": "20:15"
+     },
+     {
+      "journee": "J2",
+      "dom": "VCV/Récep' à l'Ouest",
+      "ext": "MJCCV/5",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-18 25-20 25-09",
+      "brut": "",
+      "date": "2026-11-10",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J2",
+      "dom": "VCV/les volleyrieurs",
+      "ext": "SMDT/Les Bras Cassés",
+      "sd": 1,
+      "se": 3,
+      "detail": "20-25 18-25 25-21 16-25",
+      "brut": "",
+      "date": "2026-11-12",
+      "heure": "20:45"
+     },
+     {
+      "journee": "J2",
+      "dom": "VCCV/Kiss Cool",
+      "ext": "AVGM/Barbies Barbues",
+      "sd": 0,
+      "se": 3,
+      "detail": "26-28 17-25 15-25",
+      "brut": "",
+      "date": "2026-11-12",
+      "heure": "20:15"
+     },
+     {
+      "journee": "J3",
+      "dom": "SMDT/Les Bras Cassés",
+      "ext": "ASV2M/Sock Touch",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-21 25-23 27-25",
+      "brut": "",
+      "date": "2026-11-17",
+      "heure": "20:00"
+     },
+     {
+      "journee": "J3",
+      "dom": "AVGM/Barbies Barbues",
+      "ext": "VCV/les volleyrieurs",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-15 25-23 25-17",
+      "brut": "",
+      "date": "2026-11-19",
+      "heure": "20:00"
+     },
+     {
+      "journee": "J3",
+      "dom": "MJCCV/5",
+      "ext": "VCCV/Kiss Cool",
+      "sd": 1,
+      "se": 3,
+      "detail": "13-25 14-25 25-21 18-25",
+      "brut": "",
+      "date": "2026-11-19",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J4",
+      "dom": "VCV/les volleyrieurs",
+      "ext": "ASV2M/Sock Touch",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-17 26-24 21-25 22-25 12-15",
+      "brut": "",
+      "date": "2026-11-24",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J4",
+      "dom": "VCV/Récep' à l'Ouest",
+      "ext": "SMDT/Les Bras Cassés",
+      "sd": 3,
+      "se": 2,
+      "detail": "25-15 20-25 19-25 33-31 16-14",
+      "brut": "",
+      "date": "2026-11-24",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J4",
+      "dom": "AVGM/Barbies Barbues",
+      "ext": "MJCCV/5",
+      "sd": 3,
+      "se": 2,
+      "detail": "25-22 25-27 18-25 25-21 15-11",
+      "brut": "",
+      "date": "2026-11-26",
+      "heure": "20:00"
+     },
+     {
+      "journee": "J5",
+      "dom": "SMDT/Les Bras Cassés",
+      "ext": "VCCV/Kiss Cool",
+      "sd": 0,
+      "se": 3,
+      "detail": "21-25 21-25 21-25",
+      "brut": "",
+      "date": "2026-12-01",
+      "heure": "20:00"
+     },
+     {
+      "journee": "J5",
+      "dom": "ASV2M/Sock Touch",
+      "ext": "VCV/Récep' à l'Ouest",
+      "sd": 1,
+      "se": 3,
+      "detail": "25-19 18-25 21-25 20-25",
+      "brut": "",
+      "date": "2026-12-03",
+      "heure": "20:15"
+     }
+    ],
     "nomClassement": "ASVG/Vachatak"
    }
   ],
@@ -556,6 +903,129 @@
       "code": "2027-M000517",
       "date": "2026-11-25",
       "heure": "20:30"
+     }
+    ],
+    "autres": [
+     {
+      "journee": "J1",
+      "dom": "SGVB/2",
+      "ext": "OLAP/La Cucaracha",
+      "sd": 1,
+      "se": 3,
+      "detail": "19-25 23-25 25-20 26-28",
+      "brut": "",
+      "date": "2026-11-05",
+      "heure": "21:00"
+     },
+     {
+      "journee": "J2",
+      "dom": "OLAP/La Cucaracha",
+      "ext": "SMDT/Les Saint’Tré",
+      "sd": 1,
+      "se": 3,
+      "detail": "19-25 25-23 20-25 22-25",
+      "brut": "",
+      "date": "2026-11-09",
+      "heure": "20:00"
+     },
+     {
+      "journee": "J2",
+      "dom": "CASTRIES/Turlute tutu",
+      "ext": "as3mt/Eagle4",
+      "sd": 3,
+      "se": 1,
+      "detail": "23-25 25-23 25-18 25-23",
+      "brut": "",
+      "date": "2026-11-09",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J2",
+      "dom": "SGVB/2",
+      "ext": "VLM/1",
+      "sd": 1,
+      "se": 3,
+      "detail": "23-25 20-25 25-19 19-25",
+      "brut": "",
+      "date": "2026-11-12",
+      "heure": "21:00"
+     },
+     {
+      "journee": "J3",
+      "dom": "MHSC/Les Beachers",
+      "ext": "CASTRIES/Turlute tutu",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-21 25-21 21-25 25-22",
+      "brut": "",
+      "date": "2026-11-16",
+      "heure": "20:00"
+     },
+     {
+      "journee": "J3",
+      "dom": "VLM/1",
+      "ext": "OLAP/La Cucaracha",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-23 25-19 25-22",
+      "brut": "",
+      "date": "2026-11-19",
+      "heure": "20:00"
+     },
+     {
+      "journee": "J4",
+      "dom": "CASTRIES/Turlute tutu",
+      "ext": "SMDT/Les Saint’Tré",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-23 21-25 25-20 25-18",
+      "brut": "",
+      "date": "2026-11-23",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J4",
+      "dom": "VLM/1",
+      "ext": "as3mt/Eagle4",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-21 25-16 25-09",
+      "brut": "",
+      "date": "2026-11-26",
+      "heure": "20:00"
+     },
+     {
+      "journee": "J4",
+      "dom": "SGVB/2",
+      "ext": "MHSC/Les Beachers",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-16 25-16 22-25 25-18",
+      "brut": "",
+      "date": "2026-11-26",
+      "heure": "21:00"
+     },
+     {
+      "journee": "J5",
+      "dom": "as3mt/Eagle4",
+      "ext": "OLAP/La Cucaracha",
+      "sd": 0,
+      "se": 3,
+      "detail": "22-25 19-25 22-25",
+      "brut": "",
+      "date": "2026-12-01",
+      "heure": "19:45"
+     },
+     {
+      "journee": "J5",
+      "dom": "MHSC/Les Beachers",
+      "ext": "VLM/1",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-20 25-18 24-26 25-23",
+      "brut": "",
+      "date": "2026-12-03",
+      "heure": "20:00"
      }
     ],
     "nomClassement": "ASVG/WASHS"
@@ -745,6 +1215,228 @@
       "se": 1,
       "detail": "8-25"
      }
+    ],
+    "autres": [
+     {
+      "code": "PF1A002",
+      "journee": "J1",
+      "date": "2026-11-14",
+      "heure": "14:00",
+      "dom": "ARAGO SETE 1",
+      "ext": "ARAGO SETE mixte",
+      "sd": 0,
+      "se": 1,
+      "detail": "17-25"
+     },
+     {
+      "code": "PF1A003",
+      "journee": "J1",
+      "date": "2026-11-14",
+      "heure": "14:00",
+      "dom": "BEZIERS MARAUSSAN",
+      "ext": "MAUGUIO",
+      "sd": 0,
+      "se": 1,
+      "detail": "20-25"
+     },
+     {
+      "code": "PF1A004",
+      "journee": "J2",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "BEZIERS MARAUSSAN",
+      "ext": "GIGEAN 2",
+      "sd": 0,
+      "se": 1,
+      "detail": "15-25"
+     },
+     {
+      "code": "PF1A005",
+      "journee": "J2",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "MAUGUIO",
+      "ext": "ARAGO SETE 1",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-20"
+     },
+     {
+      "code": "PF1A007",
+      "journee": "J3",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "GIGEAN 2",
+      "ext": "ARAGO SETE mixte",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-20"
+     },
+     {
+      "code": "PF1A009",
+      "journee": "J3",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "ARAGO SETE 1",
+      "ext": "BEZIERS MARAUSSAN",
+      "sd": 0,
+      "se": 1,
+      "detail": "21-25"
+     },
+     {
+      "code": "PF1A010",
+      "journee": "J4",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "ARAGO SETE 1",
+      "ext": "GIGEAN 2",
+      "sd": 0,
+      "se": 1,
+      "detail": "16-25"
+     },
+     {
+      "code": "PF1A012",
+      "journee": "J4",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "MAUGUIO",
+      "ext": "ARAGO SETE mixte",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-17"
+     },
+     {
+      "code": "PF1A013",
+      "journee": "J5",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "GIGEAN 2",
+      "ext": "MAUGUIO",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-13"
+     },
+     {
+      "code": "PF1A014",
+      "journee": "J5",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "ARAGO SETE mixte",
+      "ext": "BEZIERS MARAUSSAN",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-23"
+     },
+     {
+      "code": "PF1R017",
+      "journee": "J6",
+      "date": "2026-12-05",
+      "heure": "13:30",
+      "dom": "ARAGO SETE mixte",
+      "ext": "ARAGO SETE 1",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-10"
+     },
+     {
+      "code": "PF1R018",
+      "journee": "J6",
+      "date": "2026-12-05",
+      "heure": "13:30",
+      "dom": "MAUGUIO",
+      "ext": "BEZIERS MARAUSSAN",
+      "sd": 0,
+      "se": 1,
+      "detail": "14-25"
+     },
+     {
+      "code": "PF1R019",
+      "journee": "J7",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "GIGEAN 2",
+      "ext": "BEZIERS MARAUSSAN",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-23"
+     },
+     {
+      "code": "PF1R020",
+      "journee": "J7",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "ARAGO SETE 1",
+      "ext": "MAUGUIO",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-21"
+     },
+     {
+      "code": "PF1R022",
+      "journee": "J8",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "ARAGO SETE mixte",
+      "ext": "GIGEAN 2",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-18"
+     },
+     {
+      "code": "PF1R024",
+      "journee": "J8",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "BEZIERS MARAUSSAN",
+      "ext": "ARAGO SETE 1",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-22"
+     },
+     {
+      "code": "PF1R025",
+      "journee": "J9",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "GIGEAN 2",
+      "ext": "ARAGO SETE 1",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-15"
+     },
+     {
+      "code": "PF1R027",
+      "journee": "J9",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "ARAGO SETE mixte",
+      "ext": "MAUGUIO",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-9"
+     },
+     {
+      "code": "PF1R028",
+      "journee": "J10",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "MAUGUIO",
+      "ext": "GIGEAN 2",
+      "sd": 0,
+      "se": 1,
+      "detail": "11-25"
+     },
+     {
+      "code": "PF1R029",
+      "journee": "J10",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "BEZIERS MARAUSSAN",
+      "ext": "ARAGO SETE mixte",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-18"
+     }
     ]
    }
   ],
@@ -932,6 +1624,228 @@
       "se": 1,
       "detail": "11-25"
      }
+    ],
+    "autres": [
+     {
+      "code": "PF1A002",
+      "journee": "J1",
+      "date": "2026-11-14",
+      "heure": "14:00",
+      "dom": "ARAGO SETE 1",
+      "ext": "ARAGO SETE mixte",
+      "sd": 0,
+      "se": 1,
+      "detail": "17-25"
+     },
+     {
+      "code": "PF1A003",
+      "journee": "J1",
+      "date": "2026-11-14",
+      "heure": "14:00",
+      "dom": "BEZIERS MARAUSSAN",
+      "ext": "MAUGUIO",
+      "sd": 0,
+      "se": 1,
+      "detail": "20-25"
+     },
+     {
+      "code": "PF1A005",
+      "journee": "J2",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "MAUGUIO",
+      "ext": "ARAGO SETE 1",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-20"
+     },
+     {
+      "code": "PF1A006",
+      "journee": "J2",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "ARAGO SETE mixte",
+      "ext": "GIGEAN 1",
+      "sd": 0,
+      "se": 1,
+      "detail": "15-25"
+     },
+     {
+      "code": "PF1A008",
+      "journee": "J3",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "GIGEAN 1",
+      "ext": "MAUGUIO",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-7"
+     },
+     {
+      "code": "PF1A009",
+      "journee": "J3",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "ARAGO SETE 1",
+      "ext": "BEZIERS MARAUSSAN",
+      "sd": 0,
+      "se": 1,
+      "detail": "21-25"
+     },
+     {
+      "code": "PF1A011",
+      "journee": "J4",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "BEZIERS MARAUSSAN",
+      "ext": "GIGEAN 1",
+      "sd": 0,
+      "se": 1,
+      "detail": "7-25"
+     },
+     {
+      "code": "PF1A012",
+      "journee": "J4",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "MAUGUIO",
+      "ext": "ARAGO SETE mixte",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-17"
+     },
+     {
+      "code": "PF1A014",
+      "journee": "J5",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "ARAGO SETE mixte",
+      "ext": "BEZIERS MARAUSSAN",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-23"
+     },
+     {
+      "code": "PF1A015",
+      "journee": "J5",
+      "date": "2026-11-14",
+      "heure": "",
+      "dom": "GIGEAN 1",
+      "ext": "ARAGO SETE 1",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-7"
+     },
+     {
+      "code": "PF1R017",
+      "journee": "J6",
+      "date": "2026-12-05",
+      "heure": "13:30",
+      "dom": "ARAGO SETE mixte",
+      "ext": "ARAGO SETE 1",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-10"
+     },
+     {
+      "code": "PF1R018",
+      "journee": "J6",
+      "date": "2026-12-05",
+      "heure": "13:30",
+      "dom": "MAUGUIO",
+      "ext": "BEZIERS MARAUSSAN",
+      "sd": 0,
+      "se": 1,
+      "detail": "14-25"
+     },
+     {
+      "code": "PF1R020",
+      "journee": "J7",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "ARAGO SETE 1",
+      "ext": "MAUGUIO",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-21"
+     },
+     {
+      "code": "PF1R021",
+      "journee": "J7",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "GIGEAN 1",
+      "ext": "ARAGO SETE mixte",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-16"
+     },
+     {
+      "code": "PF1R023",
+      "journee": "J8",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "MAUGUIO",
+      "ext": "GIGEAN 1",
+      "sd": 0,
+      "se": 1,
+      "detail": "3-25"
+     },
+     {
+      "code": "PF1R024",
+      "journee": "J8",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "BEZIERS MARAUSSAN",
+      "ext": "ARAGO SETE 1",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-22"
+     },
+     {
+      "code": "PF1R026",
+      "journee": "J9",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "GIGEAN 1",
+      "ext": "BEZIERS MARAUSSAN",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-6"
+     },
+     {
+      "code": "PF1R027",
+      "journee": "J9",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "ARAGO SETE mixte",
+      "ext": "MAUGUIO",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-9"
+     },
+     {
+      "code": "PF1R029",
+      "journee": "J10",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "BEZIERS MARAUSSAN",
+      "ext": "ARAGO SETE mixte",
+      "sd": 1,
+      "se": 0,
+      "detail": "25-18"
+     },
+     {
+      "code": "PF1R030",
+      "journee": "J10",
+      "date": "2026-12-05",
+      "heure": "",
+      "dom": "ARAGO SETE 1",
+      "ext": "GIGEAN 1",
+      "sd": 0,
+      "se": 1,
+      "detail": "8-25"
+     }
     ]
    }
   ],
@@ -1064,6 +1978,107 @@
       "se": 2,
       "detail": "25-11 14-25 25-13 23-25 15-10"
      }
+    ],
+    "autres": [
+     {
+      "code": "MFBA002",
+      "journee": "J1",
+      "date": "2026-10-10",
+      "heure": "16:30",
+      "dom": "ARAGO SETE",
+      "ext": "NARBONNE",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-7 25-23 25-17"
+     },
+     {
+      "code": "MFBA003",
+      "journee": "J1",
+      "date": "2026-10-10",
+      "heure": "11:00",
+      "dom": "CLERMONT",
+      "ext": "GIGNAC 1",
+      "sd": 3,
+      "se": 2,
+      "detail": "16-25 11-25 25-16 25-22 15-9"
+     },
+     {
+      "code": "MFBA004",
+      "journee": "J2",
+      "date": "2026-11-07",
+      "heure": "14:00",
+      "dom": "CLERMONT",
+      "ext": "MEZE",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-23 25-13 25-20"
+     },
+     {
+      "code": "MFBA005",
+      "journee": "J2",
+      "date": "2026-11-07",
+      "heure": "14:00",
+      "dom": "GIGNAC 1",
+      "ext": "ARAGO SETE",
+      "sd": 0,
+      "se": 3,
+      "detail": "14-25 4-25 8-25"
+     },
+     {
+      "code": "MFBA007",
+      "journee": "J3",
+      "date": "2026-11-21",
+      "heure": "14:30",
+      "dom": "MEZE",
+      "ext": "NARBONNE",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-13 25-27 24-26 25-21 12-15"
+     },
+     {
+      "code": "MFBA009",
+      "journee": "J3",
+      "date": "2026-11-21",
+      "heure": "18:00",
+      "dom": "ARAGO SETE",
+      "ext": "CLERMONT",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-9 25-15 25-11"
+     },
+     {
+      "code": "MFBA010",
+      "journee": "J4",
+      "date": "2026-11-28",
+      "heure": "14:00",
+      "dom": "ARAGO SETE",
+      "ext": "MEZE",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-21 23-25 25-11 25-13"
+     },
+     {
+      "code": "MFBA012",
+      "journee": "J4",
+      "date": "2026-11-28",
+      "heure": "14:00",
+      "dom": "GIGNAC 1",
+      "ext": "NARBONNE",
+      "sd": 1,
+      "se": 3,
+      "detail": "19-25 22-25 25-22 15-25"
+     },
+     {
+      "code": "MFBA014",
+      "journee": "J5",
+      "date": "2026-12-05",
+      "heure": "13:30",
+      "dom": "NARBONNE",
+      "ext": "CLERMONT",
+      "sd": 0,
+      "se": 3,
+      "detail": "23-25 17-25 11-25"
+     }
     ]
    }
   ],
@@ -1195,6 +2210,118 @@
       "sd": 2,
       "se": 3,
       "detail": "25-12 21-25 23-25 25-18 13-15"
+     }
+    ],
+    "autres": [
+     {
+      "code": "CFCA001",
+      "journee": "J1",
+      "date": "2026-10-10",
+      "heure": "16:00",
+      "dom": "MONTPELLIER CASTELNAU VB 1",
+      "ext": "CASTRIES",
+      "sd": 1,
+      "se": 3,
+      "detail": "25-27 17-25 25-12 15-25"
+     },
+     {
+      "code": "CFCA002",
+      "journee": "J1",
+      "date": "2026-10-10",
+      "heure": "14:30",
+      "dom": "SETE VBC junior",
+      "ext": "GIGNAC",
+      "sd": 0,
+      "se": 3,
+      "detail": "18-25 8-25 18-25"
+     },
+     {
+      "code": "CFCA004",
+      "journee": "J2",
+      "date": "2026-11-07",
+      "heure": "14:00",
+      "dom": "LE CRES",
+      "ext": "CASTRIES",
+      "sd": 2,
+      "se": 3,
+      "detail": "21-25 18-25 25-20 25-18 14-16"
+     },
+     {
+      "code": "CFCA006",
+      "journee": "J2",
+      "date": "2026-11-07",
+      "heure": "16:30",
+      "dom": "GIGNAC",
+      "ext": "MONTPELLIER CASTELNAU VB 1",
+      "sd": 0,
+      "se": 3,
+      "detail": "20-25 18-25 17-25"
+     },
+     {
+      "code": "CFCA007",
+      "journee": "J3",
+      "date": "2026-11-21",
+      "heure": "15:00",
+      "dom": "GIGNAC",
+      "ext": "CASTRIES",
+      "sd": 3,
+      "se": 1,
+      "detail": "18-25 25-19 25-20 25-23"
+     },
+     {
+      "code": "CFCA009",
+      "journee": "J3",
+      "date": "2026-11-14",
+      "heure": "17:00",
+      "dom": "SETE VBC junior",
+      "ext": "LE CRES",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-22 20-25 25-13 14-25 8-15"
+     },
+     {
+      "code": "CFCA010",
+      "journee": "J4",
+      "date": "2026-11-28",
+      "heure": "14:30",
+      "dom": "SETE VBC junior",
+      "ext": "CASTRIES",
+      "sd": 1,
+      "se": 3,
+      "detail": "25-22 16-25 19-25 12-25"
+     },
+     {
+      "code": "CFCA011",
+      "journee": "J4",
+      "date": "2026-11-28",
+      "heure": "14:00",
+      "dom": "LE CRES",
+      "ext": "MONTPELLIER CASTELNAU VB 1",
+      "sd": 1,
+      "se": 3,
+      "detail": "15-25 25-14 12-25 15-25"
+     },
+     {
+      "code": "CFCA014",
+      "journee": "J5",
+      "date": "2026-12-05",
+      "heure": "16:30",
+      "dom": "GIGNAC",
+      "ext": "LE CRES",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-19 25-16 25-12"
+     },
+     {
+      "code": "CFCA015",
+      "journee": "J5",
+      "date": "2026-10-17",
+      "heure": "13:30",
+      "dom": "MONTPELLIER CASTELNAU VB 1",
+      "ext": "SETE VBC junior",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-17 25-19 25-21"
      }
     ]
    }
@@ -1471,6 +2598,503 @@
       "se": 0,
       "detail": "25-17 25-15 25-15"
      }
+    ],
+    "autres": [
+     {
+      "code": "RFB002",
+      "journee": "J1",
+      "date": "2026-09-19",
+      "heure": "17:00",
+      "dom": "AGDE VOLLEY BALL 2",
+      "ext": "VOLLEY BALL ST ESTEVE",
+      "sd": 0,
+      "se": 3,
+      "detail": "18-25 22-25 15-25"
+     },
+     {
+      "code": "RFB003",
+      "journee": "J1",
+      "date": "2026-09-20",
+      "heure": "14:00",
+      "dom": "NIMES VOLLEY-BALL 2",
+      "ext": "PERPIGNAN ROUSSILLON V.B 2",
+      "sd": 3,
+      "se": 2,
+      "detail": "24-26 25-22 25-14 20-25 15-13"
+     },
+     {
+      "code": "RFB004",
+      "journee": "J1",
+      "date": "2026-09-19",
+      "heure": "20:00",
+      "dom": "VOLLEY BALL GENERAC",
+      "ext": "MONTPELLIER CASTELNAU VOLLEY-BALL 2",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-17 25-14 25-15"
+     },
+     {
+      "code": "RFB005",
+      "journee": "J1",
+      "date": "2026-09-20",
+      "heure": "11:00",
+      "dom": "ASLJCROIX ARGENT MONTPELLIER 3",
+      "ext": "NARBONNE VOLLEY",
+      "sd": 1,
+      "se": 3,
+      "detail": "25-14 18-25 22-25 18-25"
+     },
+     {
+      "code": "RFB006",
+      "journee": "J1",
+      "date": "2026-09-19",
+      "heure": "20:00",
+      "dom": "MONTPELLIER CASTELNAU VOLLEY-BALL 1",
+      "ext": "MENDE LOZERE VOLLEY-BALL",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-22 23-25 25-14 25-20"
+     },
+     {
+      "code": "RFB008",
+      "journee": "J1",
+      "date": "2026-09-19",
+      "heure": "18:00",
+      "dom": "LE CRES VOLLEY-BALL 3",
+      "ext": "ALES AGGLO VOLLEY BALL",
+      "sd": 0,
+      "se": 3,
+      "detail": "20-25 16-25 15-25"
+     },
+     {
+      "code": "RFB009",
+      "journee": "J1",
+      "date": "2026-09-19",
+      "heure": "14:30",
+      "dom": "SETE VOLLEY-BALL CLUB",
+      "ext": "MHSCVB ACADEMY LATTES 4",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-20 25-19 14-25 19-25 8-15"
+     },
+     {
+      "code": "RFB011",
+      "journee": "J2",
+      "date": "2026-10-03",
+      "heure": "18:00",
+      "dom": "MHSCVB ACADEMY LATTES 4",
+      "ext": "LE CRES VOLLEY-BALL 3",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-18 25-21 25-15"
+     },
+     {
+      "code": "RFB012",
+      "journee": "J2",
+      "date": "2026-10-04",
+      "heure": "15:00",
+      "dom": "ALES AGGLO VOLLEY BALL",
+      "ext": "ENTENTE CASTRIES VOLLEY BALL 2",
+      "sd": 3,
+      "se": 1,
+      "detail": "27-25 25-22 20-25 25-19"
+     },
+     {
+      "code": "RFB014",
+      "journee": "J2",
+      "date": "2026-10-03",
+      "heure": "20:00",
+      "dom": "MENDE LOZERE VOLLEY-BALL",
+      "ext": "ASLJCROIX ARGENT MONTPELLIER 3",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-17 26-24 17-25 22-25 14-16"
+     },
+     {
+      "code": "RFB015",
+      "journee": "J2",
+      "date": "2026-10-17",
+      "heure": "20:00",
+      "dom": "NARBONNE VOLLEY",
+      "ext": "VOLLEY BALL GENERAC",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-22 13-25 11-25 25-22 5-15"
+     },
+     {
+      "code": "RFB017",
+      "journee": "J2",
+      "date": "2026-10-04",
+      "heure": "16:00",
+      "dom": "PERPIGNAN ROUSSILLON V.B 2",
+      "ext": "AGDE VOLLEY BALL 2",
+      "sd": 1,
+      "se": 3,
+      "detail": "16-25 26-24 17-25 14-25"
+     },
+     {
+      "code": "RFB018",
+      "journee": "J2",
+      "date": "2026-10-03",
+      "heure": "20:30",
+      "dom": "VOLLEY BALL ST ESTEVE",
+      "ext": "BEZIERS VOLLEY 4",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-12 27-25 25-23"
+     },
+     {
+      "code": "RFB020",
+      "journee": "J3",
+      "date": "2026-10-10",
+      "heure": "20:00",
+      "dom": "BEZIERS VOLLEY 4",
+      "ext": "PERPIGNAN ROUSSILLON V.B 2",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-20 24-26 25-12 25-17"
+     },
+     {
+      "code": "RFB021",
+      "journee": "J3",
+      "date": "2026-10-10",
+      "heure": "18:30",
+      "dom": "AGDE VOLLEY BALL 2",
+      "ext": "MONTPELLIER CASTELNAU VOLLEY-BALL 2",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-12 25-18 25-7"
+     },
+     {
+      "code": "RFB022",
+      "journee": "J3",
+      "date": "2026-10-11",
+      "heure": "14:00",
+      "dom": "NIMES VOLLEY-BALL 2",
+      "ext": "NARBONNE VOLLEY",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-12 25-11 25-21"
+     },
+     {
+      "code": "RFB023",
+      "journee": "J3",
+      "date": "2026-10-10",
+      "heure": "20:00",
+      "dom": "VOLLEY BALL GENERAC",
+      "ext": "MENDE LOZERE VOLLEY-BALL",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-14 25-22 23-25 25-9"
+     },
+     {
+      "code": "RFB026",
+      "journee": "J3",
+      "date": "2026-10-10",
+      "heure": "17:00",
+      "dom": "ENTENTE CASTRIES VOLLEY BALL 2",
+      "ext": "MHSCVB ACADEMY LATTES 4",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-16 25-16 25-9"
+     },
+     {
+      "code": "RFB027",
+      "journee": "J3",
+      "date": "2026-10-10",
+      "heure": "18:00",
+      "dom": "LE CRES VOLLEY-BALL 3",
+      "ext": "SETE VOLLEY-BALL CLUB",
+      "sd": 1,
+      "se": 3,
+      "detail": "12-25 21-25 25-20 13-25"
+     },
+     {
+      "code": "RFB029",
+      "journee": "J4",
+      "date": "2026-11-07",
+      "heure": "17:00",
+      "dom": "SETE VOLLEY-BALL CLUB",
+      "ext": "ENTENTE CASTRIES VOLLEY BALL 2",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-23 25-22 13-25 16-25 7-15"
+     },
+     {
+      "code": "RFB030",
+      "journee": "J4",
+      "date": "2026-11-07",
+      "heure": "18:00",
+      "dom": "MHSCVB ACADEMY LATTES 4",
+      "ext": "MONTPELLIER CASTELNAU VOLLEY-BALL 1",
+      "sd": 0,
+      "se": 3,
+      "detail": "15-25 14-25 11-25"
+     },
+     {
+      "code": "RFB031",
+      "journee": "J4",
+      "date": "2026-11-07",
+      "heure": "16:00",
+      "dom": "ALES AGGLO VOLLEY BALL",
+      "ext": "ASLJCROIX ARGENT MONTPELLIER 3",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-20 26-24 21-25 12-25 13-15"
+     },
+     {
+      "code": "RFB033",
+      "journee": "J4",
+      "date": "2026-11-07",
+      "heure": "20:00",
+      "dom": "MENDE LOZERE VOLLEY-BALL",
+      "ext": "NIMES VOLLEY-BALL 2",
+      "sd": 3,
+      "se": 2,
+      "detail": "25-19 20-25 20-25 25-23 15-10"
+     },
+     {
+      "code": "RFB035",
+      "journee": "J4",
+      "date": "2026-11-07",
+      "heure": "20:00",
+      "dom": "MONTPELLIER CASTELNAU VOLLEY-BALL 2",
+      "ext": "BEZIERS VOLLEY 4",
+      "sd": 0,
+      "se": 3,
+      "detail": "11-25 20-25 12-25"
+     },
+     {
+      "code": "RFB036",
+      "journee": "J4",
+      "date": "2026-11-08",
+      "heure": "16:00",
+      "dom": "PERPIGNAN ROUSSILLON V.B 2",
+      "ext": "VOLLEY BALL ST ESTEVE",
+      "sd": 1,
+      "se": 3,
+      "detail": "25-20 17-25 14-25 16-25"
+     },
+     {
+      "code": "RFB038",
+      "journee": "J5",
+      "date": "2026-11-21",
+      "heure": "20:30",
+      "dom": "VOLLEY BALL ST ESTEVE",
+      "ext": "MONTPELLIER CASTELNAU VOLLEY-BALL 2",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-10 25-16 25-13"
+     },
+     {
+      "code": "RFB039",
+      "journee": "J5",
+      "date": "2026-11-21",
+      "heure": "20:00",
+      "dom": "BEZIERS VOLLEY 4",
+      "ext": "NARBONNE VOLLEY",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-14 25-12 25-16"
+     },
+     {
+      "code": "RFB040",
+      "journee": "J5",
+      "date": "2026-11-21",
+      "heure": "17:00",
+      "dom": "AGDE VOLLEY BALL 2",
+      "ext": "MENDE LOZERE VOLLEY-BALL",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-23 27-25 25-18"
+     },
+     {
+      "code": "RFB042",
+      "journee": "J5",
+      "date": "2026-11-21",
+      "heure": "20:00",
+      "dom": "VOLLEY BALL GENERAC",
+      "ext": "ALES AGGLO VOLLEY BALL",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-20 25-27 25-19 25-19"
+     },
+     {
+      "code": "RFB043",
+      "journee": "J5",
+      "date": "2026-11-22",
+      "heure": "11:00",
+      "dom": "ASLJCROIX ARGENT MONTPELLIER 3",
+      "ext": "MHSCVB ACADEMY LATTES 4",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-17 20-25 27-25 25-21"
+     },
+     {
+      "code": "RFB044",
+      "journee": "J5",
+      "date": "2026-11-21",
+      "heure": "20:00",
+      "dom": "MONTPELLIER CASTELNAU VOLLEY-BALL 1",
+      "ext": "SETE VOLLEY-BALL CLUB",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-18 25-20 25-16"
+     },
+     {
+      "code": "RFB045",
+      "journee": "J5",
+      "date": "2026-11-21",
+      "heure": "17:00",
+      "dom": "ENTENTE CASTRIES VOLLEY BALL 2",
+      "ext": "LE CRES VOLLEY-BALL 3",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-13 21-25 25-12 25-17"
+     },
+     {
+      "code": "RFB047",
+      "journee": "J6",
+      "date": "2026-11-28",
+      "heure": "18:00",
+      "dom": "LE CRES VOLLEY-BALL 3",
+      "ext": "MONTPELLIER CASTELNAU VOLLEY-BALL 1",
+      "sd": 0,
+      "se": 3,
+      "detail": "13-25 19-25 11-25"
+     },
+     {
+      "code": "RFB048",
+      "journee": "J6",
+      "date": "2026-11-28",
+      "heure": "17:00",
+      "dom": "SETE VOLLEY-BALL CLUB",
+      "ext": "ASLJCROIX ARGENT MONTPELLIER 3",
+      "sd": 1,
+      "se": 3,
+      "detail": "21-25 18-25 25-15 21-25"
+     },
+     {
+      "code": "RFB049",
+      "journee": "J6",
+      "date": "2026-11-28",
+      "heure": "18:00",
+      "dom": "MHSCVB ACADEMY LATTES 4",
+      "ext": "VOLLEY BALL GENERAC",
+      "sd": 1,
+      "se": 3,
+      "detail": "19-25 14-25 25-20 17-25"
+     },
+     {
+      "code": "RFB050",
+      "journee": "J6",
+      "date": "2026-11-28",
+      "heure": "15:30",
+      "dom": "ALES AGGLO VOLLEY BALL",
+      "ext": "NIMES VOLLEY-BALL 2",
+      "sd": 1,
+      "se": 3,
+      "detail": "27-25 12-25 20-25 21-25"
+     },
+     {
+      "code": "RFB052",
+      "journee": "J6",
+      "date": "2026-11-28",
+      "heure": "20:00",
+      "dom": "MENDE LOZERE VOLLEY-BALL",
+      "ext": "BEZIERS VOLLEY 4",
+      "sd": 1,
+      "se": 3,
+      "detail": "15-25 25-23 12-25 24-26"
+     },
+     {
+      "code": "RFB053",
+      "journee": "J6",
+      "date": "2026-11-28",
+      "heure": "20:00",
+      "dom": "NARBONNE VOLLEY",
+      "ext": "VOLLEY BALL ST ESTEVE",
+      "sd": 0,
+      "se": 3,
+      "detail": "7-25 16-25 12-25"
+     },
+     {
+      "code": "RFB054",
+      "journee": "J6",
+      "date": "2026-11-28",
+      "heure": "20:00",
+      "dom": "MONTPELLIER CASTELNAU VOLLEY-BALL 2",
+      "ext": "PERPIGNAN ROUSSILLON V.B 2",
+      "sd": 0,
+      "se": 3,
+      "detail": "18-25 22-25 20-25"
+     },
+     {
+      "code": "RFB056",
+      "journee": "J7",
+      "date": "2026-12-06",
+      "heure": "16:00",
+      "dom": "PERPIGNAN ROUSSILLON V.B 2",
+      "ext": "NARBONNE VOLLEY",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-13 25-13 25-21"
+     },
+     {
+      "code": "RFB059",
+      "journee": "J7",
+      "date": "2026-12-05",
+      "heure": "17:00",
+      "dom": "AGDE VOLLEY BALL 2",
+      "ext": "ALES AGGLO VOLLEY BALL",
+      "sd": 3,
+      "se": 2,
+      "detail": "25-20 25-27 19-25 25-20 15-11"
+     },
+     {
+      "code": "RFB060",
+      "journee": "J7",
+      "date": "2026-12-05",
+      "heure": "18:00",
+      "dom": "NIMES VOLLEY-BALL 2",
+      "ext": "MHSCVB ACADEMY LATTES 4",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-14 25-10 21-25 25-17"
+     },
+     {
+      "code": "RFB061",
+      "journee": "J7",
+      "date": "2026-12-05",
+      "heure": "20:00",
+      "dom": "VOLLEY BALL GENERAC",
+      "ext": "SETE VOLLEY-BALL CLUB",
+      "sd": 3,
+      "se": 0,
+      "detail": "26-24 25-21 25-22"
+     },
+     {
+      "code": "RFB062",
+      "journee": "J7",
+      "date": "2026-12-06",
+      "heure": "11:00",
+      "dom": "ASLJCROIX ARGENT MONTPELLIER 3",
+      "ext": "LE CRES VOLLEY-BALL 3",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-10 25-19 25-12"
+     },
+     {
+      "code": "RFB063",
+      "journee": "J7",
+      "date": "2026-12-05",
+      "heure": "20:00",
+      "dom": "MONTPELLIER CASTELNAU VOLLEY-BALL 1",
+      "ext": "ENTENTE CASTRIES VOLLEY BALL 2",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-11 22-25 25-7 25-16"
+     }
     ]
    }
   ],
@@ -1538,6 +3162,19 @@
       "se": 2,
       "detail": "15-25 14-25"
      }
+    ],
+    "autres": [
+     {
+      "code": "CHQ002",
+      "journee": "Tour 1",
+      "date": "2026-09-27",
+      "heure": "",
+      "dom": "ARAGO DE SETE VOLLEY-BALL",
+      "ext": "PERPIGNAN ROUSSILLON V.B",
+      "sd": 0,
+      "se": 2,
+      "detail": "14-25 16-25"
+     }
     ]
    },
    {
@@ -1603,6 +3240,19 @@
       "se": 0,
       "detail": "25-22 25-14"
      }
+    ],
+    "autres": [
+     {
+      "code": "RFT003",
+      "journee": "Tour 1",
+      "date": "2026-10-17",
+      "heure": "",
+      "dom": "SETE VOLLEY-BALL CLUB",
+      "ext": "M.J.C. COURSAN",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-13 25-23"
+     }
     ]
    },
    {
@@ -1611,7 +3261,8 @@
     "source": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=ACJEUNES&division=RFX&tour=03",
     "nomClassement": "AS VOLLEY GIGEANAIS",
     "classement": [],
-    "matchs": []
+    "matchs": [],
+    "autres": []
    },
    {
     "titre": "Challenge de France · tour 2 (M18 féminin)",
@@ -1675,6 +3326,19 @@
       "sd": 2,
       "se": 0,
       "detail": "25-7 25-22"
+     }
+    ],
+    "autres": [
+     {
+      "code": "RG4001",
+      "journee": "Tour 2",
+      "date": "2026-11-15",
+      "heure": "11:00",
+      "dom": "UNION SPORTIVE ROUBIANAISE",
+      "ext": "CASTRES MASSAGUEL VOLLEY BALL CLUB",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-17 25-19"
      }
     ]
    }
