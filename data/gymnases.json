@@ -488,5 +488,16 @@
   "lat": 42.693629,
   "lon": 2.885336,
   "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
+ },
+ {
+  "code": "FFVB-0340040-villeveyrac",
+  "nom": "Villeveyrac",
+  "nomComplet": "Villeveyrac",
+  "adresse": "",
+  "cp": "",
+  "ville": "",
+  "lat": 43.501718,
+  "lon": 3.607502,
+  "verification": "Localisée avec OpenStreetMap à partir du nom de la salle"
  }
 ]

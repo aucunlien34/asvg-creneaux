@@ -951,23 +951,19 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:RFU007-CDF@asvg-creneaux
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261208T000000Z
 DTSTART;TZID=Europe/Paris:20261213T110000
 DTEND;TZID=Europe/Paris:20261213T130000
 SUMMARY:🏠 DOM Coupe/Challenge M18 F vs Challenge de France · tour 3 (tr
  iangulaire) : NARBONNE VOLLEY\, U.S. PONTET VOLLEY AVENIR (FFVB)
-LOCATION:COMPLEXE SPORTIF LOUIS BOUDOU (Marseillan)\, Chemin de Trinquat\, 
- 34340 Marseillan
-GEO:43.363294;3.522303
+LOCATION:VILLEVEYRAC\, 
+GEO:43.501718;3.607502
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Coupe puis Challenge de F
  rance M18 féminin\nPlateau à domicile — Challenge de France · tour 3 
- (triangulaire) : NARBONNE VOLLEY\, U.S. PONTET VOLLEY AVENIR\nLieu : COMPL
- EXE SPORTIF LOUIS BOUDOU (Marseillan)\nAdresse : Chemin de Trinquat\, 3434
- 0 Marseillan\nGoogle Maps : https://www.google.com/maps/search/?api=1&quer
- y=Complexe%20sportif%20Louis%20Boudou%2C%20Chemin%20de%20Trinquat%2C%20343
- 40%20Marseillan\nWaze : https://waze.com/ul?q=Complexe%20sportif%20Louis%2
- 0Boudou%2C%20Chemin%20de%20Trinquat%2C%2034340%20Marseillan&navigate=yes\n
- Code match : RFU007-CDF
+ (triangulaire) : NARBONNE VOLLEY\, U.S. PONTET VOLLEY AVENIR\nLieu : VILLE
+ VEYRAC\nAdresse : \nGoogle Maps : https://www.google.com/maps/search/?api=
+ 1&query=Villeveyrac\nWaze : https://waze.com/ul?q=Villeveyrac&navigate=yes
+ \nCode match : RFU007-CDF
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🏠 DOM Coupe/Challenge M18 F vs Challenge de France · tour 3
