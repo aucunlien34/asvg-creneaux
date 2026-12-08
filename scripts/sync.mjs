@@ -218,6 +218,14 @@ try {
         if (c) { pris.add(c.code); Object.assign(m, { code: c.code, date: c.date, heure: c.heure }); }
       }
       en.matchs.sort((a, b) => (a.date || '9').localeCompare(b.date || '9') || a.journee.localeCompare(b.journee, 'fr', { numeric: true }));
+      // autres matchs de la poule : limités aux équipes du classement, datés avec le calendrier complet volley34
+      const noms = new Set(en.classement.map(r => norm(r.nom)));
+      en.autres = (en.autres || []).filter(m => !noms.size || (noms.has(norm(m.dom)) && noms.has(norm(m.ext))));
+      for (const m of en.autres) {
+        const c = brut.find(x => !pris.has(x.MatchCode) && norm(x.NomLocaux) === norm(m.dom) && norm(x.NomVisiteurs) === norm(m.ext));
+        if (c) { pris.add(c.MatchCode); const { date, heure } = parisParts(parseNetDate(c.FinalDate || c.CalendarEventStartDate)); Object.assign(m, { date, heure }); }
+      }
+      en.autres.sort((a, b) => (a.date || '9').localeCompare(b.date || '9') || a.journee.localeCompare(b.journee, 'fr', { numeric: true }));
     }
     if (entrees.length) resultats[e.code] = entrees;
   }

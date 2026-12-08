@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.18.8';
+const VERSION = '1.18.9';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1192,20 +1192,54 @@ function vResultats() {
     h += `<h3>${esc(en.titre)}</h3>`;
     if (en.classement.length) {
       h += `<div class="carte"><table class="simple classement"><tr><th></th><th>Équipe</th><th>Pts</th><th>J</th><th>G</th><th>P</th><th title="Différence de sets">±S</th></tr>
-        ${en.classement.map(r => `<tr class="${r.nous ? 'nous' : ''}"><td>${r.rang}</td><td>${esc(r.nom)}</td><td><strong>${r.pts}</strong></td><td>${r.j}</td><td>${r.g}</td><td>${r.p}</td><td>${r.ds > 0 ? '+' : ''}${r.ds}</td></tr>`).join('')}</table></div>`;
+        ${en.classement.map(r => `<tr class="${r.nous ? 'nous' : 'adverse'}"${r.nous ? '' : ` data-act="adverse" data-nom="${esc(r.nom)}" data-code="${sel}"`}><td>${r.rang}</td><td>${esc(r.nom)}${r.nous ? '' : ' <span class="voir">›</span>'}</td><td><strong>${r.pts}</strong></td><td>${r.j}</td><td>${r.g}</td><td>${r.p}</td><td>${r.ds > 0 ? '+' : ''}${r.ds}</td></tr>`).join('')}</table></div>`;
     }
     if (en.matchs.length) {
       h += `<div class="carte">${[...en.matchs].reverse().map(m => {
         const i = issue(m, en, e);
         const d = estNous(m.dom, en, e);
         return `<div class="res-match"><div class="ligne"><span class="muted">${m.date ? C.fmtDateCourt(m.date) : ''}${m.journee ? ' · ' + esc(m.journee) : ''}</span><span class="espace"></span>${i.v ? `<span class="badge ${i.cls}">${i.v === 'V' ? 'Victoire' : 'Défaite'}</span>` : ''}</div>
-          <div class="ligne"><span class="${d ? 'gras' : ''}">${esc(m.dom)}</span><span class="score">${esc(i.txt)}</span><span class="${estNous(m.ext, en, e) ? 'gras' : ''}">${esc(m.ext)}</span></div>
+          <div class="face">${[[m.dom, d], null, [m.ext, estNous(m.ext, en, e)]].map(x => !x ? `<span class="score">${esc(i.txt)}</span>`
+            : x[1] ? `<span class="gras">${esc(x[0])}</span>` : `<span class="lien-adv" data-act="adverse" data-nom="${esc(x[0])}" data-code="${sel}">${esc(x[0])}</span>`).join('')}</div>
           ${m.detail ? `<div class="muted">${esc(m.detail)}</div>` : ''}</div>`;
       }).join('')}</div>`;
     }
     h += `<p class="muted"><a href="${esc(en.source)}" target="_blank" rel="noopener">Voir sur ${en.source.includes('volley34') ? 'volley34.fr' : 'ffvbbeach.org'}</a></p>`;
   }
   return h;
+}
+
+// Derniers matchs d'une équipe adverse : ses matchs dans les poules de l'équipe choisie (nos rencontres et les autres)
+function modalAdverse(nom, code) {
+  const n = C.norm(nom);
+  const vus = new Set(), liste = [];
+  let rang = null;
+  for (const en of entreesResultats(code)) {
+    const r = en.classement.find(x => C.norm(x.nom) === n);
+    if (r && !/coupe|challenge|potier/i.test(en.titre)) rang = { r, en };
+    for (const m of [...en.matchs, ...(en.autres || [])]) {
+      if (m.sd == null || (C.norm(m.dom) !== n && C.norm(m.ext) !== n)) continue;
+      const cle = m.code || `${en.titre}|${m.journee}|${m.dom}|${m.ext}`;
+      if (!vus.has(cle) && vus.add(cle)) liste.push({ m, en });
+    }
+  }
+  liste.sort((a, b) => (b.m.date || '').localeCompare(a.m.date || '') || (b.m.journee || '').localeCompare(a.m.journee || '', 'fr', { numeric: true }));
+  const bilan = { V: 0, D: 0 };
+  const lignes = liste.map(({ m, en }) => {
+    const dom = C.norm(m.dom) === n;
+    const g = dom ? m.sd > m.se : m.se > m.sd;
+    bilan[g ? 'V' : 'D']++;
+    const adv = dom ? m.ext : m.dom;
+    const asvg = estNous(adv, en, S.equipesByCode.get(code)) || /^(ASVG\/|GIGEAN\b|AS VOLLEY GIGEANAIS)/i.test(adv);
+    return `<div class="res-match"><div class="ligne"><span class="muted">${m.date ? C.fmtDateCourt(m.date) : ''}${m.journee ? `${m.date ? ' · ' : ''}${esc(m.journee)}` : ''}</span><span class="espace"></span><span class="badge ${g ? 'b-ok' : 'b-dom'}">${g ? 'Victoire' : 'Défaite'}</span></div>
+      <div class="face"><span class="${dom ? 'gras' : asvg ? 'asvg' : ''}">${esc(m.dom)}</span><span class="score">${m.sd}-${m.se}</span><span class="${!dom ? 'gras' : asvg ? 'asvg' : ''}">${esc(m.ext)}</span></div>
+      ${m.detail ? `<div class="muted">${esc(m.detail)}</div>` : ''}</div>`;
+  });
+  ouvrirModal(`<h2>${esc(nom)}</h2>
+    ${rang ? `<p class="muted">${rang.r.rang}<sup>${rang.r.rang === 1 ? 'er' : 'e'}</sup>/${rang.en.classement.length} · ${rang.r.pts} pts · ${esc(rang.en.titre)}</p>` : ''}
+    ${liste.length ? `<p class="muted">${bilan.V} victoire${bilan.V > 1 ? 's' : ''}, ${bilan.D} défaite${bilan.D > 1 ? 's' : ''} · du plus récent au plus ancien</p><div class="carte">${lignes.join('')}</div>`
+      : '<div class="vide">Aucun match joué connu pour cette équipe (les autres matchs de la poule arrivent à la prochaine synchro).</div>'}
+    <div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`);
 }
 
 function modalContact(nom) {
@@ -1868,6 +1902,7 @@ const ACTIONS = {
   filtrePeriode: d => { S.filtre.periode = d.v; rendre(); },
   filtrePlanning: d => { S.filtre.planning = d.v; rendre(); },
   contact: d => modalContact(d.nom),
+  adverse: d => modalAdverse(d.nom, d.code),
   installer: async () => {
     if (!invitInstall) return;
     invitInstall.prompt();

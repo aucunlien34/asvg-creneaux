@@ -161,6 +161,12 @@ table.classement tr.nous td { background: var(--vert-p); font-weight: 700; }
 .res-match + .res-match { border-top: 1px solid var(--bord); margin-top: 8px; padding-top: 8px; }
 .res-match .score { font-weight: 800; font-size: 16px; padding: 0 6px; }
 .gras { font-weight: 700; }
+/* équipes adverses cliquables (derniers matchs) */
+table.classement tr.adverse { cursor: pointer; }
+table.classement tr.adverse:active td { background: var(--gris-p); }
+table.classement .voir { color: var(--doux); font-weight: 700; }
+.lien-adv { cursor: pointer; text-decoration: underline dotted var(--doux); text-underline-offset: 3px; }
+.asvg { color: var(--rouge-t); font-weight: 700; }
 /* Reports : créneaux candidats */
 .cands { padding: 4px 14px; }
 .cand { padding: 12px 0; align-items: flex-start; }
@@ -319,3 +325,6 @@ details.sous summary { cursor: pointer; font-weight: 600; }
 .case:last-child { border-bottom: 0; }
 .case input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--rouge); }
 .case span { min-width: 0; overflow-wrap: anywhere; }
+.res-match .face { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; margin: 2px 0; }
+.res-match .face > :first-child { text-align: right; }
+.res-match .face .score { padding: 0 4px; }

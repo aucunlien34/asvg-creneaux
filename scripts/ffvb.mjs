@@ -237,6 +237,8 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
         titre: titre, source: urlPage, nomClassement: nom,
         classement: table.map(r => ({ ...r, nous: norm(r.nom) === norm(nom) })),
         matchs: csv.filter(l => l.EQA_nom === nom || l.EQB_nom === nom).map(l => resultatCsv(l, `J${Number(l.Jo) || l.Jo}`)).filter(Boolean),
+        // autres matchs joués de la poule (pour consulter les derniers matchs d'un adversaire)
+        autres: csv.filter(l => l.EQA_nom !== nom && l.EQB_nom !== nom).map(l => resultatCsv(l, `J${Number(l.Jo) || l.Jo}`)).filter(Boolean),
       });
     }
     const equipeDe = (no, nom) => no === clubNo ? { code: codeEquipe(nom), nom: equipes.get(codeEquipe(nom)).nom } : { code: `FFVB-${no}-${norm(nom)}`, nom: cleanSpaces(nom) };
@@ -312,7 +314,8 @@ async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDo
   const competition = /challenge/i.test(titre) ? 'Challenge de France' : 'Coupe de France';
   if (!equipes.has(code)) equipes.set(code, { code, nom: `ASVG/${court}`, court, fed: 'FFVB', niveau: 'Coupe de France', poule: titre });
 
-  const csv = (await exporterCsv(codent, '', saisonFfvb, division)).filter(l => (l.EQA_no === clubNo || l.EQB_no === clubNo) && !/^x+$/i.test(l.EQA_nom) && !/^x+$/i.test(l.EQB_nom));
+  const tousCsv = (await exporterCsv(codent, '', saisonFfvb, division)).filter(l => !/^x+$/i.test(l.EQA_nom) && !/^x+$/i.test(l.EQB_nom));
+  const csv = tousCsv.filter(l => l.EQA_no === clubNo || l.EQB_no === clubNo);
   const parJour = new Map();
   for (const l of csv) (parJour.get(l.Date) || parJour.set(l.Date, []).get(l.Date)).push(l);
   for (const [date, ls] of parJour) {
@@ -360,6 +363,8 @@ async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDo
       titre: `${competition}${tour ? ` · tour ${tour}` : ''} (${categorie.replace(/FEMININ/i, 'féminin').replace(/MASCULIN/i, 'masculin')})`, date,
       source: `${BASE}/resu/vbspo_calendrier.php?saison=${saisonFfvb}&codent=${codent}&division=${division}&tour=${String(ls[0].Jo).padStart(2, '0')}`,
       nomClassement: nomNous, classement: table.map(r => ({ ...r, nous: norm(r.nom) === norm(nomNous) })), matchs: scores,
+      // match entre nos deux adversaires du triangulaire
+      autres: tousCsv.filter(l => l.Date === date && l.EQA_no !== clubNo && l.EQB_no !== clubNo && clubs.includes(l.EQA_no) && clubs.includes(l.EQB_no)).map(l => resultatCsv(l, tour ? `Tour ${tour}` : '')).filter(Boolean),
     });
     await pause(300);
   }
