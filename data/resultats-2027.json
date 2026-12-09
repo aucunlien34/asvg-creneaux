@@ -473,13 +473,13 @@
      {
       "rang": 1,
       "nom": "VCV/Récep' à l'Ouest",
-      "pts": 15,
-      "j": 5,
-      "g": 5,
+      "pts": 18,
+      "j": 6,
+      "g": 6,
       "p": 0,
       "f": 0,
-      "ds": 10,
-      "dp": 65,
+      "ds": 12,
+      "dp": 84,
       "nous": false
      },
      {
@@ -545,13 +545,13 @@
      {
       "rang": 7,
       "nom": "VCV/les volleyrieurs",
-      "pts": 4,
-      "j": 4,
+      "pts": 5,
+      "j": 5,
       "g": 0,
-      "p": 4,
+      "p": 5,
       "f": 0,
-      "ds": -8,
-      "dp": -69,
+      "ds": -10,
+      "dp": -88,
       "nous": false
      },
      {
@@ -783,6 +783,17 @@
       "brut": "",
       "date": "2026-12-03",
       "heure": "20:15"
+     },
+     {
+      "journee": "J6",
+      "dom": "VCV/les volleyrieurs",
+      "ext": "VCV/Récep' à l'Ouest",
+      "sd": 1,
+      "se": 3,
+      "detail": "21-25 14-25 25-17 13-25",
+      "brut": "",
+      "date": "2026-12-08",
+      "heure": "20:30"
      }
     ],
     "nomClassement": "ASVG/Vachatak"
