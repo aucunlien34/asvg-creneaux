@@ -1,0 +1,28 @@
+{
+  "name": "gigean-volley-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gigean Volley : applis Android et iOS (Capacitor) de l'appli web ASVG, interface embarquée",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "sync": "npm run build && npx cap sync",
+    "android": "npm run sync && npx cap open android",
+    "assets": "npx capacitor-assets generate --iconBackgroundColor \"#ffffff\" --iconBackgroundColorDark \"#ffffff\" --splashBackgroundColor \"#ffffff\" --splashBackgroundColorDark \"#ffffff\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/share": "^8.0.3",
+    "@capacitor/splash-screen": "^8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.6.3"
+  },
+  "allowScripts": {
+    "sharp@0.32.6": true
+  }
+}

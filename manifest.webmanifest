@@ -1,18 +1,33 @@
 {
- "name": "ASVG Volley Gigean",
- "short_name": "ASVG",
+ "name": "Gigean Volley",
+ "short_name": "Gigean Volley",
  "description": "Calendrier, résultats, reports et salle des équipes ASVG (FSGT 34 et FFVB)",
  "lang": "fr",
  "start_url": "./",
- "launch_handler": { "client_mode": "navigate-existing" },
+ "launch_handler": {
+  "client_mode": "navigate-existing"
+ },
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#1e1e1e",
  "theme_color": "#1e1e1e",
  "icons": [
-  { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-  { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-  { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
  ]
 }

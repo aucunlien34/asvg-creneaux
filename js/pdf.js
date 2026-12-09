@@ -140,7 +140,7 @@ export async function pdfEquipe({ equipe, libelle, matchs, gymnases, codesAsvg, 
   });
   piedDePage(doc, [
     `Agenda à jour automatiquement (reports compris) : ${webcal}`,
-    ffvb ? 'Itinéraires et mises à jour : appli ASVG. Calendrier officiel : ffvbbeach.org.' : 'Feuilles de match et itinéraires : appli ASVG, ou volley34.fr > Calendriers.',
+    ffvb ? 'Itinéraires et mises à jour : appli Gigean Volley. Calendrier officiel : ffvbbeach.org.' : 'Feuilles de match et itinéraires : appli Gigean Volley, ou volley34.fr > Calendriers.',
   ]);
   return doc.output('blob');
 }
@@ -226,7 +226,7 @@ export async function pdfClub({ matchs, gymnases, codesAsvg, saison, webcal, dom
   }
   piedDePage(doc, [
     `Agenda du club à jour automatiquement : ${webcal}`,
-    `${equipesCourt.length} équipes (FSGT et FFVB). Feuilles de match FSGT et itinéraires : appli ASVG.`,
+    `${equipesCourt.length} équipes (FSGT et FFVB). Feuilles de match FSGT et itinéraires : appli Gigean Volley.`,
   ]);
   return doc.output('blob');
 }

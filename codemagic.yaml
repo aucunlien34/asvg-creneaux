@@ -1,0 +1,95 @@
+# Builds cloud Codemagic (codemagic.io) de l'appli des stores Gigean Volley (projet Capacitor dans app/)
+# Lancés par un tag « store-v… » (iOS et Android) ou « ios-v… » (iOS seul) poussé sur GitHub, ou à la main dans Codemagic.
+# Prérequis dans Codemagic :
+#  - iOS : intégration App Store Connect « VolleyCoach ASC » (clé API de l'équipe Apple, valable pour toutes ses applis)
+#  - Android : clé d'envoi « gigeanvolley_upload » (Team settings › Code signing identities › Android keystores),
+#    propre à Gigean Volley (jamais celle de VolleyCoach), et groupe de variables « google_play »
+#    (GCLOUD_SERVICE_ACCOUNT_CREDENTIALS : compte de service invité dans la Play Console, avec accès à Gigean Volley)
+workflows:
+  ios-release:
+    name: Gigean Volley iOS — TestFlight
+    max_build_duration: 60
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: 'store-v*'
+          include: true
+        - pattern: 'ios-v*'
+          include: true
+    instance_type: mac_mini_m2
+    working_directory: app
+    integrations:
+      app_store_connect: VolleyCoach ASC
+    environment:
+      node: 22
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: fr.asvg.gigeanvolley
+      vars:
+        XCODE_PROJECT: ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+        APP_STORE_APPLE_ID: 0 # identifiant numérique de l'appli dans App Store Connect, à renseigner après sa création
+    scripts:
+      - name: Dépendances et interface embarquée
+        script: npm ci && npm run build
+      - name: Synchronisation Capacitor
+        script: npx cap sync ios
+      - name: Profils de signature
+        script: xcode-project use-profiles
+      - name: Numéros de version (VERSION de js/app.js) et de build
+        script: |
+          VERSION=$(sed -n "s/^const VERSION = '\([0-9.]*\)'.*/\1/p" ../js/app.js)
+          cd ios/App
+          agvtool new-marketing-version "$VERSION"
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          agvtool new-version -all $((LATEST + 1))
+      - name: Compilation IPA
+        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  android-release:
+    name: Gigean Volley Android — Google Play (test interne)
+    max_build_duration: 30
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: 'store-v*'
+          include: true
+    # Mac mini : seule machine incluse dans l'offre gratuite de Codemagic
+    instance_type: mac_mini_m2
+    working_directory: app
+    environment:
+      node: 22
+      java: 21
+      android_signing:
+        - gigeanvolley_upload
+      groups:
+        - google_play
+    scripts:
+      - name: Dépendances et interface embarquée
+        script: npm ci && npm run build
+      - name: Synchronisation Capacitor
+        script: npx cap sync android
+      - name: Clé de signature (variables lues par android/app/build.gradle)
+        script: |
+          echo "GV_KEYSTORE_PATH=$CM_KEYSTORE_PATH" >> "$CM_ENV"
+          echo "GV_KEYSTORE_PASSWORD=$CM_KEYSTORE_PASSWORD" >> "$CM_ENV"
+          echo "GV_KEY_ALIAS=$CM_KEY_ALIAS" >> "$CM_ENV"
+          echo "GV_KEY_PASSWORD=$CM_KEY_PASSWORD" >> "$CM_ENV"
+      - name: Compilation AAB (versionCode d'après VERSION de js/app.js)
+        script: cd android && ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
+    # Envoi en test interne ; le tout premier bundle doit avoir été envoyé à la main dans la Play Console
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal

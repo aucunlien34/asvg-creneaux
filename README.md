@@ -121,3 +121,14 @@ Les réglages des téléphones (équipe, annuaire, clé) sont conservés, car le
    - refaire les abonnements agenda (webcal), car les anciens ne se mettent plus à jour.
    - L'appli affiche elle-même ces consignes.
 6. Mettre à jour les adresses de ce README (tableau des agendas). La clé admin suit le dépôt renommé : rien à refaire.
+
+## Applis des stores : Gigean Volley (Android et iOS)
+
+L'appli porte le nom **Gigean Volley** (identifiant `fr.asvg.gigeanvolley`). Elle est publiée sur Google Play et sur l'App Store avec les comptes de VolleyCoach.
+- **Projet Capacitor** : `app/`. `npm run build` (dans `app/`) copie l'interface (`index.html`, `css/`, `js/`, `fonts/`, `icons/`, `vendor/`) dans `app/www/`. Les données (`data/`, `logos/`, `visuels/`, `ics/`, `ressources/`) ne sont pas embarquées : l'appli les lit sur GitHub Pages (`C.NATIF`, `C.distant()` dans `js/core.js`).
+- **Dans l'appli native** :
+  - pas de service worker, ni de bandeau de mise à jour ou d'installation ;
+  - le partage et l'enregistrement de fichiers passent par `@capacitor/filesystem` et `@capacitor/share` (`partageNatif`).
+- **Version** : `VERSION` de `js/app.js` donne la version des stores (1.19.0 → versionCode 11900). Une nouvelle interface demande une nouvelle version dans les stores ; les données se mettent à jour seules.
+- **Builds** : `codemagic.yaml`, lancés par un tag `store-v<VERSION>` (iOS et Android) ou `ios-v<VERSION>` (iOS seul).
+- **Secrets** : clé d'envoi Android propre à Gigean Volley, rangée hors dépôt dans `~/gigean-volley-keys/` (`keystore.properties` et `upload.jks`). Sur Codemagic, elle s'appelle `gigeanvolley_upload`. Ne jamais la commiter.

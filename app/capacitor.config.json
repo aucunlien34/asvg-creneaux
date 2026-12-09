@@ -1,0 +1,23 @@
+{
+  "appId": "fr.asvg.gigeanvolley",
+  "appName": "Gigean Volley",
+  "webDir": "www",
+  "backgroundColor": "#1e1e1e",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "showSpinner": false,
+      "backgroundColor": "#ffffff",
+      "androidScaleType": "CENTER_INSIDE"
+    },
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
+}

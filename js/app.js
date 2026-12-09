@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.18.9';
+const VERSION = '1.19.0';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -51,9 +51,24 @@ function demander(question, oui = 'Confirmer', non = 'Annuler') {
     $('#dNon').onclick = () => { fermerModal(); res(false); };
   });
 }
+// Appli des stores : partage par les modules natifs (Filesystem + Share) ; la WebView Android n'a ni navigator.share
+// ni téléchargement : « Enregistrer » passe aussi par la feuille de partage du système.
+const CAP = () => window.Capacitor?.Plugins || {};
+const enBase64 = blob => new Promise((ok, ko) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(',')[1]); f.onerror = ko; f.readAsDataURL(blob); });
+async function partageNatif({ files = [], text, title, url } = {}) {
+  const { Filesystem, Share } = CAP();
+  const uris = [];
+  for (const f of files) uris.push((await Filesystem.writeFile({ path: f.name.replace(/[\\/:*?"<>|]/g, '-'), data: await enBase64(f), directory: 'CACHE' })).uri);
+  try { await Share.share({ title, text, url, dialogTitle: title, ...(uris.length ? { files: uris } : {}) }); }
+  catch (e) { throw /cancel|annul/i.test(e?.message || '') ? Object.assign(new Error('Partage annulé'), { name: 'AbortError' }) : e; }
+}
+if (C.NATIF) {
+  Object.defineProperty(navigator, 'share', { value: partageNatif, configurable: true });
+  Object.defineProperty(navigator, 'canShare', { value: () => true, configurable: true });
+}
 async function partagerFichier(blob, nom) {
   const f = new File([blob], nom, { type: blob.type });
-  if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia('(pointer: coarse)').matches) {
+  if (navigator.canShare && navigator.canShare({ files: [f] }) && (C.NATIF || matchMedia('(pointer: coarse)').matches)) {
     try { await navigator.share({ files: [f], title: nom }); return; } catch (e) {
       if (e.name === 'AbortError') return;
       // iPhone/iPad : Safari refuse le partage si la création du fichier a pris trop de temps après le tap → un nouveau tap le relance
@@ -77,7 +92,7 @@ const uid = () => Math.random().toString(36).slice(2, 9);
 
 // ---------- Chargement des données ----------
 async function lireJson(url) {
-  const r = await fetch(url, { cache: 'no-cache' });
+  const r = await fetch(C.distant(url), { cache: 'no-cache' });
   if (!r.ok) throw new Error(`${url} : HTTP ${r.status}`);
   return r.json();
 }
@@ -438,7 +453,7 @@ function carteLogos() {
   const clubs = clubsAdverses();
   // vignette : logos/<clé>.png, puis .jpg ; sinon « aucun logo »
   const vignette = k => S.logosAjoutes?.[k] ? `<img src="${S.logosAjoutes[k]}" alt="" class="logo-club">`
-    : `<img src="logos/${k}.png" alt="" class="logo-club" onerror="if(!this.dataset.j){this.dataset.j=1;this.src='logos/${k}.jpg'}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'muted logo-club vide-logo',textContent:'aucun logo'}))}">`;
+    : `<img src="${C.distant(`logos/${k}.png`)}" alt="" class="logo-club" onerror="if(!this.dataset.j){this.dataset.j=1;this.src='${C.distant(`logos/${k}.jpg`)}'}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'muted logo-club vide-logo',textContent:'aucun logo'}))}">`;
   return `<details class="carte"><summary>🛡️ Logos des adversaires (visuels)</summary>
     <p class="muted">Les logos des clubs FSGT viennent de volley34.fr automatiquement. Pour les autres, choisissez une image (capture du site ou de la page Facebook du club) : elle est enregistrée tout de suite et les visuels sont refaits.</p>
     ${clubs.map(c => `<div class="ligne logo-ligne">${vignette(c.k)}<span class="espace"><strong>${esc(c.nom)}</strong><br><span class="muted">${c.fed}</span></span>
@@ -494,7 +509,7 @@ function libelleMatch(m, equipe = '') {
 // ---------- Visuels réseaux sociaux (générés par l'Action : résultats de la semaine écoulée, annonces de la semaine) ----------
 // Les images sont sur la branche « visuels » du dépôt (écrasée à chaque génération), l'index dans data/visuels.json.
 const RAW_VISUELS = `https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/visuels/`;
-const baseVisuels = () => /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : RAW_VISUELS;
+const baseVisuels = () => !C.NATIF && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : RAW_VISUELS;
 const VAR_DEFAUT = { FSGT: 'clair-rouge', FFVB: 'clair-bleu', ANNONCE: 'clair-rouge' };
 const THEMES_VISUELS = { auto: 'Automatique', saison: 'Saison', 'octobre-rose': 'Octobre rose', halloween: 'Halloween', noel: 'Noël', 'nouvel-an': 'Nouvel an', 'fin-saison': 'Fin de saison' };
 const visuelsV2 = () => S.visuels?.v === 2 ? S.visuels : null;
@@ -640,7 +655,7 @@ function partagerLocaux(quoi, telecharger = false) {
   const l = S.visuelsLocaux || [];
   const choix = quoi === 'tous' ? l : [l[Number(quoi)]].filter(Boolean);
   const fichiers = choix.map(x => new File([x.blob], x.nom, { type: 'image/png' }));
-  if (!telecharger && navigator.canShare?.({ files: fichiers })) { navigator.share({ files: fichiers, title: 'ASVG' }).catch(() => {}); return; }
+  if ((!telecharger || C.NATIF) && navigator.canShare?.({ files: fichiers })) { navigator.share({ files: fichiers, title: 'Gigean Volley' }).catch(() => {}); return; }
   for (const x of choix) { const a = Object.assign(document.createElement('a'), { href: x.url, download: x.nom }); document.body.appendChild(a); a.click(); a.remove(); }
 }
 
@@ -698,8 +713,8 @@ async function partagerVisuels(quoi, telecharger = false) {
   const choix = quoi === 'tous' ? liste : [liste[Number(quoi)]].filter(Boolean);
   let fichiers;
   try { fichiers = await Promise.all(choix.map(x => fichierVisuel(x, varianteAdmin()))); } catch (e) { return toast(`Image indisponible (${e.message})`); }
-  if (!telecharger && navigator.canShare?.({ files: fichiers })) {
-    try { await navigator.share({ files: fichiers, title: 'ASVG' }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  if ((!telecharger || C.NATIF) && navigator.canShare?.({ files: fichiers })) {
+    try { await navigator.share({ files: fichiers, title: 'Gigean Volley' }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
   for (const f of fichiers) {
     const url = URL.createObjectURL(f);
@@ -848,14 +863,14 @@ function rendre() {
 // Installation sur iPhone / iPad : seul Safari sait ajouter l'appli à l'écran d'accueil.
 // Ouverte ailleurs (WhatsApp, Chrome, Firefox…), un bouton relance la page dans Safari (lien x-safari-https://).
 const IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const INSTALLEE = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const INSTALLEE = C.NATIF || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 const AUTRE_NAV = /CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|FBAN|FBAV|Instagram|WhatsApp|Line\//.test(navigator.userAgent) || !/Safari\//.test(navigator.userAgent);
 function bandeauInstallIos() {
   if (!IOS || INSTALLEE) return '';
   const plusTard = LS.get('installIosPlusTard', '');
   if (plusTard && plusTard >= C.todayParis()) return '';
   const safari = 'x-safari-' + C.SITE_URL;
-  const etapes = `<ol class="etapes-ios"><li>Touchez <strong>Partager</strong> <span class="ico-partage">⬆️</span> (en bas ; sinon d'abord <strong>•••</strong>)</li><li>Choisissez <strong>Sur l'écran d'accueil</strong> ➕</li><li>Touchez <strong>Ajouter</strong>, puis ouvrez l'appli depuis l'icône ASVG</li></ol>`;
+  const etapes = `<ol class="etapes-ios"><li>Touchez <strong>Partager</strong> <span class="ico-partage">⬆️</span> (en bas ; sinon d'abord <strong>•••</strong>)</li><li>Choisissez <strong>Sur l'écran d'accueil</strong> ➕</li><li>Touchez <strong>Ajouter</strong>, puis ouvrez l'appli depuis l'icône Gigean Volley</li></ol>`;
   return `<div class="alerte info install-ios"><strong>📲 Installer l'appli sur votre iPhone</strong>
     ${AUTRE_NAV
       ? `<p>L'installation se fait depuis <strong>Safari</strong>.</p>
@@ -1408,7 +1423,7 @@ function texteDemande(m) {
   const lien = `${C.SITE_URL}?demande=${encoder({ c: W.code, e: W.equipe, m: W.mode, g: W.salle || undefined, d: [...W.choix].sort(), s: sig, t: C.todayParis() })}`;
   const sa = salleReport(m);
   const dates = !chezNous() ? `Proposition : jouer chez l'adversaire${sa ? ` (${nomSalle(sa)})` : ''} et lui demander des dates.` : `Créneaux proposés :\n${lignesChoix().join('\n')}`;
-  return `Demande de report à valider (appli ASVG)\n${libelleMatch(m, W.equipe)}, prévu le ${C.fmtDateLong(m.date)}${m.heure ? ' à ' + C.fmtHeure(m.heure) : ''}\n${dates}\n\nPour valider (administrateur) :\n${lien}\n\n${sig}`;
+  return `Demande de report à valider (appli Gigean Volley)\n${libelleMatch(m, W.equipe)}, prévu le ${C.fmtDateLong(m.date)}${m.heure ? ' à ' + C.fmtHeure(m.heure) : ''}\n${dates}\n\nPour valider (administrateur) :\n${lien}\n\n${sig}`;
 }
 // Lien reçu : …/?demande=XXXX (ou ancien format …/#demande=XXXX)
 const codeDemande = txt => (/demande=([A-Za-z0-9_-]{10,})/.exec(txt || '') || [])[1] || '';
@@ -1598,7 +1613,7 @@ const RESSOURCES = {
   ],
 };
 function carteRessources() {
-  const lien = ([ic, lib, url, source]) => `<a class="ressource" href="${esc(url)}" target="_blank" rel="noopener"><span>${ic}</span><span>${esc(lib)}<br><span class="muted">${esc(source || new URL(url).hostname.replace(/^www\./, ''))}</span></span></a>`;
+  const lien = ([ic, lib, url, source]) => `<a class="ressource" href="${esc(C.distant(url))}" target="_blank" rel="noopener"><span>${ic}</span><span>${esc(lib)}<br><span class="muted">${esc(source || new URL(url).hostname.replace(/^www\./, ''))}</span></span></a>`;
   return `<details class="carte"><summary>📄 Documents</summary>
     ${Object.entries(RESSOURCES).map(([fed, l]) => `<details class="sous"><summary>${fed}</summary><div class="ressources">${l.map(lien).join('')}</div></details>`).join('')}
   </details>`;
@@ -1634,7 +1649,7 @@ function tutoIos(p) {
     <li>Dans le menu qui s'ouvre, sur la ligne de boutons ronds (Copier, Ajouter à Signets…), touchez le dernier : <strong>« En voir plus »</strong> <span class="icone-tuto">⌄</span>.</li>
     <li>Dans la liste qui s'affiche, choisissez <strong>« Sur l'écran d'accueil »</strong> <span class="icone-tuto">⊞</span> (carré avec un +).</li>
     <li>Touchez <strong>« Ajouter »</strong> en haut à droite.</li>
-    <li>Ouvrez ensuite ASVG depuis l'icône de l'écran d'accueil.</li></ol>
+    <li>Ouvrez ensuite Gigean Volley depuis l'icône de l'écran d'accueil.</li></ol>
     <p class="muted">Sur iPhone, l'appli installée ne partage pas les réglages de Safari : réimportez l'annuaire et, si vous êtes administrateur, ressaisissez la clé dans l'appli installée.</p>`;
 }
 function tutoAndroid(p) {
@@ -1643,9 +1658,10 @@ function tutoAndroid(p) {
     samsung: ['Touchez le menu <strong>≡</strong> en bas à droite.', `Choisissez <strong>« Ajouter la page à »</strong> puis <strong>« Écran d'accueil »</strong>.`, 'Confirmez avec <strong>« Ajouter »</strong>.'],
     firefox: ['Touchez le menu <strong>⋮</strong>.', `Choisissez <strong>« Installer »</strong> (ou « Ajouter à l'écran d'accueil »).`, 'Confirmez.'],
   }[p.navig || 'chrome'];
-  return `<ol class="tuto">${etapes.map(e => `<li>${e}</li>`).join('')}<li>L'icône ASVG apparaît sur l'écran d'accueil (et dans la liste des applis).</li></ol>`;
+  return `<ol class="tuto">${etapes.map(e => `<li>${e}</li>`).join('')}<li>L'icône Gigean Volley apparaît sur l'écran d'accueil (et dans la liste des applis).</li></ol>`;
 }
 function carteInstall() {
+  if (C.NATIF) return '';
   const p = plateforme();
   if (estInstallee()) return `<details class="carte"><summary>📲 Installer l'appli <span class="badge b-ok">installée</span></summary><p class="muted">Vous utilisez déjà l'appli installée. Elle se met à jour toute seule.</p></details>`;
   const nom = { ios: p.ipad ? 'iPad' : 'iPhone', android: 'Android', ordi: 'ordinateur' }[p.os];
@@ -1727,7 +1743,7 @@ function vReglages() {
   </details>
   <details class="carte"><summary>ℹ️ À propos</summary>
     <div class="btns"><button class="btn petit" data-act="verifierVersion">🔄 Rechercher une mise à jour de l'appli</button></div>
-    <p class="muted">Appli ASVG v${VERSION}. Données : volley34.fr (vérifié le ${S.meta.derniereVerif ? C.fmtDateCourt(S.meta.derniereVerif) : '?'}, dernier changement le ${S.meta.derniereMaj ? C.fmtDateCourt(S.meta.derniereMaj) : '?'}). Adresses des salles : base gymnases volley34, contrôlée avec OpenStreetMap.</p>
+    <p class="muted">Appli Gigean Volley v${VERSION}. Données : volley34.fr (vérifié le ${S.meta.derniereVerif ? C.fmtDateCourt(S.meta.derniereVerif) : '?'}, dernier changement le ${S.meta.derniereMaj ? C.fmtDateCourt(S.meta.derniereMaj) : '?'}). Adresses des salles : base gymnases volley34, contrôlée avec OpenStreetMap.</p>
     <details><summary class="muted">Vérification des adresses</summary><table class="simple">${[...new Set(S.data.matchs.map(m => m.gym))].map(c => S.gymnases.get(c)).filter(Boolean).map(g => `<tr><td><strong>${esc(g.nomComplet)}</strong><br>${esc(C.gymAdresse(g))}<br><span class="muted">${esc(g.verification || 'non vérifiée')}</span></td></tr>`).join('')}</table></details>
   </details>`;
   return h;
@@ -2232,6 +2248,7 @@ const ACTIONS = {
 // ---------- Changement d'adresse (dépôt GitHub renommé) ----------
 // L'ancienne adresse ne répond plus (404) : l'API GitHub suit le renommage et donne le nouveau nom du dépôt.
 async function verifierDemenagement() {
+  if (C.NATIF) return;
   try {
     const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`, { cache: 'no-store' });
     if (!r.ok) return;
@@ -2267,6 +2284,7 @@ async function mettreAJourAppli() {
   location.reload();
 }
 async function verifierVersion(manuel = false) {
+  if (C.NATIF) { if (manuel) toast(`Gigean Volley v${VERSION} : les mises à jour arrivent par l'App Store / Google Play`); return; }
   try {
     const v = await versionEnLigne();
     if (!v || v === VERSION) { if (manuel) toast(`Appli à jour (v${VERSION})`); return; }
@@ -2289,7 +2307,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 window.addEventListener('pageshow', e => { if (e.persisted) rechargerSiAncien(); });
 
 // ---------- Démarrage ----------
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (!C.NATIF && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 setTimeout(verifierVersion, 3000);
 setTimeout(majAuto, 2000);
 rendre();

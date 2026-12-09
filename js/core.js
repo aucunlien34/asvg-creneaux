@@ -9,6 +9,9 @@ export const SITE_URL = PAGE ? `${PAGE.origin}/${PAGE.pathname.split('/')[1]}/`
   : DEPOT ? `https://${DEPOT.split('/')[0].toLowerCase()}.github.io/${DEPOT.split('/')[1]}/`
   : 'https://aucunlien34.github.io/asvg-creneaux/';
 export const DEPOT_NOM = SITE_URL.split('/')[3];
+// Appli des stores (Capacitor) : interface embarquée, données (data/, logos/, visuels/, ics/) lues sur GitHub Pages
+export const NATIF = typeof window !== 'undefined' && !!window.Capacitor?.isNativePlatform?.();
+export const distant = p => NATIF && !/^[a-z]+:/i.test(p) ? SITE_URL + p : p;
 export const VOLLEY34 = 'https://www.volley34.fr';
 export const TZ = 'Europe/Paris';
 

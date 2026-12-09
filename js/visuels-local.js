@@ -35,7 +35,7 @@ async function chargerLogos(noms) {
   const cles = [...new Set([...noms].map(C.cleLogo).filter(k => k && !logos.has(k)))];
   await Promise.all(cles.map(async k => {
     let d = '';
-    for (const x of ['png', 'jpg', 'webp']) { d = await enDataUri(`logos/${k}.${x}`); if (d.startsWith('data:image/')) break; d = ''; }
+    for (const x of ['png', 'jpg', 'webp']) { d = await enDataUri(C.distant(`logos/${k}.${x}`)); if (d.startsWith('data:image/')) break; d = ''; }
     logos.set(k, d);
   }));
 }

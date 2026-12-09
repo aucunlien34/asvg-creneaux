@@ -1,0 +1,81 @@
+apply plugin: 'com.android.application'
+
+// Clé d'envoi Google Play propre à Gigean Volley : ~/gigean-volley-keys/keystore.properties en local (hors dépôt),
+// variables d'environnement GV_KEYSTORE_* sur le build cloud (Codemagic)
+def ksDir = new File(System.getProperty('user.home'), 'gigean-volley-keys')
+def ksProps = new Properties()
+def ksFile = new File(ksDir, 'keystore.properties')
+if (ksFile.exists()) ksFile.withInputStream { ksProps.load(it) }
+def ks = { key, env -> ksProps.getProperty(key) ?: System.getenv(env) }
+def ksStore = { def p = ks('storeFile', 'GV_KEYSTORE_PATH'); p ? (new File(p).isAbsolute() ? new File(p) : new File(ksDir, p)) : null }
+
+// Version lue dans js/app.js (const VERSION = '1.18.9') : versionName 1.18.9, versionCode 11809
+def appVersion = {
+    def m = (rootProject.file('../../js/app.js').getText('UTF-8') =~ /const VERSION = '(\d+)\.(\d+)\.(\d+)'/)
+    if (!m.find()) throw new GradleException("VERSION introuvable dans js/app.js")
+    [name: "${m.group(1)}.${m.group(2)}.${m.group(3)}", code: (m.group(1) as int) * 10000 + (m.group(2) as int) * 100 + (m.group(3) as int)]
+}
+
+android {
+    namespace = "fr.asvg.gigeanvolley"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "fr.asvg.gigeanvolley"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode appVersion().code
+        versionName appVersion().name
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        release {
+            if (ksStore()) {
+                storeFile ksStore()
+                storePassword ks('storePassword', 'GV_KEYSTORE_PASSWORD')
+                keyAlias ks('keyAlias', 'GV_KEY_ALIAS')
+                keyPassword ks('keyPassword', 'GV_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (ksStore()) signingConfig signingConfigs.release
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}
