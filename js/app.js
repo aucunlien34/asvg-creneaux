@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.0';
+const VERSION = '1.19.1';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -540,8 +540,7 @@ function listeVisuels(onglet) {
 //   20:00
 // Matchs amicaux exclus des communications du club, sauf option cochée ; option « À Gigean » : seulement les matchs joués à Gigean
 const aGigean = m => /gigean/i.test(S.gymnases.get(m.gym)?.ville || m.lieu || '');
-function messageWhatsapp(lundi, fed = '', amicaux = false, gigean = false) {
-  const fin = C.addDays(lundi, 6);
+function messageWhatsapp(lundi, fed = '', amicaux = false, gigean = false, fin = C.addDays(lundi, 6)) {
   const an = annules();
   const vus = new Set();
   const periode = S.data.matchs.filter(m => m.date >= lundi && m.date <= fin && !an.has(m.code) && (!fed || (m.fed || 'FSGT') === fed) && (!gigean || aGigean(m)));
@@ -570,20 +569,24 @@ function messageWhatsapp(lundi, fed = '', amicaux = false, gigean = false) {
 function carteWhatsapp() {
   const lundi = C.mondayOf(C.todayParis());
   const sem = LS.get('waSemaine', 'cette');
-  const debut = sem === 'prochaine' ? C.addDays(lundi, 7) : lundi;
+  // « Dates » : période libre (du… au…) ; sinon les champs affichent les bornes de la semaine choisie
+  const libre = sem === 'dates' && LS.get('waDu', '');
+  const debut = libre ? LS.get('waDu') : sem === 'prochaine' ? C.addDays(lundi, 7) : lundi;
+  const finChoisie = libre ? (LS.get('waAu', '') >= debut ? LS.get('waAu') : debut) : C.addDays(debut, 6);
   const fed = LS.get('waFed', '');
   const avecAmis = LS.get('waAmicaux', false);
   const gigean = LS.get('waGigean', false);
-  const { texte, n, fin, nAmicaux } = messageWhatsapp(debut, fed, avecAmis, gigean);
+  const { texte, n, fin, nAmicaux } = messageWhatsapp(debut, fed, avecAmis, gigean, finChoisie);
   return `<details class="carte"><summary>💬 Message WhatsApp du club</summary>
     <div class="chips" style="margin-top:8px">${[['', 'FFVB + FSGT'], ['FFVB', 'FFVB'], ['FSGT', 'FSGT']].map(([k, l]) => `<button class="chip ${fed === k ? 'actif' : ''}" data-act="waFed" data-v="${k}">${l}</button>`).join('')}</div>
-    <div class="chips">${[['cette', 'Cette semaine'], ['prochaine', 'Semaine prochaine']].map(([k, l]) => `<button class="chip ${sem === k ? 'actif' : ''}" data-act="waSemaine" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="chips">${[['cette', 'Cette semaine'], ['prochaine', 'Semaine prochaine'], ['dates', '📅 Dates']].map(([k, l]) => `<button class="chip ${sem === k ? 'actif' : ''}" data-act="waSemaine" data-v="${k}" data-du="${debut}" data-au="${fin}">${l}</button>`).join('')}</div>
+    <div class="grille2"><label class="champ">Du<input type="date" data-wa-date="du" value="${debut}"></label><label class="champ">Au<input type="date" data-wa-date="au" value="${fin}" min="${debut}"></label></div>
     <div class="chips"><button class="chip ${gigean ? 'actif' : ''}" data-act="waGigean">🏠 À Gigean</button></div>
     ${nAmicaux ? `<div class="chips"><button class="chip ${avecAmis ? 'actif' : ''}" data-act="waAmicaux">🤝 Inclure ${nAmicaux > 1 ? `les ${nAmicaux} matchs amicaux` : 'le match amical'}</button></div>` : ''}
     <p class="muted">Matchs ${fed || 'FFVB et FSGT'}${gigean ? ' à Gigean' : ''} du ${C.fmtDateCourt(debut)} au ${C.fmtDateCourt(fin)} (${n}), matchs annulés${nAmicaux && !avecAmis ? ' et amicaux' : ''} exclus.</p>
     ${n ? `<textarea readonly rows="12" id="msgWhatsapp">${esc(texte)}</textarea>
     <div class="btns"><button class="btn principal" data-act="copier" data-txt="${esc(texte)}">📋 Copier</button>
-    <a class="btn bleu" href="https://wa.me/?text=${encodeURIComponent(texte)}" target="_blank" rel="noopener">WhatsApp</a></div>` : '<div class="vide">Aucun match cette semaine-là.</div>'}
+    <a class="btn bleu" href="https://wa.me/?text=${encodeURIComponent(texte)}" target="_blank" rel="noopener">WhatsApp</a></div>` : `<div class="vide">Aucun match ${sem === 'dates' ? 'sur cette période' : 'cette semaine-là'}.</div>`}
   </details>`;
 }
 // Choix d'équipes en deux colonnes FSGT / FFVB, cases à cocher (aucune cochée = tout le club)
@@ -906,6 +909,15 @@ document.addEventListener('click', e => {
   const act = b.dataset.act;
   const fn = ACTIONS[act];
   if (fn) { if (b.tagName !== 'INPUT' && !b.getAttribute('href')) e.preventDefault(); fn(b.dataset, b); }
+});
+// Message WhatsApp : modifier une date passe en période libre (« Dates ») ; « au » jamais avant « du »
+document.addEventListener('change', e => {
+  const k = e.target.dataset?.waDate;
+  if (!k || !e.target.value) return;
+  const du = k === 'du' ? e.target.value : document.querySelector('[data-wa-date="du"]').value;
+  const au = k === 'au' ? e.target.value : document.querySelector('[data-wa-date="au"]').value;
+  LS.set('waSemaine', 'dates'); LS.set('waDu', du); LS.set('waAu', au >= du ? au : du);
+  rendre();
 });
 window.addEventListener('hashchange', () => { if (S.data && traiterLienDemande()) return; rendre(); window.scrollTo(0, 0); });
 $('#btnRefresh').onclick = () => {
@@ -1855,7 +1867,8 @@ const ACTIONS = {
   telechargerLocal: d => partagerLocaux(d.i, true),
   telechargerVisuel: d => partagerVisuels(d.i, true),
   ongletVisuel: d => { LS.set('visuelOnglet', d.v); rendre(); },
-  waSemaine: d => { LS.set('waSemaine', d.v); rendre(); },
+  // « Dates » part de la période affichée, que l'on modifie ensuite dans les champs Du / Au
+  waSemaine: d => { if (d.v === 'dates' && LS.get('waSemaine', 'cette') !== 'dates') { LS.set('waDu', d.du); LS.set('waAu', d.au); } LS.set('waSemaine', d.v); rendre(); },
   waFed: d => { LS.set('waFed', d.v); rendre(); },
   editerMessage: d => {
     const m = d.id ? (S.configPub.messages || []).find(x => x.id === d.id) : null;
