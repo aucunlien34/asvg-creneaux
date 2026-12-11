@@ -1010,28 +1010,6 @@
    "maj": "2026-12-03"
   },
   {
-   "code": "2027-M000429",
-   "comp": "CH",
-   "date": "2026-12-09",
-   "heure": "20:30",
-   "dom": {
-    "code": "ASVGX6",
-    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
-   },
-   "ext": {
-    "code": "CLAPIERSX6",
-    "nom": "CLAPIERS/What’s the FOX"
-   },
-   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
-   "gym": "GIGEAN",
-   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000429.pdf",
-   "reporte": false,
-   "dateOrigine": "2026-12-09",
-   "fed": "FSGT",
-   "occupation": 1,
-   "maj": "2026-09-01"
-  },
-  {
    "code": "2027-M000204",
    "comp": "CH",
    "date": "2026-12-10",
@@ -1482,6 +1460,28 @@
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000429",
+   "comp": "CH",
+   "date": "2027-01-27",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX6",
+    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
+   },
+   "ext": {
+    "code": "CLAPIERSX6",
+    "nom": "CLAPIERS/What’s the FOX"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000429.pdf",
+   "reporte": true,
+   "dateOrigine": "2026-12-09",
+   "fed": "FSGT",
+   "occupation": 1,
+   "maj": "2026-12-11"
   },
   {
    "code": "2027-M000387",

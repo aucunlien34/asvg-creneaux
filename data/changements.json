@@ -100,5 +100,21 @@
    "lieu": "VILLEVEYRAC"
   },
   "match": "ASVG/Coupe/Challenge M18 F – Challenge de France · tour 3 (triangulaire) : NARBONNE VOLLEY, U.S. PONTET VOLLEY AVENIR"
+ },
+ {
+  "detecte": "2026-12-11",
+  "code": "2027-M000429",
+  "type": "modifie",
+  "avant": {
+   "date": "2026-12-09",
+   "heure": "20:30",
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)"
+  },
+  "apres": {
+   "date": "2027-01-27",
+   "heure": "20:30",
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)"
+  },
+  "match": "ASVG/NEW TEAM ONTHE BLOCK – CLAPIERS/What’s the FOX"
  }
 ]
