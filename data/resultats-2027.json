@@ -485,49 +485,49 @@
      {
       "rang": 2,
       "nom": "AVGM/Barbies Barbues",
-      "pts": 14,
-      "j": 5,
+      "pts": 16,
+      "j": 6,
       "g": 4,
-      "p": 1,
+      "p": 2,
       "f": 0,
-      "ds": 7,
-      "dp": 39,
+      "ds": 6,
+      "dp": 27,
       "nous": false
      },
      {
       "rang": 3,
       "nom": "VCCV/Kiss Cool",
-      "pts": 12,
-      "j": 5,
+      "pts": 14,
+      "j": 6,
       "g": 4,
-      "p": 1,
+      "p": 2,
       "f": 0,
-      "ds": 7,
-      "dp": 76,
+      "ds": 6,
+      "dp": 82,
       "nous": false
      },
      {
       "rang": 4,
       "nom": "SMDT/Les Bras Cassés",
-      "pts": 11,
-      "j": 5,
-      "g": 3,
+      "pts": 14,
+      "j": 6,
+      "g": 4,
       "p": 2,
       "f": 0,
-      "ds": 4,
-      "dp": 35,
+      "ds": 5,
+      "dp": 47,
       "nous": false
      },
      {
       "rang": 5,
       "nom": "ASV2M/Sock Touch",
-      "pts": 9,
-      "j": 5,
-      "g": 2,
+      "pts": 12,
+      "j": 6,
+      "g": 3,
       "p": 3,
       "f": 0,
-      "ds": -2,
-      "dp": 14,
+      "ds": -1,
+      "dp": 8,
       "nous": false
      },
      {
@@ -794,6 +794,28 @@
       "brut": "",
       "date": "2026-12-08",
       "heure": "20:30"
+     },
+     {
+      "journee": "J6",
+      "dom": "VCCV/Kiss Cool",
+      "ext": "ASV2M/Sock Touch",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-14 25-23 22-25 24-26 14-16",
+      "brut": "",
+      "date": "2026-12-10",
+      "heure": "20:15"
+     },
+     {
+      "journee": "J6",
+      "dom": "AVGM/Barbies Barbues",
+      "ext": "SMDT/Les Bras Cassés",
+      "sd": 2,
+      "se": 3,
+      "detail": "25-19 17-25 18-25 26-24 10-15",
+      "brut": "",
+      "date": "2026-12-10",
+      "heure": "20:00"
      }
     ],
     "nomClassement": "ASVG/Vachatak"
@@ -807,13 +829,13 @@
      {
       "rang": 1,
       "nom": "VLM/1",
-      "pts": 10,
-      "j": 4,
-      "g": 3,
+      "pts": 13,
+      "j": 5,
+      "g": 4,
       "p": 1,
       "f": 0,
-      "ds": 6,
-      "dp": 35,
+      "ds": 9,
+      "dp": 57,
       "nous": false
      },
      {
@@ -830,19 +852,19 @@
      },
      {
       "rang": 3,
-      "nom": "CASTRIES/Turlute tutu",
-      "pts": 7,
-      "j": 3,
+      "nom": "ASVG/WASHS",
+      "pts": 8,
+      "j": 4,
       "g": 2,
-      "p": 1,
+      "p": 2,
       "f": 0,
-      "ds": 2,
-      "dp": 12,
-      "nous": false
+      "ds": 1,
+      "dp": 42,
+      "nous": true
      },
      {
       "rang": 4,
-      "nom": "SMDT/Les Saint’Tré",
+      "nom": "CASTRIES/Turlute tutu",
       "pts": 7,
       "j": 3,
       "g": 2,
@@ -866,26 +888,26 @@
      },
      {
       "rang": 6,
-      "nom": "ASVG/WASHS",
-      "pts": 5,
-      "j": 3,
-      "g": 1,
+      "nom": "SMDT/Les Saint’Tré",
+      "pts": 7,
+      "j": 4,
+      "g": 2,
       "p": 2,
       "f": 0,
-      "ds": -2,
-      "dp": 16,
-      "nous": true
+      "ds": -1,
+      "dp": -10,
+      "nous": false
      },
      {
       "rang": 7,
       "nom": "SGVB/2",
       "pts": 5,
-      "j": 3,
+      "j": 4,
       "g": 1,
-      "p": 2,
+      "p": 3,
       "f": 0,
-      "ds": -2,
-      "dp": 10,
+      "ds": -5,
+      "dp": -16,
       "nous": false
      },
      {
@@ -937,6 +959,18 @@
       "code": "2027-M000517",
       "date": "2026-11-25",
       "heure": "20:30"
+     },
+     {
+      "journee": "J6",
+      "dom": "SGVB/2",
+      "ext": "ASVG/WASHS",
+      "sd": 0,
+      "se": 3,
+      "detail": "18-25 08-25 25-27",
+      "brut": "",
+      "code": "2027-M000527",
+      "date": "2026-12-10",
+      "heure": "21:00"
      }
     ],
     "autres": [
@@ -1059,6 +1093,17 @@
       "detail": "25-20 25-18 24-26 25-23",
       "brut": "",
       "date": "2026-12-03",
+      "heure": "20:00"
+     },
+     {
+      "journee": "J6",
+      "dom": "VLM/1",
+      "ext": "SMDT/Les Saint’Tré",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-13 25-18 25-22",
+      "brut": "",
+      "date": "2026-12-10",
       "heure": "20:00"
      }
     ],
