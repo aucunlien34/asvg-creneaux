@@ -82,7 +82,7 @@ export function lignesResultats({ saisonData, resultats, config = {}, fed, debut
         const groupe = /plateau|coupe|challenge|potier/i.test(en.titre) ? `${fed}|${r.date}|${norm(en.titre)}` : '';
         const lieuPlateau = !m?.lieu && groupe ? saisonData.matchs.find(x => x.date === r.date && x.plateau && [x.dom.code, x.ext.code].includes(eq.code))?.lieu : '';
         lignes.push({
-          groupe,
+          groupe, equipe: eq.code,
           date: r.date, heure: r.heure || m?.heure || '', competition, lieu: titreLieu(m?.lieu || lieuPlateau || ''),
           categorie: categorie(eq, en.titre),
           dom: cote('dom', r.dom, nousDom), ext: cote('ext', r.ext, nousExt),
@@ -333,21 +333,43 @@ export function htmlAffiche({ ligne: l, saison, style = 'clair', couleur = 'roug
     graff: l.competition, corps, cssEnPlus: cssA });
 }
 
-// Découpe en images de MAX matchs au plus (5 → 3 + 2, plutôt que 4 + 1)
+// Découpe en images de MAX matchs au plus (5 → 3 + 2, plutôt que 4 + 1).
+// Résultats : tous les matchs d'une même équipe sur la même image (regroupés à la place de son premier match),
+// sauf s'ils ne tiennent pas sur une seule image.
 export function paquets(lignes) {
-  if (lignes.some(l => l.bloc)) {
-    // place prise : ligne simple (hauteur minimale) ou bloc (bandeau + rangées) ; 4 lignes simples au plus par image
-    const cap = zoneLignes(true) + ECART;
-    const cout = l => (l.bloc ? BANDEAU + l.matchs.length * RANG_MIN : LIGNE_MIN) + ECART;
-    const pages = [[]]; let pris = 0;
-    for (const l of lignes) {
-      const p = pages[pages.length - 1];
-      if (p.length && (pris + cout(l) > cap || (!l.bloc && p.filter(x => !x.bloc).length >= MAX))) { pages.push([l]); pris = cout(l); }
-      else { p.push(l); pris += cout(l); }
-    }
-    return pages;
+  const unites = [], parEq = new Map();
+  for (const l of lignes) {
+    const k = !l.bloc && l.equipe;
+    if (k && parEq.has(k)) parEq.get(k).push(l);
+    else { const u = [l]; unites.push(u); if (k) parEq.set(k, u); }
   }
-  const nb = Math.ceil(lignes.length / MAX);
-  const t = Math.ceil(lignes.length / nb);
-  return Array.from({ length: nb }, (_, i) => lignes.slice(i * t, (i + 1) * t)).filter(p => p.length);
+  const avecBlocs = lignes.some(l => l.bloc);
+  if (!avecBlocs && unites.every(u => u.length === 1)) {
+    const nb = Math.ceil(lignes.length / MAX);
+    const t = Math.ceil(lignes.length / nb);
+    return Array.from({ length: nb }, (_, i) => lignes.slice(i * t, (i + 1) * t)).filter(p => p.length);
+  }
+  // place prise : ligne simple (hauteur minimale) ou bloc (bandeau + rangées) ; lignes simples limitées par image
+  const cap = avecBlocs ? zoneLignes(true) + ECART : Infinity;
+  const cout = l => (l.bloc ? BANDEAU + l.matchs.length * RANG_MIN : LIGNE_MIN) + ECART;
+  const simples = p => p.filter(x => !x.bloc).length;
+  const decouper = max => {
+    const pages = [[]]; let pris = 0;
+    const ajouter = u => {
+      const p = pages[pages.length - 1];
+      const c = u.reduce((n, l) => n + cout(l), 0);
+      if (p.length && (pris + c > cap || simples(p) + simples(u) > max)) { pages.push([...u]); pris = c; }
+      else { p.push(...u); pris += c; }
+    };
+    for (const u of unites) {
+      // équipe trop chargée pour une seule image : coupée en morceaux de max matchs
+      if (simples(u) > max) for (let i = 0; i < u.length; i += max) ajouter(u.slice(i, i + max));
+      else ajouter(u);
+    }
+    return pages.filter(p => p.length);
+  };
+  // pages équilibrées si possible (3 + 2 plutôt que 4 + 1), sinon jusqu'à MAX lignes simples par image
+  const n = simples(lignes);
+  const equilibre = decouper(Math.ceil(n / Math.ceil(n / MAX)) || MAX), plein = decouper(MAX);
+  return equilibre.length <= plein.length ? equilibre : plein;
 }
