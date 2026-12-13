@@ -315,14 +315,14 @@
   "code": "VILLEVEYRAC",
   "nom": "Gymnase Municipal",
   "nomComplet": "Gymnase Municipal (Villeveyrac)",
-  "adresse": "115 Route de Montagnac",
+  "adresse": "Rue des Oliviers (école Ferdinand Buisson)",
   "cp": "34560",
   "ville": "Villeveyrac",
-  "lat": 43.4994022,
-  "lon": 3.5979801,
+  "lat": 43.500253,
+  "lon": 3.598498,
   "plan": "https://goo.gl/a31dy6",
   "terrains": 1,
-  "verification": "Adresse et GPS cohérents (OpenStreetMap)"
+  "verification": "Salle au niveau de l'école primaire Ferdinand Buisson (indication du club) ; GPS OpenStreetMap"
  },
  {
   "code": "FFVB-0114939-palaisdutravail",
@@ -392,14 +392,14 @@
  },
  {
   "code": "FFVB-0340040-villeveyrac",
-  "nom": "Villeveyrac",
-  "nomComplet": "Villeveyrac",
-  "adresse": "",
-  "cp": "",
-  "ville": "",
-  "lat": 43.501718,
-  "lon": 3.607502,
-  "verification": "Localisée avec OpenStreetMap à partir du nom de la salle"
+  "nom": "Gymnase Municipal",
+  "nomComplet": "Gymnase Municipal (Villeveyrac)",
+  "adresse": "Rue des Oliviers (école Ferdinand Buisson)",
+  "cp": "34560",
+  "ville": "Villeveyrac",
+  "lat": 43.500253,
+  "lon": 3.598498,
+  "verification": "Salle au niveau de l'école primaire Ferdinand Buisson (indication du club) ; GPS OpenStreetMap"
  },
  {
   "code": "FFVB-0344410-gymnasealaincolas",
