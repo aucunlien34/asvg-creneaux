@@ -3365,6 +3365,17 @@
     "classement": [
      {
       "rang": 1,
+      "nom": "U.S. PONTET VOLLEY AVENIR",
+      "pts": 4,
+      "j": 2,
+      "g": 2,
+      "p": 0,
+      "f": 0,
+      "ds": 4,
+      "nous": false
+     },
+     {
+      "rang": 2,
       "nom": "AS VOLLEY GIGEANAIS",
       "pts": 3,
       "j": 2,
@@ -3375,25 +3386,14 @@
       "nous": true
      },
      {
-      "rang": 2,
-      "nom": "U.S. PONTET VOLLEY AVENIR",
-      "pts": 2,
-      "j": 1,
-      "g": 1,
-      "p": 0,
-      "f": 0,
-      "ds": 2,
-      "nous": false
-     },
-     {
       "rang": 3,
       "nom": "NARBONNE VOLLEY",
-      "pts": 1,
-      "j": 1,
+      "pts": 2,
+      "j": 2,
       "g": 0,
-      "p": 1,
+      "p": 2,
       "f": 0,
-      "ds": -2,
+      "ds": -4,
       "nous": false
      }
     ],
@@ -3421,7 +3421,19 @@
       "detail": "10-25 9-25"
      }
     ],
-    "autres": []
+    "autres": [
+     {
+      "code": "RFU008",
+      "journee": "Tour 3",
+      "date": "2026-12-13",
+      "heure": "",
+      "dom": "NARBONNE VOLLEY",
+      "ext": "U.S. PONTET VOLLEY AVENIR",
+      "sd": 0,
+      "se": 2,
+      "detail": "14-25 10-25"
+     }
+    ]
    },
    {
     "titre": "Challenge de France · tour 2 (M18 féminin)",
