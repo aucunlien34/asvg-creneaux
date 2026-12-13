@@ -3362,8 +3362,65 @@
     "date": "2026-12-13",
     "source": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=ACJEUNES&division=RFX&tour=03",
     "nomClassement": "AS VOLLEY GIGEANAIS",
-    "classement": [],
-    "matchs": [],
+    "classement": [
+     {
+      "rang": 1,
+      "nom": "AS VOLLEY GIGEANAIS",
+      "pts": 3,
+      "j": 2,
+      "g": 1,
+      "p": 1,
+      "f": 0,
+      "ds": 0,
+      "nous": true
+     },
+     {
+      "rang": 2,
+      "nom": "U.S. PONTET VOLLEY AVENIR",
+      "pts": 2,
+      "j": 1,
+      "g": 1,
+      "p": 0,
+      "f": 0,
+      "ds": 2,
+      "nous": false
+     },
+     {
+      "rang": 3,
+      "nom": "NARBONNE VOLLEY",
+      "pts": 1,
+      "j": 1,
+      "g": 0,
+      "p": 1,
+      "f": 0,
+      "ds": -2,
+      "nous": false
+     }
+    ],
+    "matchs": [
+     {
+      "code": "RFU007",
+      "journee": "Tour 3",
+      "date": "2026-12-13",
+      "heure": "11:00",
+      "dom": "AS VOLLEY GIGEANAIS",
+      "ext": "NARBONNE VOLLEY",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-17 25-23"
+     },
+     {
+      "code": "RFU009",
+      "journee": "Tour 3",
+      "date": "2026-12-13",
+      "heure": "",
+      "dom": "AS VOLLEY GIGEANAIS",
+      "ext": "U.S. PONTET VOLLEY AVENIR",
+      "sd": 0,
+      "se": 2,
+      "detail": "10-25 9-25"
+     }
+    ],
     "autres": []
    },
    {
