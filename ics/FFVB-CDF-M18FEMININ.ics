@@ -104,19 +104,23 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:RFU007-CDF@asvg-creneaux
-DTSTAMP:20261208T000000Z
+DTSTAMP:20261213T000000Z
 DTSTART;TZID=Europe/Paris:20261213T110000
 DTEND;TZID=Europe/Paris:20261213T130000
 SUMMARY:🏠 DOM Coupe/Challenge M18 F vs Challenge de France · tour 3 (tr
  iangulaire) : NARBONNE VOLLEY\, U.S. PONTET VOLLEY AVENIR (FFVB)
-LOCATION:VILLEVEYRAC\, 
-GEO:43.501718;3.607502
+LOCATION:VILLEVEYRAC (Villeveyrac)\, Rue des Oliviers (école Ferdinand Bui
+ sson)\, 34560 Villeveyrac
+GEO:43.500253;3.598498
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Coupe puis Challenge de F
  rance M18 féminin\nPlateau à domicile — Challenge de France · tour 3 
  (triangulaire) : NARBONNE VOLLEY\, U.S. PONTET VOLLEY AVENIR\nLieu : VILLE
- VEYRAC\nAdresse : \nGoogle Maps : https://www.google.com/maps/search/?api=
- 1&query=Villeveyrac\nWaze : https://waze.com/ul?q=Villeveyrac&navigate=yes
- \nCode match : RFU007-CDF
+ VEYRAC (Villeveyrac)\nAdresse : Rue des Oliviers (école Ferdinand Buisson
+ )\, 34560 Villeveyrac\nGoogle Maps : https://www.google.com/maps/search/?a
+ pi=1&query=Gymnase%20Municipal%2C%20Rue%20des%20Oliviers%20(%C3%A9cole%20F
+ erdinand%20Buisson)%2C%2034560%20Villeveyrac\nWaze : https://waze.com/ul?q
+ =Gymnase%20Municipal%2C%20Rue%20des%20Oliviers%20(%C3%A9cole%20Ferdinand%2
+ 0Buisson)%2C%2034560%20Villeveyrac&navigate=yes\nCode match : RFU007-CDF
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🏠 DOM Coupe/Challenge M18 F vs Challenge de France · tour 3

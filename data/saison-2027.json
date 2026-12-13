@@ -1076,12 +1076,12 @@
     "code": "FFVB-PLATEAU",
     "nom": "Challenge de France · tour 3 (triangulaire) : NARBONNE VOLLEY, U.S. PONTET VOLLEY AVENIR"
    },
-   "lieu": "VILLEVEYRAC",
+   "lieu": "VILLEVEYRAC (Villeveyrac)",
    "gym": "FFVB-0340040-villeveyrac",
    "fdm": "",
    "reporte": false,
    "poule": "RFU",
-   "maj": "2026-12-08"
+   "maj": "2026-12-13"
   },
   {
    "code": "2027-M000432",
@@ -2288,13 +2288,6 @@
    "ext": "V2M4"
   },
   {
-   "code": "2027-M000525",
-   "date": "2026-12-07",
-   "heure": "20:00",
-   "dom": "OLAP3",
-   "ext": "CASTRIESM2"
-  },
-  {
    "code": "2027-M000203",
    "date": "2026-12-08",
    "heure": "20:30",
@@ -2377,6 +2370,13 @@
    "heure": "20:00",
    "dom": "LAMVACM1",
    "ext": "SMDT6"
+  },
+  {
+   "code": "2027-M000525",
+   "date": "2027-01-04",
+   "heure": "20:00",
+   "dom": "OLAP3",
+   "ext": "CASTRIESM2"
   },
   {
    "code": "2027-M000409",
@@ -2505,18 +2505,18 @@
    "ext": "VLM1"
   },
   {
-   "code": "2027-M000488",
-   "date": "2027-01-25",
-   "heure": "20:30",
-   "dom": "CASTRIESM2",
-   "ext": "LAMVACM1"
-  },
-  {
    "code": "2027-M000388",
    "date": "2027-01-25",
    "heure": "20:30",
    "dom": "CLAPIERSX6",
    "ext": "VCCV4"
+  },
+  {
+   "code": "2027-M000488",
+   "date": "2027-01-25",
+   "heure": "20:30",
+   "dom": "CASTRIESM2",
+   "ext": "LAMVACM1"
   },
   {
    "code": "2027-M000390",
