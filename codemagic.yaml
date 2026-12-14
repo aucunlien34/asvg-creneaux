@@ -30,7 +30,7 @@ workflows:
       vars:
         XCODE_PROJECT: ios/App/App.xcodeproj
         XCODE_SCHEME: App
-        APP_STORE_APPLE_ID: 0 # identifiant numérique de l'appli dans App Store Connect, à renseigner après sa création
+        APP_STORE_APPLE_ID: 6847229150 # identifiant numérique de l'appli dans App Store Connect
     scripts:
       - name: Dépendances et interface embarquée
         script: npm ci && npm run build
