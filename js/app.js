@@ -18,8 +18,7 @@ const S = {
   gymnases: new Map(), changements: [], codesAsvg: new Set(), matchsByCode: new Map(), equipesByCode: new Map(),
   annuaire: LS.get('annuaire', null),
   filtre: { equipe: LS.get('equipe', ''), fed: '', periode: 'avenir', planning: 'avenir' },
-  // appli des stores (Android / iOS) : lecture seule, jamais d'accès administrateur
-  token: C.NATIF ? '' : LS.get('token', ''),
+  token: LS.get('token', ''),
   erreur: null,
 };
 const estAdmin = () => !!S.token;
@@ -1747,12 +1746,12 @@ function vReglages() {
     <label class="champ">Saison affichée<select id="saison">${S.meta.saisons.map(s => `<option value="${s}" ${s === S.saison ? 'selected' : ''}>${C.saisonLabel(s)}${s === S.meta.saisonCourante ? ' (en cours)' : ''}</option>`).join('')}</select></label>
     <p class="muted">La nouvelle saison est récupérée automatiquement sur volley34.fr à partir d'août. Les saisons précédentes restent consultables.</p>
   </details>
-  ${C.NATIF ? '' : `<h3>Administration</h3>
+  <h3>Administration</h3>
   <details class="carte"><summary>🔑 Accès administrateur ${admin ? '<span class="badge b-ok">actif</span>' : ''}</summary>
     <p class="muted">Les administrateurs modifient créneaux, fermetures et suivi des reports, puis « Publient » pour tout le monde. Il faut une clé GitHub (« fine-grained token ») limitée au dépôt <span class="code">${GH.owner}/${GH.repo}</span> avec les permissions <em>Contents : Read and write</em> et <em>Actions : Read and write</em> (cette dernière lance la mise à jour FFVB / FSGT : automatiquement à l'ouverture de l'appli si elle n'a pas tourné depuis 30 min, ou par le bouton ⟳ du bandeau).</p>
     <label class="champ">Clé GitHub<input type="password" id="token" value="${esc(S.token)}" autocomplete="off" placeholder="github_pat_…"></label>
     <div class="btns"><button class="btn" data-act="enregToken">Enregistrer et tester</button>${admin ? '<button class="btn petit danger" data-act="supprToken">Retirer</button>' : ''}</div>
-  </details>`}
+  </details>
   <details class="carte"><summary>💾 Sauvegarde</summary>
     <p class="muted">Sauvegarde de ce téléphone : annuaire, profil, modifications non publiées, contrôle.</p>
     <div class="btns"><button class="btn" data-act="exportSauvegarde">Exporter</button><label class="btn">Importer<input type="file" accept="application/json,.json" id="fSauvegarde" hidden></label></div>
