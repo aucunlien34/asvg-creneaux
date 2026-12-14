@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.4';
+const VERSION = '1.19.5';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1759,6 +1759,7 @@ function vReglages() {
   <details class="carte"><summary>ℹ️ À propos</summary>
     <div class="btns"><button class="btn petit" data-act="verifierVersion">🔄 Rechercher une mise à jour de l'appli</button></div>
     <p class="muted">Appli Gigean Volley v${VERSION}. Données : volley34.fr (vérifié le ${S.meta.derniereVerif ? C.fmtDateCourt(S.meta.derniereVerif) : '?'}, dernier changement le ${S.meta.derniereMaj ? C.fmtDateCourt(S.meta.derniereMaj) : '?'}). Adresses des salles : base gymnases volley34, contrôlée avec OpenStreetMap.</p>
+    <p><a href="https://gigean-volley-legal.pages.dev/" target="_blank" rel="noopener">Confidentialité et assistance</a></p>
     <details><summary class="muted">Vérification des adresses</summary><table class="simple">${[...new Set(S.data.matchs.map(m => m.gym))].map(c => S.gymnases.get(c)).filter(Boolean).map(g => `<tr><td><strong>${esc(g.nomComplet)}</strong><br>${esc(C.gymAdresse(g))}<br><span class="muted">${esc(g.verification || 'non vérifiée')}</span></td></tr>`).join('')}</table></details>
   </details>`;
   return h;
