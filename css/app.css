@@ -43,6 +43,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .topbar .logo { height: 40px; width: auto; aspect-ratio: 264 / 167; background: #fff; border-radius: 8px; padding: 2px 3px; object-fit: contain; }
 .topbar .titre { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .topbar .titre .graff { font-size: 13px; color: var(--doux); }
+.topbar .titre .maj-donnees { font-size: 11px; color: var(--doux); opacity: .75; }
+.topbar .titre .maj-donnees:empty { display: none; }
 .topbar .titre span { font-size: 12px; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .icone { background: transparent; border: 0; color: inherit; font-size: 22px; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
 .icone:active { background: var(--gris-p); }

@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.2';
+const VERSION = '1.19.3';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -199,6 +199,9 @@ function majTitre() {
   $('#sousTitre').textContent = S.data
     ? `Saison ${C.saisonLabel(S.saison)}`
     : (S.erreur ? 'Hors ligne / erreur de chargement' : 'Chargement…');
+  // heure du dernier changement des données (meta.donnees, écrit par la synchro) : « Données 13/12/26 à 18:17 »
+  const d = S.data && /^(\d{2})(\d{2})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(S.meta?.donnees || '');
+  $('#majDonnees').textContent = d ? `Données ${d[4]}/${d[3]}/${d[2]} à ${d[5]}` : '';
 }
 
 // ---------- Config (admin) ----------

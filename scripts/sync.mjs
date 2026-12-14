@@ -235,7 +235,7 @@ try {
 }
 for (const [c, v] of resultatsFfvb) resultats[c] = v;
 const nbRes = Object.values(resultats).flat().reduce((n, x) => n + x.matchs.length, 0);
-writeIfChanged(fResultats, JSON.stringify({ saison, equipes: resultats }, null, 1) + '\n');
+const changeResultats = writeIfChanged(fResultats, JSON.stringify({ saison, equipes: resultats }, null, 1) + '\n');
 console.log(`Résultats : ${Object.keys(resultats).length} équipes, ${nbRes} matchs joués`);
 
 // --- Fichiers iCalendar publiés (sans aucune donnée personnelle) ---
@@ -283,6 +283,8 @@ meta.saisonCourante = saison;
 meta.saisons = [...new Set([...(meta.saisons || []), saison])].sort();
 meta.derniereVerif = aujourdhui;
 if (changeSaison || !meta.derniereMaj) meta.derniereMaj = aujourdhui;
+// date et heure (Paris) du dernier changement des matchs ou des résultats, affichées sous la saison
+if (changeSaison || changeResultats || !meta.donnees) { const p = parisParts(new Date()); meta.donnees = `${p.date}T${p.heure}`; }
 meta.site = SITE_URL;
 writeJson(fMeta, meta);
 
