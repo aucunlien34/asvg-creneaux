@@ -136,17 +136,55 @@ let sallesFfvb = new Map(readJson(fSallesFfvb, []).map(s => [s.code, s]));
 const fResultats = path.join(DATA, `resultats-${saison}.json`);
 const resultatsAvant = readJson(fResultats, { equipes: {} }).equipes || {};
 let resultatsFfvb = new Map(Object.entries(resultatsAvant).filter(([c]) => c.startsWith('FFVB-')));
+// Phases terminées (1re phase départementale…) : la FFVB retire leurs pages, on les garde dans data/ffvb-archives-<saison>.json
+const fArchives = path.join(DATA, `ffvb-archives-${saison}.json`);
+const archives = readJson(fArchives, { saison, poules: {} });
+function archiverPoule({ codent, poule }) {
+  const cle = `${codent}|${poule}`;
+  if (archives.poules[cle]) return;
+  const matchs = matchsFfvb.filter(m => m.poule === poule && m.codent === codent);
+  const resultats = {};
+  for (const [code, entrees] of resultatsFfvb) {
+    const e = entrees.filter(x => x.source?.includes(`codent=${codent}&poule=${poule}`));
+    if (e.length) resultats[code] = e;
+  }
+  const codes = new Set([...matchs.flatMap(m => [m.dom.code, m.ext.code]), ...Object.keys(resultats)]);
+  const equipes = equipesFfvb.filter(e => codes.has(e.code));
+  if (!matchs.length && !Object.keys(resultats).length) return;
+  archives.poules[cle] = { archive: todayParis(), equipes, matchs, resultats };
+  writeJson(fArchives, archives);
+  console.log(`FFVB : poule ${poule} terminée, archivée (${matchs.length} matchs)`);
+}
+// les phases archivées s'ajoutent à la phase en cours : matchs, résultats (phase en cours d'abord), équipes sans suite
+function ajouterArchives() {
+  for (const a of Object.values(archives.poules)) {
+    const codes = new Set(matchsFfvb.map(m => m.code));
+    matchsFfvb.push(...a.matchs.filter(m => !codes.has(m.code)));
+    for (const [code, entrees] of Object.entries(a.resultats)) {
+      const actuel = resultatsFfvb.get(code) || [];
+      resultatsFfvb.set(code, [...actuel, ...entrees.filter(e => !actuel.some(x => x.source === e.source))]);
+    }
+    for (const e of a.equipes) if (!equipesFfvb.some(x => x.code === e.code)) equipesFfvb.push(e);
+  }
+}
 try {
   const pdfjs = (await import('pdfjs-dist/legacy/build/pdf.js')).default;
   let poules = readJson(fPoules, null);
   // les poules changent entre phases : redécouverte une fois par jour
   if (!poules || poules.saison !== saison || poules.verifie !== todayParis()) {
     const trouvees = await decouvrirPoules({ ...FFVB, saisonFfvb: `${saison - 1}/${saison}` });
+    // poule disparue (phase terminée : la FFVB vide ses pages) : ses matchs, résultats et classement sont archivés
+    if (trouvees.length && poules?.saison === saison) {
+      const cle = p => p.poule ? `${p.codent}|${p.poule}` : `${p.codent}|${p.division}`;
+      const nouvelles = new Set(trouvees.map(cle));
+      for (const p of poules.poules.filter(p => p.poule && !nouvelles.has(cle(p)))) archiverPoule(p);
+    }
     poules = { saison, verifie: todayParis(), poules: trouvees.length ? trouvees : (poules?.saison === saison ? poules.poules : []) };
     writeJson(fPoules, poules);
   }
   const r = await chargerFfvb({ saison, clubNo: FFVB.clubNo, poules: poules.poules, anciennesSalles: sallesFfvb, gymDomicile: 'GIGEAN', pdfjs, annuaire: readJson(path.join(DATA, 'salles-herault.json'), []) });
   if (r.matchs.length || !matchsFfvb.length) { equipesFfvb = r.equipes; matchsFfvb = r.matchs; sallesFfvb = r.salles; resultatsFfvb = r.resultats; }
+  ajouterArchives();
   console.log(`FFVB : ${poules.poules.map(p => p.poule || p.division).join(', ')} → ${equipesFfvb.length} équipes, ${matchsFfvb.length} matchs`);
 } catch (e) {
   console.warn(`FFVB indisponible, données précédentes conservées : ${e.message}`);
@@ -188,7 +226,9 @@ if (avant) {
       majParCode.set(m.code, aujourdhui);
     }
   }
-  for (const a of avant.matchs) if (!club.some(m => m.code === a.code)) changements.push({ detecte: aujourdhui, code: a.code, type: 'supprime', avant: { date: a.date, heure: a.heure, lieu: a.lieu }, match: `${a.dom.nom} – ${a.ext.nom}` });
+  // un plateau dont seul le code d'équipe change (FP1A001-FP-1 → FP1A001-PF-1) n'est pas un match supprimé
+  const base = c => c.split('-')[0];
+  for (const a of avant.matchs) if (!club.some(m => m.code === a.code || (a.plateau && m.plateau && base(m.code) === base(a.code)))) changements.push({ detecte: aujourdhui, code: a.code, type: 'supprime', avant: { date: a.date, heure: a.heure, lieu: a.lieu }, match: `${a.dom.nom} – ${a.ext.nom}` });
 }
 for (const m of club) m.maj = majParCode.get(m.code) || `${saison - 1}-09-01`;
 club.sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure));

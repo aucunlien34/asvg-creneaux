@@ -172,6 +172,17 @@ function resultatCsv(l, journee) {
   if (!sets) return null;
   return { code: l.Match, journee, date: l.Date, heure: l.Heure && l.Heure !== '00:00' ? l.Heure : '', dom: cleanSpaces(l.EQA_nom), ext: cleanSpaces(l.EQB_nom), sd: +sets[1], se: +sets[2], detail: (l.Score || '').split(',').map(x => x.trim()).filter(Boolean).join(' ') };
 }
+// Catégorie stable d'une poule départementale jeunes, d'après son intitulé (« POUSSINES/MIXTES 1ère phase PLATEAU 1 »,
+// « POUSSINES 1ère DIVISION POULE A » → PF) ; sinon lettres de la poule (RFB → RF)
+function categorieFfvb(titre, defaut) {
+  const t = String(titre).toUpperCase();
+  const g = /MASCULIN|GARCON/.test(t) ? 'M' : 'F';
+  if (/POUSSIN/.test(t)) return 'PF';
+  if (/BENJAMIN/.test(t)) return 'B' + g;
+  if (/MINIME/.test(t)) return 'M' + g;
+  if (/CADET|JUNIOR/.test(t)) return 'C' + g;
+  return defaut;
+}
 const ajouterResultat = (resultats, code, entree) => (resultats.get(code) || resultats.set(code, []).get(code)).push(entree);
 
 export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gymDomicile, pdfjs, annuaire = [] }) {
@@ -221,12 +232,14 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
     try { adr = await sallesClubs(codent, poule, pdfjs); } catch (e) { console.warn(`Annuaire ${poule} indisponible : ${e.message}`); }
 
     // nos équipes dans cette poule (« GIGEAN 1 », « GIGEAN 2 »…)
-    const division = poule.replace(/[A-Z0-9]$/, '') || poule;
+    // code d'équipe tiré de la catégorie (pas des lettres de la poule, qui changent entre phases : PF1 puis FP1/FP4)
+    const division = categorieFfvb(titre, poule.replace(/[A-Z0-9]$/, '') || poule);
     const nosNoms = [...new Set(csv.flatMap(l => [[l.EQA_no, l.EQA_nom], [l.EQB_no, l.EQB_nom]]).filter(([no]) => no === clubNo).map(([, n]) => n))];
-    const codeEquipe = nom => { const n = (/(\d+)\s*$/.exec(nom) || [])[1]; return `FFVB-${division}${nosNoms.length > 1 && n ? '-' + n : ''}`; };
+    // numéro de l'équipe (« GIGEAN 3 ») gardé dès qu'il y en a plusieurs dans la poule ou qu'il n'est pas 1
+    const numero = nom => { const n = (/(\d+)\s*$/.exec(nom) || [])[1]; return n && (nosNoms.length > 1 || n !== '1') ? n : ''; };
+    const codeEquipe = nom => `FFVB-${division}${numero(nom) ? '-' + numero(nom) : ''}`;
     for (const nom of nosNoms) {
-      const n = (/(\d+)\s*$/.exec(nom) || [])[1];
-      const court = titreCourt(titre) + (nosNoms.length > 1 && n ? ` ${n}` : '');
+      const court = titreCourt(titre) + (nosNoms.length > 1 && numero(nom) ? ` ${numero(nom)}` : '');
       equipes.set(codeEquipe(nom), { code: codeEquipe(nom), nom: `ASVG/${court}`, court, fed: 'FFVB', niveau: regional ? 'Régional' : 'Départemental', poule: `${poule} - ${titre}` });
     }
     // résultats et classement de chacune de nos équipes dans la poule

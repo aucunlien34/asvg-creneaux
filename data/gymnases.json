@@ -325,6 +325,17 @@
   "verification": "Salle au niveau de l'école primaire Ferdinand Buisson (indication du club) ; GPS OpenStreetMap"
  },
  {
+  "code": "FFVB--sallemarieamelielefur",
+  "nom": "Salle Marie Amelie le Fur",
+  "nomComplet": "Salle Marie Amelie le Fur (Castelnau le Lez)",
+  "adresse": "515 Av. de la Monnaie",
+  "cp": "34170",
+  "ville": "Castelnau le Lez",
+  "lat": 43.645512,
+  "lon": 3.916822,
+  "verification": "Annuaire des salles de l'Hérault (Salle Marie Amelie le Fur, Castelnau le Lez) ; Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
+ },
+ {
   "code": "FFVB-0114939-palaisdutravail",
   "nom": "PALAIS DU TRAVAIL",
   "nomComplet": "PALAIS DU TRAVAIL (NARBONNE)",
@@ -380,6 +391,50 @@
   "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
  },
  {
+  "code": "FFVB-0340015-palaisdessports",
+  "nom": "PALAIS DES SPORTS",
+  "nomComplet": "PALAIS DES SPORTS (BEZIERS)",
+  "adresse": "",
+  "cp": "34500",
+  "ville": "BEZIERS",
+  "lat": 43.362654,
+  "lon": 3.249827,
+  "verification": "Localisée avec OpenStreetMap à partir du nom de la salle"
+ },
+ {
+  "code": "FFVB-0340030-gymnaseboudou",
+  "nom": "Gymnase Boudou",
+  "nomComplet": "Gymnase Boudou (Marseillan)",
+  "adresse": "D32e8 - Route de Florensac",
+  "cp": "34340",
+  "ville": "Marseillan",
+  "lat": null,
+  "lon": null,
+  "verification": "Adresse de l'annuaire FFVB (non localisée : lien Maps sur l'adresse)"
+ },
+ {
+  "code": "FFVB-0340038-gymnaseboudou",
+  "nom": "GYMNASE BOUDOU",
+  "nomComplet": "GYMNASE BOUDOU (MARSEILLAN)",
+  "adresse": "D32E8 - ROUTE DE FLORENSAC",
+  "cp": "34340",
+  "ville": "MARSEILLAN",
+  "lat": null,
+  "lon": null,
+  "verification": "Adresse de l'annuaire FFVB (non localisée : lien Maps sur l'adresse)"
+ },
+ {
+  "code": "FFVB-0340038-gymnasecharrin",
+  "nom": "Gymnase Charrin",
+  "nomComplet": "Gymnase Charrin (Agde)",
+  "adresse": "4 Avenue Jean Moulin",
+  "cp": "34300",
+  "ville": "Agde",
+  "lat": 43.311708,
+  "lon": 3.483108,
+  "verification": "Annuaire des salles de l'Hérault (Gymnase Charrin, Agde) ; Localisée avec OpenStreetMap à partir du nom de la salle"
+ },
+ {
   "code": "FFVB-0340040-complexesportiflouisboudou",
   "nom": "Complexe sportif Louis Boudou",
   "nomComplet": "Complexe sportif Louis Boudou (Marseillan)",
@@ -389,6 +444,28 @@
   "lat": 43.363294,
   "lon": 3.522303,
   "verification": "Salle de Marseillan prêtée (Halle des sports de Gigean indisponible) ; adresse et GPS OpenStreetMap"
+ },
+ {
+  "code": "FFVB-0340040-gymnaseboudou",
+  "nom": "Gymnase Boudou",
+  "nomComplet": "Gymnase Boudou (Marseillan)",
+  "adresse": "D32e8 - Route de Florensac",
+  "cp": "34340",
+  "ville": "Marseillan",
+  "lat": null,
+  "lon": null,
+  "verification": "Adresse de l'annuaire FFVB (non localisée : lien Maps sur l'adresse)"
+ },
+ {
+  "code": "FFVB-0340040-gymnasecharrin",
+  "nom": "Gymnase Charrin",
+  "nomComplet": "Gymnase Charrin (Agde)",
+  "adresse": "4 Avenue Jean Moulin",
+  "cp": "34300",
+  "ville": "Agde",
+  "lat": 43.311708,
+  "lon": 3.483108,
+  "verification": "Annuaire des salles de l'Hérault (Gymnase Charrin, Agde) ; Localisée avec OpenStreetMap à partir du nom de la salle"
  },
  {
   "code": "FFVB-0340040-villeveyrac",
@@ -402,6 +479,17 @@
   "verification": "Salle au niveau de l'école primaire Ferdinand Buisson (indication du club) ; GPS OpenStreetMap"
  },
  {
+  "code": "FFVB-0344036-gymnasecharrin",
+  "nom": "GYMNASE CHARRIN",
+  "nomComplet": "GYMNASE CHARRIN (AGDE)",
+  "adresse": "",
+  "cp": "34300",
+  "ville": "AGDE",
+  "lat": 43.311708,
+  "lon": 3.483108,
+  "verification": "Localisée avec OpenStreetMap à partir du nom de la salle"
+ },
+ {
   "code": "FFVB-0344410-gymnasealaincolas",
   "nom": "GYMNASE ALAIN COLAS",
   "nomComplet": "GYMNASE ALAIN COLAS (MONTPELLIER)",
@@ -411,6 +499,17 @@
   "lat": 43.590153,
   "lon": 3.868275,
   "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
+ },
+ {
+  "code": "FFVB-0345002-gymnaselesarts",
+  "nom": "GYMNASE LES ARTS",
+  "nomComplet": "GYMNASE LES ARTS (MONTPELLIER)",
+  "adresse": "",
+  "cp": "34000",
+  "ville": "MONTPELLIER",
+  "lat": 43.617923,
+  "lon": 3.882572,
+  "verification": "Localisée avec OpenStreetMap à partir du nom de la salle"
  },
  {
   "code": "FFVB-0347099-gymnasen2",
@@ -457,6 +556,28 @@
   "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
  },
  {
+  "code": "FFVB-0348292-gymnaseboudou",
+  "nom": "Gymnase Boudou",
+  "nomComplet": "Gymnase Boudou (Marseillan)",
+  "adresse": "D32e8 - Route de Florensac",
+  "cp": "34340",
+  "ville": "Marseillan",
+  "lat": null,
+  "lon": null,
+  "verification": "Adresse de l'annuaire FFVB (non localisée : lien Maps sur l'adresse)"
+ },
+ {
+  "code": "FFVB-0348292-gymnasecharrin",
+  "nom": "Gymnase Charrin",
+  "nomComplet": "Gymnase Charrin (Agde)",
+  "adresse": "4 Avenue Jean Moulin",
+  "cp": "34300",
+  "ville": "Agde",
+  "lat": 43.311708,
+  "lon": 3.483108,
+  "verification": "Annuaire des salles de l'Hérault (Gymnase Charrin, Agde) ; Localisée avec OpenStreetMap à partir du nom de la salle"
+ },
+ {
   "code": "FFVB-0348496-gymnaseetangdelor",
   "nom": "GYMNASE ETANG DE L'OR",
   "nomComplet": "GYMNASE ETANG DE L'OR (MAUGUIO)",
@@ -479,127 +600,6 @@
   "verification": "Localisée avec OpenStreetMap à partir du nom de la salle"
  },
  {
-  "code": "FFVB-0349271-sallemarieamelielefur",
-  "nom": "SALLE MARIE AMELIE LE FUR",
-  "nomComplet": "SALLE MARIE AMELIE LE FUR (CASTELNAU LE LEZ)",
-  "adresse": "515 AV. DE LA MONNAIE",
-  "cp": "34170",
-  "ville": "CASTELNAU LE LEZ",
-  "lat": 43.645527,
-  "lon": 3.91535,
-  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
- },
- {
-  "code": "FFVB-0668467-gymnasealsina",
-  "nom": "GYMNASE ALSINA",
-  "nomComplet": "GYMNASE ALSINA (PERPIGNAN)",
-  "adresse": "20 AVENUE DU PRESIDENT DOUMER",
-  "cp": "66000",
-  "ville": "PERPIGNAN",
-  "lat": 42.693629,
-  "lon": 2.885336,
-  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
- },
- {
-  "code": "FFVB--sallemarieamelielefur",
-  "nom": "Salle Marie Amelie le Fur",
-  "nomComplet": "Salle Marie Amelie le Fur (Castelnau le Lez)",
-  "adresse": "515 Av. de la Monnaie",
-  "cp": "34170",
-  "ville": "Castelnau le Lez",
-  "lat": 43.645512,
-  "lon": 3.916822,
-  "verification": "Annuaire des salles de l'Hérault (Salle Marie Amelie le Fur, Castelnau le Lez) ; Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
- },
- {
-  "code": "FFVB-0348292-gymnasecharrin",
-  "nom": "Gymnase Charrin",
-  "nomComplet": "Gymnase Charrin (Agde)",
-  "adresse": "4 Avenue Jean Moulin",
-  "cp": "34300",
-  "ville": "Agde",
-  "lat": 43.311708,
-  "lon": 3.483108,
-  "verification": "Annuaire des salles de l'Hérault (Gymnase Charrin, Agde) ; Localisée avec OpenStreetMap à partir du nom de la salle"
- },
- {
-  "code": "FFVB-0340040-gymnasecharrin",
-  "nom": "Gymnase Charrin",
-  "nomComplet": "Gymnase Charrin (Agde)",
-  "adresse": "4 Avenue Jean Moulin",
-  "cp": "34300",
-  "ville": "Agde",
-  "lat": 43.311708,
-  "lon": 3.483108,
-  "verification": "Annuaire des salles de l'Hérault (Gymnase Charrin, Agde) ; Localisée avec OpenStreetMap à partir du nom de la salle"
- },
- {
-  "code": "FFVB-0340038-gymnasecharrin",
-  "nom": "Gymnase Charrin",
-  "nomComplet": "Gymnase Charrin (Agde)",
-  "adresse": "4 Avenue Jean Moulin",
-  "cp": "34300",
-  "ville": "Agde",
-  "lat": 43.311708,
-  "lon": 3.483108,
-  "verification": "Annuaire des salles de l'Hérault (Gymnase Charrin, Agde) ; Localisée avec OpenStreetMap à partir du nom de la salle"
- },
- {
-  "code": "FFVB-0344036-gymnasecharrin",
-  "nom": "GYMNASE CHARRIN",
-  "nomComplet": "GYMNASE CHARRIN (AGDE)",
-  "adresse": "",
-  "cp": "34300",
-  "ville": "AGDE",
-  "lat": 43.311708,
-  "lon": 3.483108,
-  "verification": "Localisée avec OpenStreetMap à partir du nom de la salle"
- },
- {
-  "code": "FFVB-0340040-gymnaseboudou",
-  "nom": "Gymnase Boudou",
-  "nomComplet": "Gymnase Boudou (Marseillan)",
-  "adresse": "D32e8 - Route de Florensac",
-  "cp": "34340",
-  "ville": "Marseillan",
-  "lat": null,
-  "lon": null,
-  "verification": "Adresse de l'annuaire FFVB (non localisée : lien Maps sur l'adresse)"
- },
- {
-  "code": "FFVB-0340030-gymnaseboudou",
-  "nom": "Gymnase Boudou",
-  "nomComplet": "Gymnase Boudou (Marseillan)",
-  "adresse": "D32e8 - Route de Florensac",
-  "cp": "34340",
-  "ville": "Marseillan",
-  "lat": null,
-  "lon": null,
-  "verification": "Adresse de l'annuaire FFVB (non localisée : lien Maps sur l'adresse)"
- },
- {
-  "code": "FFVB-0340038-gymnaseboudou",
-  "nom": "GYMNASE BOUDOU",
-  "nomComplet": "GYMNASE BOUDOU (MARSEILLAN)",
-  "adresse": "D32E8 - ROUTE DE FLORENSAC",
-  "cp": "34340",
-  "ville": "MARSEILLAN",
-  "lat": null,
-  "lon": null,
-  "verification": "Adresse de l'annuaire FFVB (non localisée : lien Maps sur l'adresse)"
- },
- {
-  "code": "FFVB-0348292-gymnaseboudou",
-  "nom": "Gymnase Boudou",
-  "nomComplet": "Gymnase Boudou (Marseillan)",
-  "adresse": "D32e8 - Route de Florensac",
-  "cp": "34340",
-  "ville": "Marseillan",
-  "lat": null,
-  "lon": null,
-  "verification": "Adresse de l'annuaire FFVB (non localisée : lien Maps sur l'adresse)"
- },
- {
   "code": "FFVB-0348857-gymnaserenechar",
   "nom": "GYMNASE RENE CHAR",
   "nomComplet": "GYMNASE RENE CHAR (BEDARIEUX)",
@@ -611,15 +611,15 @@
   "verification": "Adresse de l'annuaire FFVB (non localisée : lien Maps sur l'adresse)"
  },
  {
-  "code": "FFVB-0345002-gymnaselesarts",
-  "nom": "GYMNASE LES ARTS",
-  "nomComplet": "GYMNASE LES ARTS (MONTPELLIER)",
-  "adresse": "",
-  "cp": "34000",
-  "ville": "MONTPELLIER",
-  "lat": 43.617923,
-  "lon": 3.882572,
-  "verification": "Localisée avec OpenStreetMap à partir du nom de la salle"
+  "code": "FFVB-0349271-sallemarieamelielefur",
+  "nom": "SALLE MARIE AMELIE LE FUR",
+  "nomComplet": "SALLE MARIE AMELIE LE FUR (CASTELNAU LE LEZ)",
+  "adresse": "515 AV. DE LA MONNAIE",
+  "cp": "34170",
+  "ville": "CASTELNAU LE LEZ",
+  "lat": 43.645527,
+  "lon": 3.91535,
+  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
  },
  {
   "code": "FFVB-0349336-halledessportsverries",
@@ -633,14 +633,14 @@
   "verification": "Adresse de l'annuaire FFVB (non localisée : lien Maps sur l'adresse)"
  },
  {
-  "code": "FFVB-0340015-palaisdessports",
-  "nom": "PALAIS DES SPORTS",
-  "nomComplet": "PALAIS DES SPORTS (BEZIERS)",
-  "adresse": "",
-  "cp": "34500",
-  "ville": "BEZIERS",
-  "lat": 43.362654,
-  "lon": 3.249827,
-  "verification": "Localisée avec OpenStreetMap à partir du nom de la salle"
+  "code": "FFVB-0668467-gymnasealsina",
+  "nom": "GYMNASE ALSINA",
+  "nomComplet": "GYMNASE ALSINA (PERPIGNAN)",
+  "adresse": "20 AVENUE DU PRESIDENT DOUMER",
+  "cp": "66000",
+  "ville": "PERPIGNAN",
+  "lat": 42.693629,
+  "lon": 2.885336,
+  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
  }
 ]
