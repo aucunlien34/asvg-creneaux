@@ -2886,7 +2886,7 @@
    "niveau": "Départemental",
    "occupation": 1,
    "date": "2027-05-22",
-   "heure": "",
+   "heure": "16:00",
    "dom": {
     "code": "FFVB-0340015-beziersvolley",
     "nom": "BEZIERS VOLLEY"
@@ -2895,8 +2895,8 @@
     "code": "FFVB-CF",
     "nom": "ASVG/Juniors Cadettes 1ère Division"
    },
-   "lieu": "PALAIS DES SPORTS (BEZIERS)",
-   "gym": "FFVB-0340015-palaisdessports",
+   "lieu": "GYMNASE LUCIE AUBRAC (BEZIERS)",
+   "gym": "FFVB-0340015-gymnaselucieaubrac",
    "fdm": "",
    "reporte": false,
    "poule": "CFE",

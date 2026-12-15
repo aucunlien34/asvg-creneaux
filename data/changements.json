@@ -330,5 +330,21 @@
    "lieu": "PALAIS DES SPORTS (BEZIERS)"
   },
   "match": "BEZIERS VOLLEY – ASVG/Juniors Cadettes 1ère Division"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "CFEA044",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-05-22",
+   "heure": "",
+   "lieu": "PALAIS DES SPORTS (BEZIERS)"
+  },
+  "apres": {
+   "date": "2027-05-22",
+   "heure": "16:00",
+   "lieu": "GYMNASE LUCIE AUBRAC (BEZIERS)"
+  },
+  "match": "BEZIERS VOLLEY – ASVG/Juniors Cadettes 1ère Division"
  }
 ]
