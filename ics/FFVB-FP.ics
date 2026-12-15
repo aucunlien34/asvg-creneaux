@@ -1,0 +1,300 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ASVG//Appli//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ASVG Poussines/Mixtes 2ème Division 2/3
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Paris
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:FP4A008@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs GIGNAC (FFVB)
+LOCATION:GYMNASE CHARRIN (Agde)\, 4 Avenue Jean Moulin\, 34300 Agde
+GEO:43.311708;3.483108
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB\nHeure à confirmer\nGIGNAC reç
+ oit ASVG/Poussines/Mixtes 2ème Division 2/3\nLieu : GYMNASE CHARRIN (Agde
+ )\nAdresse : 4 Avenue Jean Moulin\, 34300 Agde\nGoogle Maps : https://www.
+ google.com/maps/search/?api=1&query=Gymnase%20Charrin%2C%204%20Avenue%20Je
+ an%20Moulin%2C%2034300%20Agde\nWaze : https://waze.com/ul?q=Gymnase%20Char
+ rin%2C%204%20Avenue%20Jean%20Moulin%2C%2034300%20Agde&navigate=yes\nCode m
+ atch : FP4A008
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs GIGNAC (FF
+ VB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:FP4A010@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs BEZIERS MARAUS
+ SAN 2 (FFVB)
+LOCATION:GYMNASE CHARRIN (Agde)\, 4 Avenue Jean Moulin\, 34300 Agde
+GEO:43.311708;3.483108
+DESCRIPTION:Match à DOMICILE — FFVB\nHeure à confirmer\nASVG/Poussines/
+ Mixtes 2ème Division 2/3 reçoit BEZIERS MARAUSSAN 2\nLieu : GYMNASE CHAR
+ RIN (Agde)\nAdresse : 4 Avenue Jean Moulin\, 34300 Agde\nGoogle Maps : htt
+ ps://www.google.com/maps/search/?api=1&query=Gymnase%20Charrin%2C%204%20Av
+ enue%20Jean%20Moulin%2C%2034300%20Agde\nWaze : https://waze.com/ul?q=Gymna
+ se%20Charrin%2C%204%20Avenue%20Jean%20Moulin%2C%2034300%20Agde&navigate=ye
+ s\nCode match : FP4A010
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs BEZIERS MA
+ RAUSSAN 2 (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:FP4A015@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs MARSEILLAN 2 (
+ FFVB)
+LOCATION:GYMNASE CHARRIN (Agde)\, 4 Avenue Jean Moulin\, 34300 Agde
+GEO:43.311708;3.483108
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB\nHeure à confirmer\nMARSEILLAN 
+ 2 reçoit ASVG/Poussines/Mixtes 2ème Division 2/3\nLieu : GYMNASE CHARRIN
+  (Agde)\nAdresse : 4 Avenue Jean Moulin\, 34300 Agde\nGoogle Maps : https:
+ //www.google.com/maps/search/?api=1&query=Gymnase%20Charrin%2C%204%20Avenu
+ e%20Jean%20Moulin%2C%2034300%20Agde\nWaze : https://waze.com/ul?q=Gymnase%
+ 20Charrin%2C%204%20Avenue%20Jean%20Moulin%2C%2034300%20Agde&navigate=yes\n
+ Code match : FP4A015
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs MARSEILLAN
+  2 (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:FP4A019@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs MARSEILLAN 1 (
+ FFVB)
+LOCATION:GYMNASE CHARRIN (Agde)\, 4 Avenue Jean Moulin\, 34300 Agde
+GEO:43.311708;3.483108
+DESCRIPTION:Match à DOMICILE — FFVB\nHeure à confirmer\nASVG/Poussines/
+ Mixtes 2ème Division 2/3 reçoit MARSEILLAN 1\nLieu : GYMNASE CHARRIN (Ag
+ de)\nAdresse : 4 Avenue Jean Moulin\, 34300 Agde\nGoogle Maps : https://ww
+ w.google.com/maps/search/?api=1&query=Gymnase%20Charrin%2C%204%20Avenue%20
+ Jean%20Moulin%2C%2034300%20Agde\nWaze : https://waze.com/ul?q=Gymnase%20Ch
+ arrin%2C%204%20Avenue%20Jean%20Moulin%2C%2034300%20Agde&navigate=yes\nCode
+  match : FP4A019
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs MARSEILLAN
+  1 (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:FP4A022@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs AGDE mixte (FF
+ VB)
+LOCATION:GYMNASE CHARRIN (AGDE)\, 34300 AGDE
+GEO:43.311708;3.483108
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB\nHeure à confirmer\nAGDE mixte 
+ reçoit ASVG/Poussines/Mixtes 2ème Division 2/3\nLieu : GYMNASE CHARRIN (
+ AGDE)\nAdresse : 34300 AGDE\nGoogle Maps : https://www.google.com/maps/sea
+ rch/?api=1&query=GYMNASE%20CHARRIN%2C%2034300%20AGDE\nWaze : https://waze.
+ com/ul?q=GYMNASE%20CHARRIN%2C%2034300%20AGDE&navigate=yes\nCode match : FP
+ 4A022
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs AGDE mixte
+  (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:FP4A028@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs GIGNAC mixte (
+ FFVB)
+LOCATION:GYMNASE CHARRIN (Agde)\, 4 Avenue Jean Moulin\, 34300 Agde
+GEO:43.311708;3.483108
+DESCRIPTION:Match à DOMICILE — FFVB\nHeure à confirmer\nASVG/Poussines/
+ Mixtes 2ème Division 2/3 reçoit GIGNAC mixte\nLieu : GYMNASE CHARRIN (Ag
+ de)\nAdresse : 4 Avenue Jean Moulin\, 34300 Agde\nGoogle Maps : https://ww
+ w.google.com/maps/search/?api=1&query=Gymnase%20Charrin%2C%204%20Avenue%20
+ Jean%20Moulin%2C%2034300%20Agde\nWaze : https://waze.com/ul?q=Gymnase%20Ch
+ arrin%2C%204%20Avenue%20Jean%20Moulin%2C%2034300%20Agde&navigate=yes\nCode
+  match : FP4A028
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs GIGNAC mix
+ te (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:FP4R036@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs GIGNAC (FFVB)
+LOCATION:GYMNASE BOUDOU (Marseillan)\, D32e8 - Route de Florensac\, 34340 M
+ arseillan
+DESCRIPTION:Match à DOMICILE — FFVB\nHeure à confirmer\nASVG/Poussines/
+ Mixtes 2ème Division 2/3 reçoit GIGNAC\nLieu : GYMNASE BOUDOU (Marseilla
+ n)\nAdresse : D32e8 - Route de Florensac\, 34340 Marseillan\nGoogle Maps :
+  https://www.google.com/maps/search/?api=1&query=Gymnase%20Boudou%2C%20D32
+ e8%20-%20Route%20de%20Florensac%2C%2034340%20Marseillan\nWaze : https://wa
+ ze.com/ul?q=Gymnase%20Boudou%2C%20D32e8%20-%20Route%20de%20Florensac%2C%20
+ 34340%20Marseillan&navigate=yes\nCode match : FP4R036
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs GIGNAC (FF
+ VB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:FP4R038@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs BEZIERS MARAUS
+ SAN 2 (FFVB)
+LOCATION:GYMNASE BOUDOU (Marseillan)\, D32e8 - Route de Florensac\, 34340 M
+ arseillan
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB\nHeure à confirmer\nBEZIERS MAR
+ AUSSAN 2 reçoit ASVG/Poussines/Mixtes 2ème Division 2/3\nLieu : GYMNASE 
+ BOUDOU (Marseillan)\nAdresse : D32e8 - Route de Florensac\, 34340 Marseill
+ an\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=Gymnase%
+ 20Boudou%2C%20D32e8%20-%20Route%20de%20Florensac%2C%2034340%20Marseillan\n
+ Waze : https://waze.com/ul?q=Gymnase%20Boudou%2C%20D32e8%20-%20Route%20de%
+ 20Florensac%2C%2034340%20Marseillan&navigate=yes\nCode match : FP4R038
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs BEZIERS MA
+ RAUSSAN 2 (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:FP4R043@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs MARSEILLAN 2 (
+ FFVB)
+LOCATION:GYMNASE BOUDOU (Marseillan)\, D32e8 - Route de Florensac\, 34340 M
+ arseillan
+DESCRIPTION:Match à DOMICILE — FFVB\nHeure à confirmer\nASVG/Poussines/
+ Mixtes 2ème Division 2/3 reçoit MARSEILLAN 2\nLieu : GYMNASE BOUDOU (Mar
+ seillan)\nAdresse : D32e8 - Route de Florensac\, 34340 Marseillan\nGoogle 
+ Maps : https://www.google.com/maps/search/?api=1&query=Gymnase%20Boudou%2C
+ %20D32e8%20-%20Route%20de%20Florensac%2C%2034340%20Marseillan\nWaze : http
+ s://waze.com/ul?q=Gymnase%20Boudou%2C%20D32e8%20-%20Route%20de%20Florensac
+ %2C%2034340%20Marseillan&navigate=yes\nCode match : FP4R043
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs MARSEILLAN
+  2 (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:FP4R047@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs MARSEILLAN 1 (
+ FFVB)
+LOCATION:GYMNASE BOUDOU (MARSEILLAN)\, D32E8 - ROUTE DE FLORENSAC\, 34340 M
+ ARSEILLAN
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB\nHeure à confirmer\nMARSEILLAN 
+ 1 reçoit ASVG/Poussines/Mixtes 2ème Division 2/3\nLieu : GYMNASE BOUDOU 
+ (MARSEILLAN)\nAdresse : D32E8 - ROUTE DE FLORENSAC\, 34340 MARSEILLAN\nGoo
+ gle Maps : https://www.google.com/maps/search/?api=1&query=GYMNASE%20BOUDO
+ U%2C%20D32E8%20-%20ROUTE%20DE%20FLORENSAC%2C%2034340%20MARSEILLAN\nWaze : 
+ https://waze.com/ul?q=GYMNASE%20BOUDOU%2C%20D32E8%20-%20ROUTE%20DE%20FLORE
+ NSAC%2C%2034340%20MARSEILLAN&navigate=yes\nCode match : FP4R047
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs MARSEILLAN
+  1 (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:FP4R050@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs AGDE mixte (FF
+ VB)
+LOCATION:GYMNASE BOUDOU (Marseillan)\, D32e8 - Route de Florensac\, 34340 M
+ arseillan
+DESCRIPTION:Match à DOMICILE — FFVB\nHeure à confirmer\nASVG/Poussines/
+ Mixtes 2ème Division 2/3 reçoit AGDE mixte\nLieu : GYMNASE BOUDOU (Marse
+ illan)\nAdresse : D32e8 - Route de Florensac\, 34340 Marseillan\nGoogle Ma
+ ps : https://www.google.com/maps/search/?api=1&query=Gymnase%20Boudou%2C%2
+ 0D32e8%20-%20Route%20de%20Florensac%2C%2034340%20Marseillan\nWaze : https:
+ //waze.com/ul?q=Gymnase%20Boudou%2C%20D32e8%20-%20Route%20de%20Florensac%2
+ C%2034340%20Marseillan&navigate=yes\nCode match : FP4R050
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs AGDE mixte
+  (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:FP4R056@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs GIGNAC mixte (
+ FFVB)
+LOCATION:GYMNASE BOUDOU (Marseillan)\, D32e8 - Route de Florensac\, 34340 M
+ arseillan
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB\nHeure à confirmer\nGIGNAC mixt
+ e reçoit ASVG/Poussines/Mixtes 2ème Division 2/3\nLieu : GYMNASE BOUDOU 
+ (Marseillan)\nAdresse : D32e8 - Route de Florensac\, 34340 Marseillan\nGoo
+ gle Maps : https://www.google.com/maps/search/?api=1&query=Gymnase%20Boudo
+ u%2C%20D32e8%20-%20Route%20de%20Florensac%2C%2034340%20Marseillan\nWaze : 
+ https://waze.com/ul?q=Gymnase%20Boudou%2C%20D32e8%20-%20Route%20de%20Flore
+ nsac%2C%2034340%20Marseillan&navigate=yes\nCode match : FP4R056
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs GIGNAC mix
+ te (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

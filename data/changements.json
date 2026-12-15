@@ -132,5 +132,357 @@
    "lieu": "VILLEVEYRAC (Villeveyrac)"
   },
   "match": "ASVG/Coupe/Challenge M18 F – Challenge de France · tour 3 (triangulaire) : NARBONNE VOLLEY, U.S. PONTET VOLLEY AVENIR"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "MF1A003",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-01-16",
+   "heure": "",
+   "lieu": "GYMNASE RENE CHAR (BEDARIEUX)"
+  },
+  "match": "BEDARIEUX – ASVG/Minimes Féminines 1ère Division"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "MF1A009",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-01-23",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Minimes Féminines 1ère Division – ARAGO SETE"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "MF1A012",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-01-30",
+   "heure": "",
+   "lieu": "GYMNASE LES ARTS (MONTPELLIER)"
+  },
+  "match": "ASBAM – ASVG/Minimes Féminines 1ère Division"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "MF1A020",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-02-27",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Minimes Féminines 1ère Division – MONTPELLIER CASTELNAU VB 1"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "MF1A021",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-03-06",
+   "heure": "",
+   "lieu": "GYMNASE ETANG DE L'OR (MAUGUIO)"
+  },
+  "match": "MAUGUIO 2 – ASVG/Minimes Féminines 1ère Division"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "MF1A030",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-03-13",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS VERRIES (SAINT GELY DU FESC)"
+  },
+  "match": "SAINT GELY 1 – ASVG/Minimes Féminines 1ère Division"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "MF1A032",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-03-27",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Minimes Féminines 1ère Division – ROUBIA"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "MF1A039",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-04-24",
+   "heure": "",
+   "lieu": "GYMNASE ETANG DE L'OR (MAUGUIO)"
+  },
+  "match": "MAUGUIO 1 – ASVG/Minimes Féminines 1ère Division"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "MF1A043",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-05-22",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Minimes Féminines 1ère Division – BEZIERS VOLLEY"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "CFEA003",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-01-16",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Juniors Cadettes 1ère Division – BEDARIEUX"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "CFEA008",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-01-23",
+   "heure": "",
+   "lieu": "GYMNASE BOUDOU (MARSEILLAN)"
+  },
+  "match": "MARSEILLAN junior – ASVG/Juniors Cadettes 1ère Division"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "CFEA014",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-01-30",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Juniors Cadettes 1ère Division – MEZE"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "CFEA017",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-02-27",
+   "heure": "",
+   "lieu": "GYMNASE FERRARI (SETE)"
+  },
+  "match": "SETE VBC – ASVG/Juniors Cadettes 1ère Division"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "CFEA025",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-03-06",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Juniors Cadettes 1ère Division – ASBAM"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "CFEA026",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-03-13",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Juniors Cadettes 1ère Division – CLERMONT"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "CFEA035",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-03-27",
+   "heure": "",
+   "lieu": "SALLE MARIE AMELIE LE FUR (CASTELNAU LE LEZ)"
+  },
+  "match": "MONTPELLIER CASTELNAU VB 1 – ASVG/Juniors Cadettes 1ère Division"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "CFEA037",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-04-24",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Juniors Cadettes 1ère Division – GIGNAC"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "CFEA044",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-05-22",
+   "heure": "",
+   "lieu": "PALAIS DES SPORTS (BEZIERS)"
+  },
+  "match": "BEZIERS VOLLEY – ASVG/Juniors Cadettes 1ère Division"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "CFCA003",
+  "type": "supprime",
+  "avant": {
+   "date": "2026-10-10",
+   "heure": "16:00",
+   "lieu": "GYMNASE JEAN MOULIN (LE CRES)"
+  },
+  "match": "LE CRES – ASVG/Juniors Cadettes"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "MFBA001",
+  "type": "supprime",
+  "avant": {
+   "date": "2026-10-11",
+   "heure": "10:30",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Minimes Féminines – MEZE"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "MFBA006",
+  "type": "supprime",
+  "avant": {
+   "date": "2026-11-07",
+   "heure": "13:30",
+   "lieu": "PALAIS DU TRAVAIL (NARBONNE)"
+  },
+  "match": "NARBONNE – ASVG/Minimes Féminines"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "CFCA005",
+  "type": "supprime",
+  "avant": {
+   "date": "2026-11-08",
+   "heure": "10:30",
+   "lieu": "GYMNASE FERRARI (SETE)"
+  },
+  "match": "SETE VBC junior – ASVG/Juniors Cadettes"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "PF1A001-PF-1",
+  "type": "supprime",
+  "avant": {
+   "date": "2026-11-14",
+   "heure": "14:00",
+   "lieu": "GYMNASE ETANG DE L'OR (MAUGUIO)"
+  },
+  "match": "Plateau à MAUGUIO : Poussines/Mixtes 2, ARAGO SETE mixte, MAUGUIO, BEZIERS MARAUSSAN, ARAGO SETE 1 – ASVG/Poussines/Mixtes 1"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "PF1A001-PF-2",
+  "type": "supprime",
+  "avant": {
+   "date": "2026-11-14",
+   "heure": "14:00",
+   "lieu": "GYMNASE ETANG DE L'OR (MAUGUIO)"
+  },
+  "match": "Plateau à MAUGUIO : Poussines/Mixtes 1, BEZIERS MARAUSSAN, ARAGO SETE mixte, ARAGO SETE 1, MAUGUIO – ASVG/Poussines/Mixtes 2"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "CFCA008",
+  "type": "supprime",
+  "avant": {
+   "date": "2026-11-14",
+   "heure": "18:00",
+   "lieu": "SALLE MARIE AMELIE LE FUR (CASTELNAU LE LEZ)"
+  },
+  "match": "MONTPELLIER CASTELNAU VB 1 – ASVG/Juniors Cadettes"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "MFBA008",
+  "type": "supprime",
+  "avant": {
+   "date": "2026-11-21",
+   "heure": "14:00",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Minimes Féminines – GIGNAC 1"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "MFBA011",
+  "type": "supprime",
+  "avant": {
+   "date": "2026-11-28",
+   "heure": "11:00",
+   "lieu": "GYMNASE N°2 (CLERMONT L'HERAULT)"
+  },
+  "match": "CLERMONT – ASVG/Minimes Féminines"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "CFCA012",
+  "type": "supprime",
+  "avant": {
+   "date": "2026-11-28",
+   "heure": "16:00",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Juniors Cadettes – GIGNAC"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "PF1R016-PF-2",
+  "type": "supprime",
+  "avant": {
+   "date": "2026-12-05",
+   "heure": "13:30",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Poussines/Mixtes 2 – Plateau : Poussines/Mixtes 1, BEZIERS MARAUSSAN, ARAGO SETE mixte, ARAGO SETE 1, MAUGUIO"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "PF1R016-PF-1",
+  "type": "supprime",
+  "avant": {
+   "date": "2026-12-05",
+   "heure": "13:30",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Poussines/Mixtes 1 – Plateau : Poussines/Mixtes 2, ARAGO SETE mixte, MAUGUIO, BEZIERS MARAUSSAN, ARAGO SETE 1"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "MFBA015",
+  "type": "supprime",
+  "avant": {
+   "date": "2026-12-05",
+   "heure": "17:30",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Minimes Féminines – ARAGO SETE"
+ },
+ {
+  "detecte": "2026-12-15",
+  "code": "CFCA013",
+  "type": "supprime",
+  "avant": {
+   "date": "2026-12-05",
+   "heure": "18:00",
+   "lieu": "GYMNASE BERTAUD (CASTRIES)"
+  },
+  "match": "CASTRIES – ASVG/Juniors Cadettes"
  }
 ]

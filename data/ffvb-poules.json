@@ -1,18 +1,22 @@
 {
  "saison": 2027,
- "verifie": "2026-12-14",
+ "verifie": "2026-12-15",
  "poules": [
   {
    "codent": "PTLR34",
-   "poule": "PF1"
+   "poule": "FP1"
   },
   {
    "codent": "PTLR34",
-   "poule": "MFB"
+   "poule": "FP4"
   },
   {
    "codent": "PTLR34",
-   "poule": "CFC"
+   "poule": "MF1"
+  },
+  {
+   "codent": "PTLR34",
+   "poule": "CFE"
   },
   {
    "codent": "LILR",

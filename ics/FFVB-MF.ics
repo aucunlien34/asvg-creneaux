@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//ASVG//Appli//FR
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:ASVG Minimes Féminines
+X-WR-CALNAME:ASVG Minimes Féminines 1ère Division
 X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
@@ -25,101 +25,202 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:MFBA001@asvg-creneaux
-DTSTAMP:20261130T000000Z
-DTSTART;TZID=Europe/Paris:20261011T103000
-DTEND;TZID=Europe/Paris:20261011T123000
-SUMMARY:🏠 DOM Minimes Féminines vs MEZE (FFVB)
-LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
-GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Minimes féminines · Hé
- rault\nASVG/Minimes Féminines reçoit MEZE\nLieu : HALLE DES SPORTS (Gige
- an)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : https://ww
- w.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : https://
- waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode match : MFBA001
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🏠 DOM Minimes Féminines vs MEZE (FFVB)
-TRIGGER:-PT24H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:MFBA006@asvg-creneaux
-DTSTAMP:20261130T000000Z
-DTSTART;TZID=Europe/Paris:20261107T133000
-DTEND;TZID=Europe/Paris:20261107T153000
-SUMMARY:🚗 EXT Minimes Féminines vs NARBONNE (FFVB)
-LOCATION:PALAIS DU TRAVAIL (NARBONNE)\, 1 BOULEVARD FREDERIC MISTRAL\, 1110
- 0 NARBONNE
-GEO:43.190164;3.0055
+UID:MF1A003@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:⏰? 🚗 EXT Minimes Féminines 1ère Division vs BEDARIEUX (FFVB)
+LOCATION:GYMNASE RENE CHAR (BEDARIEUX)\, 34600 BEDARIEUX
 DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Minimes féminines ·
-  Hérault\nNARBONNE reçoit ASVG/Minimes Féminines\nLieu : PALAIS DU TRAV
- AIL (NARBONNE)\nAdresse : 1 BOULEVARD FREDERIC MISTRAL\, 11100 NARBONNE\nG
- oogle Maps : https://www.google.com/maps/search/?api=1&query=PALAIS%20DU%2
- 0TRAVAIL%2C%201%20BOULEVARD%20FREDERIC%20MISTRAL%2C%2011100%20NARBONNE\nWa
- ze : https://waze.com/ul?q=PALAIS%20DU%20TRAVAIL%2C%201%20BOULEVARD%20FRED
- ERIC%20MISTRAL%2C%2011100%20NARBONNE&navigate=yes\nCode match : MFBA006
+  Hérault\nHeure à confirmer\nBEDARIEUX reçoit ASVG/Minimes Féminines 1
+ ère Division\nLieu : GYMNASE RENE CHAR (BEDARIEUX)\nAdresse : 34600 BEDAR
+ IEUX\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=GYMNAS
+ E%20RENE%20CHAR%2C%2034600%20BEDARIEUX\nWaze : https://waze.com/ul?q=GYMNA
+ SE%20RENE%20CHAR%2C%2034600%20BEDARIEUX&navigate=yes\nCode match : MF1A003
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🚗 EXT Minimes Féminines vs NARBONNE (FFVB)
+DESCRIPTION:⏰? 🚗 EXT Minimes Féminines 1ère Division vs BEDARIEUX (F
+ FVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:MFBA008@asvg-creneaux
-DTSTAMP:20261130T000000Z
-DTSTART;TZID=Europe/Paris:20261121T140000
-DTEND;TZID=Europe/Paris:20261121T160000
-SUMMARY:🏠 DOM Minimes Féminines vs GIGNAC 1 (FFVB)
+UID:MF1A009@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:⏰? 🏠 DOM Minimes Féminines 1ère Division vs ARAGO SETE (FFVB
+ )
 LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
 GEO:43.494141;3.708543
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Minimes féminines · Hé
- rault\nASVG/Minimes Féminines reçoit GIGNAC 1\nLieu : HALLE DES SPORTS (
- Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : https:
- //www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : http
- s://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode match : MFBA008
+ rault\nHeure à confirmer\nASVG/Minimes Féminines 1ère Division reçoit 
+ ARAGO SETE\nLieu : HALLE DES SPORTS (Gigean)\nAdresse : Avenue de Béziers
+ \, 34770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&q
+ uery=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.70854
+ 3&navigate=yes\nCode match : MF1A009
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🏠 DOM Minimes Féminines vs GIGNAC 1 (FFVB)
+DESCRIPTION:⏰? 🏠 DOM Minimes Féminines 1ère Division vs ARAGO SETE (
+ FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:MFBA011@asvg-creneaux
-DTSTAMP:20261130T000000Z
-DTSTART;TZID=Europe/Paris:20261128T110000
-DTEND;TZID=Europe/Paris:20261128T130000
-SUMMARY:🚗 EXT Minimes Féminines vs CLERMONT (FFVB)
-LOCATION:GYMNASE N°2 (CLERMONT L'HERAULT)\, 34800 CLERMONT L'HERAULT
+UID:MF1A012@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:⏰? 🚗 EXT Minimes Féminines 1ère Division vs ASBAM (FFVB)
+LOCATION:GYMNASE LES ARTS (MONTPELLIER)\, 34000 MONTPELLIER
+GEO:43.617923;3.882572
 DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Minimes féminines ·
-  Hérault\nCLERMONT reçoit ASVG/Minimes Féminines\nLieu : GYMNASE N°2 (
- CLERMONT L'HERAULT)\nAdresse : 34800 CLERMONT L'HERAULT\nGoogle Maps : htt
- ps://www.google.com/maps/search/?api=1&query=GYMNASE%20N%C2%B02%2C%2034800
- %20CLERMONT%20L'HERAULT\nWaze : https://waze.com/ul?q=GYMNASE%20N%C2%B02%2
- C%2034800%20CLERMONT%20L'HERAULT&navigate=yes\nCode match : MFBA011
+  Hérault\nHeure à confirmer\nASBAM reçoit ASVG/Minimes Féminines 1ère
+  Division\nLieu : GYMNASE LES ARTS (MONTPELLIER)\nAdresse : 34000 MONTPELL
+ IER\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=GYMNASE
+ %20LES%20ARTS%2C%2034000%20MONTPELLIER\nWaze : https://waze.com/ul?q=GYMNA
+ SE%20LES%20ARTS%2C%2034000%20MONTPELLIER&navigate=yes\nCode match : MF1A01
+ 2
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🚗 EXT Minimes Féminines vs CLERMONT (FFVB)
+DESCRIPTION:⏰? 🚗 EXT Minimes Féminines 1ère Division vs ASBAM (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:MFBA015@asvg-creneaux
-DTSTAMP:20261130T000000Z
-DTSTART;TZID=Europe/Paris:20261205T173000
-DTEND;TZID=Europe/Paris:20261205T193000
-SUMMARY:🏠 DOM Minimes Féminines vs ARAGO SETE (FFVB)
+UID:MF1A020@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:⏰? 🏠 DOM Minimes Féminines 1ère Division vs MONTPELLIER CAST
+ ELNAU VB 1 (FFVB)
 LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
 GEO:43.494141;3.708543
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Minimes féminines · Hé
- rault\nASVG/Minimes Féminines reçoit ARAGO SETE\nLieu : HALLE DES SPORTS
-  (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps : http
- s://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze : ht
- tps://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode match : MFBA01
- 5
+ rault\nHeure à confirmer\nASVG/Minimes Féminines 1ère Division reçoit 
+ MONTPELLIER CASTELNAU VB 1\nLieu : HALLE DES SPORTS (Gigean)\nAdresse : Av
+ enue de Béziers\, 34770 Gigean\nGoogle Maps : https://www.google.com/maps
+ /search/?api=1&query=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43
+ .494141\,3.708543&navigate=yes\nCode match : MF1A020
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🏠 DOM Minimes Féminines vs ARAGO SETE (FFVB)
+DESCRIPTION:⏰? 🏠 DOM Minimes Féminines 1ère Division vs MONTPELLIER 
+ CASTELNAU VB 1 (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:MF1A021@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:⏰? 🚗 EXT Minimes Féminines 1ère Division vs MAUGUIO 2 (FFVB)
+LOCATION:GYMNASE ETANG DE L'OR (MAUGUIO)\, RUE ALEXANDRE DUMAS\, 34130 MAUG
+ UIO
+GEO:43.611268;4.008909
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Minimes féminines ·
+  Hérault\nHeure à confirmer\nMAUGUIO 2 reçoit ASVG/Minimes Féminines 1
+ ère Division\nLieu : GYMNASE ETANG DE L'OR (MAUGUIO)\nAdresse : RUE ALEXA
+ NDRE DUMAS\, 34130 MAUGUIO\nGoogle Maps : https://www.google.com/maps/sear
+ ch/?api=1&query=GYMNASE%20ETANG%20DE%20L'OR%2C%20RUE%20ALEXANDRE%20DUMAS%2
+ C%2034130%20MAUGUIO\nWaze : https://waze.com/ul?q=GYMNASE%20ETANG%20DE%20L
+ 'OR%2C%20RUE%20ALEXANDRE%20DUMAS%2C%2034130%20MAUGUIO&navigate=yes\nCode m
+ atch : MF1A021
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🚗 EXT Minimes Féminines 1ère Division vs MAUGUIO 2 (F
+ FVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:MF1A030@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:⏰? 🚗 EXT Minimes Féminines 1ère Division vs SAINT GELY 1 (FF
+ VB)
+LOCATION:HALLE DES SPORTS VERRIES (SAINT GELY DU FESC)\, 34980 SAINT GELY D
+ U FESC
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Minimes féminines ·
+  Hérault\nHeure à confirmer\nSAINT GELY 1 reçoit ASVG/Minimes Féminine
+ s 1ère Division\nLieu : HALLE DES SPORTS VERRIES (SAINT GELY DU FESC)\nAd
+ resse : 34980 SAINT GELY DU FESC\nGoogle Maps : https://www.google.com/map
+ s/search/?api=1&query=HALLE%20DES%20SPORTS%20VERRIES%2C%2034980%20SAINT%20
+ GELY%20DU%20FESC\nWaze : https://waze.com/ul?q=HALLE%20DES%20SPORTS%20VERR
+ IES%2C%2034980%20SAINT%20GELY%20DU%20FESC&navigate=yes\nCode match : MF1A0
+ 30
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🚗 EXT Minimes Féminines 1ère Division vs SAINT GELY 1
+  (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:MF1A032@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:⏰? 🏠 DOM Minimes Féminines 1ère Division vs ROUBIA (FFVB)
+LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Minimes féminines · Hé
+ rault\nHeure à confirmer\nASVG/Minimes Féminines 1ère Division reçoit 
+ ROUBIA\nLieu : HALLE DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 3
+ 4770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query
+ =43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&na
+ vigate=yes\nCode match : MF1A032
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🏠 DOM Minimes Féminines 1ère Division vs ROUBIA (FFVB
+ )
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:MF1A039@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:⏰? 🚗 EXT Minimes Féminines 1ère Division vs MAUGUIO 1 (FFVB)
+LOCATION:GYMNASE ETANG DE L'OR (MAUGUIO)\, RUE ALEXANDRE DUMAS\, 34130 MAUG
+ UIO
+GEO:43.611268;4.008909
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Minimes féminines ·
+  Hérault\nHeure à confirmer\nMAUGUIO 1 reçoit ASVG/Minimes Féminines 1
+ ère Division\nLieu : GYMNASE ETANG DE L'OR (MAUGUIO)\nAdresse : RUE ALEXA
+ NDRE DUMAS\, 34130 MAUGUIO\nGoogle Maps : https://www.google.com/maps/sear
+ ch/?api=1&query=GYMNASE%20ETANG%20DE%20L'OR%2C%20RUE%20ALEXANDRE%20DUMAS%2
+ C%2034130%20MAUGUIO\nWaze : https://waze.com/ul?q=GYMNASE%20ETANG%20DE%20L
+ 'OR%2C%20RUE%20ALEXANDRE%20DUMAS%2C%2034130%20MAUGUIO&navigate=yes\nCode m
+ atch : MF1A039
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🚗 EXT Minimes Féminines 1ère Division vs MAUGUIO 1 (F
+ FVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:MF1A043@asvg-creneaux
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:⏰? 🏠 DOM Minimes Féminines 1ère Division vs BEZIERS VOLLEY (
+ FFVB)
+LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Minimes féminines · Hé
+ rault\nHeure à confirmer\nASVG/Minimes Féminines 1ère Division reçoit 
+ BEZIERS VOLLEY\nLieu : HALLE DES SPORTS (Gigean)\nAdresse : Avenue de Béz
+ iers\, 34770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api
+ =1&query=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.7
+ 08543&navigate=yes\nCode match : MF1A043
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰? 🏠 DOM Minimes Féminines 1ère Division vs BEZIERS VOLL
+ EY (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
