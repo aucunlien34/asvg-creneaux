@@ -141,7 +141,6 @@ const fArchives = path.join(DATA, `ffvb-archives-${saison}.json`);
 const archives = readJson(fArchives, { saison, poules: {} });
 function archiverPoule({ codent, poule }) {
   const cle = `${codent}|${poule}`;
-  if (archives.poules[cle]) return;
   const matchs = matchsFfvb.filter(m => m.poule === poule && m.codent === codent);
   const resultats = {};
   for (const [code, entrees] of resultatsFfvb) {
@@ -151,9 +150,12 @@ function archiverPoule({ codent, poule }) {
   const codes = new Set([...matchs.flatMap(m => [m.dom.code, m.ext.code]), ...Object.keys(resultats)]);
   const equipes = equipesFfvb.filter(e => codes.has(e.code));
   if (!matchs.length && !Object.keys(resultats).length) return;
-  archives.poules[cle] = { archive: todayParis(), equipes, matchs, resultats };
+  const avant = archives.poules[cle];
+  const entree = { archive: avant?.archive || todayParis(), equipes, matchs, resultats };
+  if (JSON.stringify(avant) === JSON.stringify(entree)) return;
+  archives.poules[cle] = entree;
   writeJson(fArchives, archives);
-  console.log(`FFVB : poule ${poule} terminée, archivée (${matchs.length} matchs)`);
+  console.log(`FFVB : poule ${poule} ${avant ? 'archive mise à jour' : 'terminée, archivée'} (${matchs.length} matchs)`);
 }
 // les phases archivées s'ajoutent à la phase en cours : matchs, résultats (phase en cours d'abord), équipes sans suite
 function ajouterArchives() {
@@ -183,6 +185,11 @@ try {
     writeJson(fPoules, poules);
   }
   const r = await chargerFfvb({ saison, clubNo: FFVB.clubNo, poules: poules.poules, anciennesSalles: sallesFfvb, gymDomicile: 'GIGEAN', pdfjs, annuaire: readJson(path.join(DATA, 'salles-herault.json'), []) });
+  // poule encore listée mais dont la FFVB a vidé le calendrier : on archive ce qu'on avait avant de le remplacer
+  for (const p of poules.poules.filter(p => p.poule)) {
+    const avaitDes = matchsFfvb.some(m => m.poule === p.poule && m.codent === p.codent);
+    if (avaitDes && !r.matchs.some(m => m.poule === p.poule && m.codent === p.codent)) archiverPoule(p);
+  }
   if (r.matchs.length || !matchsFfvb.length) { equipesFfvb = r.equipes; matchsFfvb = r.matchs; sallesFfvb = r.salles; resultatsFfvb = r.resultats; }
   ajouterArchives();
   console.log(`FFVB : ${poules.poules.map(p => p.poule || p.division).join(', ')} → ${equipesFfvb.length} équipes, ${matchsFfvb.length} matchs`);

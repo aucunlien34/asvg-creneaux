@@ -177,10 +177,11 @@ function resultatCsv(l, journee) {
 function categorieFfvb(titre, defaut) {
   const t = String(titre).toUpperCase();
   const g = /MASCULIN|GARCON/.test(t) ? 'M' : 'F';
-  if (/POUSSIN/.test(t)) return 'PF';
-  if (/BENJAMIN/.test(t)) return 'B' + g;
-  if (/MINIME/.test(t)) return 'M' + g;
-  if (/CADET|JUNIOR/.test(t)) return 'C' + g;
+  const age = Number((/\bM\s?(\d{2})\b/.exec(t) || [])[1]);
+  if (/POUSSIN/.test(t) || age === 11) return 'PF';
+  if (/BENJAMIN/.test(t) || age === 13) return 'B' + g;
+  if (/MINIME/.test(t) || age === 15) return 'M' + g;
+  if (/CADET|JUNIOR/.test(t) || age === 18 || age === 17) return 'C' + g;
   return defaut;
 }
 const ajouterResultat = (resultats, code, entree) => (resultats.get(code) || resultats.set(code, []).get(code)).push(entree);
@@ -235,8 +236,8 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
     // code d'équipe tiré de la catégorie (pas des lettres de la poule, qui changent entre phases : PF1 puis FP1/FP4)
     const division = categorieFfvb(titre, poule.replace(/[A-Z0-9]$/, '') || poule);
     const nosNoms = [...new Set(csv.flatMap(l => [[l.EQA_no, l.EQA_nom], [l.EQB_no, l.EQB_nom]]).filter(([no]) => no === clubNo).map(([, n]) => n))];
-    // numéro de l'équipe (« GIGEAN 3 ») gardé dès qu'il y en a plusieurs dans la poule ou qu'il n'est pas 1
-    const numero = nom => { const n = (/(\d+)\s*$/.exec(nom) || [])[1]; return n && (nosNoms.length > 1 || n !== '1') ? n : ''; };
+    // numéro de l'équipe (« GIGEAN 3 ») toujours dans le code : GIGEAN 1 et 2 peuvent finir dans des poules différentes
+    const numero = nom => (/(\d+)\s*$/.exec(nom) || [])[1] || '';
     const codeEquipe = nom => `FFVB-${division}${numero(nom) ? '-' + numero(nom) : ''}`;
     for (const nom of nosNoms) {
       const court = titreCourt(titre) + (nosNoms.length > 1 && numero(nom) ? ` ${numero(nom)}` : '');
