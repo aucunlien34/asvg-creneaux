@@ -391,6 +391,17 @@
   "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
  },
  {
+  "code": "FFVB-0340015-gymnaselucieaubrac",
+  "nom": "GYMNASE LUCIE AUBRAC",
+  "nomComplet": "GYMNASE LUCIE AUBRAC (BEZIERS)",
+  "adresse": "BOULEVARD GEORGES CLEMENCEAU",
+  "cp": "34500",
+  "ville": "BEZIERS",
+  "lat": 43.418774,
+  "lon": 3.165539,
+  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
+ },
+ {
   "code": "FFVB-0340015-palaisdessports",
   "nom": "PALAIS DES SPORTS",
   "nomComplet": "PALAIS DES SPORTS (BEZIERS)",
@@ -641,17 +652,6 @@
   "ville": "PERPIGNAN",
   "lat": 42.693629,
   "lon": 2.885336,
-  "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
- },
- {
-  "code": "FFVB-0340015-gymnaselucieaubrac",
-  "nom": "GYMNASE LUCIE AUBRAC",
-  "nomComplet": "GYMNASE LUCIE AUBRAC (BEZIERS)",
-  "adresse": "BOULEVARD GEORGES CLEMENCEAU",
-  "cp": "34500",
-  "ville": "BEZIERS",
-  "lat": 43.418774,
-  "lon": 3.165539,
   "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
  }
 ]
