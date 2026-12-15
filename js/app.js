@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.5';
+const VERSION = '1.19.6';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1581,7 +1581,7 @@ function modalAccepter(id) {
 function vExports() {
   const avecContacts = !!S.annuaire;
   let h = `<h2>Ressources</h2>${carteRessources()}
-  <div class="alerte info">📅 <strong>Abonnement (recommandé)</strong> : l'agenda se met à jour tout seul en cas de report. iPhone : touchez « S'abonner ». Android / Google Agenda : « Google Agenda » (depuis un ordinateur si besoin), ou copiez le lien dans « Ajouter un agenda › À partir de l'URL ».</div>`;
+  <div class="alerte info">📅 <strong>Abonnement (recommandé)</strong> : l'agenda se met à jour tout seul en cas de report. iPhone : touchez « S'abonner ». Android / Google Agenda : « Google Agenda », puis activez la synchronisation et l'affichage de l'agenda (étapes indiquées), ou copiez le lien dans « Ajouter un agenda › À partir de l'URL ».</div>`;
   // FSGT : abonnement officiel volley34 (pas de calendrier en double). Notre .ics reste généré en secours (ics/<code>.ics).
   const carte = (code, titre, sous, estClub) => {
     const v34 = !estClub && fedDe(code) === 'FSGT';
@@ -1592,7 +1592,7 @@ function vExports() {
     <div class="btns"><button class="btn petit" data-act="${estClub ? 'pdfClub' : 'pdfEquipe'}" data-code="${code}">📄 PDF A4</button>
     <button class="btn petit" data-act="icsLocal" data-code="${estClub ? '' : code}">📥 Fichier .ics</button>
     <a class="btn petit" href="${webcal}">📅 S'abonner</a>
-    <a class="btn petit" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}" target="_blank" rel="noopener">Google Agenda</a>
+    <button class="btn petit" data-act="googleAgenda" data-url="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}" data-titre="${esc(titre)}">Google Agenda</button>
     <button class="btn petit" data-act="copier" data-txt="${https}">🔗 Copier le lien</button></div></div>`;
   };
   for (const fed of [...new Set(S.data.equipes.map(e => e.fed || 'FSGT'))]) {
@@ -1601,6 +1601,19 @@ function vExports() {
   h += '<h3>Club</h3>' + carte('ASVG', 'ASVG · tout le club', `${S.data.matchs.length} matchs, mois par mois + occupation des créneaux à domicile (plusieurs pages)`, true);
   if (avecContacts) h += `<label class="check carte"><input type="checkbox" id="icsContacts" ${LS.get('icsContacts', false) ? 'checked' : ''}><span>Inclure les contacts des responsables adverses dans les fichiers .ics téléchargés<br><span class="muted">Jamais dans les liens d'abonnement publics.</span></span></label>`;
   return h;
+}
+// Google Agenda : l'abonnement se fait sur le site Google ; dans l'appli Google Agenda, l'agenda ajouté est souvent
+// non synchronisé et masqué par défaut (réglages propres à Google, impossibles à changer d'ici) : on explique avant d'ouvrir
+function modalGoogleAgenda(url, titre) {
+  ouvrirModal(`<h3>📅 Google Agenda</h3>
+    <p>Abonnement à « ${esc(titre)} » : il se fait sur le site Google, une seule fois. Ensuite l'agenda se met à jour tout seul.</p>
+    <ol>
+      <li>Touchez « Ouvrir Google Agenda » puis confirmez <strong>Ajouter</strong>.</li>
+      <li>Dans l'appli Google Agenda : menu ☰ › <strong>Paramètres</strong> › touchez le nouvel agenda › activez <strong>Synchroniser</strong> (Android).</li>
+      <li>Toujours dans le menu ☰ : <strong>cochez</strong> l'agenda pour l'afficher.</li>
+    </ol>
+    <p class="muted">Les étapes 2 et 3 sont des réglages de Google : souvent désactivés par défaut pour un agenda ajouté, l'appli ne peut pas les activer à votre place.</p>
+    <div class="btns"><a class="btn principal" href="${esc(url)}" target="_blank" rel="noopener">Ouvrir Google Agenda</a><button class="btn" data-act="fermerModal">Fermer</button></div>`);
 }
 // Ressources : uniquement des documents officiels, liés à l'identique sur le site d'origine (volley34 / FSGT Hérault, FFVB, FIVB)
 const V34_DOC = n => `${C.VOLLEY34}/Data/Downloads/${encodeURIComponent(n)}`;
@@ -1945,6 +1958,7 @@ const ACTIONS = {
   },
   copierTel: d => copier(d.tel, `Numéro copié : ${d.tel}`),
   copier: d => copier(d.txt),
+  googleAgenda: d => modalGoogleAgenda(d.url, d.titre),
   // Planning (admin) : match touché → reporter, confirmer à sa date, ou annuler (à reporter)
   gererMatch: d => {
     const m = S.matchsByCode.get(d.code);
