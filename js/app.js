@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.9';
+const VERSION = '1.19.10';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -13,11 +13,18 @@ const LS = {
 };
 
 // ---------- État ----------
+// Filtre d'équipe : la favorite à l'ouverture de l'appli, puis le dernier choix pour toute la session (sessionStorage)
+function filtreSession() {
+  try { const v = JSON.parse(sessionStorage.getItem('asvg.filtre') || 'null'); if (v) return { equipe: v.equipe || '', fed: v.fed || '' }; } catch { /* rien */ }
+  return { equipe: LS.get('equipe', ''), fed: '' };
+}
+function memoFiltre() { try { sessionStorage.setItem('asvg.filtre', JSON.stringify({ equipe: S.filtre.equipe, fed: S.filtre.fed })); } catch { /* rien */ } }
 const S = {
   meta: null, saison: null, data: null, configPub: null, config: null,
   gymnases: new Map(), changements: [], codesAsvg: new Set(), matchsByCode: new Map(), equipesByCode: new Map(),
   annuaire: LS.get('annuaire', null),
-  filtre: { equipe: LS.get('equipe', ''), fed: '', periode: 'avenir', planning: 'avenir' },
+  // équipe favorite à l'ouverture de l'appli ; ensuite le dernier choix reste, même après actualisation (mémoire de session)
+  filtre: { ...filtreSession(), periode: 'avenir', planning: 'avenir' },
   token: LS.get('token', ''),
   erreur: null,
 };
@@ -922,18 +929,12 @@ document.addEventListener('change', e => {
   LS.set('waSemaine', 'dates'); LS.set('waDu', du); LS.set('waAu', au >= du ? au : du);
   rendre();
 });
-window.addEventListener('hashchange', () => { if (S.data && traiterLienDemande()) return; S.menuEq = false; filtreFavori(); rendre(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (S.data && traiterLienDemande()) return; S.menuEq = false; rendre(); window.scrollTo(0, 0); });
 $('#btnRefresh').onclick = () => {
   if (estAdmin()) return lancerMaj();
   toast('Actualisation…'); charger();
 };
 
-// Équipe favorite (étoile, ou « Mon équipe » dans Réglages) : affichée à chaque arrivée sur Calendrier et Résultats
-function filtreFavori() {
-  const fav = LS.get('equipe', '');
-  if (!fav || !S.data || !['calendrier', 'resultats'].includes(ongletCourant()) || !S.equipesByCode.get(fav)) return;
-  S.filtre.equipe = fav; S.filtre.fed = fedDe(fav);
-}
 // Filtres : fédération (Toutes / FSGT / FFVB) puis équipes de cette fédération
 const fedDe = code => S.equipesByCode.get(code)?.fed || 'FSGT';
 function chipsEquipes(sel, seulementFsgt = false) {
@@ -1979,8 +1980,8 @@ const ACTIONS = {
   themeVisuel: d => enregistrerDirect(c => { c.visuels = { ...(c.visuels || {}), theme: d.v }; if (d.v === 'auto') delete c.visuels.theme; }, `Thème des visuels : ${THEMES_VISUELS[d.v]} ✔ (images refaites dans 3 minutes environ)`, true),
   publier, annulerBrouillon, fermerModal,
   voirCalendrier: () => { hashApres = 'calendrier'; fermerModal(); },
-  filtreFed: d => { S.filtre.fed = d.v; S.filtre.equipe = ''; rendre(); },
-  filtreEquipe: d => { S.filtre.equipe = d.code; if (d.code) S.filtre.fed = fedDe(d.code); if ($('#modal').hidden) rendre(); else { rendre(); rendreReport(); } },
+  filtreFed: d => { S.filtre.fed = d.v; S.filtre.equipe = ''; memoFiltre(); rendre(); },
+  filtreEquipe: d => { S.filtre.equipe = d.code; if (d.code) S.filtre.fed = fedDe(d.code); memoFiltre(); if ($('#modal').hidden) rendre(); else { rendre(); rendreReport(); } },
   favori: d => { const ok = LS.get('equipe', '') !== d.code; LS.set('equipe', ok ? d.code : ''); toast(ok ? `★ ${S.equipesByCode.get(d.code)?.court || ''} : équipe favorite` : 'Favori retiré'); rendre(); },
   menuEq: () => { S.menuEq = !S.menuEq; rendre(); },
   choixEq: d => { S.menuEq = false; if (!d.v || d.v.startsWith('fed:')) ACTIONS.filtreFed({ v: d.v.slice(4) }); else ACTIONS.filtreEquipe({ code: d.v }); },
