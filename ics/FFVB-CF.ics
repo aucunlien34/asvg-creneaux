@@ -173,21 +173,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:CFEA014@asvg-creneaux
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:⏰? 🏠 DOM Juniors Cadettes 1ère Division vs MEZE (FFVB)
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Paris:20270130T160000
+DTEND;TZID=Europe/Paris:20270130T180000
+SUMMARY:🏠 DOM Juniors Cadettes 1ère Division vs MEZE (FFVB)
 LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
 GEO:43.494141;3.708543
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Juniors/Cadettes · Héra
- ult\nHeure à confirmer\nASVG/Juniors Cadettes 1ère Division reçoit MEZE
- \nLieu : HALLE DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770 G
- igean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.49
- 4141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate
- =yes\nCode match : CFEA014
+ ult\nASVG/Juniors Cadettes 1ère Division reçoit MEZE\nLieu : HALLE DES S
+ PORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps :
+  https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWaze
+  : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode match : C
+ FEA014
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏰? 🏠 DOM Juniors Cadettes 1ère Division vs MEZE (FFVB)
+DESCRIPTION:🏠 DOM Juniors Cadettes 1ère Division vs MEZE (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -282,21 +282,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:CFEA037@asvg-creneaux
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20270424
-DTEND;VALUE=DATE:20270425
-SUMMARY:⏰? 🏠 DOM Juniors Cadettes 1ère Division vs GIGNAC (FFVB)
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Paris:20270424T140000
+DTEND;TZID=Europe/Paris:20270424T160000
+SUMMARY:🏠 DOM Juniors Cadettes 1ère Division vs GIGNAC (FFVB)
 LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
 GEO:43.494141;3.708543
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Juniors/Cadettes · Héra
- ult\nHeure à confirmer\nASVG/Juniors Cadettes 1ère Division reçoit GIGN
- AC\nLieu : HALLE DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770
-  Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.
- 494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&naviga
- te=yes\nCode match : CFEA037
+ ult\nASVG/Juniors Cadettes 1ère Division reçoit GIGNAC\nLieu : HALLE DES
+  SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Maps
+  : https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\nWa
+ ze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode match :
+  CFEA037
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏰? 🏠 DOM Juniors Cadettes 1ère Division vs GIGNAC (FFVB)
+DESCRIPTION:🏠 DOM Juniors Cadettes 1ère Division vs GIGNAC (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT

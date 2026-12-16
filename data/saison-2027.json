@@ -1848,30 +1848,6 @@
    "maj": "2026-12-15"
   },
   {
-   "code": "MF1A009",
-   "comp": "FFVB",
-   "fed": "FFVB",
-   "niveau": "Départemental",
-   "occupation": 1,
-   "date": "2027-01-23",
-   "heure": "",
-   "dom": {
-    "code": "FFVB-MF",
-    "nom": "ASVG/Minimes Féminines 1ère Division"
-   },
-   "ext": {
-    "code": "FFVB-0343330-aragosete",
-    "nom": "ARAGO SETE"
-   },
-   "lieu": "HALLE DES SPORTS (Gigean)",
-   "gym": "GIGEAN",
-   "fdm": "",
-   "reporte": false,
-   "poule": "MF1",
-   "codent": "PTLR34",
-   "maj": "2026-12-15"
-  },
-  {
    "code": "CFEA008",
    "comp": "FFVB",
    "fed": "FFVB",
@@ -1958,6 +1934,30 @@
    "reporte": false,
    "poule": "FP1",
    "maj": "2026-12-15"
+  },
+  {
+   "code": "MF1A009",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2027-01-23",
+   "heure": "17:30",
+   "dom": {
+    "code": "FFVB-MF",
+    "nom": "ASVG/Minimes Féminines 1ère Division"
+   },
+   "ext": {
+    "code": "FFVB-0343330-aragosete",
+    "nom": "ARAGO SETE"
+   },
+   "lieu": "HALLE DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "MF1",
+   "codent": "PTLR34",
+   "maj": "2026-12-16"
   },
   {
    "code": "2027-M000166",
@@ -2078,7 +2078,7 @@
    "niveau": "Départemental",
    "occupation": 1,
    "date": "2027-01-30",
-   "heure": "",
+   "heure": "16:00",
    "dom": {
     "code": "FFVB-CF",
     "nom": "ASVG/Juniors Cadettes 1ère Division"
@@ -2093,7 +2093,7 @@
    "reporte": false,
    "poule": "CFE",
    "codent": "PTLR34",
-   "maj": "2026-12-15"
+   "maj": "2026-12-16"
   },
   {
    "code": "RFB089",
@@ -2296,30 +2296,6 @@
    "maj": "2026-09-01"
   },
   {
-   "code": "MF1A020",
-   "comp": "FFVB",
-   "fed": "FFVB",
-   "niveau": "Départemental",
-   "occupation": 1,
-   "date": "2027-02-27",
-   "heure": "",
-   "dom": {
-    "code": "FFVB-MF",
-    "nom": "ASVG/Minimes Féminines 1ère Division"
-   },
-   "ext": {
-    "code": "FFVB-0349271-montpelliercastelnauvb1",
-    "nom": "MONTPELLIER CASTELNAU VB 1"
-   },
-   "lieu": "HALLE DES SPORTS (Gigean)",
-   "gym": "GIGEAN",
-   "fdm": "",
-   "reporte": false,
-   "poule": "MF1",
-   "codent": "PTLR34",
-   "maj": "2026-12-15"
-  },
-  {
    "code": "CFEA017",
    "comp": "FFVB",
    "fed": "FFVB",
@@ -2366,6 +2342,30 @@
    "poule": "RFB",
    "codent": "LILR",
    "maj": "2026-11-30"
+  },
+  {
+   "code": "MF1A020",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2027-02-28",
+   "heure": "11:00",
+   "dom": {
+    "code": "FFVB-MF",
+    "nom": "ASVG/Minimes Féminines 1ère Division"
+   },
+   "ext": {
+    "code": "FFVB-0349271-montpelliercastelnauvb1",
+    "nom": "MONTPELLIER CASTELNAU VB 1"
+   },
+   "lieu": "HALLE DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "MF1",
+   "codent": "PTLR34",
+   "maj": "2026-12-16"
   },
   {
    "code": "2027-M000401",
@@ -2664,30 +2664,6 @@
    "maj": "2026-11-30"
   },
   {
-   "code": "MF1A032",
-   "comp": "FFVB",
-   "fed": "FFVB",
-   "niveau": "Départemental",
-   "occupation": 1,
-   "date": "2027-03-27",
-   "heure": "",
-   "dom": {
-    "code": "FFVB-MF",
-    "nom": "ASVG/Minimes Féminines 1ère Division"
-   },
-   "ext": {
-    "code": "FFVB-0115113-roubia",
-    "nom": "ROUBIA"
-   },
-   "lieu": "HALLE DES SPORTS (Gigean)",
-   "gym": "GIGEAN",
-   "fdm": "",
-   "reporte": false,
-   "poule": "MF1",
-   "codent": "PTLR34",
-   "maj": "2026-12-15"
-  },
-  {
    "code": "CFEA035",
    "comp": "FFVB",
    "fed": "FFVB",
@@ -2734,6 +2710,30 @@
    "poule": "RFB",
    "codent": "LILR",
    "maj": "2026-11-30"
+  },
+  {
+   "code": "MF1A032",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2027-03-28",
+   "heure": "11:00",
+   "dom": {
+    "code": "FFVB-MF",
+    "nom": "ASVG/Minimes Féminines 1ère Division"
+   },
+   "ext": {
+    "code": "FFVB-0115113-roubia",
+    "nom": "ROUBIA"
+   },
+   "lieu": "HALLE DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "MF1",
+   "codent": "PTLR34",
+   "maj": "2026-12-16"
   },
   {
    "code": "RFB128",
@@ -2790,7 +2790,7 @@
    "niveau": "Départemental",
    "occupation": 1,
    "date": "2027-04-24",
-   "heure": "",
+   "heure": "14:00",
    "dom": {
     "code": "FFVB-CF",
     "nom": "ASVG/Juniors Cadettes 1ère Division"
@@ -2805,7 +2805,7 @@
    "reporte": false,
    "poule": "CFE",
    "codent": "PTLR34",
-   "maj": "2026-12-15"
+   "maj": "2026-12-16"
   },
   {
    "code": "RFB143",
@@ -2862,7 +2862,7 @@
    "niveau": "Départemental",
    "occupation": 1,
    "date": "2027-05-22",
-   "heure": "",
+   "heure": "14:00",
    "dom": {
     "code": "FFVB-MF",
     "nom": "ASVG/Minimes Féminines 1ère Division"
@@ -2877,7 +2877,7 @@
    "reporte": false,
    "poule": "MF1",
    "codent": "PTLR34",
-   "maj": "2026-12-15"
+   "maj": "2026-12-16"
   },
   {
    "code": "CFEA044",

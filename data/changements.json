@@ -346,5 +346,101 @@
    "lieu": "GYMNASE LUCIE AUBRAC (BEZIERS)"
   },
   "match": "BEZIERS VOLLEY – ASVG/Juniors Cadettes 1ère Division"
+ },
+ {
+  "detecte": "2026-12-16",
+  "code": "MF1A009",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-01-23",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "apres": {
+   "date": "2027-01-23",
+   "heure": "17:30",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Minimes Féminines 1ère Division – ARAGO SETE"
+ },
+ {
+  "detecte": "2026-12-16",
+  "code": "MF1A020",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-02-27",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "apres": {
+   "date": "2027-02-28",
+   "heure": "11:00",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Minimes Féminines 1ère Division – MONTPELLIER CASTELNAU VB 1"
+ },
+ {
+  "detecte": "2026-12-16",
+  "code": "MF1A032",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-03-27",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "apres": {
+   "date": "2027-03-28",
+   "heure": "11:00",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Minimes Féminines 1ère Division – ROUBIA"
+ },
+ {
+  "detecte": "2026-12-16",
+  "code": "MF1A043",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-05-22",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "apres": {
+   "date": "2027-05-22",
+   "heure": "14:00",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Minimes Féminines 1ère Division – BEZIERS VOLLEY"
+ },
+ {
+  "detecte": "2026-12-16",
+  "code": "CFEA014",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-01-30",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "apres": {
+   "date": "2027-01-30",
+   "heure": "16:00",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Juniors Cadettes 1ère Division – MEZE"
+ },
+ {
+  "detecte": "2026-12-16",
+  "code": "CFEA037",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-04-24",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "apres": {
+   "date": "2027-04-24",
+   "heure": "14:00",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Juniors Cadettes 1ère Division – GIGNAC"
  }
 ]

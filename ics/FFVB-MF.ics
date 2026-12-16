@@ -145,23 +145,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:MF1A009@asvg-creneaux
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
-SUMMARY:⏰? 🏠 DOM Minimes Féminines 1ère Division vs ARAGO SETE (FFVB
- )
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Paris:20270123T173000
+DTEND;TZID=Europe/Paris:20270123T193000
+SUMMARY:🏠 DOM Minimes Féminines 1ère Division vs ARAGO SETE (FFVB)
 LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
 GEO:43.494141;3.708543
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Minimes féminines · Hé
- rault\nHeure à confirmer\nASVG/Minimes Féminines 1ère Division reçoit 
- ARAGO SETE\nLieu : HALLE DES SPORTS (Gigean)\nAdresse : Avenue de Béziers
- \, 34770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&q
- uery=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.70854
- 3&navigate=yes\nCode match : MF1A009
+ rault\nASVG/Minimes Féminines 1ère Division reçoit ARAGO SETE\nLieu : H
+ ALLE DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoo
+ gle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.70
+ 8543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode
+  match : MF1A009
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏰? 🏠 DOM Minimes Féminines 1ère Division vs ARAGO SETE (
- FFVB)
+DESCRIPTION:🏠 DOM Minimes Féminines 1ère Division vs ARAGO SETE (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -188,23 +186,23 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:MF1A020@asvg-creneaux
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20270227
-DTEND;VALUE=DATE:20270228
-SUMMARY:⏰? 🏠 DOM Minimes Féminines 1ère Division vs MONTPELLIER CAST
- ELNAU VB 1 (FFVB)
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Paris:20270228T110000
+DTEND;TZID=Europe/Paris:20270228T130000
+SUMMARY:🏠 DOM Minimes Féminines 1ère Division vs MONTPELLIER CASTELNAU
+  VB 1 (FFVB)
 LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
 GEO:43.494141;3.708543
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Minimes féminines · Hé
- rault\nHeure à confirmer\nASVG/Minimes Féminines 1ère Division reçoit 
- MONTPELLIER CASTELNAU VB 1\nLieu : HALLE DES SPORTS (Gigean)\nAdresse : Av
- enue de Béziers\, 34770 Gigean\nGoogle Maps : https://www.google.com/maps
- /search/?api=1&query=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43
- .494141\,3.708543&navigate=yes\nCode match : MF1A020
+ rault\nASVG/Minimes Féminines 1ère Division reçoit MONTPELLIER CASTELNA
+ U VB 1\nLieu : HALLE DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 3
+ 4770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query
+ =43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&na
+ vigate=yes\nCode match : MF1A020
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏰? 🏠 DOM Minimes Féminines 1ère Division vs MONTPELLIER 
- CASTELNAU VB 1 (FFVB)
+DESCRIPTION:🏠 DOM Minimes Féminines 1ère Division vs MONTPELLIER CASTE
+ LNAU VB 1 (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -258,22 +256,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:MF1A032@asvg-creneaux
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20270327
-DTEND;VALUE=DATE:20270328
-SUMMARY:⏰? 🏠 DOM Minimes Féminines 1ère Division vs ROUBIA (FFVB)
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Paris:20270328T110000
+DTEND;TZID=Europe/Paris:20270328T130000
+SUMMARY:🏠 DOM Minimes Féminines 1ère Division vs ROUBIA (FFVB)
 LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
 GEO:43.494141;3.708543
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Minimes féminines · Hé
- rault\nHeure à confirmer\nASVG/Minimes Féminines 1ère Division reçoit 
- ROUBIA\nLieu : HALLE DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 3
- 4770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query
- =43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&na
- vigate=yes\nCode match : MF1A032
+ rault\nASVG/Minimes Féminines 1ère Division reçoit ROUBIA\nLieu : HALLE
+  DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle 
+ Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543
+ \nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode mat
+ ch : MF1A032
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏰? 🏠 DOM Minimes Féminines 1ère Division vs ROUBIA (FFVB
- )
+DESCRIPTION:🏠 DOM Minimes Féminines 1ère Division vs ROUBIA (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -303,23 +300,22 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:MF1A043@asvg-creneaux
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20270522
-DTEND;VALUE=DATE:20270523
-SUMMARY:⏰? 🏠 DOM Minimes Féminines 1ère Division vs BEZIERS VOLLEY (
- FFVB)
+DTSTAMP:20261216T000000Z
+DTSTART;TZID=Europe/Paris:20270522T140000
+DTEND;TZID=Europe/Paris:20270522T160000
+SUMMARY:🏠 DOM Minimes Féminines 1ère Division vs BEZIERS VOLLEY (FFVB)
 LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
 GEO:43.494141;3.708543
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Minimes féminines · Hé
- rault\nHeure à confirmer\nASVG/Minimes Féminines 1ère Division reçoit 
- BEZIERS VOLLEY\nLieu : HALLE DES SPORTS (Gigean)\nAdresse : Avenue de Béz
- iers\, 34770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api
- =1&query=43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.7
- 08543&navigate=yes\nCode match : MF1A043
+ rault\nASVG/Minimes Féminines 1ère Division reçoit BEZIERS VOLLEY\nLieu
+  : HALLE DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\
+ nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.494141\,
+ 3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\n
+ Code match : MF1A043
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏰? 🏠 DOM Minimes Féminines 1ère Division vs BEZIERS VOLL
- EY (FFVB)
+DESCRIPTION:🏠 DOM Minimes Féminines 1ère Division vs BEZIERS VOLLEY (F
+ FVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
