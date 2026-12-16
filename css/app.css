@@ -89,9 +89,16 @@ h3 { font: 600 14px/1.3 var(--f-titre); margin: 18px 0 8px; color: var(--doux); 
 .chip.demi { border-color: var(--texte); font-weight: 600; }
 .chip { font-weight: 600; }
 .chip.actif { background: var(--texte); color: var(--carte); border-color: var(--texte); }
-.filtre-eq { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
-.filtre-eq select { flex: 1; min-width: 0; font: inherit; font-size: 15px; font-weight: 600; padding: 9px 12px; border: 1px solid var(--bord); border-radius: 10px; background: var(--carte); color: var(--texte); }
-.filtre-eq .etoile { flex: none; border: 1px solid var(--bord); background: var(--carte); border-radius: 10px; padding: 7px 11px; font-size: 20px; line-height: 1; color: #e0a800; cursor: pointer; }
+.filtre-eq { display: flex; align-items: stretch; gap: 8px; margin: 8px 0; }
+.eqsel, .eqopt { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; min-height: 48px; padding: 6px 12px 6px 0; border: 1.5px solid var(--bord); border-radius: 12px; background: var(--carte); color: var(--texte); font: inherit; text-align: left; overflow: hidden; cursor: pointer; }
+.eqsel b, .eqopt b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
+.eqsel small, .eqopt small { color: var(--doux); font-size: 12px; white-space: nowrap; }
+.gband { align-self: stretch; flex: none; width: 8px; margin: -6px 0; background: var(--gc); }
+.eqsel .chev { font-size: 14px; color: var(--doux); }
+.eqliste { display: flex; flex-direction: column; gap: 6px; margin: -2px 0 10px; max-height: min(55vh, 420px); overflow: auto; }
+.eqopt.on { border-color: var(--gc); border-width: 2px; }
+.eqgrp { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--doux); margin: 6px 0 0 4px; }
+.filtre-eq .etoile { flex: none; width: 48px; border: 1.5px solid var(--bord); background: var(--carte); border-radius: 12px; font-size: 22px; line-height: 1; color: #e0a800; cursor: pointer; }
 
 .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; letter-spacing: .03em; white-space: nowrap; }
 .b-dom { background: var(--rouge); color: #fff; }

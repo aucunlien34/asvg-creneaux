@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.8';
+const VERSION = '1.19.9';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -922,7 +922,7 @@ document.addEventListener('change', e => {
   LS.set('waSemaine', 'dates'); LS.set('waDu', du); LS.set('waAu', au >= du ? au : du);
   rendre();
 });
-window.addEventListener('hashchange', () => { if (S.data && traiterLienDemande()) return; filtreFavori(); rendre(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (S.data && traiterLienDemande()) return; S.menuEq = false; filtreFavori(); rendre(); window.scrollTo(0, 0); });
 $('#btnRefresh').onclick = () => {
   if (estAdmin()) return lancerMaj();
   toast('Actualisation…'); charger();
@@ -950,24 +950,32 @@ function chipsEquipes(sel, seulementFsgt = false) {
       + (!seulementFsgt && c && sel === c ? `<button class="chip etoile" data-act="favori" data-code="${c}" aria-label="${c === fav ? 'Retirer des favoris' : 'Équipe favorite'}" title="${c === fav ? 'Retirer des favoris' : 'Équipe favorite : affichée à l\'ouverture'}">${c === fav ? '★' : '☆'}</button>` : '')).join('')}</div>` : '';
   return ligneFed + ligneEq;
 }
-// Menu déroulant : Tout le club, puis un groupe par fédération (toute la fédération, puis chaque équipe) ; étoile = équipe favorite
+// Sélecteur d'équipe (repris de VolleyCoach) : bouton avec bande de couleur de la fédération, qui déplie la liste
+// Tout le club, puis par fédération (toute la fédération, puis chaque équipe) ; étoile = équipe favorite
+const COUL_FED = { FSGT: 'var(--rouge)', FFVB: 'var(--bleu-vif)' };
 function menuEquipes(sel) {
   const fav = LS.get('equipe', '');
   const feds = [...new Set(S.data.equipes.map(e => e.fed || 'FSGT'))];
-  const opt = (v, n, actif) => `<option value="${v}" ${actif ? 'selected' : ''}>${esc(n)}</option>`;
-  const groupes = feds.map(f => {
-    const eqs = S.data.equipes.filter(e => (e.fed || 'FSGT') === f).map(e => opt(e.code, (e.code === fav ? '★ ' : '') + e.court, sel === e.code)).join('');
-    return feds.length > 1 ? `<optgroup label="${f}">${opt('fed:' + f, 'Tout ' + f, !sel && S.filtre.fed === f)}${eqs}</optgroup>` : eqs;
-  }).join('');
+  const nb = n => `${n} équipe${n > 1 ? 's' : ''}`;
+  const ligne = (v, titre, sous, coul, actif, cls = 'eqopt') => `<button class="${cls} ${actif ? 'on' : ''}" ${cls === 'eqopt' ? `data-act="choixEq" data-v="${v}" role="option" aria-selected="${actif}"` : 'data-act="menuEq" aria-haspopup="listbox" aria-expanded="' + !!S.menuEq + '"'} style="--gc:${coul}"><i class="gband"></i><b>${titre}</b><small>${esc(sous)}</small>${cls === 'eqsel' ? `<span class="chev">${S.menuEq ? '▴' : '▾'}</span>` : ''}</button>`;
+  const eq = sel && S.equipesByCode.get(sel);
+  const fedSel = !sel && S.filtre.fed;
+  const bouton = eq ? ligne('', (eq.code === fav ? '★ ' : '') + esc(eq.court), [eq.fed || 'FSGT', eq.niveau].filter(Boolean).join(' · '), COUL_FED[eq.fed || 'FSGT'], false, 'eqsel')
+    : fedSel ? ligne('', 'Tout ' + esc(fedSel), nb(S.data.equipes.filter(e => (e.fed || 'FSGT') === fedSel).length), COUL_FED[fedSel], false, 'eqsel')
+    : ligne('', 'Tout le club', nb(S.data.equipes.length), 'var(--texte)', false, 'eqsel');
   const etoile = sel ? `<button class="etoile" data-act="favori" data-code="${sel}" aria-label="${sel === fav ? 'Retirer des favoris' : 'Équipe favorite'}" title="${sel === fav ? 'Retirer des favoris' : 'Équipe favorite : affichée à l\'ouverture'}">${sel === fav ? '★' : '☆'}</button>` : '';
-  return `<div class="filtre-eq"><select data-filtre-equipe aria-label="Équipe">${opt('', 'Tout le club', !sel && !S.filtre.fed)}${groupes}</select>${etoile}</div>`;
+  let liste = '';
+  if (S.menuEq) {
+    liste = ligne('', 'Tout le club', nb(S.data.equipes.length), 'var(--texte)', !sel && !S.filtre.fed);
+    for (const f of feds) {
+      const eqs = S.data.equipes.filter(e => (e.fed || 'FSGT') === f);
+      if (feds.length > 1) liste += `<div class="eqgrp" role="presentation">${f}</div>` + ligne('fed:' + f, 'Tout ' + f, nb(eqs.length), COUL_FED[f], fedSel === f);
+      liste += eqs.map(e => ligne(e.code, (e.code === fav ? '★ ' : '') + esc(e.court), [e.niveau, e.code === fav ? 'favorite' : ''].filter(Boolean).join(' · '), COUL_FED[f], sel === e.code)).join('');
+    }
+    liste = `<div class="eqliste" role="listbox" aria-label="Équipes">${liste}</div>`;
+  }
+  return `<div class="filtre-eq">${bouton}${etoile}</div>${liste}`;
 }
-document.addEventListener('change', e => {
-  if (!e.target.matches?.('[data-filtre-equipe]')) return;
-  const v = e.target.value;
-  if (!v || v.startsWith('fed:')) ACTIONS.filtreFed({ v: v.slice(4) });
-  else ACTIONS.filtreEquipe({ code: v });
-});
 // Matchs selon le filtre courant (équipe, sinon fédération)
 function matchsVisibles() {
   if (S.filtre.equipe) return matchsFiltres(S.filtre.equipe);
@@ -1974,6 +1982,8 @@ const ACTIONS = {
   filtreFed: d => { S.filtre.fed = d.v; S.filtre.equipe = ''; rendre(); },
   filtreEquipe: d => { S.filtre.equipe = d.code; if (d.code) S.filtre.fed = fedDe(d.code); if ($('#modal').hidden) rendre(); else { rendre(); rendreReport(); } },
   favori: d => { const ok = LS.get('equipe', '') !== d.code; LS.set('equipe', ok ? d.code : ''); toast(ok ? `★ ${S.equipesByCode.get(d.code)?.court || ''} : équipe favorite` : 'Favori retiré'); rendre(); },
+  menuEq: () => { S.menuEq = !S.menuEq; rendre(); },
+  choixEq: d => { S.menuEq = false; if (!d.v || d.v.startsWith('fed:')) ACTIONS.filtreFed({ v: d.v.slice(4) }); else ACTIONS.filtreEquipe({ code: d.v }); },
   filtrePeriode: d => { S.filtre.periode = d.v; rendre(); },
   filtrePlanning: d => { S.filtre.planning = d.v; rendre(); },
   contact: d => modalContact(d.nom),
