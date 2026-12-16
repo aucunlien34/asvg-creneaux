@@ -973,29 +973,6 @@ TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-M000207@asvg-creneaux
-DTSTAMP:20260901T000000Z
-DTSTART;TZID=Europe/Paris:20261216T203000
-DTEND;TZID=Europe/Paris:20261216T223000
-SUMMARY:🏠 DOM Vachatak vs VCV/les volleyrieurs
-LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
- 4770 Gigean
-GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 2
-  · Poule 2\nASVG/Vachatak reçoit VCV/les volleyrieurs\nLieu : Halle des 
- Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gige
- an\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.49414
- 1\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=ye
- s\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000207.pd
- f\nCode match : 2027-M000207
-URL:https://www.volley34.fr/data/FDM/FDM_2027-M000207.pdf
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🏠 DOM Vachatak vs VCV/les volleyrieurs
-TRIGGER:-PT24H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:2027-M000532@asvg-creneaux
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261216T203000
@@ -1015,6 +992,29 @@ URL:https://www.volley34.fr/data/FDM/FDM_2027-M000532.pdf
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🏠 DOM WASHS vs VLM/1
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-M000207@asvg-creneaux
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20261216T203000
+DTEND;TZID=Europe/Paris:20261216T223000
+SUMMARY:🏠 DOM Vachatak vs VCV/les volleyrieurs
+LOCATION:Halle des Sports Patrice CANAYER (Gigean)\, Avenue de Béziers\, 3
+ 4770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — Championnat FSGT · 4x4 Mixte · Niveau 2
+  · Poule 2\nASVG/Vachatak reçoit VCV/les volleyrieurs\nLieu : Halle des 
+ Sports Patrice CANAYER (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gige
+ an\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=43.49414
+ 1\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=ye
+ s\nFeuille de match : https://www.volley34.fr/data/FDM/FDM_2027-M000207.pd
+ f\nCode match : 2027-M000207
+URL:https://www.volley34.fr/data/FDM/FDM_2027-M000207.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Vachatak vs VCV/les volleyrieurs
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT

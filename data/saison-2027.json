@@ -1114,28 +1114,6 @@
    "maj": "2026-09-01"
   },
   {
-   "code": "2027-M000207",
-   "comp": "CH",
-   "date": "2026-12-16",
-   "heure": "20:30",
-   "dom": {
-    "code": "ASVGX5",
-    "nom": "ASVG/Vachatak"
-   },
-   "ext": {
-    "code": "VCVX3",
-    "nom": "VCV/les volleyrieurs"
-   },
-   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
-   "gym": "GIGEAN",
-   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000207.pdf",
-   "reporte": false,
-   "dateOrigine": "2026-12-16",
-   "fed": "FSGT",
-   "occupation": 1,
-   "maj": "2026-09-01"
-  },
-  {
    "code": "2027-M000532",
    "comp": "CH",
    "date": "2026-12-16",
@@ -1151,6 +1129,28 @@
    "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000532.pdf",
+   "reporte": false,
+   "dateOrigine": "2026-12-16",
+   "fed": "FSGT",
+   "occupation": 1,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000207",
+   "comp": "CH",
+   "date": "2026-12-16",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX5",
+    "nom": "ASVG/Vachatak"
+   },
+   "ext": {
+    "code": "VCVX3",
+    "nom": "VCV/les volleyrieurs"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000207.pdf",
    "reporte": false,
    "dateOrigine": "2026-12-16",
    "fed": "FSGT",
