@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.7';
+const VERSION = '1.19.8';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -937,6 +937,7 @@ function filtreFavori() {
 // Filtres : fédération (Toutes / FSGT / FFVB) puis équipes de cette fédération
 const fedDe = code => S.equipesByCode.get(code)?.fed || 'FSGT';
 function chipsEquipes(sel, seulementFsgt = false) {
+  if (!seulementFsgt) return menuEquipes(sel);
   const feds = [...new Set(S.data.equipes.map(e => e.fed || 'FSGT'))];
   const fed = seulementFsgt ? 'FSGT' : (sel ? fedDe(sel) : S.filtre.fed || '');
   const ligneFed = !seulementFsgt && feds.length > 1
@@ -949,6 +950,24 @@ function chipsEquipes(sel, seulementFsgt = false) {
       + (!seulementFsgt && c && sel === c ? `<button class="chip etoile" data-act="favori" data-code="${c}" aria-label="${c === fav ? 'Retirer des favoris' : 'Équipe favorite'}" title="${c === fav ? 'Retirer des favoris' : 'Équipe favorite : affichée à l\'ouverture'}">${c === fav ? '★' : '☆'}</button>` : '')).join('')}</div>` : '';
   return ligneFed + ligneEq;
 }
+// Menu déroulant : Tout le club, puis un groupe par fédération (toute la fédération, puis chaque équipe) ; étoile = équipe favorite
+function menuEquipes(sel) {
+  const fav = LS.get('equipe', '');
+  const feds = [...new Set(S.data.equipes.map(e => e.fed || 'FSGT'))];
+  const opt = (v, n, actif) => `<option value="${v}" ${actif ? 'selected' : ''}>${esc(n)}</option>`;
+  const groupes = feds.map(f => {
+    const eqs = S.data.equipes.filter(e => (e.fed || 'FSGT') === f).map(e => opt(e.code, (e.code === fav ? '★ ' : '') + e.court, sel === e.code)).join('');
+    return feds.length > 1 ? `<optgroup label="${f}">${opt('fed:' + f, 'Tout ' + f, !sel && S.filtre.fed === f)}${eqs}</optgroup>` : eqs;
+  }).join('');
+  const etoile = sel ? `<button class="etoile" data-act="favori" data-code="${sel}" aria-label="${sel === fav ? 'Retirer des favoris' : 'Équipe favorite'}" title="${sel === fav ? 'Retirer des favoris' : 'Équipe favorite : affichée à l\'ouverture'}">${sel === fav ? '★' : '☆'}</button>` : '';
+  return `<div class="filtre-eq"><select data-filtre-equipe aria-label="Équipe">${opt('', 'Tout le club', !sel && !S.filtre.fed)}${groupes}</select>${etoile}</div>`;
+}
+document.addEventListener('change', e => {
+  if (!e.target.matches?.('[data-filtre-equipe]')) return;
+  const v = e.target.value;
+  if (!v || v.startsWith('fed:')) ACTIONS.filtreFed({ v: v.slice(4) });
+  else ACTIONS.filtreEquipe({ code: v });
+});
 // Matchs selon le filtre courant (équipe, sinon fédération)
 function matchsVisibles() {
   if (S.filtre.equipe) return matchsFiltres(S.filtre.equipe);

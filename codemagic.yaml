@@ -60,8 +60,10 @@ workflows:
     triggering:
       events:
         - tag
+      # Android compilé en local (npm run play dans app/) pour garder les minutes Codemagic pour iOS ;
+      # ce workflow ne part plus que sur un tag android-v* explicite
       tag_patterns:
-        - pattern: 'store-v*'
+        - pattern: 'android-v*'
           include: true
     # Mac mini : seule machine incluse dans l'offre gratuite de Codemagic
     instance_type: mac_mini_m2

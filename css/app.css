@@ -89,7 +89,9 @@ h3 { font: 600 14px/1.3 var(--f-titre); margin: 18px 0 8px; color: var(--doux); 
 .chip.demi { border-color: var(--texte); font-weight: 600; }
 .chip { font-weight: 600; }
 .chip.actif { background: var(--texte); color: var(--carte); border-color: var(--texte); }
-.chip.etoile { margin-left: -4px; padding: 6px 9px; color: #e0a800; font-size: 15px; line-height: 1; }
+.filtre-eq { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.filtre-eq select { flex: 1; min-width: 0; font: inherit; font-size: 15px; font-weight: 600; padding: 9px 12px; border: 1px solid var(--bord); border-radius: 10px; background: var(--carte); color: var(--texte); }
+.filtre-eq .etoile { flex: none; border: 1px solid var(--bord); background: var(--carte); border-radius: 10px; padding: 7px 11px; font-size: 20px; line-height: 1; color: #e0a800; cursor: pointer; }
 
 .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; letter-spacing: .03em; white-space: nowrap; }
 .b-dom { background: var(--rouge); color: #fff; }
