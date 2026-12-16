@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.6';
+const VERSION = '1.19.7';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -922,12 +922,18 @@ document.addEventListener('change', e => {
   LS.set('waSemaine', 'dates'); LS.set('waDu', du); LS.set('waAu', au >= du ? au : du);
   rendre();
 });
-window.addEventListener('hashchange', () => { if (S.data && traiterLienDemande()) return; rendre(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (S.data && traiterLienDemande()) return; filtreFavori(); rendre(); window.scrollTo(0, 0); });
 $('#btnRefresh').onclick = () => {
   if (estAdmin()) return lancerMaj();
   toast('Actualisation…'); charger();
 };
 
+// Équipe favorite (étoile, ou « Mon équipe » dans Réglages) : affichée à chaque arrivée sur Calendrier et Résultats
+function filtreFavori() {
+  const fav = LS.get('equipe', '');
+  if (!fav || !S.data || !['calendrier', 'resultats'].includes(ongletCourant()) || !S.equipesByCode.get(fav)) return;
+  S.filtre.equipe = fav; S.filtre.fed = fedDe(fav);
+}
 // Filtres : fédération (Toutes / FSGT / FFVB) puis équipes de cette fédération
 const fedDe = code => S.equipesByCode.get(code)?.fed || 'FSGT';
 function chipsEquipes(sel, seulementFsgt = false) {
@@ -936,9 +942,11 @@ function chipsEquipes(sel, seulementFsgt = false) {
   const ligneFed = !seulementFsgt && feds.length > 1
     ? `<div class="chips">${[['', 'Tout le club'], ...feds.map(f => [f, f])].map(([f, n]) => `<button class="chip ${fed === f && !sel ? 'actif' : fed === f && f ? 'demi' : ''}" data-act="filtreFed" data-v="${f}">${n}</button>`).join('')}</div>` : '';
   const equipes = S.data.equipes.filter(e => !fed || (e.fed || 'FSGT') === fed);
+  const fav = LS.get('equipe', '');
   const ligneEq = fed || feds.length === 1
     ? `<div class="chips">${(seulementFsgt ? [['', 'Toutes']] : []).concat(equipes.map(e => [e.code, e.court])).map(([c, n]) =>
-      `<button class="chip ${sel === c ? 'actif' : ''}" data-act="filtreEquipe" data-code="${c}">${esc(n)}</button>`).join('')}</div>` : '';
+      `<button class="chip ${sel === c ? 'actif' : ''}" data-act="filtreEquipe" data-code="${c}">${c && c === fav ? '★ ' : ''}${esc(n)}</button>`
+      + (!seulementFsgt && c && sel === c ? `<button class="chip etoile" data-act="favori" data-code="${c}" aria-label="${c === fav ? 'Retirer des favoris' : 'Équipe favorite'}" title="${c === fav ? 'Retirer des favoris' : 'Équipe favorite : affichée à l\'ouverture'}">${c === fav ? '★' : '☆'}</button>` : '')).join('')}</div>` : '';
   return ligneFed + ligneEq;
 }
 // Matchs selon le filtre courant (équipe, sinon fédération)
@@ -1715,7 +1723,7 @@ function vReglages() {
   <details class="carte"><summary>👤 Mon profil</summary>
     <div class="champ">Affichage<div class="chips" style="margin-top:4px">${[['clair', '☀️ Clair'], ['sombre', '🌙 Sombre']].map(([k, n]) => `<button class="chip ${LS.get('theme', 'sombre') === k ? 'actif' : ''}" data-act="choixTheme" data-v="${k}">${n}</button>`).join('')}</div></div>
     <label class="champ">Signature des messages (prénom, équipe…)<input type="text" id="signature" value="${esc(LS.get('signature', ''))}" placeholder="Matthieu, capitaine Club Dorothée"></label>
-    <label class="champ">Mon équipe (filtre par défaut et alertes de changements)<select id="equipeDefaut"><option value="">Toutes</option>${S.data.equipes.map(e => `<option value="${e.code}" ${LS.get('equipe', '') === e.code ? 'selected' : ''}>${esc(e.court)}</option>`).join('')}</select></label>
+    <label class="champ">Mon équipe ★ (affichée à l'ouverture du calendrier et des résultats, alertes de changements)<select id="equipeDefaut"><option value="">Toutes</option>${S.data.equipes.map(e => `<option value="${e.code}" ${LS.get('equipe', '') === e.code ? 'selected' : ''}>${esc(e.court)}</option>`).join('')}</select></label>
   </details>
   ${carteInstall()}
   <details class="carte"><summary>📇 Annuaire des responsables ${ann ? '<span class="badge b-ok">importé</span>' : '<span class="badge b-warn">à importer</span>'}</summary>
@@ -1946,6 +1954,7 @@ const ACTIONS = {
   voirCalendrier: () => { hashApres = 'calendrier'; fermerModal(); },
   filtreFed: d => { S.filtre.fed = d.v; S.filtre.equipe = ''; rendre(); },
   filtreEquipe: d => { S.filtre.equipe = d.code; if (d.code) S.filtre.fed = fedDe(d.code); if ($('#modal').hidden) rendre(); else { rendre(); rendreReport(); } },
+  favori: d => { const ok = LS.get('equipe', '') !== d.code; LS.set('equipe', ok ? d.code : ''); toast(ok ? `★ ${S.equipesByCode.get(d.code)?.court || ''} : équipe favorite` : 'Favori retiré'); rendre(); },
   filtrePeriode: d => { S.filtre.periode = d.v; rendre(); },
   filtrePlanning: d => { S.filtre.planning = d.v; rendre(); },
   contact: d => modalContact(d.nom),

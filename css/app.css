@@ -89,6 +89,7 @@ h3 { font: 600 14px/1.3 var(--f-titre); margin: 18px 0 8px; color: var(--doux); 
 .chip.demi { border-color: var(--texte); font-weight: 600; }
 .chip { font-weight: 600; }
 .chip.actif { background: var(--texte); color: var(--carte); border-color: var(--texte); }
+.chip.etoile { margin-left: -4px; padding: 6px 9px; color: #e0a800; font-size: 15px; line-height: 1; }
 
 .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; letter-spacing: .03em; white-space: nowrap; }
 .b-dom { background: var(--rouge); color: #fff; }
