@@ -340,3 +340,8 @@ details.sous summary { cursor: pointer; font-weight: 600; }
 .res-match .face { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; margin: 2px 0; }
 .res-match .face > :first-child { text-align: right; }
 .res-match .face .score { padding: 0 4px; }
+.phase-prec { margin: 14px 0 8px; }
+.phase-prec > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--doux); padding: 8px 0; list-style: none; }
+.phase-prec > summary::before { content: '▸ '; }
+.phase-prec[open] > summary::before { content: '▾ '; }
+.phase-prec > summary::-webkit-details-marker { display: none; }

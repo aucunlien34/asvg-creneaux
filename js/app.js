@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.10';
+const VERSION = '1.19.11';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1214,9 +1214,11 @@ function vMatchs() {
 }
 // ===== Résultats =====
 const estNous = (nom, en, e) => C.norm(nom) === C.norm(en.nomClassement || e?.nom || '');
-function entreesResultats(code) {
-  return (S.resultats?.[code] || []).filter(en => en.classement.length || en.matchs.length)
-    .sort((a, b) => (a.date || a.matchs[0]?.date || '').localeCompare(b.date || b.matchs[0]?.date || ''));
+// inclureVides : garde une phase publiée sans classement ni match (nouvelle phase pas encore commencée) ; sans date = la plus récente
+function entreesResultats(code, inclureVides = false) {
+  const cle = en => en.date || en.matchs[0]?.date || '9999';
+  return (S.resultats?.[code] || []).filter(en => en.classement.length || en.matchs.length || (inclureVides && !/coupe|challenge|potier/i.test(en.titre)))
+    .sort((a, b) => cle(a).localeCompare(cle(b)));
 }
 function issue(m, en, e) {
   if (m.sd == null) return { txt: m.brut || '?', cls: 'b-gris', v: '' };
@@ -1252,13 +1254,28 @@ function vResultats() {
     return h + '<p class="muted">Sources : volley34.fr (FSGT) et ffvbbeach.org (FFVB), mises à jour 4 fois par jour.</p>';
   }
   const e = equipes[0];
-  const ens = entreesResultats(sel);
+  const ens = entreesResultats(sel, true);
   if (!ens.length) return h + '<div class="vide">Aucun résultat pour cette équipe.</div>';
+  // championnat en plusieurs phases : seule la phase la plus récente est dépliée, les précédentes restent accessibles
+  // d'un clic ; les tours de coupe restent tous affichés
+  const coupe = en => /coupe|challenge|potier/i.test(en.titre);
+  const recentes = new Set([ens.filter(en => !coupe(en)).at(-1), ...ens.filter(coupe)]);
   for (const en of [...ens].reverse()) {
-    h += `<h3>${esc(en.titre)}</h3>`;
+    const prec = !recentes.has(en);
+    h += prec ? `<details class="phase-prec"><summary>Phase précédente · ${esc(en.titre)}</summary>` : `<h3>${esc(en.titre)}</h3>`;
     if (en.classement.length) {
       h += `<div class="carte"><table class="simple classement"><tr><th></th><th>Équipe</th><th>Pts</th><th>J</th><th>G</th><th>P</th><th title="Différence de sets">±S</th></tr>
         ${en.classement.map(r => `<tr class="${r.nous ? 'nous' : 'adverse'}"${r.nous ? '' : ` data-act="adverse" data-nom="${esc(r.nom)}" data-code="${sel}"`}><td>${r.rang}</td><td>${esc(r.nom)}${r.nous ? '' : ' <span class="voir">›</span>'}</td><td><strong>${r.pts}</strong></td><td>${r.j}</td><td>${r.g}</td><td>${r.p}</td><td>${r.ds > 0 ? '+' : ''}${r.ds}</td></tr>`).join('')}</table></div>`;
+    }
+    if (!en.classement.length && !en.matchs.length) {
+      // phase pas encore commencée : classement vierge reconstitué avec les adversaires de la poule au calendrier
+      const q = new URL(en.source, location.href).searchParams;
+      const adv = [...new Set(S.data.matchs.filter(m => m.poule && m.poule === q.get('poule') && (!m.codent || m.codent === q.get('codent')))
+        .flatMap(m => [m.dom, m.ext]).filter(x => !S.codesAsvg.has(x.code)).map(x => x.nom))].sort((x, y) => x.localeCompare(y, 'fr'));
+      const nous = ens.flatMap(x => x.classement).find(r => r.nous)?.nom || e.court;
+      if (adv.length) h += `<div class="carte"><table class="simple classement"><tr><th></th><th>Équipe</th><th>Pts</th><th>J</th><th>G</th><th>P</th><th title="Différence de sets">±S</th></tr>
+        ${[nous, ...adv].map((n, k) => `<tr class="${k ? 'adverse' : 'nous'}"><td>–</td><td>${esc(n)}</td><td><strong>0</strong></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>`).join('')}</table></div>`;
+      h += '<p class="muted">Phase pas encore commencée : aucun match joué pour l\'instant. Les prochains matchs sont dans le Calendrier.</p>';
     }
     if (en.matchs.length) {
       h += `<div class="carte">${[...en.matchs].reverse().map(m => {
@@ -1271,6 +1288,7 @@ function vResultats() {
       }).join('')}</div>`;
     }
     h += `<p class="muted"><a href="${esc(en.source)}" target="_blank" rel="noopener">Voir sur ${en.source.includes('volley34') ? 'volley34.fr' : 'ffvbbeach.org'}</a></p>`;
+    if (prec) h += '</details>';
   }
   return h;
 }
