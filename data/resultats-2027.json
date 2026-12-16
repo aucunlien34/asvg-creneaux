@@ -45,49 +45,49 @@
      {
       "rang": 4,
       "nom": "ASVG/NEW TEAM ONTHE BLOCK",
-      "pts": 5,
-      "j": 2,
-      "g": 1,
+      "pts": 8,
+      "j": 3,
+      "g": 2,
       "p": 1,
       "f": 0,
-      "ds": 1,
-      "dp": 32,
+      "ds": 4,
+      "dp": 64,
       "nous": false
      },
      {
       "rang": 5,
       "nom": "ASV2M/Money Time",
-      "pts": 5,
-      "j": 2,
-      "g": 1,
+      "pts": 8,
+      "j": 3,
+      "g": 2,
       "p": 1,
       "f": 0,
-      "ds": 1,
-      "dp": 11,
+      "ds": 4,
+      "dp": 47,
       "nous": false
      },
      {
       "rang": 6,
       "nom": "CLAPIERS/What’s the FOX",
       "pts": 3,
-      "j": 4,
+      "j": 5,
       "g": 1,
-      "p": 3,
+      "p": 4,
       "f": 0,
-      "ds": -7,
-      "dp": -98,
+      "ds": -10,
+      "dp": -134,
       "nous": false
      },
      {
       "rang": 7,
       "nom": "VLM/5A Paf Attack!",
       "pts": 1,
-      "j": 4,
+      "j": 5,
       "g": 0,
-      "p": 4,
+      "p": 5,
       "f": 0,
-      "ds": -11,
-      "dp": -116,
+      "ds": -14,
+      "dp": -148,
       "nous": false
      }
     ],
@@ -229,6 +229,28 @@
       "brut": "",
       "date": "2026-12-03",
       "heure": "20:45"
+     },
+     {
+      "journee": "J7",
+      "dom": "CLAPIERS/What’s the FOX",
+      "ext": "ASV2M/Money Time",
+      "sd": 0,
+      "se": 3,
+      "detail": "16-25 10-25 13-25",
+      "brut": "",
+      "date": "2026-12-14",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J7",
+      "dom": "VLM/5A Paf Attack!",
+      "ext": "ASVG/NEW TEAM ONTHE BLOCK",
+      "sd": 0,
+      "se": 3,
+      "detail": "13-25 13-25 17-25",
+      "brut": "",
+      "date": "2026-12-15",
+      "heure": "20:00"
      }
     ],
     "nomClassement": "ASVG/Club Dorothée"
@@ -278,49 +300,49 @@
      {
       "rang": 4,
       "nom": "ASVG/NEW TEAM ONTHE BLOCK",
-      "pts": 5,
-      "j": 2,
-      "g": 1,
+      "pts": 8,
+      "j": 3,
+      "g": 2,
       "p": 1,
       "f": 0,
-      "ds": 1,
-      "dp": 32,
+      "ds": 4,
+      "dp": 64,
       "nous": true
      },
      {
       "rang": 5,
       "nom": "ASV2M/Money Time",
-      "pts": 5,
-      "j": 2,
-      "g": 1,
+      "pts": 8,
+      "j": 3,
+      "g": 2,
       "p": 1,
       "f": 0,
-      "ds": 1,
-      "dp": 11,
+      "ds": 4,
+      "dp": 47,
       "nous": false
      },
      {
       "rang": 6,
       "nom": "CLAPIERS/What’s the FOX",
       "pts": 3,
-      "j": 4,
+      "j": 5,
       "g": 1,
-      "p": 3,
+      "p": 4,
       "f": 0,
-      "ds": -7,
-      "dp": -98,
+      "ds": -10,
+      "dp": -134,
       "nous": false
      },
      {
       "rang": 7,
       "nom": "VLM/5A Paf Attack!",
       "pts": 1,
-      "j": 4,
+      "j": 5,
       "g": 0,
-      "p": 4,
+      "p": 5,
       "f": 0,
-      "ds": -11,
-      "dp": -116,
+      "ds": -14,
+      "dp": -148,
       "nous": false
      }
     ],
@@ -348,6 +370,18 @@
       "code": "2027-M000422",
       "date": "2026-11-25",
       "heure": "20:30"
+     },
+     {
+      "journee": "J7",
+      "dom": "VLM/5A Paf Attack!",
+      "ext": "ASVG/NEW TEAM ONTHE BLOCK",
+      "sd": 0,
+      "se": 3,
+      "detail": "13-25 13-25 17-25",
+      "brut": "",
+      "code": "2027-M000432",
+      "date": "2026-12-15",
+      "heure": "20:00"
      }
     ],
     "autres": [
@@ -460,6 +494,17 @@
       "brut": "",
       "date": "2026-12-08",
       "heure": "20:00"
+     },
+     {
+      "journee": "J7",
+      "dom": "CLAPIERS/What’s the FOX",
+      "ext": "ASV2M/Money Time",
+      "sd": 0,
+      "se": 3,
+      "detail": "16-25 10-25 13-25",
+      "brut": "",
+      "date": "2026-12-14",
+      "heure": "20:30"
      }
     ],
     "nomClassement": "ASVG/NEW TEAM ONTHE BLOCK"
@@ -473,17 +518,29 @@
      {
       "rang": 1,
       "nom": "VCV/Récep' à l'Ouest",
-      "pts": 18,
-      "j": 6,
-      "g": 6,
+      "pts": 21,
+      "j": 7,
+      "g": 7,
       "p": 0,
       "f": 0,
-      "ds": 12,
-      "dp": 84,
+      "ds": 15,
+      "dp": 104,
       "nous": false
      },
      {
       "rang": 2,
+      "nom": "SMDT/Les Bras Cassés",
+      "pts": 17,
+      "j": 7,
+      "g": 5,
+      "p": 2,
+      "f": 0,
+      "ds": 6,
+      "dp": 54,
+      "nous": false
+     },
+     {
+      "rang": 3,
       "nom": "AVGM/Barbies Barbues",
       "pts": 16,
       "j": 6,
@@ -495,27 +552,15 @@
       "nous": false
      },
      {
-      "rang": 3,
+      "rang": 4,
       "nom": "VCCV/Kiss Cool",
       "pts": 14,
-      "j": 6,
+      "j": 7,
       "g": 4,
-      "p": 2,
+      "p": 3,
       "f": 0,
-      "ds": 6,
-      "dp": 82,
-      "nous": false
-     },
-     {
-      "rang": 4,
-      "nom": "SMDT/Les Bras Cassés",
-      "pts": 14,
-      "j": 6,
-      "g": 4,
-      "p": 2,
-      "f": 0,
-      "ds": 5,
-      "dp": 47,
+      "ds": 3,
+      "dp": 62,
       "nous": false
      },
      {
@@ -533,13 +578,13 @@
      {
       "rang": 6,
       "nom": "MJCCV/5",
-      "pts": 7,
-      "j": 5,
+      "pts": 9,
+      "j": 6,
       "g": 1,
-      "p": 4,
+      "p": 5,
       "f": 0,
-      "ds": -7,
-      "dp": -77,
+      "ds": -8,
+      "dp": -84,
       "nous": false
      },
      {
@@ -827,6 +872,28 @@
       "detail": "25-19 17-25 18-25 26-24 10-15",
       "brut": "",
       "date": "2026-12-10",
+      "heure": "20:00"
+     },
+     {
+      "journee": "J7",
+      "dom": "VCV/Récep' à l'Ouest",
+      "ext": "VCCV/Kiss Cool",
+      "sd": 3,
+      "se": 0,
+      "detail": "25-22 25-15 25-18",
+      "brut": "",
+      "date": "2026-12-15",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J7",
+      "dom": "SMDT/Les Bras Cassés",
+      "ext": "MJCCV/5",
+      "sd": 3,
+      "se": 2,
+      "detail": "25-23 25-18 22-25 20-25 15-09",
+      "brut": "",
+      "date": "2026-12-15",
       "heure": "20:00"
      }
     ],
