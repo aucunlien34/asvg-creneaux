@@ -9,25 +9,25 @@
      {
       "rang": 1,
       "nom": "ASVG/Club Dorothée",
-      "pts": 12,
-      "j": 4,
-      "g": 4,
+      "pts": 15,
+      "j": 5,
+      "g": 5,
       "p": 0,
       "f": 0,
-      "ds": 8,
-      "dp": 92,
+      "ds": 11,
+      "dp": 126,
       "nous": true
      },
      {
       "rang": 2,
       "nom": "VCV/Jack'Ass",
       "pts": 10,
-      "j": 5,
+      "j": 6,
       "g": 2,
-      "p": 3,
+      "p": 4,
       "f": 0,
-      "ds": 1,
-      "dp": 4,
+      "ds": -2,
+      "dp": -30,
       "nous": false
      },
      {
@@ -139,6 +139,18 @@
       "code": "2027-M000399",
       "date": "2026-12-08",
       "heure": "20:00"
+     },
+     {
+      "journee": "J7",
+      "dom": "VCV/Jack'Ass",
+      "ext": "ASVG/Club Dorothée",
+      "sd": 0,
+      "se": 3,
+      "detail": "12-25 13-25 16-25",
+      "brut": "",
+      "code": "2027-M000431",
+      "date": "2026-12-17",
+      "heure": "20:45"
      }
     ],
     "autres": [
@@ -264,25 +276,25 @@
      {
       "rang": 1,
       "nom": "ASVG/Club Dorothée",
-      "pts": 12,
-      "j": 4,
-      "g": 4,
+      "pts": 15,
+      "j": 5,
+      "g": 5,
       "p": 0,
       "f": 0,
-      "ds": 8,
-      "dp": 92,
+      "ds": 11,
+      "dp": 126,
       "nous": false
      },
      {
       "rang": 2,
       "nom": "VCV/Jack'Ass",
       "pts": 10,
-      "j": 5,
+      "j": 6,
       "g": 2,
-      "p": 3,
+      "p": 4,
       "f": 0,
-      "ds": 1,
-      "dp": 4,
+      "ds": -2,
+      "dp": -30,
       "nous": false
      },
      {
@@ -505,6 +517,17 @@
       "brut": "",
       "date": "2026-12-14",
       "heure": "20:30"
+     },
+     {
+      "journee": "J7",
+      "dom": "VCV/Jack'Ass",
+      "ext": "ASVG/Club Dorothée",
+      "sd": 0,
+      "se": 3,
+      "detail": "12-25 13-25 16-25",
+      "brut": "",
+      "date": "2026-12-17",
+      "heure": "20:45"
      }
     ],
     "nomClassement": "ASVG/NEW TEAM ONTHE BLOCK"
@@ -955,6 +978,18 @@
      },
      {
       "rang": 4,
+      "nom": "SMDT/Les Saint’Tré",
+      "pts": 10,
+      "j": 5,
+      "g": 3,
+      "p": 2,
+      "f": 0,
+      "ds": 1,
+      "dp": 3,
+      "nous": false
+     },
+     {
+      "rang": 5,
       "nom": "ASVG/WASHS",
       "pts": 8,
       "j": 4,
@@ -966,7 +1001,7 @@
       "nous": true
      },
      {
-      "rang": 5,
+      "rang": 6,
       "nom": "CASTRIES/Turlute tutu",
       "pts": 7,
       "j": 3,
@@ -975,18 +1010,6 @@
       "f": 0,
       "ds": 2,
       "dp": 12,
-      "nous": false
-     },
-     {
-      "rang": 6,
-      "nom": "SMDT/Les Saint’Tré",
-      "pts": 7,
-      "j": 4,
-      "g": 2,
-      "p": 2,
-      "f": 0,
-      "ds": -1,
-      "dp": -10,
       "nous": false
      },
      {
@@ -1004,13 +1027,13 @@
      {
       "rang": 8,
       "nom": "as3mt/Eagle4",
-      "pts": 2,
-      "j": 4,
+      "pts": 3,
+      "j": 5,
       "g": 0,
-      "p": 4,
+      "p": 5,
       "f": 0,
-      "ds": -10,
-      "dp": -79,
+      "ds": -12,
+      "dp": -92,
       "nous": false
      }
     ],
@@ -1206,6 +1229,17 @@
       "detail": "25-18 24-26 25-16 25-27",
       "brut": "",
       "date": "2026-12-14",
+      "heure": "20:00"
+     },
+     {
+      "journee": "J7",
+      "dom": "SMDT/Les Saint’Tré",
+      "ext": "as3mt/Eagle4",
+      "sd": 3,
+      "se": 1,
+      "detail": "25-13 25-22 19-25 25-21",
+      "brut": "",
+      "date": "2026-12-15",
       "heure": "20:00"
      }
     ],
