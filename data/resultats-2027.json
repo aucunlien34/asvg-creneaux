@@ -590,25 +590,25 @@
      {
       "rang": 7,
       "nom": "VCV/les volleyrieurs",
-      "pts": 5,
-      "j": 5,
-      "g": 0,
+      "pts": 8,
+      "j": 6,
+      "g": 1,
       "p": 5,
       "f": 0,
-      "ds": -10,
-      "dp": -88,
+      "ds": -7,
+      "dp": -71,
       "nous": false
      },
      {
       "rang": 8,
       "nom": "ASVG/Vachatak",
       "pts": 5,
-      "j": 6,
+      "j": 7,
       "g": 1,
-      "p": 5,
+      "p": 6,
       "f": 0,
-      "ds": -11,
-      "dp": -83,
+      "ds": -14,
+      "dp": -100,
       "nous": true
      }
     ],
@@ -683,6 +683,18 @@
       "brut": "",
       "code": "2027-M000204",
       "date": "2026-12-10",
+      "heure": "20:30"
+     },
+     {
+      "journee": "J7",
+      "dom": "ASVG/Vachatak",
+      "ext": "VCV/les volleyrieurs",
+      "sd": 0,
+      "se": 3,
+      "detail": "23-25 23-25 12-25",
+      "brut": "",
+      "code": "2027-M000207",
+      "date": "2026-12-16",
       "heure": "20:30"
      }
     ],

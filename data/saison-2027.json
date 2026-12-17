@@ -1114,28 +1114,6 @@
    "maj": "2026-09-01"
   },
   {
-   "code": "2027-M000532",
-   "comp": "CH",
-   "date": "2026-12-16",
-   "heure": "20:30",
-   "dom": {
-    "code": "ASVGX1",
-    "nom": "ASVG/WASHS"
-   },
-   "ext": {
-    "code": "VLM1",
-    "nom": "VLM/1"
-   },
-   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
-   "gym": "GIGEAN",
-   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000532.pdf",
-   "reporte": false,
-   "dateOrigine": "2026-12-16",
-   "fed": "FSGT",
-   "occupation": 1,
-   "maj": "2026-09-01"
-  },
-  {
    "code": "2027-M000207",
    "comp": "CH",
    "date": "2026-12-16",
@@ -1151,6 +1129,28 @@
    "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000207.pdf",
+   "reporte": false,
+   "dateOrigine": "2026-12-16",
+   "fed": "FSGT",
+   "occupation": 1,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000532",
+   "comp": "CH",
+   "date": "2026-12-16",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "ext": {
+    "code": "VLM1",
+    "nom": "VLM/1"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000532.pdf",
    "reporte": false,
    "dateOrigine": "2026-12-16",
    "fed": "FSGT",
@@ -1175,6 +1175,28 @@
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000431.pdf",
    "reporte": false,
    "dateOrigine": "2026-12-17",
+   "fed": "FSGT",
+   "occupation": 1,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000511",
+   "comp": "CH",
+   "date": "2027-01-06",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "ext": {
+    "code": "LAMVACM1",
+    "nom": "MHSC/Les Beachers"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000511.pdf",
+   "reporte": false,
+   "dateOrigine": "2027-01-06",
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
@@ -1217,28 +1239,6 @@
    "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000412.pdf",
-   "reporte": false,
-   "dateOrigine": "2027-01-06",
-   "fed": "FSGT",
-   "occupation": 1,
-   "maj": "2026-09-01"
-  },
-  {
-   "code": "2027-M000511",
-   "comp": "CH",
-   "date": "2027-01-06",
-   "heure": "20:30",
-   "dom": {
-    "code": "ASVGX1",
-    "nom": "ASVG/WASHS"
-   },
-   "ext": {
-    "code": "LAMVACM1",
-    "nom": "MHSC/Les Beachers"
-   },
-   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
-   "gym": "GIGEAN",
-   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000511.pdf",
    "reporte": false,
    "dateOrigine": "2027-01-06",
    "fed": "FSGT",
@@ -1982,28 +1982,6 @@
    "maj": "2026-09-01"
   },
   {
-   "code": "2027-M000429",
-   "comp": "CH",
-   "date": "2027-01-27",
-   "heure": "20:30",
-   "dom": {
-    "code": "ASVGX6",
-    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
-   },
-   "ext": {
-    "code": "CLAPIERSX6",
-    "nom": "CLAPIERS/What’s the FOX"
-   },
-   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
-   "gym": "GIGEAN",
-   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000429.pdf",
-   "reporte": true,
-   "dateOrigine": "2026-12-09",
-   "fed": "FSGT",
-   "occupation": 1,
-   "maj": "2026-12-11"
-  },
-  {
    "code": "2027-M000387",
    "comp": "CH",
    "date": "2027-01-27",
@@ -2024,6 +2002,28 @@
    "fed": "FSGT",
    "occupation": 1,
    "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000429",
+   "comp": "CH",
+   "date": "2027-01-27",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX6",
+    "nom": "ASVG/NEW TEAM ONTHE BLOCK"
+   },
+   "ext": {
+    "code": "CLAPIERSX6",
+    "nom": "CLAPIERS/What’s the FOX"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000429.pdf",
+   "reporte": true,
+   "dateOrigine": "2026-12-09",
+   "fed": "FSGT",
+   "occupation": 1,
+   "maj": "2026-12-11"
   },
   {
    "code": "2027-M000486",
