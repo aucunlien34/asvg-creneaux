@@ -156,6 +156,10 @@ input[type=text], input[type=date], input[type=time], input[type=number], input[
   border: 1px solid var(--bord); border-radius: 8px; padding: 9px 10px; background: var(--carte); min-height: 40px;
 }
 textarea { width: 100%; min-height: 220px; resize: vertical; font-size: 14px; }
+/* iPhone / iPad : un champ en dessous de 16 px fait zoomer la page à la saisie (barres de défilement, page décalée) */
+@media (pointer: coarse) {
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: 16px; }
+}
 .check { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--bord); cursor: pointer; }
 .check:last-child { border-bottom: 0; }
 .check input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
