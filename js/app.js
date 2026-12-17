@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.12';
+const VERSION = '1.19.13';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1712,51 +1712,6 @@ function icsLocal(code) {
 }
 
 // ===== Réglages =====
-// ===== Installation de l'appli (tuto selon le téléphone) =====
-let invitInstall = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); invitInstall = e; if (ongletCourant() === 'reglages') rendre(); });
-window.addEventListener('appinstalled', () => { invitInstall = null; toast('Appli installée 🎉'); });
-function plateforme() {
-  const ua = navigator.userAgent || '';
-  const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  if (ios) return { os: 'ios', navig: /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua) ? 'autre' : 'safari', ipad: /iPad/.test(ua) || /Macintosh/.test(ua) };
-  if (/Android/i.test(ua)) return { os: 'android', navig: /SamsungBrowser/.test(ua) ? 'samsung' : /Firefox/.test(ua) ? 'firefox' : 'chrome' };
-  return { os: 'ordi' };
-}
-const estInstallee = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-function tutoIos(p) {
-  return `<ol class="tuto">
-    ${p.navig === 'autre' ? `<li>Ouvrez de préférence cette page dans <strong>Safari</strong> (dans Chrome, le bouton Partager est dans la barre d'adresse et les étapes sont les mêmes).</li>` : ''}
-    <li>Touchez le bouton <strong>Partager</strong> <span class="icone-tuto">⬆︎</span> (carré avec une flèche vers le haut ; sur les iOS récents il peut être dans le menu <strong>•••</strong>) ${p.ipad ? 'en haut à droite' : `en bas de l'écran`}.</li>
-    <li>Dans le menu qui s'ouvre, sur la ligne de boutons ronds (Copier, Ajouter à Signets…), touchez le dernier : <strong>« En voir plus »</strong> <span class="icone-tuto">⌄</span>.</li>
-    <li>Dans la liste qui s'affiche, choisissez <strong>« Sur l'écran d'accueil »</strong> <span class="icone-tuto">⊞</span> (carré avec un +).</li>
-    <li>Touchez <strong>« Ajouter »</strong> en haut à droite.</li>
-    <li>Ouvrez ensuite Gigean Volley depuis l'icône de l'écran d'accueil.</li></ol>
-    <p class="muted">Sur iPhone, l'appli installée ne partage pas les réglages de Safari : réimportez l'annuaire et, si vous êtes administrateur, ressaisissez la clé dans l'appli installée.</p>`;
-}
-function tutoAndroid(p) {
-  const etapes = {
-    chrome: ['Touchez le menu <strong>⋮</strong> en haut à droite.', `Choisissez <strong>« Installer l'application »</strong> (ou « Ajouter à l'écran d'accueil »).`, 'Confirmez avec <strong>« Installer »</strong>.'],
-    samsung: ['Touchez le menu <strong>≡</strong> en bas à droite.', `Choisissez <strong>« Ajouter la page à »</strong> puis <strong>« Écran d'accueil »</strong>.`, 'Confirmez avec <strong>« Ajouter »</strong>.'],
-    firefox: ['Touchez le menu <strong>⋮</strong>.', `Choisissez <strong>« Installer »</strong> (ou « Ajouter à l'écran d'accueil »).`, 'Confirmez.'],
-  }[p.navig || 'chrome'];
-  return `<ol class="tuto">${etapes.map(e => `<li>${e}</li>`).join('')}<li>L'icône Gigean Volley apparaît sur l'écran d'accueil (et dans la liste des applis).</li></ol>`;
-}
-function carteInstall() {
-  if (C.NATIF) return '';
-  const p = plateforme();
-  if (estInstallee()) return `<details class="carte"><summary>📲 Installer l'appli <span class="badge b-ok">installée</span></summary><p class="muted">Vous utilisez déjà l'appli installée. Elle se met à jour toute seule.</p></details>`;
-  const nom = { ios: p.ipad ? 'iPad' : 'iPhone', android: 'Android', ordi: 'ordinateur' }[p.os];
-  let h = `<details class="carte"><summary>📲 Installer l'appli <span class="badge b-warn">${nom}</span></summary>
-    <p class="muted">Installée, l'appli s'ouvre en plein écran depuis une icône, comme une vraie appli, et fonctionne même sans réseau.</p>`;
-  if (invitInstall) h += '<div class="btns"><button class="btn principal" data-act="installer">📲 Installer maintenant</button></div><p class="muted">Ou à la main :</p>';
-  if (p.os === 'ios') h += tutoIos(p) + `<details><summary class="muted">Téléphone Android ?</summary>${tutoAndroid({ navig: 'chrome' })}</details>`;
-  else if (p.os === 'android') h += tutoAndroid(p) + `<details><summary class="muted">iPhone / iPad ?</summary>${tutoIos({ navig: 'safari' })}</details>`;
-  else h += `<p>Ouvrez cette adresse sur votre téléphone : <span class="code">${esc(C.SITE_URL)}</span></p>
-    <details><summary class="muted">iPhone / iPad</summary>${tutoIos({ navig: 'safari' })}</details>
-    <details><summary class="muted">Android</summary>${tutoAndroid({ navig: 'chrome' })}</details>`;
-  return h + '</details>';
-}
 function vReglages() {
   const ann = S.annuaire;
   const ctrl = LS.get('controle', null);
@@ -1771,7 +1726,6 @@ function vReglages() {
     <label class="champ">Signature des messages (prénom, équipe…)<input type="text" id="signature" value="${esc(LS.get('signature', ''))}" placeholder="Matthieu, capitaine Club Dorothée"></label>
     <label class="champ">Mon équipe ★ (affichée à l'ouverture du calendrier et des résultats, alertes de changements)<select id="equipeDefaut"><option value="">Toutes</option>${S.data.equipes.map(e => `<option value="${e.code}" ${LS.get('equipe', '') === e.code ? 'selected' : ''}>${esc(e.court)}</option>`).join('')}</select></label>
   </details>
-  ${carteInstall()}
   <details class="carte"><summary>📇 Annuaire des responsables ${ann ? '<span class="badge b-ok">importé</span>' : '<span class="badge b-warn">à importer</span>'}</summary>
     <p class="muted">Le PDF « Contacts championnat » de la fédé. Les numéros restent uniquement sur ce téléphone.</p>
     ${ann ? `<p>${Object.keys(ann.equipes).length} équipes — importé le ${C.fmtDateCourt(ann.importe)} (${esc(ann.fichier)})</p>` : ''}
@@ -2007,12 +1961,6 @@ const ACTIONS = {
   filtrePlanning: d => { S.filtre.planning = d.v; rendre(); },
   contact: d => modalContact(d.nom),
   adverse: d => modalAdverse(d.nom, d.code),
-  installer: async () => {
-    if (!invitInstall) return;
-    invitInstall.prompt();
-    try { await invitInstall.userChoice; } catch {}
-    invitInstall = null; rendre();
-  },
   copierTel: d => copier(d.tel, `Numéro copié : ${d.tel}`),
   copier: d => copier(d.txt),
   googleAgenda: d => modalGoogleAgenda(d.url, d.titre),
