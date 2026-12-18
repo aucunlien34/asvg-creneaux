@@ -215,8 +215,17 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
     const h = salleAnnuaire(nomSalle, annuaire, ville);
     return h ? salleConnue(club, nomSalle, { ...h, verification: `Annuaire des salles de l'Hérault (${h.nom}, ${h.ville})${h.verification ? ' ; ' + h.verification : ''}` }) : null;
   }
+  // coupes : CSV de chaque division chargé une fois ; Coupe et Challenge d'une même catégorie se partagent
+  // les matchs (parcours des adversaires, qui peuvent venir de l'une ou de l'autre)
+  const coupes = poules.filter(p => p.division);
+  for (const c of coupes) {
+    c.categorie = categorieCoupe(c.titre, c.division);
+    c.competition = /challenge/i.test(c.titre) ? 'Challenge de France' : 'Coupe de France';
+    c.csv = (await exporterCsv(c.codent, '', saisonFfvb, c.division)).filter(l => !/^x+$/i.test(l.EQA_nom) && !/^x+$/i.test(l.EQB_nom));
+    await pause(300);
+  }
   for (const entree of poules) {
-    if (entree.division) { await chargerCoupe({ ...entree, saisonFfvb, clubNo, gymDomicile, salleRecue, salleHerault, pdfjs, equipes, matchs, salles, resultats }); continue; }
+    if (entree.division) { await chargerCoupe({ ...entree, fratrie: coupes.filter(c => c.categorie === entree.categorie), saisonFfvb, clubNo, gymDomicile, salleRecue, salleHerault, pdfjs, equipes, matchs, salles, resultats }); continue; }
     const { codent, poule } = entree;
     const urlPage = `${BASE}/resu/vbspo_calendrier.php?saison=${saisonFfvb}&codent=${codent}&poule=${poule}`;
     const page = await texte(urlPage);
@@ -321,14 +330,13 @@ export async function chargerFfvb({ saison, clubNo, poules, anciennesSalles, gym
 
 // ---------- Coupe / Challenge de France jeunes : tours en triangulaires ----------
 // Une seule équipe par catégorie (ex. « M18 FEMININ ») : l'élimination en Coupe mène au Challenge, même groupe.
-async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDomicile, salleRecue, salleHerault, pdfjs, equipes, matchs, salles, resultats }) {
-  const categorie = (/M\d{2}\s+(FEMININ|MASCULIN)/i.exec(titre) || [])[0] || division;
+const categorieCoupe = (titre, division) => (/M\d{2}\s+(FEMININ|MASCULIN)/i.exec(titre) || [])[0]?.toUpperCase() || division;
+async function chargerCoupe({ codent, division, titre, categorie, csv: tousCsv, fratrie, saisonFfvb, clubNo, gymDomicile, salleRecue, salleHerault, pdfjs, equipes, matchs, salles, resultats }) {
   const court = `Coupe/Challenge ${categorie.replace(/FEMININ/i, 'F').replace(/MASCULIN/i, 'M')}`;
   const code = `FFVB-CDF-${norm(categorie).toUpperCase()}`;
   const competition = /challenge/i.test(titre) ? 'Challenge de France' : 'Coupe de France';
   if (!equipes.has(code)) equipes.set(code, { code, nom: `ASVG/${court}`, court, fed: 'FFVB', niveau: 'Coupe de France', poule: titre });
 
-  const tousCsv = (await exporterCsv(codent, '', saisonFfvb, division)).filter(l => !/^x+$/i.test(l.EQA_nom) && !/^x+$/i.test(l.EQB_nom));
   const csv = tousCsv.filter(l => l.EQA_no === clubNo || l.EQB_no === clubNo);
   const parJour = new Map();
   for (const l of csv) (parJour.get(l.Date) || parJour.set(l.Date, []).get(l.Date)).push(l);
@@ -353,6 +361,7 @@ async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDo
       } else gym = salleHerault(recevant, nomSalle, (adr?.get(recevant) || [])[0]?.ville);
     }
     const adversaires = [...new Set(ls.map(l => (l.EQA_no === clubNo ? l.EQB_nom : l.EQA_nom)).map(cleanSpaces))];
+    const adv = new Set(clubs.filter(no => no !== clubNo));
     const tour = Number(ls[0].Jo) || '';
     const nous = { code, nom: `ASVG/${court}` };
     const libelle = `${competition}${tour ? ` · tour ${tour}` : ''}${ls.length > 1 ? ' (triangulaire)' : ''}`;
@@ -377,8 +386,11 @@ async function chargerCoupe({ codent, division, titre, saisonFfvb, clubNo, gymDo
       titre: `${competition}${tour ? ` · tour ${tour}` : ''} (${categorie.replace(/FEMININ/i, 'féminin').replace(/MASCULIN/i, 'masculin')})`, date,
       source: `${BASE}/resu/vbspo_calendrier.php?saison=${saisonFfvb}&codent=${codent}&division=${division}&tour=${String(ls[0].Jo).padStart(2, '0')}`,
       nomClassement: nomNous, classement: table.map(r => ({ ...r, nous: norm(r.nom) === norm(nomNous) })), matchs: scores,
-      // match entre nos deux adversaires du triangulaire
-      autres: tousCsv.filter(l => l.Date === date && l.EQA_no !== clubNo && l.EQB_no !== clubNo && clubs.includes(l.EQA_no) && clubs.includes(l.EQB_no)).map(l => resultatCsv(l, tour ? `Tour ${tour}` : '')).filter(Boolean),
+      // adversaires du tour (classement vierge tant qu'il n'est pas joué) et tous leurs matchs joués en Coupe
+      // et en Challenge de la catégorie : leurs derniers tours, consultables d'un clic
+      adversaires,
+      autres: fratrie.flatMap(c => c.csv.filter(l => l.EQA_no !== clubNo && l.EQB_no !== clubNo && (adv.has(l.EQA_no) || adv.has(l.EQB_no)))
+        .map(l => resultatCsv(l, `${c.competition.replace(' de France', '')} · tour ${Number(l.Jo) || '?'}`))).filter(Boolean),
     });
     await pause(300);
   }

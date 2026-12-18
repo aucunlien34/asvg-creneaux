@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.13';
+const VERSION = '1.19.14';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1214,10 +1214,11 @@ function vMatchs() {
 }
 // ===== Résultats =====
 const estNous = (nom, en, e) => C.norm(nom) === C.norm(en.nomClassement || e?.nom || '');
-// inclureVides : garde une phase publiée sans classement ni match (nouvelle phase pas encore commencée) ; sans date = la plus récente
+// inclureVides : garde une phase publiée sans classement ni match (nouvelle phase pas encore commencée, tour de coupe
+// annoncé avec ses adversaires) ; sans date = la plus récente
 function entreesResultats(code, inclureVides = false) {
   const cle = en => en.date || en.matchs[0]?.date || '9999';
-  return (S.resultats?.[code] || []).filter(en => en.classement.length || en.matchs.length || (inclureVides && !/coupe|challenge|potier/i.test(en.titre)))
+  return (S.resultats?.[code] || []).filter(en => en.classement.length || en.matchs.length || (inclureVides && (!/coupe|challenge|potier/i.test(en.titre) || en.adversaires?.length)))
     .sort((a, b) => cle(a).localeCompare(cle(b)));
 }
 function issue(m, en, e) {
@@ -1267,7 +1268,13 @@ function vResultats() {
       h += `<div class="carte"><table class="simple classement"><tr><th></th><th>Équipe</th><th>Pts</th><th>J</th><th>G</th><th>P</th><th title="Différence de sets">±S</th></tr>
         ${en.classement.map(r => `<tr class="${r.nous ? 'nous' : 'adverse'}"${r.nous ? '' : ` data-act="adverse" data-nom="${esc(r.nom)}" data-code="${sel}"`}><td>${r.rang}</td><td>${esc(r.nom)}${r.nous ? '' : ' <span class="voir">›</span>'}</td><td><strong>${r.pts}</strong></td><td>${r.j}</td><td>${r.g}</td><td>${r.p}</td><td>${r.ds > 0 ? '+' : ''}${r.ds}</td></tr>`).join('')}</table></div>`;
     }
-    if (!en.classement.length && !en.matchs.length) {
+    if (!en.classement.length && !en.matchs.length && coupe(en)) {
+      // tour de coupe annoncé, pas encore joué : nos adversaires, avec leurs derniers tours d'un clic
+      const nous = en.nomClassement || e.court;
+      h += `<div class="carte"><table class="simple classement"><tr><th></th><th>Équipe</th><th>Pts</th><th>J</th><th>G</th><th>P</th><th title="Différence de sets">±S</th></tr>
+        ${[nous, ...en.adversaires].map((n, k) => `<tr class="${k ? 'adverse' : 'nous'}"${k ? ` data-act="adverse" data-nom="${esc(n)}" data-code="${sel}"` : ''}><td>–</td><td>${esc(n)}${k ? ' <span class="voir">›</span>' : ''}</td><td><strong>0</strong></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>`).join('')}</table></div>
+        <p class="muted">Tour pas encore joué${en.date ? ` (${C.fmtDateCourt(en.date)})` : ''}. Touchez un adversaire pour voir ses derniers tours.</p>`;
+    } else if (!en.classement.length && !en.matchs.length) {
       // phase pas encore commencée : classement vierge reconstitué avec les adversaires de la poule au calendrier
       const q = new URL(en.source, location.href).searchParams;
       const adv = [...new Set(S.data.matchs.filter(m => m.poule && m.poule === q.get('poule') && (!m.codent || m.codent === q.get('codent')))
@@ -1298,7 +1305,7 @@ function modalAdverse(nom, code) {
   const n = C.norm(nom);
   const vus = new Set(), liste = [];
   let rang = null;
-  for (const en of entreesResultats(code)) {
+  for (const en of entreesResultats(code, true)) {
     const r = en.classement.find(x => C.norm(x.nom) === n);
     if (r && !/coupe|challenge|potier/i.test(en.titre)) rang = { r, en };
     for (const m of [...en.matchs, ...(en.autres || [])]) {
