@@ -7,33 +7,33 @@ Il sert aussi Garby Volley (dépôt aucunlien34/garby-volley, même script `outi
 
 Si le NAS est éteint ou la clé expirée, rien ne casse : le robot GitHub continue seul.
 
-## Installation (une fois)
+## Installation (faite le 2026-12-19)
 
-1. **Centre de paquets** : installer « Node.js » (v20 ou plus récent : la plus récente proposée) et « Git Server » (Git Server fournit la commande `git`).
-2. **Clé GitHub** (github.com → Settings → Developer settings → Fine-grained tokens) :
-   dépôts `asvg-creneaux` et `garby-volley` seulement, permission **Contents : Read and write**.
-   Noter la date d'expiration : il faudra la renouveler et la recoller dans la tâche.
-3. **Panneau de configuration → Planificateur de tâches → Créer → Tâche planifiée → Script défini par l'utilisateur** :
-   - Général : nom « Robot volley », utilisateur **root** ;
-   - Programmer : tous les jours, toutes les heures, première exécution à 00:47 (les robots GitHub visent :17 et :23) ;
-   - Paramètres de la tâche : coller le script ci-dessous et remplacer `COLLER_ICI_LA_CLE` par la clé ;
-     cocher « Enregistrer la sortie » (dossier au choix) pour garder le journal.
-4. Sélectionner la tâche → **Exécuter**, puis vérifier le journal : une ligne « code 0 » par dépôt.
+- Paquets déjà présents : Git (Git Server) et Node.js (v26 utilisé, la plus récente installée est prise).
+- Tâche « Robot volley » dans le Planificateur de tâches (créée par l'API DSM, id 4) : script défini par
+  l'utilisateur, compte **aucunlien** (DSM ne propose pas root dans la liste), tous les jours, chaque heure de 00:47 à 23:47.
+- Dossier de travail : /volume1/homes/aucunlien/.robot-volley (dossier personnel caché), journal du dernier
+  passage dans .robot-volley/journal.txt (File Station → home → afficher les fichiers cachés).
+- Clé GitHub : fine-grained, dépôts asvg-creneaux et garby-volley seulement, **Contents : Read and write**,
+  collée à la place de COLLER_ICI_LA_CLE dans la tâche (Modifier → Paramètres de tâche). À renouveler à son expiration.
+
+Script de la tâche :
 
 ```sh
 export PATH="/usr/local/bin:/var/packages/Git/target/bin:$PATH"
 for N in /var/packages/Node.js_v*/target/usr/local/bin; do PATH="$N:$PATH"; done
 export GH_TOKEN="COLLER_ICI_LA_CLE"
-D=/volume1/@robot-volley
+export HOME=/volume1/homes/aucunlien
+D=$HOME/.robot-volley
 mkdir -p "$D"
+echo "Robot volley $(date '+%Y-%m-%d %H:%M') : node $(node -v 2>&1), $(git --version 2>&1)" > "$D/journal.txt"
 for R in asvg-creneaux garby-volley; do
   U="https://github.com/aucunlien34/$R.git"
   [ -d "$D/$R/.git" ] || git clone -q "$U" "$D/$R"
   ( cd "$D/$R" && git fetch -q "$U" main && git reset -q --hard FETCH_HEAD \
-      && git clean -qfd -e node_modules && sh outils/robot-nas.sh )
-  echo "$R : code $?"
+      && git clean -qfd -e node_modules && sh outils/robot-nas.sh ) >> "$D/journal.txt" 2>&1
+  echo "$R : code $?" >> "$D/journal.txt"
 done
 ```
 
 Les dépôts sont publics : la clé ne sert qu'à publier, elle n'est jamais écrite dans les dossiers du NAS.
-Le dossier `/volume1/@robot-volley` n'est visible dans aucun partage.
