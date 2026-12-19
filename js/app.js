@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.14';
+const VERSION = '1.19.15';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1141,6 +1141,13 @@ function aideSaisieFfvb(m) {
     <div class="muted">Mot de passe : code équipe (Espace Clubs › « Saisie des Résultats - Les Mots de passe du Club »).</div>
     <a class="btn principal" href="${url}" target="_blank" rel="noopener">📝 Saisir le résultat sur la FFVB</a></div>`;
 }
+// Adversaires d'un match, pour consulter leurs derniers résultats : tour de coupe de France = les deux autres
+// équipes du triangulaire (d'après les résultats du robot), sinon l'équipe d'en face ; rien pour un derby ou un amical
+function adversairesMatch(m, v) {
+  if (m.amical || v.derby) return [];
+  if (m.code.endsWith('-CDF')) return (S.resultats?.[v.nous.code] || []).find(en => en.date === m.date && en.adversaires?.length)?.adversaires || [];
+  return [v.eux.nom];
+}
 // Fiche complète d'un match (au tap sur la ligne)
 function ficheMatch(code, equipe = '') {
   const m = S.matchsByCode.get(code);
@@ -1174,6 +1181,7 @@ function ficheMatch(code, equipe = '') {
     <div class="fiche-ligne">📅 <span>${C.fmtDateLong(m.date)} · <strong>${m.heure ? C.fmtHeure(m.heure) : 'heure à confirmer'}</strong></span></div>
     <div class="fiche-ligne">📍 <span>${esc(g ? g.nomComplet || g.nom : m.lieu)}${g ? `<br><span class="muted">${esc(C.gymAdresse(g))}</span>` : ''}</span></div>
     ${m.poule || m.niveau ? `<div class="fiche-ligne">🏆 <span>${esc([m.niveau, m.poule && 'poule ' + m.poule].filter(Boolean).join(' · '))}</span></div>` : ''}
+    ${(() => { const adv = adversairesMatch(m, v); return adv.length ? `<div class="fiche-ligne">📊 <span>Derniers résultats${adv.length > 1 ? ' des adversaires' : ''} :<span class="btns">${adv.map(n => `<button class="btn petit" data-act="adverse" data-nom="${esc(n)}" data-code="${v.nous.code}">${esc(n)} ›</button>`).join('')}</span></span></div>` : ''; })()}
     ${c?.resp?.tel ? `<div class="tel-ligne"><button class="btn-tel" data-act="copierTel" data-tel="${esc(c.resp.tel)}" title="Copier le numéro" aria-label="Copier le numéro">📞</button><span class="muted">${esc(c.resp.nom)} · <strong>${esc(c.resp.tel)}</strong></span></div>` : ''}
     <div class="fiche-btns">
       ${g ? boutonNav(g, 'waze') + boutonNav(g, 'maps') : ''}
@@ -1329,7 +1337,7 @@ function modalAdverse(nom, code) {
   ouvrirModal(`<h2>${esc(nom)}</h2>
     ${rang ? `<p class="muted">${rang.r.rang}<sup>${rang.r.rang === 1 ? 'er' : 'e'}</sup>/${rang.en.classement.length} · ${rang.r.pts} pts · ${esc(rang.en.titre)}</p>` : ''}
     ${liste.length ? `<p class="muted">${bilan.V} victoire${bilan.V > 1 ? 's' : ''}, ${bilan.D} défaite${bilan.D > 1 ? 's' : ''} · du plus récent au plus ancien</p><div class="carte">${lignes.join('')}</div>`
-      : '<div class="vide">Aucun match joué connu pour cette équipe (les autres matchs de la poule arrivent à la prochaine synchro).</div>'}
+      : '<div class="vide">Aucun match joué connu pour cette équipe dans nos compétitions (nouvelle poule, ou résultats pas encore publiés).</div>'}
     <div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`);
 }
 
