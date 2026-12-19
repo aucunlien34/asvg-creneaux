@@ -88,5 +88,15 @@
  "reports": [],
  "visuels": {
   "theme": "halloween"
- }
+ },
+ "messages": [
+  {
+   "id": "f0nwf1o",
+   "titre": "Entraînement le 23/12",
+   "texte": "La salle reste disponible pendant les vacances. A condition d'être 8 joueurs, l'entraînement du 23/12 est maintenu",
+   "important": false,
+   "fin": "2026-12-23",
+   "cree": "2026-12-19"
+  }
+ ]
 }
