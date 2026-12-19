@@ -17,7 +17,8 @@
    "heure": "21:00",
    "terrains": 1,
    "actif": true,
-   "label": "Vendredi (éventuel)"
+   "label": "Vendredi (éventuel)",
+   "calendrier": false
   }
  ],
  "fermetures": [
