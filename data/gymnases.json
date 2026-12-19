@@ -358,6 +358,17 @@
   "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
  },
  {
+  "code": "FFVB-0264643-margueriteduras",
+  "nom": "MARGUERITE DURAS",
+  "nomComplet": "MARGUERITE DURAS (MONTELIMAR)",
+  "adresse": "60 ROUTE D",
+  "cp": "26200",
+  "ville": "MONTELIMAR",
+  "lat": null,
+  "lon": null,
+  "verification": "Adresse de l'annuaire FFVB (non localisée : lien Maps sur l'adresse)"
+ },
+ {
   "code": "FFVB-0306996-gymnasedelaprairie",
   "nom": "GYMNASE DE LA PRAIRIE",
   "nomComplet": "GYMNASE DE LA PRAIRIE (ALES)",
@@ -653,16 +664,5 @@
   "lat": 42.693629,
   "lon": 2.885336,
   "verification": "Adresse de l'annuaire FFVB, localisée avec OpenStreetMap"
- },
- {
-  "code": "FFVB-0264643-margueriteduras",
-  "nom": "MARGUERITE DURAS",
-  "nomComplet": "MARGUERITE DURAS (MONTELIMAR)",
-  "adresse": "60 ROUTE D",
-  "cp": "26200",
-  "ville": "MONTELIMAR",
-  "lat": null,
-  "lon": null,
-  "verification": "Adresse de l'annuaire FFVB (non localisée : lien Maps sur l'adresse)"
  }
 ]
