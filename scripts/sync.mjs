@@ -212,7 +212,7 @@ writeIfChanged(fSallesFfvb, JSON.stringify([...sallesFfvb.values()].sort((a, b) 
 for (const e of equipesFfvb) equipesClub.set(e.code, e.nom);
 for (const e of equipesFfvb) codesAsvg.add(e.code);
 club.push(...matchsFfvb.map(m => { const c = { ...m }; delete c.maj; return c; }));
-gymnases.push(...sallesFfvb.values());
+gymnases.push(...[...sallesFfvb.values()].sort((a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : 0))); // ordre fixe : sinon chaque robot republie
 
 // --- Détection des changements (reports) ---
 const fSaison = path.join(DATA, `saison-${saison}.json`);
