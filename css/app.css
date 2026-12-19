@@ -349,3 +349,20 @@ details.sous summary { cursor: pointer; font-weight: 600; }
 .phase-prec > summary::before { content: '▸ '; }
 .phase-prec[open] > summary::before { content: '▾ '; }
 .phase-prec > summary::-webkit-details-marker { display: none; }
+
+/* v1.19.16 : favorites, entraînements, fermetures dans le calendrier, scores de l'historique */
+:root { --or: #e0a800; }
+.filtre-eq .etoile.on { background: var(--or); color: #1e1e1e; border-color: var(--or); }
+/* Réglages : texte des champs bien lisible (le libellé gris ne doit pas griser la valeur) */
+label.champ > input, label.champ > select, label.champ > textarea { color: var(--texte); }
+.alerte.ferm-x { position: relative; padding-right: 40px; }
+.alerte .croix { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 16px; cursor: pointer; }
+.entrainements summary { cursor: pointer; font-weight: 600; }
+.ent-sem { margin-top: 10px; }
+.ent-titre { font-size: 13px; color: var(--doux); margin-bottom: 4px; }
+.ent-crs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ent-cr { display: inline-flex; align-items: center; gap: 6px; padding: 4px 4px 4px 10px; border: 1px solid var(--bord); border-radius: 999px; font-size: 14px; }
+.ferm-cal { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; margin-bottom: 8px; border-radius: 10px; border: 1.5px dashed var(--doux); color: var(--texte); font-size: 14px; }
+.mc .mc-res { display: flex; align-items: center; padding-left: 6px; }
+.mc .mc-res .badge { white-space: nowrap; }
+.mc.passe .mc-res { opacity: 1; }

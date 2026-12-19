@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.15';
+const VERSION = '1.19.16';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -14,9 +14,19 @@ const LS = {
 
 // ---------- État ----------
 // Filtre d'équipe : la favorite à l'ouverture de l'appli, puis le dernier choix pour toute la session (sessionStorage)
+// Équipes favorites (plusieurs possibles) ; reprise de l'ancienne « Mon équipe » unique. FAV = filtre « Mes équipes »
+const FAV = '*';
+function favoris() {
+  const f = LS.get('favoris', null);
+  if (Array.isArray(f)) return f;
+  const e = LS.get('equipe', '');
+  return e ? [e] : [];
+}
+const estFavori = c => favoris().includes(c);
 function filtreSession() {
   try { const v = JSON.parse(sessionStorage.getItem('asvg.filtre') || 'null'); if (v) return { equipe: v.equipe || '', fed: v.fed || '' }; } catch { /* rien */ }
-  return { equipe: LS.get('equipe', ''), fed: '' };
+  const f = favoris();
+  return { equipe: f.length > 1 ? FAV : f[0] || '', fed: '' };
 }
 function memoFiltre() { try { sessionStorage.setItem('asvg.filtre', JSON.stringify({ equipe: S.filtre.equipe, fed: S.filtre.fed })); } catch { /* rien */ } }
 const S = {
@@ -139,22 +149,23 @@ async function charger() {
 // ---------- Changements depuis la dernière ouverture (popup) ----------
 // Instantané local : matchs de « Mon équipe » (ou du club) + fermetures publiées
 function instantane() {
-  const equipe = LS.get('equipe', '');
+  const favs = favoris().filter(c => S.equipesByCode.has(c));
   const ann = C.matchsAnnules(S.configPub, S.matchsByCode);
   const matchs = {};
   for (const m of S.data.matchs) {
-    if (equipe && m.dom.code !== equipe && m.ext.code !== equipe) continue;
+    const equipe = favs.find(c => m.dom.code === c || m.ext.code === c) || '';
+    if (favs.length && !equipe) continue;
     matchs[m.code] = [m.date, m.heure || '', m.lieu || '', ann.has(m.code) ? 1 : 0, m.reporte ? 1 : 0, libelleMatch(m, equipe)];
   }
   const fermetures = {};
   for (const x of S.configPub.fermetures || []) fermetures[x.id] = [x.date, x.dateFin || '', x.creneauId || '', x.motif || ''];
   const reports = {};
   for (const r of S.configPub.reports || []) {
-    if (equipe && r.equipe !== equipe) continue;
+    if (favs.length && !favs.includes(r.equipe)) continue;
     const m = S.matchsByCode.get(r.code);
-    reports[r.id] = [r.statut, m ? libelleMatch(m, equipe) : r.code, r.dateRetenue || '', r.motifRefus || ''];
+    reports[r.id] = [r.statut, m ? libelleMatch(m, r.equipe) : r.code, r.dateRetenue || '', r.motifRefus || ''];
   }
-  return { cle: `${S.saison}|${equipe}`, vu: C.todayParis(), matchs, fermetures, reports };
+  return { cle: `${S.saison}|${[...favs].sort().join(',')}`, vu: C.todayParis(), matchs, fermetures, reports };
 }
 function differences(av, ap) {
   const auj = C.todayParis();
@@ -193,8 +204,8 @@ function verifierChangements() {
   if (!av || av.cle !== ap.cle) return; // première ouverture ou autre équipe suivie : on mémorise seulement
   const l = differences(av, ap);
   if (!l.length || !$('#modal').hidden) return;
-  const equipe = LS.get('equipe', '');
-  const nom = equipe ? S.equipesByCode.get(equipe)?.court || equipe : 'tout le club';
+  const favs = favoris().filter(c => S.equipesByCode.has(c));
+  const nom = favs.length ? favs.map(c => S.equipesByCode.get(c).court).join(', ') : 'tout le club';
   const max = 30;
   ouvrirModal(`<h2>🔔 Changements dans le planning</h2>
     <p class="muted">Depuis votre dernière visite (${C.fmtDateCourt(av.vu)}), pour ${esc(nom)}.</p>
@@ -485,6 +496,7 @@ const nomEq = cote => S.equipesByCode?.get(cote?.code)?.court || C.courtNom(cote
 const domicileGym = () => S.gymnases.get(S.config.gymnaseDomicile || 'GIGEAN');
 const domicileTexte = () => { const g = domicileGym(); return g ? `${g.nom}, ${g.ville}` : 'Gigean'; };
 function matchsFiltres(equipe = S.filtre.equipe) {
+  if (equipe === FAV) { const f = new Set(favoris()); return S.data.matchs.filter(m => f.has(m.dom.code) || f.has(m.ext.code)); }
   return S.data.matchs.filter(m => !equipe || m.dom.code === equipe || m.ext.code === equipe);
 }
 function contactDe(nom) { return S.annuaire?.equipes?.[C.norm(nom)] || null; }
@@ -944,34 +956,39 @@ function chipsEquipes(sel, seulementFsgt = false) {
   const ligneFed = !seulementFsgt && feds.length > 1
     ? `<div class="chips">${[['', 'Tout le club'], ...feds.map(f => [f, f])].map(([f, n]) => `<button class="chip ${fed === f && !sel ? 'actif' : fed === f && f ? 'demi' : ''}" data-act="filtreFed" data-v="${f}">${n}</button>`).join('')}</div>` : '';
   const equipes = S.data.equipes.filter(e => !fed || (e.fed || 'FSGT') === fed);
-  const fav = LS.get('equipe', '');
   const ligneEq = fed || feds.length === 1
     ? `<div class="chips">${(seulementFsgt ? [['', 'Toutes']] : []).concat(equipes.map(e => [e.code, e.court])).map(([c, n]) =>
-      `<button class="chip ${sel === c ? 'actif' : ''}" data-act="filtreEquipe" data-code="${c}">${c && c === fav ? '★ ' : ''}${esc(n)}</button>`
-      + (!seulementFsgt && c && sel === c ? `<button class="chip etoile" data-act="favori" data-code="${c}" aria-label="${c === fav ? 'Retirer des favoris' : 'Équipe favorite'}" title="${c === fav ? 'Retirer des favoris' : 'Équipe favorite : affichée à l\'ouverture'}">${c === fav ? '★' : '☆'}</button>` : '')).join('')}</div>` : '';
+      `<button class="chip ${sel === c ? 'actif' : ''}" data-act="filtreEquipe" data-code="${c}">${c && estFavori(c) ? '★ ' : ''}${esc(n)}</button>`
+      ).join('')}</div>` : '';
   return ligneFed + ligneEq;
 }
 // Sélecteur d'équipe (repris de VolleyCoach) : bouton avec bande de couleur de la fédération, qui déplie la liste
 // Tout le club, puis par fédération (toute la fédération, puis chaque équipe) ; étoile = équipe favorite
 const COUL_FED = { FSGT: 'var(--rouge)', FFVB: 'var(--bleu-vif)' };
 function menuEquipes(sel) {
-  const fav = LS.get('equipe', '');
+  const favs = favoris().filter(c => S.equipesByCode.has(c));
+  const fav = c => favs.includes(c);
+  const nomsFav = favs.map(c => S.equipesByCode.get(c).court).join(', ');
   const feds = [...new Set(S.data.equipes.map(e => e.fed || 'FSGT'))];
   const nb = n => `${n} équipe${n > 1 ? 's' : ''}`;
   const ligne = (v, titre, sous, coul, actif, cls = 'eqopt') => `<button class="${cls} ${actif ? 'on' : ''}" ${cls === 'eqopt' ? `data-act="choixEq" data-v="${v}" role="option" aria-selected="${actif}"` : 'data-act="menuEq" aria-haspopup="listbox" aria-expanded="' + !!S.menuEq + '"'} style="--gc:${coul}"><i class="gband"></i><b>${titre}</b><small>${esc(sous)}</small>${cls === 'eqsel' ? `<span class="chev">${S.menuEq ? '▴' : '▾'}</span>` : ''}</button>`;
-  const eq = sel && S.equipesByCode.get(sel);
+  const eq = sel && sel !== FAV && S.equipesByCode.get(sel);
   const fedSel = !sel && S.filtre.fed;
-  const bouton = eq ? ligne('', (eq.code === fav ? '★ ' : '') + esc(eq.court), [eq.fed || 'FSGT', eq.niveau].filter(Boolean).join(' · '), COUL_FED[eq.fed || 'FSGT'], false, 'eqsel')
+  const bouton = sel === FAV ? ligne('', '★ Mes équipes', nomsFav, 'var(--or)', false, 'eqsel')
+    : eq ? ligne('', (fav(eq.code) ? '★ ' : '') + esc(eq.court), [eq.fed || 'FSGT', eq.niveau].filter(Boolean).join(' · '), COUL_FED[eq.fed || 'FSGT'], false, 'eqsel')
     : fedSel ? ligne('', 'Tout ' + esc(fedSel), nb(S.data.equipes.filter(e => (e.fed || 'FSGT') === fedSel).length), COUL_FED[fedSel], false, 'eqsel')
     : ligne('', 'Tout le club', nb(S.data.equipes.length), 'var(--texte)', false, 'eqsel');
-  const etoile = sel ? `<button class="etoile" data-act="favori" data-code="${sel}" aria-label="${sel === fav ? 'Retirer des favoris' : 'Équipe favorite'}" title="${sel === fav ? 'Retirer des favoris' : 'Équipe favorite : affichée à l\'ouverture'}">${sel === fav ? '★' : '☆'}</button>` : '';
+  // hors équipe précise : l'étoile bascule « seulement mes équipes favorites » ↔ tout le club
+  const etoile = !eq ? (favs.length ? `<button class="etoile ${sel === FAV ? 'on' : ''}" data-act="choixEq" data-v="${sel === FAV ? '' : FAV}" aria-pressed="${sel === FAV}" title="${sel === FAV ? 'Afficher tout le club' : 'Afficher seulement mes équipes favorites'}">${sel === FAV ? '★' : '☆'}</button>` : '')
+    : `<button class="etoile" data-act="favori" data-code="${sel}" aria-label="${fav(sel) ? 'Retirer des favoris' : 'Ajouter aux favoris'}" title="${fav(sel) ? 'Retirer des favoris' : 'Ajouter aux équipes favorites (affichées à l\'ouverture)'}">${fav(sel) ? '★' : '☆'}</button>`;
   let liste = '';
   if (S.menuEq) {
     liste = ligne('', 'Tout le club', nb(S.data.equipes.length), 'var(--texte)', !sel && !S.filtre.fed);
+    if (favs.length) liste += ligne(FAV, '★ Mes équipes', nomsFav, 'var(--or)', sel === FAV);
     for (const f of feds) {
       const eqs = S.data.equipes.filter(e => (e.fed || 'FSGT') === f);
       if (feds.length > 1) liste += `<div class="eqgrp" role="presentation">${f}</div>` + ligne('fed:' + f, 'Tout ' + f, nb(eqs.length), COUL_FED[f], fedSel === f);
-      liste += eqs.map(e => ligne(e.code, (e.code === fav ? '★ ' : '') + esc(e.court), [e.niveau, e.code === fav ? 'favorite' : ''].filter(Boolean).join(' · '), COUL_FED[f], sel === e.code)).join('');
+      liste += eqs.map(e => ligne(e.code, (fav(e.code) ? '★ ' : '') + esc(e.court), [e.niveau, fav(e.code) ? 'favorite' : ''].filter(Boolean).join(' · '), COUL_FED[f], sel === e.code)).join('');
     }
     liste = `<div class="eqliste" role="listbox" aria-label="Équipes">${liste}</div>`;
   }
@@ -1072,6 +1089,21 @@ function badgesMatch(m, equipe) {
 // Ligne compacte : date, équipe, domicile/extérieur, adversaire, heure, salle. Le reste au tap.
 const MOIS_C = ['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'];
 // fantome = report convenu dans l'appli que volley34 contredit : ligne affichée à la date convenue
+// Score d'un match du calendrier, d'après les résultats (par n° de match ; plateaux / triangulaires : bilan V-D)
+let SCORES = null;
+function scoreMatch(m, nous) {
+  if (!SCORES || SCORES.src !== S.resultats) {
+    const map = new Map();
+    for (const [eq, ens] of Object.entries(S.resultats || {})) for (const en of ens) for (const r of en.matchs) if (r.code && r.sd != null) (map.get(r.code) || map.set(r.code, []).get(r.code)).push({ r, en, eq });
+    SCORES = { src: S.resultats, map };
+  }
+  const res = (m.numeros?.length ? m.numeros : [m.code]).map(n => { const l = SCORES.map.get(n) || []; return l.find(x => x.eq === nous) || l[0]; }).filter(Boolean);
+  if (!res.length) return '';
+  const is = res.map(x => issue(x.r, x.en, S.equipesByCode.get(x.eq)));
+  if (is.length === 1) return `<span class="mc-res"><span class="badge ${is[0].cls}">${esc(is[0].txt)}</span></span>`;
+  const v = is.filter(i => i.v === 'V').length, d = is.filter(i => i.v === 'D').length;
+  return `<span class="mc-res"><span class="badge ${v > d ? 'b-ok' : d > v ? 'b-dom' : 'b-gris'}">${v} V · ${d} D</span></span>`;
+}
 function carteMatch(m, equipe, fantome = null) {
   const auj = C.todayParis();
   const v = C.vue(m, S.codesAsvg, equipe);
@@ -1099,7 +1131,7 @@ function carteMatch(m, equipe, fantome = null) {
     <span class="mc-corps"><span class="mc-tags">${tags}</span>
       <span class="mc-adv">${esc(adv)}</span>
       <span class="mc-info">${hAff ? C.fmtHeure(hAff) : 'heure ?'} · ${esc(salle)}</span>${ligneConflit}</span>
-    <span class="mc-fl" aria-hidden="true">›</span></button>`;
+    ${!fantome && m.date < auj && !an ? scoreMatch(m, v.nous.code) : ''}<span class="mc-fl" aria-hidden="true">›</span></button>`;
 }
 // Saisie sur volley34 (résultat ou report) : la page ne se pré-remplit pas (étude du 2026-12-05),
 // on ouvre la bonne compétition et on indique quoi choisir dans ses listes
@@ -1120,6 +1152,9 @@ function boutonNav(g, type) {
   const ll = C.gpsFiable(g) ? `${g.lat},${g.lon}` : '';
   const q = encodeURIComponent(C.gymRecherche(g));
   const lib = type === 'waze' ? '🚗 Waze' : '🗺️ Maps', cls = type === 'waze' ? 'btn bleu' : 'btn';
+  // appli Android (Capacitor) : les liens intent:// n'y sont pas gérés ; un lien https est confié à Android,
+  // qui l'ouvre dans Waze / Google Maps s'ils sont installés (sinon dans le navigateur)
+  if (ANDROID && C.NATIF) return `<a class="${cls}" href="${type === 'waze' ? web : `https://www.google.com/maps/dir/?api=1&destination=${ll || q}`}">${lib}</a>`;
   if (ANDROID) {
     const chemin = type === 'waze' ? web.replace(/^https:\/\//, '') : `maps.google.com/maps?daddr=${ll || q}`;
     const pkg = type === 'waze' ? 'com.waze' : 'com.google.android.apps.maps';
@@ -1193,6 +1228,32 @@ function ficheMatch(code, equipe = '') {
     ${m.date <= auj && !m.amical && !annules().has(m.code) ? (m.fed === 'FFVB' ? aideSaisieFfvb(m) : aideSaisieV34(m, derby ? m.dom : v.nous)) : ''}
     <div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`);
 }
+// Créneaux d'entraînement des 6 prochaines semaines et terrains restants (matchs à domicile, reports, fermetures)
+// Affiché seulement si une équipe favorite joue en FSGT
+function carteEntrainements() {
+  if (!favoris().some(c => fedDe(c) === 'FSGT') || fedDe(S.filtre.equipe) === 'FFVB' || S.filtre.fed === 'FFVB') return '';
+  const auj = C.todayParis(), fin = C.addDays(auj, 41);
+  const slots = creneaux().slots.filter(s => !s.jourMatch && s.date >= auj && s.date <= fin);
+  if (!slots.length) return '';
+  const lundi = d => C.addDays(d, -((C.weekday(d) + 6) % 7));
+  const semaines = new Map();
+  for (const s of slots) (semaines.get(lundi(s.date)) || semaines.set(lundi(s.date), []).get(lundi(s.date))).push(s);
+  const puce = s => {
+    const j = C.fmtDateCourt(s.date).split(' ')[0];
+    const quand = `${j} ${+s.date.slice(8)} · ${C.fmtHeure(s.creneau.heure)}`;
+    const [cls, txt] = s.ferme ? ['b-gris', 'fermé'] : s.libres ? ['b-ok', `${s.libres}/${s.terrains} libre${s.libres > 1 ? 's' : ''}`] : ['b-dom', 'complet'];
+    return `<span class="ent-cr" ${s.ferme?.motif ? `title="${esc(s.ferme.motif)}"` : ''}><span>${quand}</span><span class="badge ${cls}">${txt}</span></span>`;
+  };
+  return `<details class="carte entrainements" ${LS.get('entrainementsFerme', false) ? '' : 'open'}><summary data-act="basculeEntrainements">🏐 Entraînements : terrains libres</summary>
+    <p class="muted">Terrains restants après les matchs à domicile et les reports, sur les 6 prochaines semaines.</p>
+    ${[...semaines].map(([l, ss]) => `<div class="ent-sem"><div class="ent-titre">Semaine du ${+l.slice(8)} ${MOIS_C[+l.slice(5, 7) - 1]}</div><div class="ent-crs">${ss.map(puce).join('')}</div></div>`).join('')}</details>`;
+}
+// Fermetures de la salle publiées, affichées dans le calendrier
+function ligneFermeture(x) {
+  const cr = (S.configPub.creneaux || []).find(c => c.id === x.creneauId);
+  const per = x.dateFin && x.dateFin !== x.date ? `du ${C.fmtDateCourt(x.date)} au ${C.fmtDateCourt(x.dateFin)}` : `le ${C.fmtDateCourt(x.date)}`;
+  return `<div class="ferm-cal">🚫 <span><strong>Salle fermée</strong> ${per}${cr ? ` (${esc(cr.label || C.fmtHeure(cr.heure))})` : ''}${x.motif ? ` · ${esc(x.motif)}` : ''}</span></div>`;
+}
 function vMatchs() {
   const auj = C.todayParis();
   const p = S.filtre.periode;
@@ -1204,19 +1265,29 @@ function vMatchs() {
     const er = etatReport(m);
     if (er?.conflit && dansP(er.r.dateRetenue)) liste.push({ d: er.r.dateRetenue, m, f: er.r });
   }
+  // fermetures : à leur date de début (une fermeture en cours apparaît aujourd'hui dans « À venir »)
+  for (const x of S.configPub.fermetures || []) {
+    const finF = x.dateFin || x.date;
+    const d = p === 'avenir' && x.date < auj && finF >= auj ? auj : x.date;
+    if (p === 'tous' || (p === 'avenir' ? finF >= auj : x.date < auj)) liste.push({ d, ferm: x });
+  }
   liste.sort((a, b) => a.d.localeCompare(b.d));
   if (p === 'passes') liste.reverse();
   let h = `<h2>Calendrier</h2>${chipsEquipes(S.filtre.equipe)}
     <div class="chips">${[['avenir', 'À venir'], ['passes', 'Historique'], ['tous', 'Toute la saison']].map(([k, n]) => `<button class="chip ${p === k ? 'actif' : ''}" data-act="filtrePeriode" data-v="${k}">${n}</button>`).join('')}</div>`;
-  if (!S.annuaire && S.filtre.fed !== 'FFVB' && fedDe(S.filtre.equipe) !== 'FFVB') h += `<div class="alerte info">📇 Importez l'annuaire PDF (Réglages) pour appeler ou écrire aux responsables adverses.</div>`;
+  if (!S.annuaire && !LS.get('annuaireMasque', false) && S.filtre.fed !== 'FFVB' && fedDe(S.filtre.equipe) !== 'FFVB') h += `<div class="alerte info ferm-x">📇 Importez l'annuaire PDF (Réglages) pour appeler ou écrire aux responsables adverses.<button class="croix" data-act="masquerAnnuaire" aria-label="Masquer" title="Masquer">✕</button></div>`;
+  if (p === 'avenir') h += carteEntrainements();
   const horsSaison = matchsVisibles().filter(m => m.dateDouteuse);
   if (horsSaison.length) h += `<div class="alerte warn">⚠️ Date incohérente sur volley34 (hors saison) : ${horsSaison.map(m => `<strong>${esc(libelleMatch(m))}</strong> le ${C.fmtDateCourt(m.date)}`).join(', ')}. À signaler à la FSGT pour correction.</div>`;
   if (!liste.length) return h + '<div class="vide">Aucun match.</div>';
   let mois = '';
-  for (const { d, m, f } of liste) {
+  // « Mes équipes » : chaque match vu du côté de l'équipe favorite qui le joue
+  const favs = S.filtre.equipe === FAV ? new Set(favoris()) : null;
+  const vueEq = m => favs ? [m.dom.code, m.ext.code].find(c => favs.has(c)) || '' : S.filtre.equipe;
+  for (const { d, m, f, ferm } of liste) {
     const mo = d.slice(0, 7);
     if (mo !== mois) { mois = mo; h += `<div class="mois">${C.fmtMois(d)}</div>`; }
-    h += carteMatch(m, S.filtre.equipe, f);
+    h += ferm ? ligneFermeture(ferm) : carteMatch(m, vueEq(m), f);
   }
   return h;
 }
@@ -1240,8 +1311,9 @@ function vResultats() {
   const sel = S.filtre.equipe;
   let h = `<h2>Résultats</h2>${chipsEquipes(sel)}`;
   if (!Object.keys(S.resultats || {}).length) return h + '<div class="vide">Aucun résultat publié pour cette saison.</div>';
-  const equipes = sel ? [S.equipesByCode.get(sel)].filter(Boolean) : S.data.equipes.filter(e => !S.filtre.fed || (e.fed || 'FSGT') === S.filtre.fed);
-  if (!sel) {
+  const equipes = sel === FAV ? favoris().map(c => S.equipesByCode.get(c)).filter(Boolean)
+    : sel ? [S.equipesByCode.get(sel)].filter(Boolean) : S.data.equipes.filter(e => !S.filtre.fed || (e.fed || 'FSGT') === S.filtre.fed);
+  if (!sel || sel === FAV) {
     // vue d'ensemble : position et dernier résultat de chaque équipe
     for (const e of equipes) {
       const ens = entreesResultats(e.code);
@@ -1664,8 +1736,11 @@ function vExports() {
     <button class="btn petit" data-act="googleAgenda" data-url="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}" data-titre="${esc(titre)}">Google Agenda</button>
     <button class="btn petit" data-act="copier" data-txt="${https}">🔗 Copier le lien</button></div></div>`;
   };
+  const favs = favoris().filter(c => S.equipesByCode.has(c));
+  if (favs.length) h += '<h3>★ Mes équipes</h3>' + favs.map(c => S.equipesByCode.get(c)).map(e => carte(e.code, `ASVG · ${e.court}`, `${libelleEquipe(e.code)} — ${matchsFiltres(e.code).length} matchs`, false)).join('');
   for (const fed of [...new Set(S.data.equipes.map(e => e.fed || 'FSGT'))]) {
-    h += `<h3>Équipes ${fed}</h3>` + S.data.equipes.filter(e => (e.fed || 'FSGT') === fed).map(e => carte(e.code, `ASVG · ${e.court}`, `${libelleEquipe(e.code)} — ${matchsFiltres(e.code).length} matchs`, false)).join('');
+    const autres = S.data.equipes.filter(e => (e.fed || 'FSGT') === fed && !favs.includes(e.code));
+    if (autres.length) h += `<h3>${favs.length ? 'Autres équipes' : 'Équipes'} ${fed}</h3>` + autres.map(e => carte(e.code, `ASVG · ${e.court}`, `${libelleEquipe(e.code)} — ${matchsFiltres(e.code).length} matchs`, false)).join('');
   }
   h += '<h3>Club</h3>' + carte('ASVG', 'ASVG · tout le club', `${S.data.matchs.length} matchs, mois par mois + occupation des créneaux à domicile (plusieurs pages)`, true);
   if (avecContacts) h += `<label class="check carte"><input type="checkbox" id="icsContacts" ${LS.get('icsContacts', false) ? 'checked' : ''}><span>Inclure les contacts des responsables adverses dans les fichiers .ics téléchargés<br><span class="muted">Jamais dans les liens d'abonnement publics.</span></span></label>`;
@@ -1739,7 +1814,7 @@ function vReglages() {
   <details class="carte"><summary>👤 Mon profil</summary>
     <div class="champ">Affichage<div class="chips" style="margin-top:4px">${[['clair', '☀️ Clair'], ['sombre', '🌙 Sombre']].map(([k, n]) => `<button class="chip ${LS.get('theme', 'sombre') === k ? 'actif' : ''}" data-act="choixTheme" data-v="${k}">${n}</button>`).join('')}</div></div>
     <label class="champ">Signature des messages (prénom, équipe…)<input type="text" id="signature" value="${esc(LS.get('signature', ''))}" placeholder="Matthieu, capitaine Club Dorothée"></label>
-    <label class="champ">Mon équipe ★ (affichée à l'ouverture du calendrier et des résultats, alertes de changements)<select id="equipeDefaut"><option value="">Toutes</option>${S.data.equipes.map(e => `<option value="${e.code}" ${LS.get('equipe', '') === e.code ? 'selected' : ''}>${esc(e.court)}</option>`).join('')}</select></label>
+    <div class="champ">Mes équipes ★ (affichées à l'ouverture du calendrier et des résultats, alertes de changements)<div class="chips" style="margin-top:4px;flex-wrap:wrap">${S.data.equipes.map(e => `<button class="chip ${estFavori(e.code) ? 'actif' : ''}" data-act="favori" data-code="${e.code}">${estFavori(e.code) ? '★' : '☆'} ${esc(e.court)}</button>`).join('')}</div></div>
   </details>
   <details class="carte"><summary>📇 Annuaire des responsables ${ann ? '<span class="badge b-ok">importé</span>' : '<span class="badge b-warn">à importer</span>'}</summary>
     <p class="muted">Le PDF « Contacts championnat » de la fédé. Les numéros restent uniquement sur ce téléphone.</p>
@@ -1811,7 +1886,6 @@ function brancher(tab) {
   if (tab === 'exports') { const c = $('#icsContacts'); if (c) c.onchange = () => LS.set('icsContacts', c.checked); }
   if (tab !== 'reglages') return;
   $('#signature').onchange = e => { LS.set('signature', e.target.value.trim()); toast('Signature enregistrée'); };
-  $('#equipeDefaut').onchange = e => { LS.set('equipe', e.target.value); S.filtre.equipe = e.target.value; toast('Équipe par défaut enregistrée'); };
   $('#saison').onchange = e => { LS.set('saison', Number(e.target.value)); charger(); };
   $('#fAnnuaire').onchange = e => importerAnnuaire(e.target.files[0]);
   // contrôle du calendrier : carte réservée aux administrateurs
@@ -1879,13 +1953,15 @@ async function importerSauvegarde(f) {
   try {
     const o = JSON.parse(await f.text());
     if (!['asvg-creneaux', 'asvg'].includes(o.app)) throw new Error('fichier non reconnu');
-    for (const k of ['annuaire', 'signature', 'equipe', 'controle', 'brouillon', 'icsContacts']) if (k in o.donnees) LS.set(k, o.donnees[k]);
+    for (const k of ['annuaire', 'signature', 'equipe', 'favoris', 'controle', 'brouillon', 'icsContacts']) if (k in o.donnees) LS.set(k, o.donnees[k]);
     toast('Sauvegarde restaurée'); setTimeout(() => location.reload(), 600);
   } catch (e) { toast('Import impossible : ' + e.message); }
 }
 
 // ---------- Actions ----------
 const ACTIONS = {
+  masquerAnnuaire: () => { LS.set('annuaireMasque', true); rendre(); },
+  basculeEntrainements: () => { setTimeout(() => LS.set('entrainementsFerme', !document.querySelector('details.entrainements')?.open), 0); },
   partagerPret: () => { const f = S.aPartager; fermerModal(); if (f) navigator.share({ files: [f], title: f.name }).catch(() => {}); },
   ouvrirNav: d => {
     const t = setTimeout(() => { if (!document.hidden) location.href = d.secours; }, 1500);
@@ -1968,8 +2044,13 @@ const ACTIONS = {
   publier, annulerBrouillon, fermerModal,
   voirCalendrier: () => { hashApres = 'calendrier'; fermerModal(); },
   filtreFed: d => { S.filtre.fed = d.v; S.filtre.equipe = ''; memoFiltre(); rendre(); },
-  filtreEquipe: d => { S.filtre.equipe = d.code; if (d.code) S.filtre.fed = fedDe(d.code); memoFiltre(); if ($('#modal').hidden) rendre(); else { rendre(); rendreReport(); } },
-  favori: d => { const ok = LS.get('equipe', '') !== d.code; LS.set('equipe', ok ? d.code : ''); toast(ok ? `★ ${S.equipesByCode.get(d.code)?.court || ''} : équipe favorite` : 'Favori retiré'); rendre(); },
+  filtreEquipe: d => { S.filtre.equipe = d.code; if (d.code && d.code !== FAV) S.filtre.fed = fedDe(d.code); else if (d.code === FAV) S.filtre.fed = ''; memoFiltre(); if ($('#modal').hidden) rendre(); else { rendre(); rendreReport(); } },
+  favori: d => {
+    const f = favoris(), ok = !f.includes(d.code);
+    LS.set('favoris', ok ? [...f, d.code] : f.filter(c => c !== d.code));
+    toast(ok ? `★ ${S.equipesByCode.get(d.code)?.court || ''} ajoutée aux favorites` : 'Retirée des favorites');
+    rendre();
+  },
   menuEq: () => { S.menuEq = !S.menuEq; rendre(); },
   choixEq: d => { S.menuEq = false; if (!d.v || d.v.startsWith('fed:')) ACTIONS.filtreFed({ v: d.v.slice(4) }); else ACTIONS.filtreEquipe({ code: d.v }); },
   filtrePeriode: d => { S.filtre.periode = d.v; rendre(); },
@@ -2116,7 +2197,7 @@ const ACTIONS = {
     const cr = (S.config.creneaux || []).find(c => c.id === crId);
     const hCreneau = C.horaireDu(S.config, date, crId) || cr?.heure || '20:30';
     const auj = C.todayParis();
-    const suivie = LS.get('equipe', '');
+    const suivie = favoris().find(c => S.equipesByCode.has(c)) || '';
     const eqSel = a?.equipe || (S.equipesByCode.has(suivie) ? suivie : S.data.equipes[0]?.code);
     // adversaires FSGT déjà rencontrés + adversaires d'amicaux précédents (simple suggestion)
     const noms = new Set();
@@ -2272,7 +2353,7 @@ const ACTIONS = {
   supprToken: () => { LS.del('token'); S.token = ''; toast('Accès administrateur retiré'); rendre(); },
   exportSauvegarde: () => {
     const donnees = {};
-    for (const k of ['annuaire', 'signature', 'equipe', 'controle', 'brouillon', 'icsContacts']) { const v = LS.get(k, undefined); if (v !== undefined) donnees[k] = v; }
+    for (const k of ['annuaire', 'signature', 'equipe', 'favoris', 'controle', 'brouillon', 'icsContacts']) { const v = LS.get(k, undefined); if (v !== undefined) donnees[k] = v; }
     partagerFichier(new Blob([JSON.stringify({ app: 'asvg-creneaux', version: VERSION, date: C.todayParis(), donnees }, null, 1)], { type: 'application/json' }), `asvg-sauvegarde-${C.todayParis()}.json`);
   },
   icsLocal: d => icsLocal(d.code),
