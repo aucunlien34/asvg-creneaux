@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.18';
+const VERSION = '1.19.19';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -969,13 +969,12 @@ const COUL_FED = { FSGT: 'var(--rouge)', FFVB: 'var(--bleu-vif)' };
 function menuEquipes(sel) {
   const favs = favoris().filter(c => S.equipesByCode.has(c));
   const fav = c => favs.includes(c);
-  const nomsFav = favs.map(c => S.equipesByCode.get(c).court).join(', ');
   const feds = [...new Set(S.data.equipes.map(e => e.fed || 'FSGT'))];
   const nb = n => `${n} équipe${n > 1 ? 's' : ''}`;
   const ligne = (v, titre, sous, coul, actif, cls = 'eqopt') => `<button class="${cls} ${actif ? 'on' : ''}" ${cls === 'eqopt' ? `data-act="choixEq" data-v="${v}" role="option" aria-selected="${actif}"` : 'data-act="menuEq" aria-haspopup="listbox" aria-expanded="' + !!S.menuEq + '"'} style="--gc:${coul}"><i class="gband"></i><b>${titre}</b><small>${esc(sous)}</small>${cls === 'eqsel' ? `<span class="chev">${S.menuEq ? '▴' : '▾'}</span>` : ''}</button>`;
   const eq = sel && sel !== FAV && S.equipesByCode.get(sel);
   const fedSel = !sel && S.filtre.fed;
-  const bouton = sel === FAV ? ligne('', '★ Mes équipes', nomsFav, 'var(--or)', false, 'eqsel')
+  const bouton = sel === FAV ? ligne('', '★ Favoris', nb(favs.length), 'var(--or)', false, 'eqsel')
     : eq ? ligne('', (fav(eq.code) ? '★ ' : '') + esc(eq.court), [eq.fed || 'FSGT', eq.niveau].filter(Boolean).join(' · '), COUL_FED[eq.fed || 'FSGT'], false, 'eqsel')
     : fedSel ? ligne('', 'Tout ' + esc(fedSel), nb(S.data.equipes.filter(e => (e.fed || 'FSGT') === fedSel).length), COUL_FED[fedSel], false, 'eqsel')
     : ligne('', 'Tout le club', nb(S.data.equipes.length), 'var(--texte)', false, 'eqsel');
@@ -985,11 +984,14 @@ function menuEquipes(sel) {
   let liste = '';
   if (S.menuEq) {
     liste = ligne('', 'Tout le club', nb(S.data.equipes.length), 'var(--texte)', !sel && !S.filtre.fed);
-    if (favs.length) liste += ligne(FAV, '★ Mes équipes', nomsFav, 'var(--or)', sel === FAV);
+    // plusieurs favorites : « Favoris » puis chacune d'elles en tête de liste (et plus dans leur fédération)
+    const enTete = favs.length > 1 ? favs : [];
+    if (favs.length) liste += ligne(FAV, '★ Favoris', nb(favs.length), 'var(--or)', sel === FAV);
+    liste += enTete.map(c => S.equipesByCode.get(c)).map(e => ligne(e.code, '★ ' + esc(e.court), [e.fed || 'FSGT', e.niveau].filter(Boolean).join(' · '), COUL_FED[e.fed || 'FSGT'], sel === e.code)).join('');
     for (const f of feds) {
       const eqs = S.data.equipes.filter(e => (e.fed || 'FSGT') === f);
       if (feds.length > 1) liste += `<div class="eqgrp" role="presentation">${f}</div>` + ligne('fed:' + f, 'Tout ' + f, nb(eqs.length), COUL_FED[f], fedSel === f);
-      liste += eqs.map(e => ligne(e.code, (fav(e.code) ? '★ ' : '') + esc(e.court), [e.niveau, fav(e.code) ? 'favorite' : ''].filter(Boolean).join(' · '), COUL_FED[f], sel === e.code)).join('');
+      liste += eqs.filter(e => !enTete.includes(e.code)).map(e => ligne(e.code, (fav(e.code) ? '★ ' : '') + esc(e.court), [e.niveau, fav(e.code) ? 'favorite' : ''].filter(Boolean).join(' · '), COUL_FED[f], sel === e.code)).join('');
     }
     liste = `<div class="eqliste" role="listbox" aria-label="Équipes">${liste}</div>`;
   }
@@ -1726,7 +1728,7 @@ function vExports() {
     <button class="btn petit" data-act="copier" data-txt="${https}">🔗 Copier le lien</button></div></div>`;
   };
   const favs = favoris().filter(c => S.equipesByCode.has(c));
-  if (favs.length) h += '<h3>★ Mes équipes</h3>' + favs.map(c => S.equipesByCode.get(c)).map(e => carte(e.code, `ASVG · ${e.court}`, `${libelleEquipe(e.code)} — ${matchsFiltres(e.code).length} matchs`, false)).join('');
+  if (favs.length) h += '<h3>★ Favoris</h3>' + favs.map(c => S.equipesByCode.get(c)).map(e => carte(e.code, `ASVG · ${e.court}`, `${libelleEquipe(e.code)} — ${matchsFiltres(e.code).length} matchs`, false)).join('');
   for (const fed of [...new Set(S.data.equipes.map(e => e.fed || 'FSGT'))]) {
     const autres = S.data.equipes.filter(e => (e.fed || 'FSGT') === fed && !favs.includes(e.code));
     if (autres.length) h += `<h3>${favs.length ? 'Autres équipes' : 'Équipes'} ${fed}</h3>` + autres.map(e => carte(e.code, `ASVG · ${e.court}`, `${libelleEquipe(e.code)} — ${matchsFiltres(e.code).length} matchs`, false)).join('');
@@ -1803,7 +1805,7 @@ function vReglages() {
   <details class="carte"><summary>👤 Mon profil</summary>
     <div class="champ">Affichage<div class="chips" style="margin-top:4px">${[['clair', '☀️ Clair'], ['sombre', '🌙 Sombre']].map(([k, n]) => `<button class="chip ${LS.get('theme', 'sombre') === k ? 'actif' : ''}" data-act="choixTheme" data-v="${k}">${n}</button>`).join('')}</div></div>
     <label class="champ">Signature des messages (prénom, équipe…)<input type="text" id="signature" value="${esc(LS.get('signature', ''))}" placeholder="Matthieu, capitaine Club Dorothée"></label>
-    <div class="champ">Mes équipes ★ (affichées à l'ouverture du calendrier et des résultats, alertes de changements)<div class="chips" style="margin-top:4px;flex-wrap:wrap">${S.data.equipes.map(e => `<button class="chip ${estFavori(e.code) ? 'actif' : ''}" data-act="favori" data-code="${e.code}">${estFavori(e.code) ? '★' : '☆'} ${esc(e.court)}</button>`).join('')}</div></div>
+    <div class="champ">Favoris ★ (équipes affichées à l'ouverture du calendrier et des résultats, alertes de changements)<div class="chips" style="margin-top:4px;flex-wrap:wrap">${S.data.equipes.map(e => `<button class="chip ${estFavori(e.code) ? 'actif' : ''}" data-act="favori" data-code="${e.code}">${estFavori(e.code) ? '★' : '☆'} ${esc(e.court)}</button>`).join('')}</div></div>
   </details>
   <details class="carte"><summary>📇 Annuaire des responsables ${ann ? '<span class="badge b-ok">importé</span>' : '<span class="badge b-warn">à importer</span>'}</summary>
     <p class="muted">Le PDF « Contacts championnat » de la fédé. Les numéros restent uniquement sur ce téléphone.</p>
