@@ -357,11 +357,11 @@ details.sous summary { cursor: pointer; font-weight: 600; }
 label.champ > input, label.champ > select, label.champ > textarea { color: var(--texte); }
 .alerte.ferm-x { position: relative; padding-right: 40px; }
 .alerte .croix { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 16px; cursor: pointer; }
-.entrainements summary { cursor: pointer; font-weight: 600; }
-.ent-sem { margin-top: 10px; }
-.ent-titre { font-size: 13px; color: var(--doux); margin-bottom: 4px; }
-.ent-crs { display: flex; flex-wrap: wrap; gap: 6px; }
-.ent-cr { display: inline-flex; align-items: center; gap: 6px; padding: 4px 4px 4px 10px; border: 1px solid var(--bord); border-radius: 999px; font-size: 14px; }
+/* créneau d'entraînement dans le calendrier : une ligne fine, vert (terrains libres) ou rouge (aucun), comme dans « Salle » */
+.ent-ligne { display: flex; gap: 10px; align-items: center; padding: 2px 10px; margin: -2px 0 6px; border-radius: 6px; font-size: 12.5px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ent-ligne.ok { background: color-mix(in srgb, var(--vert-p) 70%, transparent); border: 1px solid color-mix(in srgb, var(--vert) 45%, transparent); color: var(--vert); }
+.ent-ligne.ko { background: color-mix(in srgb, var(--rouge-p) 70%, transparent); border: 1px solid color-mix(in srgb, var(--rouge) 45%, transparent); color: var(--rouge-t); }
+.ent-ligne .ent-q { opacity: .85; min-width: 9.5em; }
 .ferm-cal { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; margin-bottom: 8px; border-radius: 10px; border: 1.5px dashed var(--doux); color: var(--texte); font-size: 14px; }
 .mc .mc-res { display: flex; align-items: center; padding-left: 6px; }
 .mc .mc-res .badge { white-space: nowrap; }

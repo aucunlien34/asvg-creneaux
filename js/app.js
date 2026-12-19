@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.16';
+const VERSION = '1.19.17';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1228,25 +1228,12 @@ function ficheMatch(code, equipe = '') {
     ${m.date <= auj && !m.amical && !annules().has(m.code) ? (m.fed === 'FFVB' ? aideSaisieFfvb(m) : aideSaisieV34(m, derby ? m.dom : v.nous)) : ''}
     <div class="btns"><button class="btn" data-act="fermerModal">Fermer</button></div>`);
 }
-// Créneaux d'entraînement des 6 prochaines semaines et terrains restants (matchs à domicile, reports, fermetures)
-// Affiché seulement si une équipe favorite joue en FSGT
-function carteEntrainements() {
-  if (!favoris().some(c => fedDe(c) === 'FSGT') || fedDe(S.filtre.equipe) === 'FFVB' || S.filtre.fed === 'FFVB') return '';
-  const auj = C.todayParis(), fin = C.addDays(auj, 41);
-  const slots = creneaux().slots.filter(s => !s.jourMatch && s.date >= auj && s.date <= fin);
-  if (!slots.length) return '';
-  const lundi = d => C.addDays(d, -((C.weekday(d) + 6) % 7));
-  const semaines = new Map();
-  for (const s of slots) (semaines.get(lundi(s.date)) || semaines.set(lundi(s.date), []).get(lundi(s.date))).push(s);
-  const puce = s => {
-    const j = C.fmtDateCourt(s.date).split(' ')[0];
-    const quand = `${j} ${+s.date.slice(8)} · ${C.fmtHeure(s.creneau.heure)}`;
-    const [cls, txt] = s.ferme ? ['b-gris', 'fermé'] : s.libres ? ['b-ok', `${s.libres}/${s.terrains} libre${s.libres > 1 ? 's' : ''}`] : ['b-dom', 'complet'];
-    return `<span class="ent-cr" ${s.ferme?.motif ? `title="${esc(s.ferme.motif)}"` : ''}><span>${quand}</span><span class="badge ${cls}">${txt}</span></span>`;
-  };
-  return `<details class="carte entrainements" ${LS.get('entrainementsFerme', false) ? '' : 'open'}><summary data-act="basculeEntrainements">🏐 Entraînements : terrains libres</summary>
-    <p class="muted">Terrains restants après les matchs à domicile et les reports, sur les 6 prochaines semaines.</p>
-    ${[...semaines].map(([l, ss]) => `<div class="ent-sem"><div class="ent-titre">Semaine du ${+l.slice(8)} ${MOIS_C[+l.slice(5, 7) - 1]}</div><div class="ent-crs">${ss.map(puce).join('')}</div></div>`).join('')}</details>`;
+// Créneaux d'entraînement à venir et terrains restants (matchs à domicile, reports, fermetures), une ligne par créneau
+// dans le calendrier ; seulement si une équipe favorite joue en FSGT
+const voirEntrainements = () => favoris().some(c => fedDe(c) === 'FSGT') && fedDe(S.filtre.equipe) !== 'FFVB' && S.filtre.fed !== 'FFVB';
+function ligneEntrainement(s) {
+  const n = s.ferme ? 0 : s.libres;
+  return `<div class="ent-ligne ${n ? 'ok' : 'ko'}"${s.ferme?.motif ? ` title="${esc(s.ferme.motif)}"` : ''}><span class="ent-q">${C.fmtDateCourt(s.date).slice(0, -5)} · ${C.fmtHeure(s.creneau.heure)}</span><span>Entraînement : ${n ? `${n} terrain${n > 1 ? 's' : ''} disponible${n > 1 ? 's' : ''}` : 'aucun terrain disponible'}</span></div>`;
 }
 // Fermetures de la salle publiées, affichées dans le calendrier
 function ligneFermeture(x) {
@@ -1271,12 +1258,13 @@ function vMatchs() {
     const d = p === 'avenir' && x.date < auj && finF >= auj ? auj : x.date;
     if (p === 'tous' || (p === 'avenir' ? finF >= auj : x.date < auj)) liste.push({ d, ferm: x });
   }
-  liste.sort((a, b) => a.d.localeCompare(b.d));
+  if (p !== 'passes' && voirEntrainements()) for (const sl of creneaux().slots) if (!sl.jourMatch && sl.date >= auj) liste.push({ d: sl.date, h: sl.creneau.heure, ent: sl });
+  const cleL = x => x.d + (x.ferm ? '' : x.h ?? x.m?.heure ?? '');
+  liste.sort((a, b) => cleL(a).localeCompare(cleL(b)));
   if (p === 'passes') liste.reverse();
   let h = `<h2>Calendrier</h2>${chipsEquipes(S.filtre.equipe)}
     <div class="chips">${[['avenir', 'À venir'], ['passes', 'Historique'], ['tous', 'Toute la saison']].map(([k, n]) => `<button class="chip ${p === k ? 'actif' : ''}" data-act="filtrePeriode" data-v="${k}">${n}</button>`).join('')}</div>`;
   if (!S.annuaire && !LS.get('annuaireMasque', false) && S.filtre.fed !== 'FFVB' && fedDe(S.filtre.equipe) !== 'FFVB') h += `<div class="alerte info ferm-x">📇 Importez l'annuaire PDF (Réglages) pour appeler ou écrire aux responsables adverses.<button class="croix" data-act="masquerAnnuaire" aria-label="Masquer" title="Masquer">✕</button></div>`;
-  if (p === 'avenir') h += carteEntrainements();
   const horsSaison = matchsVisibles().filter(m => m.dateDouteuse);
   if (horsSaison.length) h += `<div class="alerte warn">⚠️ Date incohérente sur volley34 (hors saison) : ${horsSaison.map(m => `<strong>${esc(libelleMatch(m))}</strong> le ${C.fmtDateCourt(m.date)}`).join(', ')}. À signaler à la FSGT pour correction.</div>`;
   if (!liste.length) return h + '<div class="vide">Aucun match.</div>';
@@ -1284,10 +1272,10 @@ function vMatchs() {
   // « Mes équipes » : chaque match vu du côté de l'équipe favorite qui le joue
   const favs = S.filtre.equipe === FAV ? new Set(favoris()) : null;
   const vueEq = m => favs ? [m.dom.code, m.ext.code].find(c => favs.has(c)) || '' : S.filtre.equipe;
-  for (const { d, m, f, ferm } of liste) {
+  for (const { d, m, f, ferm, ent } of liste) {
     const mo = d.slice(0, 7);
     if (mo !== mois) { mois = mo; h += `<div class="mois">${C.fmtMois(d)}</div>`; }
-    h += ferm ? ligneFermeture(ferm) : carteMatch(m, vueEq(m), f);
+    h += ferm ? ligneFermeture(ferm) : ent ? ligneEntrainement(ent) : carteMatch(m, vueEq(m), f);
   }
   return h;
 }
@@ -1961,7 +1949,6 @@ async function importerSauvegarde(f) {
 // ---------- Actions ----------
 const ACTIONS = {
   masquerAnnuaire: () => { LS.set('annuaireMasque', true); rendre(); },
-  basculeEntrainements: () => { setTimeout(() => LS.set('entrainementsFerme', !document.querySelector('details.entrainements')?.open), 0); },
   partagerPret: () => { const f = S.aPartager; fermerModal(); if (f) navigator.share({ files: [f], title: f.name }).catch(() => {}); },
   ouvrirNav: d => {
     const t = setTimeout(() => { if (!document.hidden) location.href = d.secours; }, 1500);
