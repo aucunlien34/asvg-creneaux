@@ -165,22 +165,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:MF1A012@asvg-creneaux
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:⏰? 🚗 EXT Minimes Féminines 1ère Division vs ASBAM (FFVB)
+DTSTAMP:20261219T000000Z
+DTSTART;TZID=Europe/Paris:20270130T133000
+DTEND;TZID=Europe/Paris:20270130T153000
+SUMMARY:🚗 EXT Minimes Féminines 1ère Division vs ASBAM (FFVB)
 LOCATION:GYMNASE LES ARTS (MONTPELLIER)\, 34000 MONTPELLIER
 GEO:43.617923;3.882572
 DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Minimes féminines ·
-  Hérault\nHeure à confirmer\nASBAM reçoit ASVG/Minimes Féminines 1ère
-  Division\nLieu : GYMNASE LES ARTS (MONTPELLIER)\nAdresse : 34000 MONTPELL
- IER\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=GYMNASE
- %20LES%20ARTS%2C%2034000%20MONTPELLIER\nWaze : https://waze.com/ul?q=GYMNA
- SE%20LES%20ARTS%2C%2034000%20MONTPELLIER&navigate=yes\nCode match : MF1A01
- 2
+  Hérault\nASBAM reçoit ASVG/Minimes Féminines 1ère Division\nLieu : GY
+ MNASE LES ARTS (MONTPELLIER)\nAdresse : 34000 MONTPELLIER\nGoogle Maps : h
+ ttps://www.google.com/maps/search/?api=1&query=GYMNASE%20LES%20ARTS%2C%203
+ 4000%20MONTPELLIER\nWaze : https://waze.com/ul?q=GYMNASE%20LES%20ARTS%2C%2
+ 034000%20MONTPELLIER&navigate=yes\nCode match : MF1A012
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏰? 🚗 EXT Minimes Féminines 1ère Division vs ASBAM (FFVB)
+DESCRIPTION:🚗 EXT Minimes Féminines 1ère Division vs ASBAM (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT

@@ -3431,10 +3431,102 @@
       "detail": "15-25 14-25"
      }
     ],
+    "adversaires": [
+     "ARAGO DE SETE VOLLEY-BALL",
+     "PERPIGNAN ROUSSILLON V.B"
+    ],
     "autres": [
      {
+      "code": "CFB005",
+      "journee": "Coupe · tour 2",
+      "date": "2026-10-18",
+      "heure": "",
+      "dom": "UNION AS. SEYSSINOISE V.B.",
+      "ext": "ARAGO DE SETE VOLLEY-BALL",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-18 25-21"
+     },
+     {
+      "code": "CFB006",
+      "journee": "Coupe · tour 2",
+      "date": "2026-10-18",
+      "heure": "",
+      "dom": "MONTELIMAR VOLLEY",
+      "ext": "ARAGO DE SETE VOLLEY-BALL",
+      "sd": 1,
+      "se": 2,
+      "detail": "25-14 17-25 12-15"
+     },
+     {
+      "code": "CGH007",
+      "journee": "Coupe · tour 3",
+      "date": "2026-11-15",
+      "heure": "11:00",
+      "dom": "ARAGO DE SETE VOLLEY-BALL",
+      "ext": "AGDE VOLLEY BALL",
+      "sd": 1,
+      "se": 2,
+      "detail": "25-27 25-15 12-15"
+     },
+     {
+      "code": "CGH009",
+      "journee": "Coupe · tour 3",
+      "date": "2026-11-15",
+      "heure": "",
+      "dom": "ARAGO DE SETE VOLLEY-BALL",
+      "ext": "VITROLLES SPORTS VOLLEY-BALL",
+      "sd": 0,
+      "se": 2,
+      "detail": "7-25 7-25"
+     },
+     {
+      "code": "CGI007",
+      "journee": "Coupe · tour 3",
+      "date": "2026-11-15",
+      "heure": "11:00",
+      "dom": "PERPIGNAN ROUSSILLON V.B",
+      "ext": "BEZIERS VOLLEY",
+      "sd": 1,
+      "se": 2,
+      "detail": "25-21 9-25 8-15"
+     },
+     {
+      "code": "CGI009",
+      "journee": "Coupe · tour 3",
+      "date": "2026-11-15",
+      "heure": "",
+      "dom": "PERPIGNAN ROUSSILLON V.B",
+      "ext": "ASLJCROIX ARGENT MONTPELLIER",
+      "sd": 0,
+      "se": 2,
+      "detail": "18-25 24-26"
+     },
+     {
+      "code": "CGT005",
+      "journee": "Coupe · tour 2",
+      "date": "2026-10-18",
+      "heure": "",
+      "dom": "NARBONNE VOLLEY",
+      "ext": "PERPIGNAN ROUSSILLON V.B",
+      "sd": 0,
+      "se": 2,
+      "detail": "18-25 20-25"
+     },
+     {
+      "code": "CGT006",
+      "journee": "Coupe · tour 2",
+      "date": "2026-10-18",
+      "heure": "",
+      "dom": "VOLLEY-BALL GRUISSAN",
+      "ext": "PERPIGNAN ROUSSILLON V.B",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-16 25-8"
+     },
+     {
       "code": "CHQ002",
-      "journee": "Tour 1",
+      "journee": "Coupe · tour 1",
       "date": "2026-09-27",
       "heure": "",
       "dom": "ARAGO DE SETE VOLLEY-BALL",
@@ -3442,6 +3534,196 @@
       "sd": 0,
       "se": 2,
       "detail": "14-25 16-25"
+     }
+    ]
+   },
+   {
+    "titre": "Challenge de France · tour 4 (M18 féminin)",
+    "date": "2027-01-24",
+    "source": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=ACJEUNES&division=RFX&tour=04",
+    "nomClassement": "AS VOLLEY GIGEANAIS",
+    "classement": [],
+    "matchs": [],
+    "adversaires": [
+     "MARSEILLE VOLLEY 13",
+     "MONTELIMAR VOLLEY"
+    ],
+    "autres": [
+     {
+      "code": "CFB004",
+      "journee": "Coupe · tour 2",
+      "date": "2026-10-18",
+      "heure": "11:00",
+      "dom": "MONTELIMAR VOLLEY",
+      "ext": "UNION AS. SEYSSINOISE V.B.",
+      "sd": 0,
+      "se": 2,
+      "detail": "17-25 12-25"
+     },
+     {
+      "code": "CFB006",
+      "journee": "Coupe · tour 2",
+      "date": "2026-10-18",
+      "heure": "",
+      "dom": "MONTELIMAR VOLLEY",
+      "ext": "ARAGO DE SETE VOLLEY-BALL",
+      "sd": 1,
+      "se": 2,
+      "detail": "25-14 17-25 12-15"
+     },
+     {
+      "code": "CHS002",
+      "journee": "Coupe · tour 1",
+      "date": "2026-09-26",
+      "heure": "",
+      "dom": "AS.SP. V.B MAUGUIO",
+      "ext": "MONTELIMAR VOLLEY",
+      "sd": 0,
+      "se": 2,
+      "detail": "24-26 24-26"
+     },
+     {
+      "code": "CHS003",
+      "journee": "Coupe · tour 1",
+      "date": "2026-09-26",
+      "heure": "",
+      "dom": "ENTENTE CASTRIES VOLLEY BALL",
+      "ext": "MONTELIMAR VOLLEY",
+      "sd": 1,
+      "se": 2,
+      "detail": "25-15 16-25 17-19"
+     },
+     {
+      "code": "CIF002",
+      "journee": "Coupe · tour 1",
+      "date": "2026-09-26",
+      "heure": "",
+      "dom": "AIX UNIVERSITE CLUB 13 VOLLEY-BALL",
+      "ext": "MARSEILLE VOLLEY 13",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-18 25-14"
+     },
+     {
+      "code": "CIF003",
+      "journee": "Coupe · tour 1",
+      "date": "2026-09-26",
+      "heure": "",
+      "dom": "VITROLLES SPORTS VOLLEY-BALL",
+      "ext": "MARSEILLE VOLLEY 13",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-7 25-15"
+     },
+     {
+      "code": "RFA007",
+      "journee": "Challenge · tour 3",
+      "date": "2026-12-13",
+      "heure": "11:00",
+      "dom": "V.B.C. RIPAGERIEN",
+      "ext": "MONTELIMAR VOLLEY",
+      "sd": 0,
+      "se": 2,
+      "detail": "13-25 14-25"
+     },
+     {
+      "code": "RFA008",
+      "journee": "Challenge · tour 3",
+      "date": "2026-12-13",
+      "heure": "",
+      "dom": "MONTELIMAR VOLLEY",
+      "ext": "RIOM VOLLEY-BALL",
+      "sd": 2,
+      "se": 1,
+      "detail": "25-22 13-25 17-15"
+     },
+     {
+      "code": "RG1001",
+      "journee": "Challenge · tour 1",
+      "date": "2026-10-18",
+      "heure": "11:00",
+      "dom": "MARSEILLE VOLLEY 13",
+      "ext": "AUBAGNE CARNOUX VOLLEY-BALL",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-21 25-10"
+     },
+     {
+      "code": "RG1003",
+      "journee": "Challenge · tour 1",
+      "date": "2026-10-18",
+      "heure": "",
+      "dom": "MARSEILLE VOLLEY 13",
+      "ext": "VIDAUBAN VOLLEY-BALL",
+      "sd": 2,
+      "se": 1,
+      "detail": "25-16 22-25 15-7"
+     },
+     {
+      "code": "RG2007",
+      "journee": "Challenge · tour 3",
+      "date": "2026-12-13",
+      "heure": "11:00",
+      "dom": "MARSEILLE VOLLEY 13",
+      "ext": "VOLLEY CLUB MEDITERRANEE",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-18 25-14"
+     },
+     {
+      "code": "RG2009",
+      "journee": "Challenge · tour 3",
+      "date": "2026-12-13",
+      "heure": "",
+      "dom": "MARSEILLE VOLLEY 13",
+      "ext": "MONTPELLIER CASTELNAU VOLLEY-BALL",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-16 25-23"
+     },
+     {
+      "code": "RGF001",
+      "journee": "Challenge · tour 2",
+      "date": "2026-11-15",
+      "heure": "11:00",
+      "dom": "GAP VOLLEY-BALL",
+      "ext": "MONTELIMAR VOLLEY",
+      "sd": 1,
+      "se": 2,
+      "detail": "13-25 25-19 6-15"
+     },
+     {
+      "code": "RGF002",
+      "journee": "Challenge · tour 2",
+      "date": "2026-11-15",
+      "heure": "",
+      "dom": "MONTELIMAR VOLLEY",
+      "ext": "ANNECY VOLLEY BALL",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-23 27-25"
+     },
+     {
+      "code": "RGJ002",
+      "journee": "Challenge · tour 2",
+      "date": "2026-11-15",
+      "heure": "",
+      "dom": "VOLLEY PRADETAN GARDEEN",
+      "ext": "MARSEILLE VOLLEY 13",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-5 25-8"
+     },
+     {
+      "code": "RGJ003",
+      "journee": "Challenge · tour 2",
+      "date": "2026-11-15",
+      "heure": "",
+      "dom": "DRAGUIGNAN UNION CLUB VAR VB",
+      "ext": "MARSEILLE VOLLEY 13",
+      "sd": 1,
+      "se": 2,
+      "detail": "25-20 23-25 11-15"
      }
     ]
    },
@@ -3509,10 +3791,58 @@
       "detail": "25-22 25-14"
      }
     ],
+    "adversaires": [
+     "SETE VOLLEY-BALL CLUB",
+     "M.J.C. COURSAN"
+    ],
     "autres": [
      {
+      "code": "CHM001",
+      "journee": "Coupe · tour 1",
+      "date": "2026-09-26",
+      "heure": "14:30",
+      "dom": "M.J.C. COURSAN",
+      "ext": "NARBONNE VOLLEY",
+      "sd": 0,
+      "se": 2,
+      "detail": "6-25 13-25"
+     },
+     {
+      "code": "CHM003",
+      "journee": "Coupe · tour 1",
+      "date": "2026-09-26",
+      "heure": "",
+      "dom": "M.J.C. COURSAN",
+      "ext": "BEZIERS VOLLEY",
+      "sd": 0,
+      "se": 2,
+      "detail": "13-25 9-25"
+     },
+     {
+      "code": "CHP001",
+      "journee": "Coupe · tour 1",
+      "date": "2026-09-26",
+      "heure": "14:30",
+      "dom": "AGDE VOLLEY BALL",
+      "ext": "SETE VOLLEY-BALL CLUB",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-8 25-16"
+     },
+     {
+      "code": "CHP002",
+      "journee": "Coupe · tour 1",
+      "date": "2026-09-26",
+      "heure": "",
+      "dom": "SETE VOLLEY-BALL CLUB",
+      "ext": "UNION SPORTIVE ROUBIANAISE",
+      "sd": 0,
+      "se": 2,
+      "detail": "20-25 15-25"
+     },
+     {
       "code": "RFT003",
-      "journee": "Tour 1",
+      "journee": "Challenge · tour 1",
       "date": "2026-10-17",
       "heure": "",
       "dom": "SETE VOLLEY-BALL CLUB",
@@ -3520,6 +3850,50 @@
       "sd": 2,
       "se": 0,
       "detail": "25-13 25-23"
+     },
+     {
+      "code": "RG3001",
+      "journee": "Challenge · tour 2",
+      "date": "2026-11-15",
+      "heure": "10:00",
+      "dom": "NARBONNE VOLLEY",
+      "ext": "SETE VOLLEY-BALL CLUB",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-17 25-18"
+     },
+     {
+      "code": "RG3002",
+      "journee": "Challenge · tour 2",
+      "date": "2026-11-15",
+      "heure": "",
+      "dom": "SETE VOLLEY-BALL CLUB",
+      "ext": "AS.SP. V.B MAUGUIO",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-22 25-20"
+     },
+     {
+      "code": "RG3005",
+      "journee": "Challenge · tour 3",
+      "date": "2026-12-13",
+      "heure": "",
+      "dom": "MARIGNANE VOLLEY-BALL",
+      "ext": "SETE VOLLEY-BALL CLUB",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-18 25-19"
+     },
+     {
+      "code": "RG3006",
+      "journee": "Challenge · tour 3",
+      "date": "2026-12-13",
+      "heure": "",
+      "dom": "MARTIGUES VOLLEY-BALL",
+      "ext": "SETE VOLLEY-BALL CLUB",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-8 25-21"
      }
     ]
    },
@@ -3587,10 +3961,80 @@
       "detail": "10-25 9-25"
      }
     ],
+    "adversaires": [
+     "NARBONNE VOLLEY",
+     "U.S. PONTET VOLLEY AVENIR"
+    ],
     "autres": [
      {
+      "code": "CGT004",
+      "journee": "Coupe · tour 2",
+      "date": "2026-10-18",
+      "heure": "11:00",
+      "dom": "VOLLEY-BALL GRUISSAN",
+      "ext": "NARBONNE VOLLEY",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-9 25-15"
+     },
+     {
+      "code": "CGT005",
+      "journee": "Coupe · tour 2",
+      "date": "2026-10-18",
+      "heure": "",
+      "dom": "NARBONNE VOLLEY",
+      "ext": "PERPIGNAN ROUSSILLON V.B",
+      "sd": 0,
+      "se": 2,
+      "detail": "18-25 20-25"
+     },
+     {
+      "code": "CHM001",
+      "journee": "Coupe · tour 1",
+      "date": "2026-09-26",
+      "heure": "14:30",
+      "dom": "M.J.C. COURSAN",
+      "ext": "NARBONNE VOLLEY",
+      "sd": 0,
+      "se": 2,
+      "detail": "6-25 13-25"
+     },
+     {
+      "code": "CHM002",
+      "journee": "Coupe · tour 1",
+      "date": "2026-09-26",
+      "heure": "",
+      "dom": "NARBONNE VOLLEY",
+      "ext": "BEZIERS VOLLEY",
+      "sd": 0,
+      "se": 2,
+      "detail": "23-25 16-25"
+     },
+     {
+      "code": "CHU002",
+      "journee": "Coupe · tour 1",
+      "date": "2026-09-26",
+      "heure": "",
+      "dom": "ASBAM MONTPELLIER",
+      "ext": "U.S. PONTET VOLLEY AVENIR",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-15 25-20"
+     },
+     {
+      "code": "CHU003",
+      "journee": "Coupe · tour 1",
+      "date": "2026-09-26",
+      "heure": "",
+      "dom": "MHSCVB ACADEMY LATTES",
+      "ext": "U.S. PONTET VOLLEY AVENIR",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-16 25-15"
+     },
+     {
       "code": "RFU008",
-      "journee": "Tour 3",
+      "journee": "Challenge · tour 3",
       "date": "2026-12-13",
       "heure": "",
       "dom": "NARBONNE VOLLEY",
@@ -3598,6 +4042,72 @@
       "sd": 0,
       "se": 2,
       "detail": "14-25 10-25"
+     },
+     {
+      "code": "RG2001",
+      "journee": "Challenge · tour 1",
+      "date": "2026-10-18",
+      "heure": "11:00",
+      "dom": "U.S. PONTET VOLLEY AVENIR",
+      "ext": "VOLLEY OLYMPIQUE MEZOIS",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-11 25-11"
+     },
+     {
+      "code": "RG2003",
+      "journee": "Challenge · tour 1",
+      "date": "2026-10-18",
+      "heure": "",
+      "dom": "U.S. PONTET VOLLEY AVENIR",
+      "ext": "GAP VOLLEY-BALL",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-6 25-7"
+     },
+     {
+      "code": "RG3001",
+      "journee": "Challenge · tour 2",
+      "date": "2026-11-15",
+      "heure": "10:00",
+      "dom": "NARBONNE VOLLEY",
+      "ext": "SETE VOLLEY-BALL CLUB",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-17 25-18"
+     },
+     {
+      "code": "RG3003",
+      "journee": "Challenge · tour 2",
+      "date": "2026-11-15",
+      "heure": "",
+      "dom": "NARBONNE VOLLEY",
+      "ext": "AS.SP. V.B MAUGUIO",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-11 25-8"
+     },
+     {
+      "code": "RGI001",
+      "journee": "Challenge · tour 2",
+      "date": "2026-11-15",
+      "heure": "14:00",
+      "dom": "MARIGNANE VOLLEY-BALL",
+      "ext": "U.S. PONTET VOLLEY AVENIR",
+      "sd": 0,
+      "se": 2,
+      "detail": "16-25 21-25"
+     },
+     {
+      "code": "RGI002",
+      "journee": "Challenge · tour 2",
+      "date": "2026-11-15",
+      "heure": "",
+      "dom": "U.S. PONTET VOLLEY AVENIR",
+      "ext": "NIMES VOLLEY-BALL",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-11 25-16"
      }
     ]
    },
@@ -3665,10 +4175,113 @@
       "detail": "25-7 25-22"
      }
     ],
+    "adversaires": [
+     "CASTRES MASSAGUEL VOLLEY BALL CLUB",
+     "UNION SPORTIVE ROUBIANAISE"
+    ],
     "autres": [
      {
+      "code": "CGY005",
+      "journee": "Coupe · tour 2",
+      "date": "2026-10-18",
+      "heure": "",
+      "dom": "BOUSQUET BEDARIEUX V.B.",
+      "ext": "UNION SPORTIVE ROUBIANAISE",
+      "sd": 2,
+      "se": 1,
+      "detail": "26-24 24-26 15-8"
+     },
+     {
+      "code": "CGY006",
+      "journee": "Coupe · tour 2",
+      "date": "2026-10-18",
+      "heure": "",
+      "dom": "BEZIERS VOLLEY",
+      "ext": "UNION SPORTIVE ROUBIANAISE",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-23 25-13"
+     },
+     {
+      "code": "CGZ004",
+      "journee": "Coupe · tour 2",
+      "date": "2026-10-18",
+      "heure": "11:00",
+      "dom": "CASTRES MASSAGUEL VOLLEY BALL CLUB",
+      "ext": "PUYLAURENS VOLLEY BALL",
+      "sd": 1,
+      "se": 2,
+      "detail": "24-26 25-21 13-15"
+     },
+     {
+      "code": "CGZ006",
+      "journee": "Coupe · tour 2",
+      "date": "2026-10-18",
+      "heure": "",
+      "dom": "CASTRES MASSAGUEL VOLLEY BALL CLUB",
+      "ext": "ENT. PUYGOUZON/CASTELNAU LEVIS",
+      "sd": 0,
+      "se": 2,
+      "detail": "13-25 19-25"
+     },
+     {
+      "code": "CHP002",
+      "journee": "Coupe · tour 1",
+      "date": "2026-09-26",
+      "heure": "",
+      "dom": "SETE VOLLEY-BALL CLUB",
+      "ext": "UNION SPORTIVE ROUBIANAISE",
+      "sd": 0,
+      "se": 2,
+      "detail": "20-25 15-25"
+     },
+     {
+      "code": "CHP003",
+      "journee": "Coupe · tour 1",
+      "date": "2026-09-26",
+      "heure": "",
+      "dom": "AGDE VOLLEY BALL",
+      "ext": "UNION SPORTIVE ROUBIANAISE",
+      "sd": 0,
+      "se": 2,
+      "detail": "16-25 20-25"
+     },
+     {
+      "code": "CHV003",
+      "journee": "Coupe · tour 1",
+      "date": "2026-09-26",
+      "heure": "",
+      "dom": "VBC CLERMONTAIS",
+      "ext": "CASTRES MASSAGUEL VOLLEY BALL CLUB",
+      "sd": 2,
+      "se": 0,
+      "detail": "25-18 25-15"
+     },
+     {
+      "code": "RFT008",
+      "journee": "Challenge · tour 3",
+      "date": "2026-12-13",
+      "heure": "",
+      "dom": "U.S. CADALENOISE V.B.",
+      "ext": "UNION SPORTIVE ROUBIANAISE",
+      "sd": 1,
+      "se": 2,
+      "detail": "8-25 25-21 11-15"
+     },
+     {
+      "code": "RFT009",
+      "journee": "Challenge · tour 3",
+      "date": "2026-12-13",
+      "heure": "",
+      "dom": "CLUB OLYMPIQUE CARBONNAIS",
+      "ext": "UNION SPORTIVE ROUBIANAISE",
+      "sd": 0,
+      "se": 2,
+      "detail": "15-25 17-25"
+     },
+     {
       "code": "RG4001",
-      "journee": "Tour 2",
+      "journee": "Challenge · tour 2",
       "date": "2026-11-15",
       "heure": "11:00",
       "dom": "UNION SPORTIVE ROUBIANAISE",

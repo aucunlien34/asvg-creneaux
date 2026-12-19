@@ -127,6 +127,30 @@ TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:CFEA008@asvg-creneaux
+DTSTAMP:20261219T000000Z
+DTSTART;TZID=Europe/Paris:20270109T130000
+DTEND;TZID=Europe/Paris:20270109T150000
+SUMMARY:🚗 EXT Juniors Cadettes 1ère Division vs MARSEILLAN junior (FFVB
+ )
+LOCATION:GYMNASE BOUDOU (MARSEILLAN)\, D32E8 - ROUTE DE FLORENSAC\, 34340 M
+ ARSEILLAN
+DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Juniors/Cadettes · H
+ érault\nMARSEILLAN junior reçoit ASVG/Juniors Cadettes 1ère Division\nL
+ ieu : GYMNASE BOUDOU (MARSEILLAN)\nAdresse : D32E8 - ROUTE DE FLORENSAC\, 
+ 34340 MARSEILLAN\nGoogle Maps : https://www.google.com/maps/search/?api=1&
+ query=GYMNASE%20BOUDOU%2C%20D32E8%20-%20ROUTE%20DE%20FLORENSAC%2C%2034340%
+ 20MARSEILLAN\nWaze : https://waze.com/ul?q=GYMNASE%20BOUDOU%2C%20D32E8%20-
+ %20ROUTE%20DE%20FLORENSAC%2C%2034340%20MARSEILLAN&navigate=yes\nCode match
+  : CFEA008
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 EXT Juniors Cadettes 1ère Division vs MARSEILLAN junior (
+ FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:CFEA003@asvg-creneaux
 DTSTAMP:20261215T000000Z
 DTSTART;VALUE=DATE:20270116
@@ -144,30 +168,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏰? 🏠 DOM Juniors Cadettes 1ère Division vs BEDARIEUX (FFV
  B)
-TRIGGER:-PT24H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:CFEA008@asvg-creneaux
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
-SUMMARY:⏰? 🚗 EXT Juniors Cadettes 1ère Division vs MARSEILLAN junior 
- (FFVB)
-LOCATION:GYMNASE BOUDOU (MARSEILLAN)\, D32E8 - ROUTE DE FLORENSAC\, 34340 M
- ARSEILLAN
-DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Juniors/Cadettes · H
- érault\nHeure à confirmer\nMARSEILLAN junior reçoit ASVG/Juniors Cadett
- es 1ère Division\nLieu : GYMNASE BOUDOU (MARSEILLAN)\nAdresse : D32E8 - R
- OUTE DE FLORENSAC\, 34340 MARSEILLAN\nGoogle Maps : https://www.google.com
- /maps/search/?api=1&query=GYMNASE%20BOUDOU%2C%20D32E8%20-%20ROUTE%20DE%20F
- LORENSAC%2C%2034340%20MARSEILLAN\nWaze : https://waze.com/ul?q=GYMNASE%20B
- OUDOU%2C%20D32E8%20-%20ROUTE%20DE%20FLORENSAC%2C%2034340%20MARSEILLAN&navi
- gate=yes\nCode match : CFEA008
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰? 🚗 EXT Juniors Cadettes 1ère Division vs MARSEILLAN jun
- ior (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -193,23 +193,22 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:CFEA017@asvg-creneaux
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20270227
-DTEND;VALUE=DATE:20270228
-SUMMARY:⏰? 🚗 EXT Juniors Cadettes 1ère Division vs SETE VBC (FFVB)
+DTSTAMP:20261219T000000Z
+DTSTART;TZID=Europe/Paris:20270227T140000
+DTEND;TZID=Europe/Paris:20270227T160000
+SUMMARY:🚗 EXT Juniors Cadettes 1ère Division vs SETE VBC (FFVB)
 LOCATION:GYMNASE FERRARI (SETE)\, 2 RUE BAUDIN\, 34200 SETE
 GEO:43.409352;3.699162
 DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Juniors/Cadettes · H
- érault\nHeure à confirmer\nSETE VBC reçoit ASVG/Juniors Cadettes 1ère 
- Division\nLieu : GYMNASE FERRARI (SETE)\nAdresse : 2 RUE BAUDIN\, 34200 SE
- TE\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=GYMNASE%
- 20FERRARI%2C%202%20RUE%20BAUDIN%2C%2034200%20SETE\nWaze : https://waze.com
- /ul?q=GYMNASE%20FERRARI%2C%202%20RUE%20BAUDIN%2C%2034200%20SETE&navigate=y
- es\nCode match : CFEA017
+ érault\nSETE VBC reçoit ASVG/Juniors Cadettes 1ère Division\nLieu : GYM
+ NASE FERRARI (SETE)\nAdresse : 2 RUE BAUDIN\, 34200 SETE\nGoogle Maps : ht
+ tps://www.google.com/maps/search/?api=1&query=GYMNASE%20FERRARI%2C%202%20R
+ UE%20BAUDIN%2C%2034200%20SETE\nWaze : https://waze.com/ul?q=GYMNASE%20FERR
+ ARI%2C%202%20RUE%20BAUDIN%2C%2034200%20SETE&navigate=yes\nCode match : CFE
+ A017
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏰? 🚗 EXT Juniors Cadettes 1ère Division vs SETE VBC (FFVB
- )
+DESCRIPTION:🚗 EXT Juniors Cadettes 1ère Division vs SETE VBC (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
@@ -235,22 +234,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:CFEA026@asvg-creneaux
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
-SUMMARY:⏰? 🏠 DOM Juniors Cadettes 1ère Division vs CLERMONT (FFVB)
+DTSTAMP:20261219T000000Z
+DTSTART;TZID=Europe/Paris:20270314T110000
+DTEND;TZID=Europe/Paris:20270314T130000
+SUMMARY:🏠 DOM Juniors Cadettes 1ère Division vs CLERMONT (FFVB)
 LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
 GEO:43.494141;3.708543
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Juniors/Cadettes · Héra
- ult\nHeure à confirmer\nASVG/Juniors Cadettes 1ère Division reçoit CLER
- MONT\nLieu : HALLE DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 347
- 70 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=4
- 3.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navi
- gate=yes\nCode match : CFEA026
+ ult\nASVG/Juniors Cadettes 1ère Division reçoit CLERMONT\nLieu : HALLE D
+ ES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle Ma
+ ps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\n
+ Waze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode match
+  : CFEA026
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏰? 🏠 DOM Juniors Cadettes 1ère Division vs CLERMONT (FFVB
- )
+DESCRIPTION:🏠 DOM Juniors Cadettes 1ère Division vs CLERMONT (FFVB)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT

@@ -1390,6 +1390,30 @@
    "maj": "2026-12-15"
   },
   {
+   "code": "CFEA008",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2027-01-09",
+   "heure": "13:00",
+   "dom": {
+    "code": "FFVB-0340038-marseillanjunior",
+    "nom": "MARSEILLAN junior"
+   },
+   "ext": {
+    "code": "FFVB-CF",
+    "nom": "ASVG/Juniors Cadettes 1ère Division"
+   },
+   "lieu": "GYMNASE BOUDOU (MARSEILLAN)",
+   "gym": "FFVB-0340038-gymnaseboudou",
+   "fdm": "",
+   "reporte": false,
+   "poule": "CFE",
+   "codent": "PTLR34",
+   "maj": "2026-12-19"
+  },
+  {
    "code": "FP1A002-PF-1",
    "comp": "FFVB",
    "fed": "FFVB",
@@ -1848,30 +1872,6 @@
    "maj": "2026-12-15"
   },
   {
-   "code": "CFEA008",
-   "comp": "FFVB",
-   "fed": "FFVB",
-   "niveau": "Départemental",
-   "occupation": 1,
-   "date": "2027-01-23",
-   "heure": "",
-   "dom": {
-    "code": "FFVB-0340038-marseillanjunior",
-    "nom": "MARSEILLAN junior"
-   },
-   "ext": {
-    "code": "FFVB-CF",
-    "nom": "ASVG/Juniors Cadettes 1ère Division"
-   },
-   "lieu": "GYMNASE BOUDOU (MARSEILLAN)",
-   "gym": "FFVB-0340038-gymnaseboudou",
-   "fdm": "",
-   "reporte": false,
-   "poule": "CFE",
-   "codent": "PTLR34",
-   "maj": "2026-12-15"
-  },
-  {
    "code": "FP1R017-PF-2",
    "comp": "FFVB",
    "fed": "FFVB",
@@ -1958,6 +1958,36 @@
    "poule": "MF1",
    "codent": "PTLR34",
    "maj": "2026-12-16"
+  },
+  {
+   "code": "RFB011-CDF",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Challenge de France",
+   "occupation": "salle",
+   "plateau": true,
+   "tour": 4,
+   "codent": "ACJEUNES",
+   "numeros": [
+    "RFB011",
+    "RFB012"
+   ],
+   "date": "2027-01-24",
+   "heure": "",
+   "dom": {
+    "code": "FFVB-HOTE-0264643",
+    "nom": "Challenge de France · tour 4 (triangulaire) à MONTELIMAR VOLLEY : MARSEILLE VOLLEY 13, MONTELIMAR VOLLEY"
+   },
+   "ext": {
+    "code": "FFVB-CDF-M18FEMININ",
+    "nom": "ASVG/Coupe/Challenge M18 F"
+   },
+   "lieu": "MARGUERITE DURAS (MONTELIMAR)",
+   "gym": "FFVB-0264643-margueriteduras",
+   "fdm": "",
+   "reporte": false,
+   "poule": "RFB",
+   "maj": "2026-12-19"
   },
   {
    "code": "2027-M000166",
@@ -2054,7 +2084,7 @@
    "niveau": "Départemental",
    "occupation": 1,
    "date": "2027-01-30",
-   "heure": "",
+   "heure": "13:30",
    "dom": {
     "code": "FFVB-0345002-asbam",
     "nom": "ASBAM"
@@ -2069,7 +2099,7 @@
    "reporte": false,
    "poule": "MF1",
    "codent": "PTLR34",
-   "maj": "2026-12-15"
+   "maj": "2026-12-19"
   },
   {
    "code": "CFEA014",
@@ -2302,7 +2332,7 @@
    "niveau": "Départemental",
    "occupation": 1,
    "date": "2027-02-27",
-   "heure": "",
+   "heure": "14:00",
    "dom": {
     "code": "FFVB-0347482-setevbc",
     "nom": "SETE VBC"
@@ -2317,7 +2347,7 @@
    "reporte": false,
    "poule": "CFE",
    "codent": "PTLR34",
-   "maj": "2026-12-15"
+   "maj": "2026-12-19"
   },
   {
    "code": "RFB092",
@@ -2616,30 +2646,6 @@
    "maj": "2026-12-15"
   },
   {
-   "code": "CFEA026",
-   "comp": "FFVB",
-   "fed": "FFVB",
-   "niveau": "Départemental",
-   "occupation": 1,
-   "date": "2027-03-13",
-   "heure": "",
-   "dom": {
-    "code": "FFVB-CF",
-    "nom": "ASVG/Juniors Cadettes 1ère Division"
-   },
-   "ext": {
-    "code": "FFVB-0347099-clermont",
-    "nom": "CLERMONT"
-   },
-   "lieu": "HALLE DES SPORTS (Gigean)",
-   "gym": "GIGEAN",
-   "fdm": "",
-   "reporte": false,
-   "poule": "CFE",
-   "codent": "PTLR34",
-   "maj": "2026-12-15"
-  },
-  {
    "code": "RFB108",
    "comp": "FFVB",
    "fed": "FFVB",
@@ -2662,6 +2668,30 @@
    "poule": "RFB",
    "codent": "LILR",
    "maj": "2026-11-30"
+  },
+  {
+   "code": "CFEA026",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2027-03-14",
+   "heure": "11:00",
+   "dom": {
+    "code": "FFVB-CF",
+    "nom": "ASVG/Juniors Cadettes 1ère Division"
+   },
+   "ext": {
+    "code": "FFVB-0347099-clermont",
+    "nom": "CLERMONT"
+   },
+   "lieu": "HALLE DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "CFE",
+   "codent": "PTLR34",
+   "maj": "2026-12-19"
   },
   {
    "code": "CFEA035",

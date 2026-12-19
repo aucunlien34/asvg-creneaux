@@ -442,5 +442,80 @@
    "lieu": "HALLE DES SPORTS (Gigean)"
   },
   "match": "ASVG/Juniors Cadettes 1ère Division – GIGNAC"
+ },
+ {
+  "detecte": "2026-12-19",
+  "code": "MF1A012",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-01-30",
+   "heure": "",
+   "lieu": "GYMNASE LES ARTS (MONTPELLIER)"
+  },
+  "apres": {
+   "date": "2027-01-30",
+   "heure": "13:30",
+   "lieu": "GYMNASE LES ARTS (MONTPELLIER)"
+  },
+  "match": "ASBAM – ASVG/Minimes Féminines 1ère Division"
+ },
+ {
+  "detecte": "2026-12-19",
+  "code": "CFEA008",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-01-23",
+   "heure": "",
+   "lieu": "GYMNASE BOUDOU (MARSEILLAN)"
+  },
+  "apres": {
+   "date": "2027-01-09",
+   "heure": "13:00",
+   "lieu": "GYMNASE BOUDOU (MARSEILLAN)"
+  },
+  "match": "MARSEILLAN junior – ASVG/Juniors Cadettes 1ère Division"
+ },
+ {
+  "detecte": "2026-12-19",
+  "code": "CFEA017",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-02-27",
+   "heure": "",
+   "lieu": "GYMNASE FERRARI (SETE)"
+  },
+  "apres": {
+   "date": "2027-02-27",
+   "heure": "14:00",
+   "lieu": "GYMNASE FERRARI (SETE)"
+  },
+  "match": "SETE VBC – ASVG/Juniors Cadettes 1ère Division"
+ },
+ {
+  "detecte": "2026-12-19",
+  "code": "CFEA026",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-03-13",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "apres": {
+   "date": "2027-03-14",
+   "heure": "11:00",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Juniors Cadettes 1ère Division – CLERMONT"
+ },
+ {
+  "detecte": "2026-12-19",
+  "code": "RFB011-CDF",
+  "type": "nouveau",
+  "apres": {
+   "date": "2027-01-24",
+   "heure": "",
+   "lieu": "MARGUERITE DURAS (MONTELIMAR)"
+  },
+  "match": "Challenge de France · tour 4 (triangulaire) à MONTELIMAR VOLLEY : MARSEILLE VOLLEY 13, MONTELIMAR VOLLEY – ASVG/Coupe/Challenge M18 F"
  }
 ]
