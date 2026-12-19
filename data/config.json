@@ -1,6 +1,6 @@
 {
  "version": 1,
- "maj": "2026-12-19",
+ "maj": "2026-12-20",
  "gymnaseDomicile": "GIGEAN",
  "creneaux": [
   {
@@ -17,7 +17,7 @@
    "heure": "21:00",
    "terrains": 1,
    "actif": true,
-   "label": "Vendred",
+   "label": "Vendredi",
    "calendrier": false
   }
  ],
