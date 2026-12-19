@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.17';
+const VERSION = '1.19.18';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -263,14 +263,15 @@ function libelleFermeture(f, cfg) {
 function listeChangements(pub, br) {
   const out = [];
   const parId = l => new Map((l || []).map(x => [x.id, x]));
-  const CHAMPS_CR = { label: 'nom', jour: 'jour', heure: 'heure', terrains: 'terrains', actif: 'actif' };
-  const val = (k, v) => k === 'jour' ? C.JOURS[v] : k === 'actif' ? (v !== false ? 'oui' : 'non') : k === 'heure' ? C.fmtHeure(v) : v;
+  const CHAMPS_CR = { label: 'nom', jour: 'jour', heure: 'heure', terrains: 'terrains', actif: 'actif', calendrier: 'affiché dans le calendrier' };
+  const val = (k, v) => k === 'jour' ? C.JOURS[v] : k === 'actif' || k === 'calendrier' ? (v !== false ? 'oui' : 'non') : k === 'heure' ? C.fmtHeure(v) : v;
   // créneaux
   const cp = parId(pub.creneaux), cb = parId(br.creneaux);
   for (const [id, c] of cb) {
     const a = cp.get(id);
     if (!a) { out.push(`➕ Créneau ajouté : ${c.label || ''} ${C.JOURS[c.jour]} ${C.fmtHeure(c.heure)}, ${c.terrains} terrain(s)`); continue; }
-    for (const k of Object.keys(CHAMPS_CR)) if (String(a[k] ?? '') !== String(c[k] ?? '')) out.push(`✏️ Créneau « ${a.label || id} » : ${CHAMPS_CR[k]} ${val(k, a[k])} → ${val(k, c[k])}`);
+    const norme = (k, v) => k === 'actif' || k === 'calendrier' ? String(v !== false) : String(v ?? '');
+    for (const k of Object.keys(CHAMPS_CR)) if (norme(k, a[k]) !== norme(k, c[k])) out.push(`✏️ Créneau « ${a.label || id} » : ${CHAMPS_CR[k]} ${val(k, a[k])} → ${val(k, c[k])}`);
   }
   for (const [id, a] of cp) if (!cb.has(id)) out.push(`➖ Créneau supprimé : ${a.label || id}`);
   // fermetures
@@ -1258,7 +1259,7 @@ function vMatchs() {
     const d = p === 'avenir' && x.date < auj && finF >= auj ? auj : x.date;
     if (p === 'tous' || (p === 'avenir' ? finF >= auj : x.date < auj)) liste.push({ d, ferm: x });
   }
-  if (p !== 'passes' && voirEntrainements()) for (const sl of creneaux().slots) if (!sl.jourMatch && sl.date >= auj) liste.push({ d: sl.date, h: sl.creneau.heure, ent: sl });
+  if (p !== 'passes' && voirEntrainements()) for (const sl of creneaux().slots) if (!sl.jourMatch && sl.date >= auj && sl.creneau.calendrier !== false) liste.push({ d: sl.date, h: sl.creneau.heure, ent: sl });
   const cleL = x => x.d + (x.ferm ? '' : x.h ?? x.m?.heure ?? '');
   liste.sort((a, b) => cleL(a).localeCompare(cleL(b)));
   if (p === 'passes') liste.reverse();
@@ -1824,7 +1825,7 @@ function vReglages() {
       <label class="champ">Jour<select data-cf="jour" ${dis}>${[1, 2, 3, 4, 5, 6, 0].map(j => `<option value="${j}" ${Number(c.jour) === j ? 'selected' : ''}>${C.JOURS[j]}</option>`).join('')}</select></label>
       <label class="champ">Heure<input type="time" data-cf="heure" value="${esc(c.heure)}" ${dis}></label>
       <label class="champ">Terrains<input type="number" min="1" max="6" data-cf="terrains" value="${c.terrains}" ${dis}></label></div>
-      <div class="ligne"><label class="ligne"><input type="checkbox" data-cf="actif" ${c.actif !== false ? 'checked' : ''} ${dis}> Actif</label><span class="espace"></span>${admin ? `<button class="btn petit danger" data-act="supprCreneau" data-id="${c.id}">Supprimer</button>` : ''}</div></div>`).join('')}
+      <div class="ligne"><label class="ligne"><input type="checkbox" data-cf="actif" ${c.actif !== false ? 'checked' : ''} ${dis}> Actif</label><label class="ligne"><input type="checkbox" data-cf="calendrier" ${c.calendrier !== false ? 'checked' : ''} ${dis}> Afficher dans le calendrier</label><span class="espace"></span>${admin ? `<button class="btn petit danger" data-act="supprCreneau" data-id="${c.id}">Supprimer</button>` : ''}</div></div>`).join('')}
     <button class="btn" data-act="ajoutCreneau">+ Ajouter un créneau</button>
   </details>` : ''}
   <details class="carte"><summary>🚫 ${admin ? 'Fermetures' : 'Fermetures de la salle à venir'} (${fermVues.length})</summary>
@@ -1883,7 +1884,7 @@ function brancher(tab) {
     inp.onchange = () => {
       const id = inp.closest('[data-creneau]').dataset.creneau;
       const k = inp.dataset.cf;
-      const val = k === 'actif' ? inp.checked : k === 'terrains' ? Math.max(1, Number(inp.value) || 1) : k === 'jour' ? Number(inp.value) : inp.value;
+      const val = k === 'actif' || k === 'calendrier' ? inp.checked : k === 'terrains' ? Math.max(1, Number(inp.value) || 1) : k === 'jour' ? Number(inp.value) : inp.value;
       modifierConfig(c => { Object.assign(c.creneaux.find(x => x.id === id), { [k]: val }); }, 'Créneau modifié (à publier)');
     };
   });
