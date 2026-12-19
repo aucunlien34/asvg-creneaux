@@ -1,4 +1,4 @@
-// Build Android en local puis publication en test fermé Google Play (piste alpha), sans Codemagic.
+// Build Android en local puis publication Google Play en test interne et en test fermé (piste alpha), sans Codemagic.
 // Usage (depuis app/) : npm run play -- --notes "Texte des nouveautés" [--dry]
 //   --dry : compile seulement, n'envoie rien.
 // Secrets lus hors dépôt :
@@ -59,6 +59,7 @@ else {
   const up = await call('POST', `https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/${PKG}/edits/${edit.id}/bundles?uploadType=media`, readFileSync(aab), 'application/octet-stream');
   console.log('bundle envoyé, versionCode', up.versionCode);
 }
-await call('PUT', `${E}/tracks/alpha`, JSON.stringify({ track: 'alpha', releases: [{ name: nom, versionCodes: [code], status: 'completed', releaseNotes: [{ language: 'fr-FR', text: notes.slice(0, 500) }] }] }));
+// test interne (disponible en quelques minutes, sans examen Google) et test fermé (alpha, après examen)
+for (const track of ['internal', 'alpha']) await call('PUT', `${E}/tracks/${track}`, JSON.stringify({ track, releases: [{ name: nom, versionCodes: [code], status: 'completed', releaseNotes: [{ language: 'fr-FR', text: notes.slice(0, 500) }] }] }));
 await call('POST', `${E}:commit`);
-console.log(`${nom} publiée en test fermé (alpha)`);
+console.log(`${nom} publiée en test interne et en test fermé (alpha)`);
