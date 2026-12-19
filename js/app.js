@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.19';
+const VERSION = '1.19.20';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -753,7 +753,9 @@ async function partagerVisuels(quoi, telecharger = false) {
 // Écran d'accueil : annonces de la semaine et résultats de la semaine écoulée, une fois par semaine, aux non-administrateurs
 // ---------- Messages du club (admin → tous) ----------
 // config.messages : [{ id, titre, texte, important, fin (dernier jour d'affichage), cree }]
-// Affichés en plein écran au lancement, une fois par personne ; « important » reste aussi en bandeau jusqu'à la fin.
+// Affichés en plein écran à chaque ouverture de l'appli (lancement, ou retour après 5 min) jusqu'à la date de fin ;
+// « important » reste aussi en bandeau jusqu'à la fin.
+let ouverture = true;
 const messagesActifs = () => (S.configPub?.messages || []).filter(m => m.fin >= C.todayParis() && (m.cree || '') <= C.todayParis());
 const texteMessage = t => esc(t || '').replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(/\n/g, '<br>');
 const carteMessage = m => `<div class="msg ${m.important ? 'msg-imp' : ''}">
@@ -784,9 +786,9 @@ function splashPagine(d) {
   maj();
 }
 function splashMessages() {
-  if (!S.data) return false;
-  const vus = new Set(LS.get('messagesVus', []));
-  const nouveaux = messagesActifs().filter(m => !vus.has(m.id)).sort((a, b) => (b.important ? 1 : 0) - (a.important ? 1 : 0));
+  if (!S.data || !ouverture) return false;
+  ouverture = false;
+  const nouveaux = messagesActifs().sort((a, b) => (b.important ? 1 : 0) - (a.important ? 1 : 0));
   if (!nouveaux.length) return false;
   const d = document.createElement('div');
   d.id = 'splash';
@@ -798,9 +800,6 @@ function splashMessages() {
   splashPagine(d);
   d.addEventListener('click', e => {
     if (!e.target.closest('[data-splash]')) return;
-    // on ne garde en mémoire que les messages encore affichés
-    const actifs = new Set(messagesActifs().map(m => m.id));
-    LS.set('messagesVus', [...new Set([...vus, ...nouveaux.map(m => m.id)])].filter(id => actifs.has(id)));
     d.remove();
     if (!splashVisuels()) verifierChangements();
   });
@@ -814,7 +813,7 @@ function carteMessages() {
     <span class="espace"><strong>${esc(m.titre)}</strong><br><span class="muted">${m.fin < auj ? 'Terminé le' : "Jusqu'au"} ${C.fmtDateCourt(m.fin)}${m.important ? ' · important' : ''}</span></span>
     <button class="btn petit" data-act="editerMessage" data-id="${m.id}">✏️</button><button class="btn petit" data-act="supprimerMessage" data-id="${m.id}">🗑️</button></div>`;
   return `<details class="carte"><summary>📢 Messages aux membres</summary>
-    <p class="muted">Affiché en plein écran à l'ouverture de l'appli, une fois par personne, jusqu'à la date de fin. Un message important reste aussi en bandeau en haut de l'appli.</p>
+    <p class="muted">Affiché en plein écran à chaque ouverture de l'appli, jusqu'à la date de fin. Un message important reste aussi en bandeau en haut de l'appli.</p>
     ${l.map(ligne).join('') || '<div class="vide">Aucun message.</div>'}
     <div class="btns"><button class="btn principal" data-act="editerMessage">＋ Nouveau message</button></div></details>`;
 }
@@ -2001,7 +2000,7 @@ const ACTIONS = {
         const x = c.messages.find(y => y.id === id);
         if (x) Object.assign(x, v); else c.messages.push({ id, ...v, cree: auj });
       }, m ? 'Message modifié ✔' : 'Message envoyé ✔ (visible par tous dans une minute environ)');
-      if (ok) { LS.set('messagesVus', [...new Set([...LS.get('messagesVus', []), id])]); fermerModal(); }
+      if (ok) fermerModal();
     };
   },
   supprimerMessage: async d => {
@@ -2424,6 +2423,7 @@ async function verifierVersion(manuel = false) {
 // si elles datent de plus de 5 min — sauf fenêtre ou saisie en cours, pour ne rien effacer
 function rechargerSiAncien() {
   if (Date.now() - (S.charge || 0) < 5 * 60000 || !$('#modal').hidden || document.activeElement?.matches('input, textarea, select')) return;
+  ouverture = !document.getElementById('splash'); // retour dans l'appli : les messages en cours s'affichent de nouveau
   charger();
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { verifierVersion(); rechargerSiAncien(); majAuto(); } });
