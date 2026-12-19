@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.21';
+const VERSION = '1.19.22';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -750,7 +750,7 @@ async function partagerVisuels(quoi, telecharger = false) {
   }
 }
 
-// Écran d'accueil : annonces de la semaine et résultats de la semaine écoulée, une fois par semaine, aux non-administrateurs
+// Écran d'accueil : résultats de la semaine écoulée, une fois par semaine, pour tout le monde
 // ---------- Messages du club (admin → tous) ----------
 // config.messages : [{ id, titre, texte, important, fin (dernier jour d'affichage), cree }]
 // Affichés en plein écran à chaque ouverture de l'appli (lancement, ou retour après 5 min) jusqu'à la date de fin ;
@@ -819,9 +819,9 @@ function carteMessages() {
 }
 function splashVisuels() {
   const V = visuelsV2();
-  if (estAdmin() || !V || S.saison !== S.meta.saisonCourante) return false;
+  if (!V || S.saison !== S.meta.saisonCourante) return false;
   const lundi = C.mondayOf(C.todayParis());
-  // non-admin, premier lancement de la semaine : une page de résultats FSGT et une FFVB (la première de chaque),
+  // tout le monde (administrateurs compris), premier lancement de la semaine : une page de résultats FSGT et une FFVB (la première de chaque),
   // seulement si les résultats de la semaine écoulée sont nouveaux (jamais montrés)
   if (V.semaine !== C.addDays(lundi, -7)) return false;
   const res = ['FSGT', 'FFVB'].map(fed => (V.images || []).find(img => img.fed === fed)).filter(Boolean).map(img => [img, VAR_DEFAUT[img.fed], `Résultats ${img.fed}`]);
