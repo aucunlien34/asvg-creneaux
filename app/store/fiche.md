@@ -1,6 +1,6 @@
 # Fiches des stores : Gigean Volley (français)
 
-Captures : `captures/ios/` (1320 × 2868, iPhone 6,9") et `captures/android/` (1080 × 2160).
+Captures : `captures/ios/` (1320 × 2868, iPhone 6,9"), `captures/ipad/` (2048 × 2732, iPad 13") et `captures/android/` (1080 × 2160).
 Image de présentation Google Play : `feature-graphic.png` (1024 × 500). Icône : `../assets/icon-only.png` (1024 × 1024).
 Confidentialité et assistance : https://gigean-volley-legal.pages.dev/ (source : `../legal/index.html`).
 
