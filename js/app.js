@@ -1,7 +1,7 @@
 import * as C from './core.js';
 import { lireLignesPdf, pdfEquipe, pdfClub } from './pdf.js';
 
-const VERSION = '1.19.20';
+const VERSION = '1.19.21';
 const GH = { owner: 'aucunlien34', repo: C.DEPOT_NOM, fichier: 'data/config.json' };
 const { esc } = C;
 
@@ -1235,7 +1235,7 @@ function ficheMatch(code, equipe = '') {
 const voirEntrainements = () => favoris().some(c => fedDe(c) === 'FSGT') && fedDe(S.filtre.equipe) !== 'FFVB' && S.filtre.fed !== 'FFVB';
 function ligneEntrainement(s) {
   const n = s.ferme ? 0 : s.libres;
-  return `<div class="ent-ligne ${n ? 'ok' : 'ko'}"${s.ferme?.motif ? ` title="${esc(s.ferme.motif)}"` : ''}><span class="ent-q">${C.fmtDateCourt(s.date).slice(0, -5)} · ${C.fmtHeure(s.creneau.heure)}</span><span>Entraînement : ${n ? `${n} terrain${n > 1 ? 's' : ''} disponible${n > 1 ? 's' : ''}` : 'aucun terrain disponible'}</span></div>`;
+  return `<div class="ent-ligne ${n ? 'ok' : 'ko'}"${s.ferme?.motif ? ` title="${esc(s.ferme.motif)}"` : ''}><span class="ent-q">${C.fmtDateCourt(s.date).slice(0, -5)} · ${C.fmtHeure(s.creneau.heure)}</span><span>Entraînement : ${n ? `${n} terrain${n > 1 ? 's' : ''} dispo` : 'aucun terrain dispo'}</span></div>`;
 }
 // Fermetures de la salle publiées, affichées dans le calendrier
 function ligneFermeture(x) {
