@@ -1,4 +1,5 @@
-// Build Android en local puis publication Google Play en test interne et en test fermé (piste alpha), sans Codemagic.
+// Build Android en local puis publication Google Play en test interne, en test fermé (piste alpha)
+// et en production dès que Google l'autorise, sans Codemagic.
 // Usage (depuis app/) : npm run play -- --notes "Texte des nouveautés" [--dry]
 //   --dry : compile seulement, n'envoie rien.
 // Secrets lus hors dépôt :
@@ -63,3 +64,15 @@ else {
 for (const track of ['internal', 'alpha']) await call('PUT', `${E}/tracks/${track}`, JSON.stringify({ track, releases: [{ name: nom, versionCodes: [code], status: 'completed', releaseNotes: [{ language: 'fr-FR', text: notes.slice(0, 500) }] }] }));
 await call('POST', `${E}:commit`);
 console.log(`${nom} publiée en test interne et en test fermé (alpha)`);
+
+// Production : envoyée automatiquement dès que Google l'autorise (accès production accordé, et droit
+// « Publier en production » du compte de service). Édition séparée : un refus ne bloque jamais les tests.
+try {
+  const p = await call('POST', `${BASE}/edits`, '{}');
+  const P = `${BASE}/edits/${p.id}`;
+  await call('PUT', `${P}/tracks/production`, JSON.stringify({ track: 'production', releases: [{ name: nom, versionCodes: [code], status: 'completed', releaseNotes: [{ language: 'fr-FR', text: notes.slice(0, 500) }] }] }));
+  await call('POST', `${P}:commit`);
+  console.log(`${nom} envoyée en production (disponible pour tous après l'examen de Google)`);
+} catch (e) {
+  console.log(`Production : pas encore possible (${e.message.slice(0, 160)})`);
+}
