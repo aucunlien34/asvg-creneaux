@@ -457,6 +457,17 @@
   "verification": "Annuaire des salles de l'Hérault (Gymnase Charrin, Agde) ; Localisée avec OpenStreetMap à partir du nom de la salle"
  },
  {
+  "code": "FFVB-0340038-gymnaseleriveral",
+  "nom": "Gymnase le Riveral",
+  "nomComplet": "Gymnase le Riveral (Gignac)",
+  "adresse": "Avenue du Mas Salat",
+  "cp": "34150",
+  "ville": "Gignac",
+  "lat": 43.656116,
+  "lon": 3.546478,
+  "verification": "Annuaire des salles de l'Hérault (Gymnase le Riveral, Gignac) ; GPS de volley34.fr"
+ },
+ {
   "code": "FFVB-0340040-complexesportiflouisboudou",
   "nom": "Complexe sportif Louis Boudou",
   "nomComplet": "Complexe sportif Louis Boudou (Marseillan)",
@@ -490,6 +501,17 @@
   "verification": "Annuaire des salles de l'Hérault (Gymnase Charrin, Agde) ; Localisée avec OpenStreetMap à partir du nom de la salle"
  },
  {
+  "code": "FFVB-0340040-gymnaseleriveral",
+  "nom": "Gymnase le Riveral",
+  "nomComplet": "Gymnase le Riveral (Gignac)",
+  "adresse": "Avenue du Mas Salat",
+  "cp": "34150",
+  "ville": "Gignac",
+  "lat": 43.656116,
+  "lon": 3.546478,
+  "verification": "Annuaire des salles de l'Hérault (Gymnase le Riveral, Gignac) ; GPS de volley34.fr"
+ },
+ {
   "code": "FFVB-0340040-villeveyrac",
   "nom": "Gymnase Municipal",
   "nomComplet": "Gymnase Municipal (Villeveyrac)",
@@ -510,6 +532,17 @@
   "lat": 43.311708,
   "lon": 3.483108,
   "verification": "Localisée avec OpenStreetMap à partir du nom de la salle"
+ },
+ {
+  "code": "FFVB-0344036-gymnaseleriveral",
+  "nom": "Gymnase le Riveral",
+  "nomComplet": "Gymnase le Riveral (Gignac)",
+  "adresse": "Avenue du Mas Salat",
+  "cp": "34150",
+  "ville": "Gignac",
+  "lat": 43.656116,
+  "lon": 3.546478,
+  "verification": "Annuaire des salles de l'Hérault (Gymnase le Riveral, Gignac) ; GPS de volley34.fr"
  },
  {
   "code": "FFVB-0344410-gymnasealaincolas",
@@ -598,6 +631,17 @@
   "lat": 43.311708,
   "lon": 3.483108,
   "verification": "Annuaire des salles de l'Hérault (Gymnase Charrin, Agde) ; Localisée avec OpenStreetMap à partir du nom de la salle"
+ },
+ {
+  "code": "FFVB-0348292-gymnaseleriveral",
+  "nom": "GYMNASE LE RIVERAL",
+  "nomComplet": "GYMNASE LE RIVERAL (GIGNAC)",
+  "adresse": "",
+  "cp": "34150",
+  "ville": "GIGNAC",
+  "lat": 43.655699,
+  "lon": 3.545986,
+  "verification": "Localisée avec OpenStreetMap à partir du nom de la salle"
  },
  {
   "code": "FFVB-0348496-gymnaseetangdelor",

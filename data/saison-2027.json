@@ -1261,13 +1261,13 @@
     "code": "FFVB-PF-3",
     "nom": "ASVG/Poussines/Mixtes 2ème Division 2/3"
    },
-   "lieu": "GYMNASE CHARRIN (Agde)",
-   "gym": "FFVB-0348292-gymnasecharrin",
+   "lieu": "GYMNASE LE RIVERAL (GIGNAC)",
+   "gym": "FFVB-0348292-gymnaseleriveral",
    "fdm": "",
    "reporte": false,
    "poule": "FP4",
    "codent": "PTLR34",
-   "maj": "2026-12-15"
+   "maj": "2026-12-21"
   },
   {
    "code": "FP4A010",
@@ -1285,13 +1285,13 @@
     "code": "FFVB-0340030-beziersmaraussan2",
     "nom": "BEZIERS MARAUSSAN 2"
    },
-   "lieu": "GYMNASE CHARRIN (Agde)",
-   "gym": "FFVB-0340040-gymnasecharrin",
+   "lieu": "GYMNASE LE RIVERAL (Gignac)",
+   "gym": "FFVB-0340040-gymnaseleriveral",
    "fdm": "",
    "reporte": false,
    "poule": "FP4",
    "codent": "PTLR34",
-   "maj": "2026-12-15"
+   "maj": "2026-12-21"
   },
   {
    "code": "FP4A015",
@@ -1309,13 +1309,13 @@
     "code": "FFVB-PF-3",
     "nom": "ASVG/Poussines/Mixtes 2ème Division 2/3"
    },
-   "lieu": "GYMNASE CHARRIN (Agde)",
-   "gym": "FFVB-0340038-gymnasecharrin",
+   "lieu": "GYMNASE LE RIVERAL (Gignac)",
+   "gym": "FFVB-0340038-gymnaseleriveral",
    "fdm": "",
    "reporte": false,
    "poule": "FP4",
    "codent": "PTLR34",
-   "maj": "2026-12-15"
+   "maj": "2026-12-21"
   },
   {
    "code": "FP4A019",
@@ -1333,13 +1333,13 @@
     "code": "FFVB-0340038-marseillan1",
     "nom": "MARSEILLAN 1"
    },
-   "lieu": "GYMNASE CHARRIN (Agde)",
-   "gym": "FFVB-0340040-gymnasecharrin",
+   "lieu": "GYMNASE LE RIVERAL (Gignac)",
+   "gym": "FFVB-0340040-gymnaseleriveral",
    "fdm": "",
    "reporte": false,
    "poule": "FP4",
    "codent": "PTLR34",
-   "maj": "2026-12-15"
+   "maj": "2026-12-21"
   },
   {
    "code": "FP4A022",
@@ -1357,13 +1357,13 @@
     "code": "FFVB-PF-3",
     "nom": "ASVG/Poussines/Mixtes 2ème Division 2/3"
    },
-   "lieu": "GYMNASE CHARRIN (AGDE)",
-   "gym": "FFVB-0344036-gymnasecharrin",
+   "lieu": "GYMNASE LE RIVERAL (Gignac)",
+   "gym": "FFVB-0344036-gymnaseleriveral",
    "fdm": "",
    "reporte": false,
    "poule": "FP4",
    "codent": "PTLR34",
-   "maj": "2026-12-15"
+   "maj": "2026-12-21"
   },
   {
    "code": "FP4A028",
@@ -1381,13 +1381,13 @@
     "code": "FFVB-0348292-gignacmixte",
     "nom": "GIGNAC mixte"
    },
-   "lieu": "GYMNASE CHARRIN (Agde)",
-   "gym": "FFVB-0340040-gymnasecharrin",
+   "lieu": "GYMNASE LE RIVERAL (Gignac)",
+   "gym": "FFVB-0340040-gymnaseleriveral",
    "fdm": "",
    "reporte": false,
    "poule": "FP4",
    "codent": "PTLR34",
-   "maj": "2026-12-15"
+   "maj": "2026-12-21"
   },
   {
    "code": "CFEA008",

@@ -26,19 +26,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:FP4A008@asvg-creneaux
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs GIGNAC (FFVB)
-LOCATION:GYMNASE CHARRIN (Agde)\, 4 Avenue Jean Moulin\, 34300 Agde
-GEO:43.311708;3.483108
+LOCATION:GYMNASE LE RIVERAL (GIGNAC)\, 34150 GIGNAC
+GEO:43.655699;3.545986
 DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Poussin(e)s · platea
  ux Hérault\nHeure à confirmer\nGIGNAC reçoit ASVG/Poussines/Mixtes 2èm
- e Division 2/3\nLieu : GYMNASE CHARRIN (Agde)\nAdresse : 4 Avenue Jean Mou
- lin\, 34300 Agde\nGoogle Maps : https://www.google.com/maps/search/?api=1&
- query=Gymnase%20Charrin%2C%204%20Avenue%20Jean%20Moulin%2C%2034300%20Agde\
- nWaze : https://waze.com/ul?q=Gymnase%20Charrin%2C%204%20Avenue%20Jean%20M
- oulin%2C%2034300%20Agde&navigate=yes\nCode match : FP4A008
+ e Division 2/3\nLieu : GYMNASE LE RIVERAL (GIGNAC)\nAdresse : 34150 GIGNAC
+ \nGoogle Maps : https://www.google.com/maps/search/?api=1&query=GYMNASE%20
+ LE%20RIVERAL%2C%2034150%20GIGNAC\nWaze : https://waze.com/ul?q=GYMNASE%20L
+ E%20RIVERAL%2C%2034150%20GIGNAC&navigate=yes\nCode match : FP4A008
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs GIGNAC (FF
@@ -48,20 +47,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:FP4A010@asvg-creneaux
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs BEZIERS MARAUS
  SAN 2 (FFVB)
-LOCATION:GYMNASE CHARRIN (Agde)\, 4 Avenue Jean Moulin\, 34300 Agde
-GEO:43.311708;3.483108
+LOCATION:GYMNASE LE RIVERAL (Gignac)\, Avenue du Mas Salat\, 34150 Gignac
+GEO:43.656116;3.546478
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Poussin(e)s · plateaux H
  érault\nHeure à confirmer\nASVG/Poussines/Mixtes 2ème Division 2/3 reç
- oit BEZIERS MARAUSSAN 2\nLieu : GYMNASE CHARRIN (Agde)\nAdresse : 4 Avenue
-  Jean Moulin\, 34300 Agde\nGoogle Maps : https://www.google.com/maps/searc
- h/?api=1&query=Gymnase%20Charrin%2C%204%20Avenue%20Jean%20Moulin%2C%203430
- 0%20Agde\nWaze : https://waze.com/ul?q=Gymnase%20Charrin%2C%204%20Avenue%2
- 0Jean%20Moulin%2C%2034300%20Agde&navigate=yes\nCode match : FP4A010
+ oit BEZIERS MARAUSSAN 2\nLieu : GYMNASE LE RIVERAL (Gignac)\nAdresse : Ave
+ nue du Mas Salat\, 34150 Gignac\nGoogle Maps : https://www.google.com/maps
+ /search/?api=1&query=Gymnase%20le%20Riveral%2C%20Avenue%20du%20Mas%20Salat
+ %2C%2034150%20Gignac\nWaze : https://waze.com/ul?q=Gymnase%20le%20Riveral%
+ 2C%20Avenue%20du%20Mas%20Salat%2C%2034150%20Gignac&navigate=yes\nCode matc
+ h : FP4A010
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs BEZIERS MA
@@ -71,20 +71,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:FP4A015@asvg-creneaux
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs MARSEILLAN 2 (
  FFVB)
-LOCATION:GYMNASE CHARRIN (Agde)\, 4 Avenue Jean Moulin\, 34300 Agde
-GEO:43.311708;3.483108
+LOCATION:GYMNASE LE RIVERAL (Gignac)\, Avenue du Mas Salat\, 34150 Gignac
+GEO:43.656116;3.546478
 DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Poussin(e)s · platea
  ux Hérault\nHeure à confirmer\nMARSEILLAN 2 reçoit ASVG/Poussines/Mixte
- s 2ème Division 2/3\nLieu : GYMNASE CHARRIN (Agde)\nAdresse : 4 Avenue Je
- an Moulin\, 34300 Agde\nGoogle Maps : https://www.google.com/maps/search/?
- api=1&query=Gymnase%20Charrin%2C%204%20Avenue%20Jean%20Moulin%2C%2034300%2
- 0Agde\nWaze : https://waze.com/ul?q=Gymnase%20Charrin%2C%204%20Avenue%20Je
- an%20Moulin%2C%2034300%20Agde&navigate=yes\nCode match : FP4A015
+ s 2ème Division 2/3\nLieu : GYMNASE LE RIVERAL (Gignac)\nAdresse : Avenue
+  du Mas Salat\, 34150 Gignac\nGoogle Maps : https://www.google.com/maps/se
+ arch/?api=1&query=Gymnase%20le%20Riveral%2C%20Avenue%20du%20Mas%20Salat%2C
+ %2034150%20Gignac\nWaze : https://waze.com/ul?q=Gymnase%20le%20Riveral%2C%
+ 20Avenue%20du%20Mas%20Salat%2C%2034150%20Gignac&navigate=yes\nCode match :
+  FP4A015
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs MARSEILLAN
@@ -94,20 +95,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:FP4A019@asvg-creneaux
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs MARSEILLAN 1 (
  FFVB)
-LOCATION:GYMNASE CHARRIN (Agde)\, 4 Avenue Jean Moulin\, 34300 Agde
-GEO:43.311708;3.483108
+LOCATION:GYMNASE LE RIVERAL (Gignac)\, Avenue du Mas Salat\, 34150 Gignac
+GEO:43.656116;3.546478
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Poussin(e)s · plateaux H
  érault\nHeure à confirmer\nASVG/Poussines/Mixtes 2ème Division 2/3 reç
- oit MARSEILLAN 1\nLieu : GYMNASE CHARRIN (Agde)\nAdresse : 4 Avenue Jean M
- oulin\, 34300 Agde\nGoogle Maps : https://www.google.com/maps/search/?api=
- 1&query=Gymnase%20Charrin%2C%204%20Avenue%20Jean%20Moulin%2C%2034300%20Agd
- e\nWaze : https://waze.com/ul?q=Gymnase%20Charrin%2C%204%20Avenue%20Jean%2
- 0Moulin%2C%2034300%20Agde&navigate=yes\nCode match : FP4A019
+ oit MARSEILLAN 1\nLieu : GYMNASE LE RIVERAL (Gignac)\nAdresse : Avenue du 
+ Mas Salat\, 34150 Gignac\nGoogle Maps : https://www.google.com/maps/search
+ /?api=1&query=Gymnase%20le%20Riveral%2C%20Avenue%20du%20Mas%20Salat%2C%203
+ 4150%20Gignac\nWaze : https://waze.com/ul?q=Gymnase%20le%20Riveral%2C%20Av
+ enue%20du%20Mas%20Salat%2C%2034150%20Gignac&navigate=yes\nCode match : FP4
+ A019
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs MARSEILLAN
@@ -117,19 +119,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:FP4A022@asvg-creneaux
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs AGDE mixte (FF
  VB)
-LOCATION:GYMNASE CHARRIN (AGDE)\, 34300 AGDE
-GEO:43.311708;3.483108
+LOCATION:GYMNASE LE RIVERAL (Gignac)\, Avenue du Mas Salat\, 34150 Gignac
+GEO:43.656116;3.546478
 DESCRIPTION:Match à l'EXTÉRIEUR — FFVB · FFVB · Poussin(e)s · platea
  ux Hérault\nHeure à confirmer\nAGDE mixte reçoit ASVG/Poussines/Mixtes 
- 2ème Division 2/3\nLieu : GYMNASE CHARRIN (AGDE)\nAdresse : 34300 AGDE\nG
- oogle Maps : https://www.google.com/maps/search/?api=1&query=GYMNASE%20CHA
- RRIN%2C%2034300%20AGDE\nWaze : https://waze.com/ul?q=GYMNASE%20CHARRIN%2C%
- 2034300%20AGDE&navigate=yes\nCode match : FP4A022
+ 2ème Division 2/3\nLieu : GYMNASE LE RIVERAL (Gignac)\nAdresse : Avenue d
+ u Mas Salat\, 34150 Gignac\nGoogle Maps : https://www.google.com/maps/sear
+ ch/?api=1&query=Gymnase%20le%20Riveral%2C%20Avenue%20du%20Mas%20Salat%2C%2
+ 034150%20Gignac\nWaze : https://waze.com/ul?q=Gymnase%20le%20Riveral%2C%20
+ Avenue%20du%20Mas%20Salat%2C%2034150%20Gignac&navigate=yes\nCode match : F
+ P4A022
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏰? 🚗 EXT Poussines/Mixtes 2ème Division 2/3 vs AGDE mixte
@@ -139,20 +143,21 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:FP4A028@asvg-creneaux
-DTSTAMP:20261215T000000Z
+DTSTAMP:20261221T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs GIGNAC mixte (
  FFVB)
-LOCATION:GYMNASE CHARRIN (Agde)\, 4 Avenue Jean Moulin\, 34300 Agde
-GEO:43.311708;3.483108
+LOCATION:GYMNASE LE RIVERAL (Gignac)\, Avenue du Mas Salat\, 34150 Gignac
+GEO:43.656116;3.546478
 DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Poussin(e)s · plateaux H
  érault\nHeure à confirmer\nASVG/Poussines/Mixtes 2ème Division 2/3 reç
- oit GIGNAC mixte\nLieu : GYMNASE CHARRIN (Agde)\nAdresse : 4 Avenue Jean M
- oulin\, 34300 Agde\nGoogle Maps : https://www.google.com/maps/search/?api=
- 1&query=Gymnase%20Charrin%2C%204%20Avenue%20Jean%20Moulin%2C%2034300%20Agd
- e\nWaze : https://waze.com/ul?q=Gymnase%20Charrin%2C%204%20Avenue%20Jean%2
- 0Moulin%2C%2034300%20Agde&navigate=yes\nCode match : FP4A028
+ oit GIGNAC mixte\nLieu : GYMNASE LE RIVERAL (Gignac)\nAdresse : Avenue du 
+ Mas Salat\, 34150 Gignac\nGoogle Maps : https://www.google.com/maps/search
+ /?api=1&query=Gymnase%20le%20Riveral%2C%20Avenue%20du%20Mas%20Salat%2C%203
+ 4150%20Gignac\nWaze : https://waze.com/ul?q=Gymnase%20le%20Riveral%2C%20Av
+ enue%20du%20Mas%20Salat%2C%2034150%20Gignac&navigate=yes\nCode match : FP4
+ A028
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏰? 🏠 DOM Poussines/Mixtes 2ème Division 2/3 vs GIGNAC mix
