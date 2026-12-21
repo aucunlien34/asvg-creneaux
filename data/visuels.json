@@ -1,96 +1,27 @@
 {
  "v": 2,
- "genere": "2026-12-19",
- "empreinte": "fe5e5b05e3cf6e95",
+ "genere": "2026-12-21",
+ "empreinte": "ea4fba73aaa2f09f",
  "theme": "noel",
  "themeNom": "Noël",
- "semaine": "2026-12-07",
- "fin": "2026-12-13",
+ "semaine": "2026-12-14",
+ "fin": "2026-12-20",
  "images": [
   {
    "fed": "FSGT",
    "fichiers": {
-    "sombre-rouge": "visuels/res-2026-12-07-fsgt-sombre-rouge.png",
-    "sombre-bleu": "visuels/res-2026-12-07-fsgt-sombre-bleu.png",
-    "clair-rouge": "visuels/res-2026-12-07-fsgt-clair-rouge.png",
-    "clair-bleu": "visuels/res-2026-12-07-fsgt-clair-bleu.png"
+    "sombre-rouge": "visuels/res-2026-12-14-fsgt-sombre-rouge.png",
+    "sombre-bleu": "visuels/res-2026-12-14-fsgt-sombre-bleu.png",
+    "clair-rouge": "visuels/res-2026-12-14-fsgt-clair-rouge.png",
+    "clair-bleu": "visuels/res-2026-12-14-fsgt-clair-bleu.png"
    },
    "matchs": 3
-  },
-  {
-   "fed": "FFVB",
-   "fichiers": {
-    "sombre-rouge": "visuels/res-2026-12-07-ffvb-sombre-rouge.png",
-    "sombre-bleu": "visuels/res-2026-12-07-ffvb-sombre-bleu.png",
-    "clair-rouge": "visuels/res-2026-12-07-ffvb-clair-rouge.png",
-    "clair-bleu": "visuels/res-2026-12-07-ffvb-clair-bleu.png"
-   },
-   "matchs": 2
   }
  ],
  "annonces": {
-  "semaine": "2026-12-14",
-  "fin": "2026-12-20",
-  "recap": [
-   {
-    "fichiers": {
-     "sombre-rouge": "visuels/ann-2026-12-14-recap-sombre-rouge.png",
-     "sombre-bleu": "visuels/ann-2026-12-14-recap-sombre-bleu.png",
-     "clair-rouge": "visuels/ann-2026-12-14-recap-clair-rouge.png",
-     "clair-bleu": "visuels/ann-2026-12-14-recap-clair-bleu.png"
-    },
-    "matchs": 4
-   }
-  ],
-  "affiches": [
-   {
-    "code": "2027-M000432",
-    "date": "2026-12-15",
-    "heure": "20:00",
-    "titre": "FSGT · VLM 5A Paf Attack! – NEW TEAM ONTHE BLOCK",
-    "fichiers": {
-     "sombre-rouge": "visuels/ann-2026-12-14-2027m000432-sombre-rouge.png",
-     "sombre-bleu": "visuels/ann-2026-12-14-2027m000432-sombre-bleu.png",
-     "clair-rouge": "visuels/ann-2026-12-14-2027m000432-clair-rouge.png",
-     "clair-bleu": "visuels/ann-2026-12-14-2027m000432-clair-bleu.png"
-    }
-   },
-   {
-    "code": "2027-M000207",
-    "date": "2026-12-16",
-    "heure": "20:30",
-    "titre": "FSGT · Vachatak – VCV les volleyrieurs",
-    "fichiers": {
-     "sombre-rouge": "visuels/ann-2026-12-14-2027m000207-sombre-rouge.png",
-     "sombre-bleu": "visuels/ann-2026-12-14-2027m000207-sombre-bleu.png",
-     "clair-rouge": "visuels/ann-2026-12-14-2027m000207-clair-rouge.png",
-     "clair-bleu": "visuels/ann-2026-12-14-2027m000207-clair-bleu.png"
-    }
-   },
-   {
-    "code": "2027-M000532",
-    "date": "2026-12-16",
-    "heure": "20:30",
-    "titre": "FSGT · WASHS – VLM 1",
-    "fichiers": {
-     "sombre-rouge": "visuels/ann-2026-12-14-2027m000532-sombre-rouge.png",
-     "sombre-bleu": "visuels/ann-2026-12-14-2027m000532-sombre-bleu.png",
-     "clair-rouge": "visuels/ann-2026-12-14-2027m000532-clair-rouge.png",
-     "clair-bleu": "visuels/ann-2026-12-14-2027m000532-clair-bleu.png"
-    }
-   },
-   {
-    "code": "2027-M000431",
-    "date": "2026-12-17",
-    "heure": "20:45",
-    "titre": "FSGT · VCV Jack'Ass – Club Dorothée",
-    "fichiers": {
-     "sombre-rouge": "visuels/ann-2026-12-14-2027m000431-sombre-rouge.png",
-     "sombre-bleu": "visuels/ann-2026-12-14-2027m000431-sombre-bleu.png",
-     "clair-rouge": "visuels/ann-2026-12-14-2027m000431-clair-rouge.png",
-     "clair-bleu": "visuels/ann-2026-12-14-2027m000431-clair-bleu.png"
-    }
-   }
-  ]
+  "semaine": "2026-12-21",
+  "fin": "2026-12-27",
+  "recap": [],
+  "affiches": []
  }
 }
