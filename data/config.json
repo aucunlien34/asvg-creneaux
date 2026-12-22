@@ -1,6 +1,6 @@
 {
  "version": 1,
- "maj": "2026-12-20",
+ "maj": "2026-12-22",
  "gymnaseDomicile": "GIGEAN",
  "creneaux": [
   {
@@ -91,7 +91,7 @@
   {
    "id": "f0nwf1o",
    "titre": "Entraînement LOISIRS le 23/12",
-   "texte": "La salle reste disponible pendant les vacances. A condition d'être 8 joueurs, l'entraînement du 23/12 est maintenu",
+   "texte": "La salle reste disponible pendant les vacances. A condition d'être 8 joueurs, l'entraînement du 23/12 est maintenu a 20h00",
    "important": false,
    "fin": "2026-12-23",
    "cree": "2026-12-19"
