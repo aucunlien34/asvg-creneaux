@@ -613,5 +613,21 @@
    "lieu": "GYMNASE LE RIVERAL (Gignac)"
   },
   "match": "ASVG/Poussines/Mixtes 2ème Division 2/3 – GIGNAC mixte"
+ },
+ {
+  "detecte": "2026-12-22",
+  "code": "MF1A030",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-03-13",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS VERRIES (SAINT GELY DU FESC)"
+  },
+  "apres": {
+   "date": "2027-03-13",
+   "heure": "14:00",
+   "lieu": "HALLE DES SPORTS VERRIES (SAINT GELY DU FESC)"
+  },
+  "match": "SAINT GELY 1 – ASVG/Minimes Féminines 1ère Division"
  }
 ]

@@ -2628,7 +2628,7 @@
    "niveau": "Départemental",
    "occupation": 1,
    "date": "2027-03-13",
-   "heure": "",
+   "heure": "14:00",
    "dom": {
     "code": "FFVB-0349336-saintgely1",
     "nom": "SAINT GELY 1"
@@ -2643,7 +2643,7 @@
    "reporte": false,
    "poule": "MF1",
    "codent": "PTLR34",
-   "maj": "2026-12-15"
+   "maj": "2026-12-22"
   },
   {
    "code": "RFB108",
