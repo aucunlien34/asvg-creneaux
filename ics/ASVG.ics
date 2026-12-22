@@ -1425,6 +1425,26 @@ TRIGGER:-PT24H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:CFEA003@asvg-creneaux
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Paris:20270115T200000
+DTEND;TZID=Europe/Paris:20270115T220000
+SUMMARY:🏠 DOM Juniors Cadettes 1ère Division vs BEDARIEUX (FFVB)
+LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
+GEO:43.494141;3.708543
+DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Juniors/Cadettes · Héra
+ ult\nASVG/Juniors Cadettes 1ère Division reçoit BEDARIEUX\nLieu : HALLE 
+ DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34770 Gigean\nGoogle M
+ aps : https://www.google.com/maps/search/?api=1&query=43.494141\,3.708543\
+ nWaze : https://waze.com/ul?ll=43.494141\,3.708543&navigate=yes\nCode matc
+ h : CFEA003
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 DOM Juniors Cadettes 1ère Division vs BEDARIEUX (FFVB)
+TRIGGER:-PT24H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:MF1A003@asvg-creneaux
 DTSTAMP:20261215T000000Z
 DTSTART;VALUE=DATE:20270116
@@ -1441,27 +1461,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏰? 🚗 EXT Minimes Féminines 1ère Division vs BEDARIEUX (F
  FVB)
-TRIGGER:-PT24H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:CFEA003@asvg-creneaux
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
-SUMMARY:⏰? 🏠 DOM Juniors Cadettes 1ère Division vs BEDARIEUX (FFVB)
-LOCATION:HALLE DES SPORTS (Gigean)\, Avenue de Béziers\, 34770 Gigean
-GEO:43.494141;3.708543
-DESCRIPTION:Match à DOMICILE — FFVB · FFVB · Juniors/Cadettes · Héra
- ult\nHeure à confirmer\nASVG/Juniors Cadettes 1ère Division reçoit BEDA
- RIEUX\nLieu : HALLE DES SPORTS (Gigean)\nAdresse : Avenue de Béziers\, 34
- 770 Gigean\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=
- 43.494141\,3.708543\nWaze : https://waze.com/ul?ll=43.494141\,3.708543&nav
- igate=yes\nCode match : CFEA003
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰? 🏠 DOM Juniors Cadettes 1ère Division vs BEDARIEUX (FFV
- B)
 TRIGGER:-PT24H
 END:VALARM
 END:VEVENT

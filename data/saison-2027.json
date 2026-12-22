@@ -1568,6 +1568,30 @@
    "maj": "2026-09-01"
   },
   {
+   "code": "CFEA003",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2027-01-15",
+   "heure": "20:00",
+   "dom": {
+    "code": "FFVB-CF",
+    "nom": "ASVG/Juniors Cadettes 1ère Division"
+   },
+   "ext": {
+    "code": "FFVB-0348857-bedarieux",
+    "nom": "BEDARIEUX"
+   },
+   "lieu": "HALLE DES SPORTS (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "",
+   "reporte": false,
+   "poule": "CFE",
+   "codent": "PTLR34",
+   "maj": "2026-12-22"
+  },
+  {
    "code": "MF1A003",
    "comp": "FFVB",
    "fed": "FFVB",
@@ -1588,30 +1612,6 @@
    "fdm": "",
    "reporte": false,
    "poule": "MF1",
-   "codent": "PTLR34",
-   "maj": "2026-12-15"
-  },
-  {
-   "code": "CFEA003",
-   "comp": "FFVB",
-   "fed": "FFVB",
-   "niveau": "Départemental",
-   "occupation": 1,
-   "date": "2027-01-16",
-   "heure": "",
-   "dom": {
-    "code": "FFVB-CF",
-    "nom": "ASVG/Juniors Cadettes 1ère Division"
-   },
-   "ext": {
-    "code": "FFVB-0348857-bedarieux",
-    "nom": "BEDARIEUX"
-   },
-   "lieu": "HALLE DES SPORTS (Gigean)",
-   "gym": "GIGEAN",
-   "fdm": "",
-   "reporte": false,
-   "poule": "CFE",
    "codent": "PTLR34",
    "maj": "2026-12-15"
   },

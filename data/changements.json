@@ -629,5 +629,21 @@
    "lieu": "HALLE DES SPORTS VERRIES (SAINT GELY DU FESC)"
   },
   "match": "SAINT GELY 1 – ASVG/Minimes Féminines 1ère Division"
+ },
+ {
+  "detecte": "2026-12-22",
+  "code": "CFEA003",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-01-16",
+   "heure": "",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "apres": {
+   "date": "2027-01-15",
+   "heure": "20:00",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Juniors Cadettes 1ère Division – BEDARIEUX"
  }
 ]
