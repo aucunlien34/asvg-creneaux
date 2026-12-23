@@ -677,5 +677,21 @@
    "lieu": "HALLE DES SPORTS (Gigean)"
   },
   "match": "ASVG/Poussines 1ère Division 1 – Plateau : Poussines 1ère Division 2, MONTPELLIER CASTELNAU VB, MHSCVB ACADEMY LATTES 1, CROIX D'ARGENT 1, CROIX D'ARGENT 2"
+ },
+ {
+  "detecte": "2026-12-23",
+  "code": "CFEA035",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-03-27",
+   "heure": "",
+   "lieu": "SALLE MARIE AMELIE LE FUR (CASTELNAU LE LEZ)"
+  },
+  "apres": {
+   "date": "2027-03-27",
+   "heure": "17:30",
+   "lieu": "SALLE MARIE AMELIE LE FUR (CASTELNAU LE LEZ)"
+  },
+  "match": "MONTPELLIER CASTELNAU VB 1 – ASVG/Juniors Cadettes 1ère Division"
  }
 ]

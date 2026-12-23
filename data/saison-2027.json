@@ -2694,30 +2694,6 @@
    "maj": "2026-12-19"
   },
   {
-   "code": "CFEA035",
-   "comp": "FFVB",
-   "fed": "FFVB",
-   "niveau": "Départemental",
-   "occupation": 1,
-   "date": "2027-03-27",
-   "heure": "",
-   "dom": {
-    "code": "FFVB-0349271-montpelliercastelnauvb1",
-    "nom": "MONTPELLIER CASTELNAU VB 1"
-   },
-   "ext": {
-    "code": "FFVB-CF",
-    "nom": "ASVG/Juniors Cadettes 1ère Division"
-   },
-   "lieu": "SALLE MARIE AMELIE LE FUR (CASTELNAU LE LEZ)",
-   "gym": "FFVB-0349271-sallemarieamelielefur",
-   "fdm": "",
-   "reporte": false,
-   "poule": "CFE",
-   "codent": "PTLR34",
-   "maj": "2026-12-15"
-  },
-  {
    "code": "RFB126",
    "comp": "FFVB",
    "fed": "FFVB",
@@ -2740,6 +2716,30 @@
    "poule": "RFB",
    "codent": "LILR",
    "maj": "2026-11-30"
+  },
+  {
+   "code": "CFEA035",
+   "comp": "FFVB",
+   "fed": "FFVB",
+   "niveau": "Départemental",
+   "occupation": 1,
+   "date": "2027-03-27",
+   "heure": "17:30",
+   "dom": {
+    "code": "FFVB-0349271-montpelliercastelnauvb1",
+    "nom": "MONTPELLIER CASTELNAU VB 1"
+   },
+   "ext": {
+    "code": "FFVB-CF",
+    "nom": "ASVG/Juniors Cadettes 1ère Division"
+   },
+   "lieu": "SALLE MARIE AMELIE LE FUR (CASTELNAU LE LEZ)",
+   "gym": "FFVB-0349271-sallemarieamelielefur",
+   "fdm": "",
+   "reporte": false,
+   "poule": "CFE",
+   "codent": "PTLR34",
+   "maj": "2026-12-23"
   },
   {
    "code": "MF1A032",
