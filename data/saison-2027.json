@@ -1878,7 +1878,7 @@
    "niveau": "Départemental",
    "occupation": "salle",
    "date": "2027-01-23",
-   "heure": "14:00",
+   "heure": "13:30",
    "plateau": true,
    "codent": "PTLR34",
    "numeros": [
@@ -1901,7 +1901,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "FP1",
-   "maj": "2026-12-15"
+   "maj": "2026-12-23"
   },
   {
    "code": "FP1R017-PF-1",
@@ -1910,7 +1910,7 @@
    "niveau": "Départemental",
    "occupation": "salle",
    "date": "2027-01-23",
-   "heure": "14:00",
+   "heure": "13:30",
    "plateau": true,
    "codent": "PTLR34",
    "numeros": [
@@ -1933,7 +1933,7 @@
    "fdm": "",
    "reporte": false,
    "poule": "FP1",
-   "maj": "2026-12-15"
+   "maj": "2026-12-23"
   },
   {
    "code": "MF1A009",

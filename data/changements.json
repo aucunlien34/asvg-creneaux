@@ -645,5 +645,37 @@
    "lieu": "HALLE DES SPORTS (Gigean)"
   },
   "match": "ASVG/Juniors Cadettes 1ère Division – BEDARIEUX"
+ },
+ {
+  "detecte": "2026-12-23",
+  "code": "FP1R017-PF-2",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-01-23",
+   "heure": "14:00",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "apres": {
+   "date": "2027-01-23",
+   "heure": "13:30",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Poussines 1ère Division 2 – Plateau : Poussines 1ère Division 1, CROIX D'ARGENT 2, CROIX D'ARGENT 1, MONTPELLIER CASTELNAU VB, MHSCVB ACADEMY LATTES 1"
+ },
+ {
+  "detecte": "2026-12-23",
+  "code": "FP1R017-PF-1",
+  "type": "modifie",
+  "avant": {
+   "date": "2027-01-23",
+   "heure": "14:00",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "apres": {
+   "date": "2027-01-23",
+   "heure": "13:30",
+   "lieu": "HALLE DES SPORTS (Gigean)"
+  },
+  "match": "ASVG/Poussines 1ère Division 1 – Plateau : Poussines 1ère Division 2, MONTPELLIER CASTELNAU VB, MHSCVB ACADEMY LATTES 1, CROIX D'ARGENT 1, CROIX D'ARGENT 2"
  }
 ]
