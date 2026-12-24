@@ -1180,28 +1180,6 @@
    "maj": "2026-09-01"
   },
   {
-   "code": "2027-M000511",
-   "comp": "CH",
-   "date": "2027-01-06",
-   "heure": "20:30",
-   "dom": {
-    "code": "ASVGX1",
-    "nom": "ASVG/WASHS"
-   },
-   "ext": {
-    "code": "LAMVACM1",
-    "nom": "MHSC/Les Beachers"
-   },
-   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
-   "gym": "GIGEAN",
-   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000511.pdf",
-   "reporte": false,
-   "dateOrigine": "2027-01-06",
-   "fed": "FSGT",
-   "occupation": 1,
-   "maj": "2026-09-01"
-  },
-  {
    "code": "2027-M000411",
    "comp": "CH",
    "date": "2027-01-06",
@@ -1239,6 +1217,28 @@
    "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
    "gym": "GIGEAN",
    "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000412.pdf",
+   "reporte": false,
+   "dateOrigine": "2027-01-06",
+   "fed": "FSGT",
+   "occupation": 1,
+   "maj": "2026-09-01"
+  },
+  {
+   "code": "2027-M000511",
+   "comp": "CH",
+   "date": "2027-01-06",
+   "heure": "20:30",
+   "dom": {
+    "code": "ASVGX1",
+    "nom": "ASVG/WASHS"
+   },
+   "ext": {
+    "code": "LAMVACM1",
+    "nom": "MHSC/Les Beachers"
+   },
+   "lieu": "Halle des Sports Patrice CANAYER (Gigean)",
+   "gym": "GIGEAN",
+   "fdm": "https://www.volley34.fr/data/FDM/FDM_2027-M000511.pdf",
    "reporte": false,
    "dateOrigine": "2027-01-06",
    "fed": "FSGT",
@@ -3384,18 +3384,18 @@
    "ext": "VLM1"
   },
   {
-   "code": "2027-M000388",
-   "date": "2027-01-25",
-   "heure": "20:30",
-   "dom": "CLAPIERSX6",
-   "ext": "VCCV4"
-  },
-  {
    "code": "2027-M000488",
    "date": "2027-01-25",
    "heure": "20:30",
    "dom": "CASTRIESM2",
    "ext": "LAMVACM1"
+  },
+  {
+   "code": "2027-M000388",
+   "date": "2027-01-25",
+   "heure": "20:30",
+   "dom": "CLAPIERSX6",
+   "ext": "VCCV4"
   },
   {
    "code": "2027-M000390",
