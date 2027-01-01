@@ -1,6 +1,6 @@
 {
  "version": 1,
- "maj": "2026-12-23",
+ "maj": "2027-01-01",
  "gymnaseDomicile": "GIGEAN",
  "creneaux": [
   {
@@ -86,5 +86,15 @@
   }
  },
  "reports": [],
- "visuels": {}
+ "visuels": {},
+ "messages": [
+  {
+   "id": "l9kpw69",
+   "titre": "Bonne année a tous !",
+   "texte": "",
+   "important": false,
+   "fin": "2027-01-08",
+   "cree": "2027-01-01"
+  }
+ ]
 }
